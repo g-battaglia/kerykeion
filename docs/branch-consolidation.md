@@ -1,8 +1,9 @@
 # Beta branch consolidation (historical)
 
-This page records the beta consolidation and b5 preparation, not the current
-stable candidate. See the [current 6.1.0 stable preparation](../release_notes/v6.1.0-stable.md)
-for the matching stable versions, backend qualification and publication gates.
+This page records the beta consolidation and b5 preparation. See the
+[6.1.0 release record](../release_notes/v6.1.0-stable.md) for that release's
+qualification and the [6.1.1 release notes](../release_notes/v6.1.1.md) for the
+current patch.
 The beta history and published beta packages remain unchanged; stable source
 preparation does not itself merge `main` or publish either distribution.
 

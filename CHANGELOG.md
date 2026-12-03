@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.1.1
+
+- Use the published LibEphemeris 4.1.0 in the library and publish the CLI at the same patch version.
+- Qualify the existing native LEB references against the published engine build and preserve the original fixture bytes and tolerances.
+- Pick up the engine's LEB and SPK storage improvements and automatic planet-center correction. See the [6.1.1 release notes](release_notes/v6.1.1.md).
+
 ## 6.1.0 — Stable preparation
 
 - Promote the current qualified b5 library and CLI together, retaining the numerical implementation, rendering resources, scientific references and tolerances.

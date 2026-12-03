@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
@@ -291,7 +291,7 @@ wheels = [
 
 [[package]]
 name = "kerykeion"
-version = "6.1.0"
+version = "6.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },
@@ -345,7 +345,7 @@ requires-dist = [
     { name = "kerykeion", extras = ["cli"], marker = "extra == 'all'" },
     { name = "kerykeion", extras = ["swiss"], marker = "extra == 'all'" },
     { name = "kerykeion-cli", marker = "extra == 'cli'", editable = "cli" },
-    { name = "libephemeris", specifier = "==4.0.0" },
+    { name = "libephemeris", specifier = "==4.1.0" },
     { name = "pydantic", specifier = ">=2.5" },
     { name = "pyswisseph", marker = "extra == 'swiss'", specifier = ">=2.10.3.1" },
     { name = "requests", specifier = ">=2.33.0" },
@@ -381,7 +381,7 @@ dev = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "6.1.0"
+version = "6.1.1"
 source = { editable = "cli" }
 dependencies = [
     { name = "kerykeion" },
@@ -392,17 +392,16 @@ requires-dist = [{ name = "kerykeion", editable = "." }]
 
 [[package]]
 name = "libephemeris"
-version = "4.0.0"
+version = "4.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/34/b5/07e2b0f44e64930c93e3ae717a8f1a54655d7dc92e59233d4c5516aa4bf1/libephemeris-4.0.0.tar.gz", hash = "sha256:e6e04024cd336d351e4d03b1f09023df0d5adb616d04d33d377f5703cee629db", size = 15333689, upload-time = "2026-11-12T00:47:43.866Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5a/cc/0b40ee87e5b4b79ebe7c2a1371c875832ee069bec5f30ad526142abf3e7c/libephemeris-4.0.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:2fa6c48ca52446d8dd9c3009d91f58faac1851efd50bd19b1ae6fd0122c02bf1", size = 16821186, upload-time = "2026-11-12T00:47:18.354Z" },
-    { url = "https://files.pythonhosted.org/packages/e8/e0/ecac603abbf0a4026df4c08d61d018798a746d1c0f0faee8324c0e15827f/libephemeris-4.0.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:2ffded131a8bc76657d812a73ab62664a9dd9fd19db4d67772f06db99ca37226", size = 17254952, upload-time = "2026-11-12T00:47:25.004Z" },
-    { url = "https://files.pythonhosted.org/packages/bc/49/f502a411b53628d152c0dde4fd2958fcc0888b548f3c177f8a1cf5637150/libephemeris-4.0.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:66ede025eb132d4616b586902d47c5500186c8a9ee17ffb97c669ce442012855", size = 17464230, upload-time = "2026-11-12T00:47:31.513Z" },
-    { url = "https://files.pythonhosted.org/packages/e1/59/9817aca3fec1754cef59f3882eb989409636807a7fa7db5cd1568c84bd89/libephemeris-4.0.0-cp312-abi3-win_amd64.whl", hash = "sha256:092bc5f09beca236b91e0de10cbb3590269a1474369ae3e5d606c28179fa792f", size = 16994103, upload-time = "2026-11-12T00:47:37.944Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/df/ba60c027b98dbd97b092ef3167bd729eafa05b770c5dc3d2add898e45b47/libephemeris-4.1.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:a5c888c090f4f04b2790e847c75b2f41645beb6a52d834f76124bc9e940a15dd", size = 16848795, upload-time = "2026-12-03T19:17:14.558Z" },
+    { url = "https://files.pythonhosted.org/packages/20/96/9d3c6b2d9acebff32ad54caf4bf60d84eeb3be2fa13d3d8767fb93101f4c/libephemeris-4.1.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:de4cad5891d770a4d034183c46906f7679726a8b441501ca2a936ee9c3c57d08", size = 17298497, upload-time = "2026-12-03T19:17:19.065Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/ea/907f873438c401b4637951fefb0e8fe623756d44dd77897dc31c2a2333f2/libephemeris-4.1.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:433676e75fbab00113390e36fc4497f75afd5aa7cf0f80faec1e799bd4320c6a", size = 17491382, upload-time = "2026-12-03T19:17:23.499Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/dc/767d0336377c88793c8e0eb890f2315ded3ddbe1a7dc450ae91b348b0f38/libephemeris-4.1.0-cp312-abi3-win_amd64.whl", hash = "sha256:cc49d9d47093b6939de03e9f809948eb8fec3364b2020aaf5feed9a6d429dd84", size = 17017481, upload-time = "2026-12-03T19:17:29.118Z" },
 ]
 
 [[package]]
