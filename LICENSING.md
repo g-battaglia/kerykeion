@@ -1,11 +1,8 @@
-> **Status: DRAFT.** Not legally effective until reviewed and signed by a
-> qualified IP / open-source attorney. This describes an *intended*
-> dual-licensing model for Kerykeion; it is not legal advice or a binding offer.
-
 # Licensing
 
-Kerykeion is intended to be **dual-licensed**: the same codebase is offered
-under two alternative grants, and you choose the one you use it under.
+Kerykeion is **dual-licensed**: it is available under AGPL-3.0 or a separate
+commercial agreement with the copyright holder. This document summarizes the
+available options; the applicable license agreement governs your use.
 
 ## 1. Open source — AGPL-3.0
 
@@ -47,8 +44,16 @@ See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
   and the commercial edition may use it; the commercial grant for Kerykeion
   includes a commercial license for `libephemeris` as well (see
   [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)). The optional Swiss
-  Ephemeris backend (`pyswisseph`) is never used on the default path and requires
-  a separate license from Astrodienst AG for closed use.
+  Ephemeris backend (`pyswisseph`) is never used on the default path. It is not
+  covered by the Kerykeion commercial agreement and requires a separate license
+  from Astrodienst AG for closed-source use.
+
+## Hosted Astrologer API
+
+Calling the hosted [Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing)
+is an alternative to integrating or self-hosting Kerykeion. API access is
+subject to the hosted service's terms. The hosted API uses `libephemeris`;
+customers do not need a Swiss Ephemeris license to call it.
 
 ## Commercial delivery
 

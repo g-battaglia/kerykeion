@@ -823,12 +823,12 @@ LIBEPHEMERIS_PRECISION=extended uv run poe test:extended
 
 Kerykeion and the default libephemeris backend are distributed under **AGPL-3.0**. If your software imports or operates the library, review the AGPL's requirements for distribution and network use. See <a href="https://github.com/g-battaglia/kerykeion/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a> and <a href="https://github.com/g-battaglia/kerykeion/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer">LICENSING.md</a>.
 
-For every commercial application, SaaS product, mobile app, paid service, or closed-source codebase, use the hosted **Astrologer API**:
+For a proprietary integration, you can obtain a separate <a href="https://github.com/g-battaglia/kerykeion/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener noreferrer">commercial license</a> or use the hosted **Astrologer API** instead of running the library yourself:
 
 - **<a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank" rel="noopener noreferrer">Subscribe on RapidAPI</a>**
 - **<a href="https://www.kerykeion.net/content/astrologer-api/" target="_blank" rel="noopener noreferrer">Read the Full API Documentation</a>**
 
-Your product calls an external service rather than importing Kerykeion directly. Subscription revenue directly funds the maintenance and continued development of this repository.
+Your product calls an external service rather than importing Kerykeion directly. The hosted API uses `libephemeris`, so calling it does not require a Swiss Ephemeris license. Subscription revenue directly funds the maintenance and continued development of this repository.
 
 CLI access through Astrologer API is planned.
 

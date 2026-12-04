@@ -1,8 +1,7 @@
-> **Status: DRAFT.** Not legally effective until reviewed and signed by a
-> qualified IP / open-source attorney. The terms below are a starting point for
-> negotiation, not a binding offer, and not legal advice.
-
 # Kerykeion Commercial License
+
+This page describes the commercial licensing option. It does not itself grant
+any rights; the signed commercial agreement governs the grant.
 
 Kerykeion is dual-licensed. The default public grant is **AGPL-3.0** (see
 [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md)). Organizations that cannot
