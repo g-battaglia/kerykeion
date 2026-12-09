@@ -152,6 +152,37 @@ def _reflow(group: ET.Element, width: float, font: float = 20) -> None:
         y += len(lines) * font * 1.35 + 4
 
 
+def _serialize_protected(root: ET.Element) -> str:
+    """Restore literal escaping consumed by the XML layout pass.
+
+    The shared postprocessor swaps quote delimiters and its optional CSS
+    inliner scans the whole string. Preserve apostrophes in attributes and
+    defuse literal var(...) tokens in text/metadata, while leaving actual
+    theme CSS and presentation attributes available to the inliner.
+    """
+
+    def attribute(match: re.Match[str]) -> str:
+        name, value = match.groups()
+        value = value.replace("'", "&apos;")
+        if name.startswith(("kr:", "aria-")):
+            value = value.replace("var(", "var&#40;")
+        return f'{name}="{value}"'
+
+    parts = []
+    in_style = False
+    for token in re.split(r"(<[^>]*>)", ET.tostring(root, encoding="unicode")):
+        if token.startswith("<"):
+            if re.match(r"</style\b", token):
+                in_style = False
+            elif re.match(r"<style\b", token) and not token.endswith("/>"):
+                in_style = True
+            token = re.sub(r'([\w:.-]+)="([^"]*)"', attribute, token)
+        elif not in_style:
+            token = token.replace('"', "&quot;").replace("'", "&apos;").replace("var(", "var&#40;")
+        parts.append(token)
+    return "".join(parts)
+
+
 def compose_portrait(svg: str, *, wheel_bounds: Bounds, width: float = 600) -> str:
     """Lay out a full chart as one independent portrait SVG, without a browser."""
     root = ET.fromstring(svg)
@@ -351,8 +382,4 @@ def compose_portrait(svg: str, *, wheel_bounds: Bounds, width: float = 600) -> s
     y += place(info, y, x=column_left, bounds=info_box, name="lunar-info")[0] + pad
     root.set("viewBox", f"0 0 {width:g} {math.ceil(y)}")
     root.set("data-layout", "portrait")
-    serialized = ET.tostring(root, encoding="unicode")
-    # The existing postprocessor changes attribute delimiters to single quotes.
-    # ElementTree emits literal quotes in text; keep those as XML entities so
-    # arcsecond marks and quoted names survive that pre-existing step.
-    return re.sub(r">([^<]*)<", lambda match: ">" + match.group(1).replace('"', "&quot;") + "<", serialized)
+    return _serialize_protected(root)

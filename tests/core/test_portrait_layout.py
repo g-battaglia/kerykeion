@@ -184,3 +184,42 @@ def test_optional_rendering_flags(natal, options):
     b = ET.fromstring(drawer.generate_svg_string(layout="portrait"))
     assert texts(a) == texts(b)
     assert canonical(wheel(a)) == canonical(wheel(b))
+
+
+@pytest.mark.parametrize("style", ["classic", "modern"])
+@pytest.mark.parametrize("minify", [False, True])
+@pytest.mark.parametrize("portable", [False, True])
+@pytest.mark.parametrize("near_point", ["O'Brien", "' onmouseover='alert(1)", "var(--missing)"])
+def test_metadata_remains_literal_after_postprocessing(natal, style, minify, portable, near_point):
+    data = natal.model_copy(deep=True)
+    data.subject.sun.near_point = near_point
+    svg = ChartDrawer(data, style=style).generate_svg_string(
+        layout="portrait", minify=minify, remove_css_variables=portable
+    )
+    root = ET.fromstring(svg)
+    sun = next(e for e in root.iter() if e.get(f"{KR}node") == "ChartPoint" and e.get(f"{KR}slug") == "Sun")
+    assert sun.get(f"{KR}nearpoint") == near_point
+    assert not any(name.lower().startswith("on") for e in root.iter() for name in e.attrib)
+    assert not root.findall(f".//{SVG}script")
+
+
+@pytest.mark.parametrize("minify", [False, True])
+@pytest.mark.parametrize("portable", [False, True])
+@pytest.mark.parametrize(
+    "title",
+    [
+        "var(--missing)",
+        "var(--kerykeion-chart-color-sun)",
+        'Chart "var(--missing)" & <safe> (x)',
+        "var(--missing, rgba(1, 2, 3, 0.5))",
+    ],
+)
+def test_css_tokens_in_titles_stay_literal(natal, minify, portable, title):
+    drawer = ChartDrawer(natal)
+    svg = drawer.generate_svg_string(
+        layout="portrait", custom_title=title, minify=minify, remove_css_variables=portable
+    )
+    root = ET.fromstring(svg)
+    assert root.find(f"{SVG}title").text == title
+    heading = next(e for e in root.iter() if e.get(f"{KR}node") == "Chart_Title")
+    assert "".join(heading.itertext()) == title
