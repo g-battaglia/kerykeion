@@ -4,7 +4,8 @@
 """
 
 import pytz
-import swisseph as swe
+import libephemeris as swe
+from kerykeion.ephemeris_backend import sidereal_houses
 import logging
 import warnings
 
@@ -31,6 +32,7 @@ from kerykeion.utilities import (
     get_number_from_name,
     get_kerykeion_point_from_degree,
     get_planet_house,
+    get_axial_house,
     check_and_adjust_polar_latitude,
     calculate_moon_phase
 )
@@ -307,7 +309,7 @@ class AstrologicalSubject:
         #-----------------------#
 
         # We set the swisseph path to the current directory
-        swe.set_ephe_path(str(Path(__file__).parent.absolute() / "sweph"))
+        self._ephe = swe.EphemerisContext()
 
         # Flags for the Swiss Ephemeris
         self._iflag = swe.FLG_SWIEPH + swe.FLG_SPEED
@@ -325,7 +327,7 @@ class AstrologicalSubject:
             # geopos_is_set, for topocentric
             if (self.online) and (not self.tz_str) and (not self.lat) and (not self.lng):
                 self._fetch_and_set_tz_and_coordinates_from_geonames()
-            swe.set_topo(self.lng, self.lat, 0)
+            self._ephe.set_topo(self.lng, self.lat, 0)
         # <--- Chart Perspective check and setup
 
         # House System check and setup --->
@@ -354,7 +356,7 @@ class AstrologicalSubject:
 
             self._iflag += swe.FLG_SIDEREAL
             mode = "SIDM_" + self.sidereal_mode
-            swe.set_sid_mode(getattr(swe, mode))
+            self._ephe.set_sid_mode(getattr(swe, mode))
             logging.debug(f"Using sidereal mode: {mode}")
         # <--- Zodiac Type and Sidereal mode checks and setup
 
@@ -476,7 +478,7 @@ class AstrologicalSubject:
         _ascmc = (-1.0, -1.0)
 
         if self.zodiac_type == "Sidereal":
-            cusps, ascmc = swe.houses_ex(
+            cusps, ascmc = sidereal_houses(self._ephe,
                 tjdut=self.julian_day,
                 lat=self.lat, lon=self.lng,
                 hsys=str.encode(self.houses_system_identifier),
@@ -486,10 +488,8 @@ class AstrologicalSubject:
             _ascmc = ascmc
 
         elif self.zodiac_type == "Tropic":
-            cusps, ascmc = swe.houses(
-                tjdut=self.julian_day, lat=self.lat,
-                lon=self.lng,
-                hsys=str.encode(self.houses_system_identifier)
+            cusps, ascmc = self._ephe.houses(
+                self.julian_day, self.lat, self.lng, ord(self.houses_system_identifier)
             )
             self._houses_degree_ut = cusps
             _ascmc = ascmc
@@ -550,18 +550,18 @@ class AstrologicalSubject:
 
         point_type: PointType = "Planet"
 
-        sun_deg = swe.calc_ut(self.julian_day, 0, self._iflag)[0][0]
-        moon_deg = swe.calc_ut(self.julian_day, 1, self._iflag)[0][0]
-        mercury_deg = swe.calc_ut(self.julian_day, 2, self._iflag)[0][0]
-        venus_deg = swe.calc_ut(self.julian_day, 3, self._iflag)[0][0]
-        mars_deg = swe.calc_ut(self.julian_day, 4, self._iflag)[0][0]
-        jupiter_deg = swe.calc_ut(self.julian_day, 5, self._iflag)[0][0]
-        saturn_deg = swe.calc_ut(self.julian_day, 6, self._iflag)[0][0]
-        uranus_deg = swe.calc_ut(self.julian_day, 7, self._iflag)[0][0]
-        neptune_deg = swe.calc_ut(self.julian_day, 8, self._iflag)[0][0]
-        pluto_deg = swe.calc_ut(self.julian_day, 9, self._iflag)[0][0]
-        mean_node_deg = swe.calc_ut(self.julian_day, 10, self._iflag)[0][0]
-        true_node_deg = swe.calc_ut(self.julian_day, 11, self._iflag)[0][0]
+        sun_deg = self._ephe.calc_ut(self.julian_day, 0, self._iflag)[0][0]
+        moon_deg = self._ephe.calc_ut(self.julian_day, 1, self._iflag)[0][0]
+        mercury_deg = self._ephe.calc_ut(self.julian_day, 2, self._iflag)[0][0]
+        venus_deg = self._ephe.calc_ut(self.julian_day, 3, self._iflag)[0][0]
+        mars_deg = self._ephe.calc_ut(self.julian_day, 4, self._iflag)[0][0]
+        jupiter_deg = self._ephe.calc_ut(self.julian_day, 5, self._iflag)[0][0]
+        saturn_deg = self._ephe.calc_ut(self.julian_day, 6, self._iflag)[0][0]
+        uranus_deg = self._ephe.calc_ut(self.julian_day, 7, self._iflag)[0][0]
+        neptune_deg = self._ephe.calc_ut(self.julian_day, 8, self._iflag)[0][0]
+        pluto_deg = self._ephe.calc_ut(self.julian_day, 9, self._iflag)[0][0]
+        mean_node_deg = self._ephe.calc_ut(self.julian_day, 10, self._iflag)[0][0]
+        true_node_deg = self._ephe.calc_ut(self.julian_day, 11, self._iflag)[0][0]
         # For south nodes there exist no Swiss Ephemeris library calculation function,
         # but they are simply opposite the north node.
         mean_south_node_deg = math.fmod(mean_node_deg + 180, 360)
@@ -586,10 +586,10 @@ class AstrologicalSubject:
 
         # Note that in whole-sign house systems ac/dc or mc/ic axes may not align with house cusps.
         # Therefore, for the axes we need to calculate house positions explicitly too.
-        self.ascendant.house = get_planet_house(self.ascendant.abs_pos, self._houses_degree_ut)
-        self.descendant.house = get_planet_house(self.descendant.abs_pos, self._houses_degree_ut)
-        self.medium_coeli.house = get_planet_house(self.medium_coeli.abs_pos, self._houses_degree_ut)
-        self.imum_coeli.house = get_planet_house(self.imum_coeli.abs_pos, self._houses_degree_ut)
+        self.ascendant.house = get_axial_house(self.ascendant.abs_pos, self._houses_degree_ut)
+        self.descendant.house = get_axial_house(self.descendant.abs_pos, self._houses_degree_ut)
+        self.medium_coeli.house = get_axial_house(self.medium_coeli.abs_pos, self._houses_degree_ut)
+        self.imum_coeli.house = get_axial_house(self.imum_coeli.abs_pos, self._houses_degree_ut)
 
         self.sun.house = get_planet_house(sun_deg, self._houses_degree_ut)
         self.moon.house = get_planet_house(moon_deg, self._houses_degree_ut)
@@ -626,8 +626,8 @@ class AstrologicalSubject:
         ]
 
         if not self.disable_chiron_and_lilith:
-            chiron_deg = swe.calc_ut(self.julian_day, 15, self._iflag)[0][0]
-            mean_lilith_deg = swe.calc_ut(self.julian_day, 12, self._iflag)[0][0]
+            chiron_deg = self._ephe.calc_ut(self.julian_day, 15, self._iflag)[0][0]
+            mean_lilith_deg = self._ephe.calc_ut(self.julian_day, 12, self._iflag)[0][0]
 
             self.chiron = get_kerykeion_point_from_degree(chiron_deg, "Chiron", point_type=point_type)
             self.mean_lilith = get_kerykeion_point_from_degree(mean_lilith_deg, "Mean_Lilith", point_type=point_type)
@@ -661,7 +661,7 @@ class AstrologicalSubject:
                 planet_number = 11      # Number of True North Node
 
 
-            if swe.calc_ut(self.julian_day, planet_number, self._iflag)[0][3] < 0:
+            if self._ephe.calc_ut(self.julian_day, planet_number, self._iflag)[0][3] < 0:
                 planet["retrograde"] = True
             else:
                 planet["retrograde"] = False

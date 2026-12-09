@@ -5,7 +5,7 @@
 
 
 import logging
-import swisseph as swe
+import libephemeris as swe
 from typing import get_args
 
 from kerykeion.settings.kerykeion_settings import get_settings

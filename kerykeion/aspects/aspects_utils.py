@@ -6,7 +6,7 @@
 
 from kerykeion import AstrologicalSubject
 from kerykeion.settings import KerykeionSettingsModel
-from swisseph import difdeg2n
+from libephemeris import difdeg2n
 from typing import Union
 from kerykeion.kr_types.kr_models import AstrologicalSubjectModel
 from kerykeion.kr_types.kr_literals import Planet, AxialCusps

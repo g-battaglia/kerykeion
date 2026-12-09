@@ -1,6 +1,6 @@
 # type: ignore
 
-from kerykeion.charts.charts_utils import degreeDiff, sliceToX, sliceToY, convert_decimal_to_degree_string
+from kerykeion.charts.charts_utils import degreeDiff, sliceToX, sliceToY, convert_decimal_to_degree_string, layout_int
 from kerykeion.kr_types import KerykeionException, ChartType, KerykeionPointModel
 from kerykeion.kr_types.settings_models import KerykeionSettingsCelestialPointModel
 from kerykeion.kr_types.kr_literals import Houses
@@ -30,7 +30,7 @@ def draw_planets(
         main_subject_first_house_degree_ut (Union[int, float]): Degree of the first house for the main subject.
         main_subject_seventh_house_degree_ut (Union[int, float]): Degree of the seventh house for the main subject.
         chart_type (ChartType): Type of the chart (e.g., "Transit", "Synastry").
-        second_subject_available_kerykeion_celestial_points (Union[list[KerykeionPointModel], None], optional): 
+        second_subject_available_kerykeion_celestial_points (Union[list[KerykeionPointModel], None], optional):
             List of celestial points for the second subject, required for "Transit" or "Synastry" charts. Defaults to None.
 
     Raises:
@@ -227,8 +227,8 @@ def draw_planets(
 
         rtext = 45
 
-        offset = (int(main_subject_seventh_house_degree_ut) / -1) + int(points_deg_ut[i] + planets_delta[e])
-        trueoffset = (int(main_subject_seventh_house_degree_ut) / -1) + int(points_deg_ut[i])
+        offset = (layout_int(main_subject_seventh_house_degree_ut) / -1) + layout_int(points_deg_ut[i] + planets_delta[e])
+        trueoffset = (layout_int(main_subject_seventh_house_degree_ut) / -1) + layout_int(points_deg_ut[i])
 
         planet_x = sliceToX(0, (radius - rplanet), offset) + rplanet
         planet_y = sliceToY(0, (radius - rplanet), offset) + rplanet

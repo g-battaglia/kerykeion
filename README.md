@@ -77,11 +77,26 @@ Maintaining this project requires substantial time and effort. The Astrologer AP
 
 ## Installation
 
-Kerykeion requires **Python 3.9** or higher.
+Kerykeion 4.27 requires **Python 3.12** or higher because it uses LibEphemeris 4.1.0 instead of PySwissEph. The Kerykeion 4 Python API and chart templates are retained. Install this legacy series explicitly:
 
 ```bash
-pip3 install kerykeion
+pip3 install 'kerykeion==4.27.0'
 ```
+
+### Ephemeris data
+
+LibEphemeris manages its own ephemeris data. The bundled base core is limited to modern dates; provision local coefficients covering the dates and objects you calculate. For the legacy date range and Chiron support, use the medium tier and a matching data inventory. For example:
+
+```sh
+libephemeris download leb2-medium
+libephemeris status --tier medium --json
+export LIBEPHEMERIS_PRECISION=medium
+export LIBEPHEMERIS_MODE=leb
+export LIBEPHEMERIS_NETWORK_POLICY=sealed
+```
+
+Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. Positions, station classifications and aspect thresholds can differ from Swiss Ephemeris; the Python interfaces are preserved, not bit-for-bit astronomical results.
+
 
 ## Basic Usage
 

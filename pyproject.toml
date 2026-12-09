@@ -1,67 +1,54 @@
-[tool.poetry]
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
 name = "kerykeion"
-version = "4.26.3"
-authors = ["Giacomo Battaglia <kerykeion.astrology@gmail.com>"]
-description = "A python library for astrology."
-license = "AGPL-3.0"
-homepage = "https://www.kerykeion.net/"
-repository = "https://github.com/g-battaglia/kerykeion"
-keywords = [
-    "astrology",
-    "ephemeris",
-    "astrology library",
-    "birtchart",
-    "svg",
-    "zodiac",
-    "zodiac-sing",
-    "astronomical-algorithms",
-    "synastry",
-    "astrology-calculator",
-]
+version = "4.27.0"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
 readme = "README.md"
-include = ["LICENSE"]
+authors = [{name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com"}]
+description = "A python library for astrology."
+keywords = ["astrology", "ephemeris", "astrology library", "birtchart", "svg", "zodiac", "zodiac-sing", "astronomical-algorithms", "synastry", "astrology-calculator"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Information Technology",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: GNU General Public License (GPL)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Software Development :: Libraries",
     "Topic :: Software Development",
     "Topic :: Scientific/Engineering :: Astronomy",
     "Typing :: Typed",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "libephemeris==4.1.0",
+    "pydantic>=2.14.4,<3",
+    "scour>=0.38.2,<0.39",
+    "requests-cache>=1.3.3,<2",
+    "requests>=2.34.2,<3",
+    "simple-ascii-tables>=1.0.1,<2",
+    "pytz>=2024.2",
+    "typing-extensions>=4.12.2,<5",
 ]
 
-# To include Kerykeion itself
-packages = [{ include = "kerykeion" }]
+[project.urls]
+Homepage = "https://www.kerykeion.net/"
+Repository = "https://github.com/g-battaglia/kerykeion"
 
-[tool.poetry.dependencies]
-python = "^3.9"
-pyswisseph = "^2.10.3.1"
-pydantic = "^2.5"
-scour = "^0.38.2"
-requests-cache = "^1.2.1"
-requests = "^2.32.3"
-simple-ascii-tables = "^1.0.0"
-pytz = "^2024.2"
-typing-extensions = "^4.12.2"
+[tool.setuptools.packages.find]
+include = ["kerykeion*"]
 
-[tool.poetry.scripts]
-create-docs = "scripts.docs:main"
+[tool.setuptools.package-data]
+kerykeion = ["**/*.xml", "**/*.json", "**/*.css"]
 
-[tool.poetry.group.dev.dependencies]
-pytest = "^7.2.0"
-mypy = "^0.991"
-black = "^24.4.2"
-pdoc = "^14.5.0"
-types-requests = "^2.28.11.7"
-types-pytz = "^2022.7.0.0"
-poethepoet = "^0.19.0"
+[dependency-groups]
+dev = ["pytest", "poethepoet", "twine", "pip-audit", "mypy", "black", "pdoc", "types-requests", "types-pytz"]
 
 # MyPy Static Analysis
 [tool.mypy]

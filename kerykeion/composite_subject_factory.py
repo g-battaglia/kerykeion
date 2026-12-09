@@ -7,6 +7,7 @@ from kerykeion.kr_types.kr_literals import ZodiacType, PerspectiveType, HousesSy
 from kerykeion.utilities import (
     get_kerykeion_point_from_degree,
     get_planet_house,
+    get_axial_house,
     circular_mean,
     calculate_moon_phase,
     circular_sort
@@ -179,7 +180,7 @@ class CompositeSubjectFactory:
                 cusp,
                 "AxialCusps"
             )
-            self[cusp_lower]["house"] = get_planet_house(self[cusp_lower]['abs_pos'], house_degree_list_ut)
+            self[cusp_lower]["house"] = get_axial_house(self[cusp_lower]['abs_pos'], house_degree_list_ut)
 
     def _calculate_composite_lunar_phase(self):
         self.lunar_phase = calculate_moon_phase(

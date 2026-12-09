@@ -51,14 +51,14 @@ class FetchGeonames:
         params = {"lat": lat, "lng": lon, "username": self.username}
 
         prepared_request = Request("GET", self.timezone_url, params=params).prepare()
-        logging.debug(f"Requesting data from GeoName timezones: {prepared_request.url}")
+        logging.debug('Requesting GeoNames timezone')
 
         try:
-            response = self.session.send(prepared_request)
+            response = self.session.send(prepared_request, timeout=10)
             response_json = response.json()
 
         except Exception as e:
-            logging.error(f"Error fetching {self.timezone_url}: {e}")
+            logging.error('GeoNames timezone request failed: %s', type(e).__name__)
             return {}
 
         try:
@@ -90,15 +90,14 @@ class FetchGeonames:
         }
 
         prepared_request = Request("GET", self.base_url, params=params).prepare()
-        logging.debug(f"Requesting data from geonames basic: {prepared_request.url}")
+        logging.debug('Requesting GeoNames location')
 
         try:
-            response = self.session.send(prepared_request)
+            response = self.session.send(prepared_request, timeout=10)
             response_json = response.json()
-            logging.debug(f"Response from GeoNames: {response_json}")
 
         except Exception as e:
-            logging.error(f"Error in fetching {self.base_url}: {e}")
+            logging.error('GeoNames location request failed: %s', type(e).__name__)
             return {}
 
         try:

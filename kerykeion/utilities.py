@@ -154,7 +154,7 @@ def is_point_between(
     evaluated_point = evaluated_point % 360
 
     # Compute angular difference
-    angular_difference = math.fmod(end_point - start_point + 360, 360)
+    angular_difference = (end_point - start_point) % 360
 
     # Ensure the range is not greater than 180°. Otherwise, it is not truly defined what
     # being located in between two points on a circle actually means.
@@ -171,11 +171,12 @@ def is_point_between(
     if evaluated_point == end_point:
         return False
 
-    # Compute angular differences for evaluation
-    p1_p3 = math.fmod(evaluated_point - start_point + 360, 360)
-
-    # Check if point lies in the interval
-    return (0 <= p1_p3) and (p1_p3 < angular_difference)
+    # Compare the normalized endpoints directly. Adding 360 before taking
+    # the remainder loses precision when a point is one ULP from a cusp,
+    # which can otherwise leave it outside both adjacent houses.
+    if start_point <= end_point:
+        return start_point <= evaluated_point < end_point
+    return evaluated_point >= start_point or evaluated_point < end_point
 
 
 
@@ -206,6 +207,21 @@ def get_planet_house(planet_position_degree: Union[int, float], houses_degree_ut
 
     # If no house is found, raise an error
     raise ValueError(f"Error in house calculation, planet: {planet_position_degree}, houses: {houses_degree_ut_list}")
+
+
+def get_axial_house(axis_degree: float, houses_degree_ut_list: list) -> Houses:
+    """Assign an axial point lying on a cusp to that cusp's house.
+
+    Opposite axes and their equivalent cusps are computed independently and
+    can differ by a few binary64 ULPs. Resolve only numerical coincidence
+    (1e-10 degree); leave noncoincident axes and planetary positions alone.
+    """
+    for cusp in houses_degree_ut_list:
+        if abs((axis_degree - cusp + 180) % 360 - 180) <= 1e-10:
+            # Keep the existing interval validation. In particular, snapping
+            # must not turn an invalid polar house sequence into a success.
+            return get_planet_house(cusp, houses_degree_ut_list)
+    return get_planet_house(axis_degree, houses_degree_ut_list)
 
 
 def get_moon_emoji_from_phase_int(phase: int) -> LunarPhaseEmoji:

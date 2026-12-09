@@ -47,6 +47,16 @@ def decHourJoin(inH: int, inM: int, inS: int) -> float:
     return output
 
 
+def layout_int(angle: Union[int, float]) -> int:
+    """Retain legacy truncation except for floating-point integer ties.
+
+    Collision-avoidance offsets can be mathematically integral but differ
+    by a few ULPs between platforms. Only normalize those rendering ties.
+    """
+    nearest = round(angle)
+    return nearest if abs(angle - nearest) <= 1e-10 else int(angle)
+
+
 def degreeDiff(a: Union[int, float], b: Union[int, float]) -> float:
     """Calculate the smallest difference between two angles in degrees.
 
@@ -275,11 +285,11 @@ def draw_aspect_line(
     if isinstance(aspect, dict):
         aspect = AspectModel(**aspect)
 
-    first_offset = (int(seventh_house_degree_ut) / -1) + int(aspect["p1_abs_pos"])
+    first_offset = (layout_int(seventh_house_degree_ut) / -1) + layout_int(aspect["p1_abs_pos"])
     x1 = sliceToX(0, ar, first_offset) + (r - ar)
     y1 = sliceToY(0, ar, first_offset) + (r - ar)
 
-    second_offset = (int(seventh_house_degree_ut) / -1) + int(aspect["p2_abs_pos"])
+    second_offset = (layout_int(seventh_house_degree_ut) / -1) + layout_int(aspect["p2_abs_pos"])
     x2 = sliceToX(0, ar, second_offset) + (r - ar)
     y2 = sliceToY(0, ar, second_offset) + (r - ar)
 
@@ -583,7 +593,7 @@ def draw_houses_cusps_and_text_number(
         dropin, roff, t_roff = (160, 72, 36) if chart_type in ["Transit", "Synastry"] else (c3, c1, False)
 
         # Calculate the offset for the current house cusp
-        offset = (int(first_subject_houses_list[int(xr / 2)].abs_pos) / -1) + int(first_subject_houses_list[i].abs_pos)
+        offset = (layout_int(first_subject_houses_list[int(xr / 2)].abs_pos) / -1) + layout_int(first_subject_houses_list[i].abs_pos)
 
         # Calculate the coordinates for the house cusp lines
         x1 = sliceToX(0, (r - dropin), offset) + dropin
@@ -593,7 +603,7 @@ def draw_houses_cusps_and_text_number(
 
         # Calculate the text offset for the house number
         next_index = (i + 1) % xr
-        text_offset = offset + int(
+        text_offset = offset + layout_int(
             degreeDiff(first_subject_houses_list[next_index].abs_pos, first_subject_houses_list[i].abs_pos) / 2
         )
 
@@ -617,7 +627,7 @@ def draw_houses_cusps_and_text_number(
             t_y2 = sliceToY(0, r, t_offset)
 
             # Calculate the text offset for the second subject's house number
-            t_text_offset = t_offset + int(
+            t_text_offset = t_offset + layout_int(
                 degreeDiff(second_subject_houses_list[next_index].abs_pos, second_subject_houses_list[i].abs_pos) / 2
             )
             t_linecolor = linecolor if i in [0, 9, 6, 3] else transit_house_cusp_color
