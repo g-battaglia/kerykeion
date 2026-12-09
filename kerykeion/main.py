@@ -6,7 +6,7 @@
 
 import math
 import pytz
-import swisseph as swe
+import libephemeris as swe
 
 from datetime import datetime
 from logging import Logger, getLogger, basicConfig

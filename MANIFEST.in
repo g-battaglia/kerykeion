@@ -1,4 +1,2 @@
-include README.md
-include LICENSE.txt
-recursive-include kerykeion *.xml
-recursive-include kerykeion *.json
+include README.md license
+recursive-include kerykeion *.xml *.json

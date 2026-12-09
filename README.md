@@ -30,11 +30,26 @@ It also can generate an SVG of a birthchart, a composite chart or a transit char
 
 ## Installation
 
-Kerykeion is a *Python 3.9* package, make sure you have *Python 3.9* or above installed on your system.
+Kerykeion 3.5 requires **Python 3.12 or higher** because it uses LibEphemeris 4.1.0 instead of PySwissEph. The Kerykeion 3 Python API and chart templates are retained. Install this legacy series explicitly:
 
 ```bash
-pip3 install kerykeion
+pip3 install 'kerykeion==3.5.0'
 ```
+
+### Ephemeris data
+
+LibEphemeris manages its own ephemeris data. The bundled base core is limited to modern dates; provision local coefficients covering the dates and objects you calculate. For the legacy broad date range, use the extended tier and a matching data inventory. For example:
+
+```sh
+libephemeris download leb2-extended
+libephemeris status --tier extended --json
+export LIBEPHEMERIS_PRECISION=extended
+export LIBEPHEMERIS_MODE=leb
+export LIBEPHEMERIS_NETWORK_POLICY=sealed
+```
+
+Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. Positions, station classifications and aspect thresholds can differ from Swiss Ephemeris; the Python interfaces are preserved, not bit-for-bit astronomical results.
+
 
 ## Usage
 

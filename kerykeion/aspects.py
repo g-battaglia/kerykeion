@@ -5,7 +5,7 @@
 # -*- coding: utf-8 -*-
 
 from kerykeion import KrInstance
-from swisseph import difdeg2n
+from libephemeris import difdeg2n
 import json
 from pathlib import Path
 from typing import Union
