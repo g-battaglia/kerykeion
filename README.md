@@ -16,6 +16,8 @@
 
 Kerykeion is a Python library for astrology, supporting both Western (tropical) and sidereal systems. It computes planetary and house positions, detects aspects, and generates SVG charts—including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
 
+Kerykeion 4.27.0 uses LibEphemeris with NASA-grade data directly from NASA/JPL, without a Swiss Ephemeris dependency.
+
 The main goal of this project is to offer a clean, data-driven approach to astrology, making it accessible and programmable.
 
 Kerykeion also integrates seamlessly with LLM and AI applications. 
@@ -32,6 +34,8 @@ If you want to use Kerykeion in a web application, you can try the dedicated web
 **[AstrologerAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing)**
 
 It is [open source](https://github.com/g-battaglia/Astrologer-API) and directly supports this project.
+
+No Swiss Ephemeris license needed for hosted API use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 **Donate**
 --

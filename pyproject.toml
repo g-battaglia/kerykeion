@@ -10,7 +10,7 @@ license = "AGPL-3.0-only"
 license-files = ["LICENSE"]
 readme = "README.md"
 authors = [{name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com"}]
-description = "A python library for astrology."
+description = "Astrological calculations and SVG charts using independent LibEphemeris and NASA/JPL ephemerides."
 keywords = ["astrology", "ephemeris", "astrology library", "birtchart", "svg", "zodiac", "zodiac-sing", "astronomical-algorithms", "synastry", "astrology-calculator"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
