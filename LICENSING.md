@@ -53,7 +53,7 @@ See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 Calling the hosted [Astrologer API on RapidAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing)
 is an alternative to integrating or self-hosting Kerykeion. API access is
 subject to the hosted service's terms. The hosted API uses `libephemeris`;
-customers do not need a Swiss Ephemeris license to call it.
+customers do not need a Swiss Ephemeris license to call it. The hosted versions v3, v4, v5, v6 and v6.1 use independent LibEphemeris with NASA-grade planetary and lunar data directly based on NASA/JPL ephemerides. See [the hosted API licensing FAQ](https://kerykeion.net/astrologer-api/licensing).
 
 ## Commercial delivery
 

@@ -18,7 +18,7 @@ setup, and some search directions can differ.
 
 | Backend | Package | License | Notes |
 |---------|---------|---------|-------|
-| **libephemeris** (default) | `libephemeris` | AGPL-3.0 | Pure Python. Uses NASA JPL DE440/DE441 data via LEB/Skyfield. No C compiler needed. Owned by the Kerykeion project. |
+| **libephemeris** (default) | `libephemeris` | AGPL-3.0 | Native Rust engine with Python bindings. NASA-grade planetary and lunar data directly based on NASA/JPL DE440/DE441, including locally derived coefficients. Independent of Swiss Ephemeris. |
 | **swisseph** | `pyswisseph` | AGPL-3.0 | C bindings to the Swiss Ephemeris library by Astrodienst AG. If you use this backend, the Swiss Ephemeris AGPL-3.0 license applies. |
 
 ## Installation

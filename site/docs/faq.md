@@ -688,3 +688,8 @@ Planetary positions stay the same; only houses and angles change. See [Relocated
 ---
 
 > **Need this in production?** Use the [Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe) for hosted calculations, charts, and AI interpretations - no server setup required. [Learn more →](/content/docs/astrologer-api)
+
+
+## Astronomical data and hosted API licensing
+
+The default LibEphemeris backend uses NASA-grade astronomical data directly based on NASA/JPL DE440/DE441. Swiss Ephemeris is optional for self-hosted Kerykeion; its own terms apply when enabled. Hosted Astrologer API versions v3, v4, v5, v6 and v6.1 do not depend on Swiss Ephemeris and need no Swiss Ephemeris license for hosted commercial or closed-source use. [Licensing and sources](https://kerykeion.net/astrologer-api/licensing).

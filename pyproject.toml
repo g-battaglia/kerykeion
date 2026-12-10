@@ -4,7 +4,7 @@ version = "6.1.1"
 authors = [
     { name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }
 ]
-description = "A Python library for astrological calculations, including natal charts, houses, planetary aspects, and SVG chart generation."
+description = "Astrological calculations and SVG charts using independent LibEphemeris and NASA/JPL ephemerides."
 license = { text = "AGPL-3.0" }
 readme = "README.md"
 keywords = [

@@ -1,5 +1,8 @@
 # kerykeion-cli
 
+The default backend is LibEphemeris, using NASA/JPL ephemerides. Optional Swiss backends have their own license terms.
+
+
 **Astrology command line for agents and humans.**
 
 Calculate astrology charts, inspect results and generate SVGs from the terminal, without writing Python integration code. `kerykeion-cli` runs the [Kerykeion](https://www.kerykeion.net) library locally, with readable reports and command help for people, plus structured output, command discovery and explicit error codes for AI agents and automation.

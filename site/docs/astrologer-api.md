@@ -204,3 +204,6 @@ Typical tiers include:
 - **[RapidAPI Dashboard](https://www.kerykeion.net/astrologer-api/subscribe)**: Subscribe and manage your API key
 - **[Full API Documentation](https://www.kerykeion.net/content/astrologer-api/)**: Complete endpoint reference with examples
 - **[Astrologer Studio](https://www.astrologerstudio.com/)**: Live demo application built with the API
+
+
+The hosted API uses independent LibEphemeris with NASA-grade data directly from NASA/JPL. [API licensing and sources](https://kerykeion.net/astrologer-api/licensing).
