@@ -198,7 +198,7 @@ lunar_return = factory.next_return_from_date(2024, 1, 1, return_type="Lunar")
 
 **Behavior:** Latitudes beyond ±66° are automatically clamped to ±66°.
 
-**Reason:** Swiss Ephemeris house calculations become unstable at extreme latitudes.
+**Reason:** Some house systems become undefined at extreme latitudes.
 
 **Recommendation:** For polar locations, use Whole Sign houses:
 
@@ -216,7 +216,7 @@ subject = AstrologicalSubjectFactory.from_birth_data(
 
 **Issue:** `AstrologicalSubjectFactory` is NOT thread-safe.
 
-**Reason:** The underlying Swiss Ephemeris library maintains global state.
+**Reason:** The v5 compatibility interface uses global calculation configuration; isolate or serialize operations when changing it.
 
 **Solution:** Use separate processes or implement locking:
 
@@ -327,7 +327,7 @@ Some TNOs (Eris, Sedna, etc.) may not have ephemeris data for all dates. If calc
 
 ### Can I use historical dates?
 
-Yes, Kerykeion supports historical dates including BCE dates. The Swiss Ephemeris handles Julian/Gregorian calendar conversion automatically.
+Yes, Kerykeion supports historical dates including BCE dates. Historical coverage depends on the installed LibEphemeris data tier and calendar interpretation.
 
 ### Why do Placidus houses fail for my location?
 
@@ -352,3 +352,8 @@ subject = AstrologicalSubjectFactory.from_birth_data(
 ---
 
 > **Need this in production?** Use the [Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe) for hosted calculations, charts, and AI interpretations - no server setup required. [Learn more →](/content/docs/astrologer-api)
+
+
+## Engine update and hosted use
+
+Kerykeion 5.13.0 uses independent LibEphemeris with NASA-grade astronomical data directly based on NASA/JPL DE440/DE441. Swiss Ephemeris is no longer a dependency of this maintenance release; older installed releases may differ. Hosted Astrologer API v3, v4, v5, v6 and v6.1 use LibEphemeris and do not require a separate Swiss Ephemeris license for hosted commercial or closed-source use. [Licensing and scientific sources](https://kerykeion.net/astrologer-api/licensing).

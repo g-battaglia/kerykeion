@@ -1,6 +1,6 @@
 ---
 title: 'Kerykeion Documentation'
-description: 'Kerykeion is a Python library for astrology. Compute planetary positions, detect aspects, generate SVG charts, calculate synastry scores, and integrate with AI/LLMs. Powered by the Swiss Ephemeris.'
+description: 'Kerykeion is a Python library for astrology. Compute planetary positions, detect aspects, generate SVG charts, calculate synastry scores, and integrate with AI/LLMs. Powered by independent LibEphemeris and NASA/JPL ephemerides.'
 category: 'Getting Started'
 tags: ['docs', 'kerykeion', 'python', 'astrology', 'getting-started']
 order: 1
@@ -8,7 +8,7 @@ order: 1
 
 # Kerykeion Documentation
 
-**Kerykeion** is a production-grade Python library for computational astrology. It provides high-precision planetary and house position calculations (via the Swiss Ephemeris), aspect detection, relationship scoring, transit forecasting, and professional SVG chart generation -- all with a clean, factory-based API and Pydantic models.
+**Kerykeion** is a production-grade Python library for computational astrology. It provides high-precision planetary and house position calculations (via independent LibEphemeris, directly based on NASA/JPL data), aspect detection, relationship scoring, transit forecasting, and professional SVG chart generation -- all with a clean, factory-based API and Pydantic models.
 
 ### What you can do with Kerykeion
 
@@ -113,3 +113,6 @@ For more examples, see the [Examples Gallery](/content/examples/).
 ## Integration
 
 -   **[AI Context Serializer](/content/docs/context_serializer)**: Serializing chart data to non-qualitative XML for LLM/AI consumption.
+
+
+Kerykeion 5.13.0 uses LibEphemeris and NASA-grade data directly from NASA/JPL, without Swiss Ephemeris. [Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).

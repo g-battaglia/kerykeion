@@ -209,7 +209,7 @@ if subject.mercury.retrograde:
 A planet's angular distance north or south of the celestial equator. Planets with the same declination are "in parallel."
 
 ### Ephemeris
-Tables showing planetary positions for each day. Kerykeion uses the Swiss Ephemeris for high-precision calculations.
+Tables showing planetary positions for each day. Kerykeion 5.13.0 uses independent LibEphemeris with NASA/JPL data.
 
 ### Julian Day
 A continuous count of days since January 1, 4713 BCE. Used internally for astronomical calculations.

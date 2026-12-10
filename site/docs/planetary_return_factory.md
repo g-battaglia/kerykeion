@@ -8,7 +8,7 @@ order: 11
 
 # Planetary Return Factory
 
-The `PlanetaryReturnFactory` calculates the precise moment when a planet returns to its natal position (e.g., Solar Returns). It uses Swiss Ephemeris for high-precision timing.
+The `PlanetaryReturnFactory` calculates the precise moment when a planet returns to its natal position (e.g., Solar Returns). It uses independent LibEphemeris for timing in Kerykeion 5.13.0.
 
 ## What Are Planetary Returns?
 

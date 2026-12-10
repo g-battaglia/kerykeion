@@ -13,6 +13,9 @@ description: >-
 license: AGPL-3.0
 ---
 
+The current maintenance releases use default independent LibEphemeris with NASA-grade planetary and lunar data directly based on NASA/JPL DE440/DE441. Do not confuse compatibility IDs with Swiss Ephemeris runtime use. All hosted API versions v3, v4, v5, v6 and v6.1 use LibEphemeris without a separate Swiss Ephemeris license for hosted use. See https://kerykeion.net/astrologer-api/licensing. Self-hosted license terms and optional Swiss backend terms are separate.
+
+
 # Kerykeion
 
 Kerykeion is a Python library (this repo is `kerykeion`, currently v5.x) for astrological

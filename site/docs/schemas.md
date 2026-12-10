@@ -121,7 +121,7 @@ Represents an astrological aspect between two points.
 | `p1_abs_pos`         | `float`              | Absolute position of first point         |
 | `p2_abs_pos`         | `float`              | Absolute position of second point        |
 | `diff`               | `float`              | Angular difference between the points    |
-| `p1`, `p2`           | `int`                | Swiss Ephemeris IDs of the points        |
+| `p1`, `p2`           | `int`                | Compatible numeric body IDs of the points        |
 | `p1_speed`, `p2_speed` | `float`            | Speed (degrees/day) of each point        |
 
 ### CompositeSubjectModel

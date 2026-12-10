@@ -21,6 +21,8 @@
 
 Kerykeion is a Python library for astrology. It computes planetary and house positions, detects aspects, and generates SVG charts, including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
 
+Kerykeion 5.13.0 uses LibEphemeris with NASA-grade data directly from NASA/JPL, without a Swiss Ephemeris dependency.
+
 The main goal of this project is to provide high-precision astrological calculations through a clean, data-driven approach, making them accessible and programmable.
 
 Kerykeion also serves as the engine behind the hosted [Astrologer API](https://www.kerykeion.net/astrologer-api), and it integrates seamlessly with LLM and AI applications.
@@ -30,6 +32,8 @@ Kerykeion also serves as the engine behind the hosted [Astrologer API](https://w
 If you are building a commercial application, a SaaS, or prefer to keep the codebase closed-source, consider the hosted **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)** on RapidAPI.
 
 Your app consumes Kerykeion as an external service rather than importing the AGPL library directly — no server setup, no copyleft concerns. Subscribing directly supports the ongoing development of this open-source project.
+
+No Swiss Ephemeris license needed for hosted API use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 **[Full API Documentation](https://www.kerykeion.net/astrologer-api)**
 
@@ -1560,7 +1564,7 @@ print(johnny.model_dump_json(indent=2))
 
 ## Moon Phase Details
 
-The `MoonPhaseDetailsFactory` generates a rich lunar phase context from any astrological subject — including illumination, upcoming major phases, next eclipses (solar and lunar), sunrise/sunset, and apparent solar position. All timings use Swiss Ephemeris for ~1 second precision.
+The `MoonPhaseDetailsFactory` generates a rich lunar phase context from any astrological subject, including illumination, upcoming major phases, next eclipses (solar and lunar), sunrise/sunset, and apparent solar position. The maintenance release uses LibEphemeris for astronomical timing.
 
 ```python
 from kerykeion import AstrologicalSubjectFactory, MoonPhaseDetailsFactory, ReportGenerator

@@ -12,7 +12,7 @@ The `AstrologicalSubjectFactory` is the central mechanism in Kerykeion for creat
 
 ## Key Features
 
-- **Precision**: Uses the Swiss Ephemeris (via `pyswisseph`) for high-accuracy calculations.
+- **Precision**: Uses independent LibEphemeris with NASA-grade astronomical data directly based on NASA/JPL DE440/DE441 in Kerykeion 5.13.0.
 - **Flexibility**: Supports Tropical/Sidereal zodiacs, multiple House systems (Placidus, Whole Sign, etc.), and various coordinate (Geocentric/Heliocentric) perspectives.
 - **Optimization**: The `active_points` argument allows you to calculate only what you need, saving resources.
 - **Online/Offline**: Can resolve locations automatically via GeoNames (Online) or accept raw coordinates (Offline).
@@ -218,7 +218,7 @@ Helper context manager for thread-safe Swisseph calculations.
 
 ## Thread Safety Note
 
-The underlying Swiss Ephemeris library is **not thread-safe** by default. If using Kerykeion in a multi-threaded web server (like Gunicorn/Uvicorn workers), ensure `AstrologicalSubjectFactory` usage is process-isolated or appropriately locked if sharing state (though Kerykeion objects themselves are generally self-contained).
+The v5 maintenance release uses LibEphemeris. When sharing a process, ensure calculations that use global configuration are appropriately isolated or serialized.
 
 ---
 

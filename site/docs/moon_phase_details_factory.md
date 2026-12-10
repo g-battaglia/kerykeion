@@ -16,7 +16,7 @@ The `MoonPhaseDetailsFactory` builds a complete `MoonPhaseOverviewModel` from an
 | :--- | :--- |
 | **Moon Summary** | Phase name, emoji, major phase label, waxing/waning stage, illumination percentage, age in days, lunar cycle progress, Sun and Moon zodiac signs |
 | **Illumination Details** | Numeric percentage, visible fraction (0-1), phase angle in degrees |
-| **Upcoming Phases** | Last and next occurrence of New Moon, First Quarter, Full Moon, Last Quarter (precise Swiss Ephemeris timing) |
+| **Upcoming Phases** | Last and next occurrence of New Moon, First Quarter, Full Moon, Last Quarter (LibEphemeris timing) |
 | **Next Lunar Eclipse** | Date, timestamp, eclipse type (Total, Partial, Penumbral) |
 | **Sun Info** | Sunrise, sunset, solar noon, day length, apparent altitude and azimuth |
 | **Next Solar Eclipse** | Date, timestamp, eclipse type (Total, Annular, Partial, Hybrid) |
@@ -149,7 +149,7 @@ This produces a formatted ASCII table report with sections for Moon Summary, Ill
 
 ## Precision and Accuracy
 
-- **Phase timings**: Binary search with Swiss Ephemeris converges to ~1 second precision for all major phase events.
+- **Phase timings**: LibEphemeris supplies the astronomical positions used to find major lunar phase events; numerical search precision is distinct from astronomical accuracy.
 - **Illumination formula**: Standard `k = 0.5 * (1 - cos(angle))` applied to the Sun-Moon ecliptic separation.
 - **Lunar age**: Computed from the actual last New Moon timestamp (not a synodic-month approximation).
 - **Eclipse search**: Uses `swe.sol_eclipse_when_glob` and `swe.lun_eclipse_when` for the next global eclipse of each type.

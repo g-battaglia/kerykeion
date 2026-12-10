@@ -1,10 +1,13 @@
 # Kerykeion AI Agent Guide
 
+The current maintenance releases use default independent LibEphemeris with NASA-grade planetary and lunar data directly based on NASA/JPL DE440/DE441. Do not confuse compatibility IDs with Swiss Ephemeris runtime use. All hosted API versions v3, v4, v5, v6 and v6.1 use LibEphemeris without a separate Swiss Ephemeris license for hosted use. See https://kerykeion.net/astrologer-api/licensing. Self-hosted license terms and optional Swiss backend terms are separate.
+
+
 **Comprehensive reference for AI agents using the Kerykeion Astrological Library**
 
 ## Quick Overview
 
-Kerykeion is a Python library for astrological calculations using Swiss Ephemeris. It provides:
+Kerykeion is a Python library for astrological calculations using independent LibEphemeris and NASA/JPL ephemerides (since 5.13.0). It provides:
 
 -   Planetary position calculations (tropical/sidereal)
 -   Chart generation (Natal, Synastry, Transit, Composite, Returns)
@@ -511,7 +514,7 @@ ai_xml = to_context(chart_data)
 
 ## Dependencies
 
--   **Swiss Ephemeris**: Core astronomical calculations
+-   **LibEphemeris**: Core astronomical calculations from NASA/JPL data
 -   **pytz**: Timezone handling
 -   **GeoNames API**: Optional online location lookup (requires username)
 -   **Python 3.8+**: Minimum version

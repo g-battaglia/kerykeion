@@ -16,7 +16,7 @@ The **Astrologer API** is a production-ready REST API that provides all Kerykeio
 
 | Feature | Kerykeion Library | Astrologer API |
 |---------|-------------------|----------------|
-| **Setup Time** | Install Python, dependencies, Swiss Ephemeris | Get API key, start calling |
+| **Setup Time** | Install Python and dependencies, including LibEphemeris | Get API key, start calling |
 | **Infrastructure** | You manage servers | Cloud-hosted, 99.9% uptime |
 | **Licensing** | AGPL-3.0 (copyleft required) | Commercial-friendly |
 | **Updates** | Manual pip upgrades | Automatic, zero downtime |
@@ -203,3 +203,6 @@ Typical tiers include:
 - **[RapidAPI Dashboard](https://www.kerykeion.net/astrologer-api/subscribe)**: Subscribe and manage your API key
 - **[Full API Documentation](https://www.kerykeion.net/content/astrologer-api/)**: Complete endpoint reference with examples
 - **[Astrologer Studio](https://www.astrologerstudio.com/)**: Live demo application built with the API
+
+
+Kerykeion 5.13.0 uses LibEphemeris and NASA-grade data directly from NASA/JPL, without Swiss Ephemeris. [Hosted API licensing](https://kerykeion.net/astrologer-api/licensing).

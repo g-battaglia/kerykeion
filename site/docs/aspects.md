@@ -212,7 +212,7 @@ points = get_active_points_list(
 
 ### `planet_id_decoder`
 
-Converts a planet name to its Swiss Ephemeris ID.
+Converts a planet name to its compatible body ID.
 
 ```python
 from kerykeion.aspects.aspects_utils import planet_id_decoder
