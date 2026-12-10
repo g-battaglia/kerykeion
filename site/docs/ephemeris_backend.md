@@ -14,6 +14,8 @@ that selects the active engine at import time. Kerykeion's core chart APIs stay
 the same when switching, while backend-specific body/date coverage, fixed-star
 setup, and some search directions can differ.
 
+> **Important: Hosted API.** All five versions of the hosted [Astrologer API](https://kerykeion.net/astrologer-api/subscribe) use LibEphemeris exclusively as their ephemeris backend, not Swiss Ephemeris. No Swiss Ephemeris license needed. The backend options below apply only to self-hosted Kerykeion.
+
 ## Backends
 
 | Backend | Package | License | Notes |
