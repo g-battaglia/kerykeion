@@ -31,7 +31,7 @@ License: AGPL-3.0
 """
 
 import pytz
-import swisseph as swe
+from kerykeion import _ephemeris as swe
 import logging
 import math
 from datetime import datetime
@@ -211,6 +211,7 @@ def _get_geonames_username() -> str:
     return getenv(GEONAMES_USERNAME_ENV_VAR) or DEFAULT_GEONAMES_USERNAME
 
 
+@swe.serial_transaction
 @contextmanager
 def ephemeris_context(
     ephe_path: str,
@@ -242,7 +243,7 @@ def ephemeris_context(
         precession model.
 
     Args:
-        ephe_path: Path containing Swiss Ephemeris data files.
+        ephe_path: Legacy argument retained for callers. LibEphemeris has its own data configuration.
         config: Validated chart configuration.
         lng: Observer longitude (used for topocentric charts).
         lat: Observer latitude (used for topocentric charts).
@@ -251,7 +252,6 @@ def ephemeris_context(
     Yields:
         int: iflag to be passed to swe.calc_ut / swe.fixstar_ut.
     """
-    swe.set_ephe_path(ephe_path)
     iflag = swe.FLG_SWIEPH | swe.FLG_SPEED
 
     topo_used = False
@@ -281,8 +281,7 @@ def ephemeris_context(
         # Defensive cleanup: reset topo if it was set
         if topo_used:
             swe.set_topo(0.0, 0.0, 0.0)
-        # Close all open ephemeris files to release file descriptors
-        swe.close()
+        # Keep LibEphemeris data handles cached across subject calculations.
 
 
 @dataclass
@@ -827,10 +826,9 @@ class AstrologicalSubjectFactory:
 
         # Calculate time conversions
         AstrologicalSubjectFactory._calculate_time_conversions(calc_data, location)
-        # Initialize Swiss Ephemeris and calculate houses and planets with context manager
-        ephe_path = str(Path(__file__).parent.absolute() / "sweph")
+        # Configure the ephemeris transaction before calculating houses and planets.
         with ephemeris_context(
-            ephe_path=ephe_path,
+            ephe_path="",
             config=config,
             lng=calc_data["lng"],
             lat=calc_data["lat"],

@@ -1,6 +1,6 @@
 [project]
 name = "kerykeion"
-version = "5.12.10"
+version = "5.13.0"
 authors = [
     { name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }
 ]
@@ -32,8 +32,6 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -44,9 +42,9 @@ classifiers = [
     "Topic :: Religion",
     "Typing :: Typed",
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
-    "pyswisseph>=2.10.3.2",
+    "libephemeris==4.1.0",
     "pydantic>=2.5",
     "scour>=0.38.2",
     "requests-cache>=1.2.1",
@@ -63,6 +61,9 @@ Repository = "https://github.com/g-battaglia/kerykeion"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build]
+exclude = ["/kerykeion/sweph"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["kerykeion"]

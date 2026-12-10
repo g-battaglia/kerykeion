@@ -24,9 +24,9 @@ from __future__ import annotations
 import logging
 import math
 from datetime import datetime, timezone
-from pathlib import Path
 from typing import Optional, Tuple
-import swisseph as swe
+
+from kerykeion import _ephemeris as swe
 
 logger = logging.getLogger(__name__)
 
@@ -52,10 +52,6 @@ AU_KM = getattr(swe, "AUNIT", 149597870.7)
 # Source: Standard atmosphere (ISO 2533:1975)
 STANDARD_ATMOSPHERIC_PRESSURE_HPA = 1013.25  # hectopascals (sea level)
 STANDARD_TEMPERATURE_CELSIUS = 15.0  # degrees Celsius
-
-# Global cache for ephemeris configuration
-_EPHEMERIS_CONFIG = None
-
 
 def safe_parse_iso_datetime(value: Optional[str]) -> datetime:
     """
@@ -118,22 +114,8 @@ def describe_lunar_eclipse_type(retflag: int) -> str:
 
 
 def configure_ephemeris_path() -> int:
-    """
-    Configure Swiss Ephemeris path and base flags for calculations.
-
-    This function is idempotent - it sets the ephemeris path only once
-    on first call and caches the result, improving performance for
-    subsequent calls.
-
-    Returns:
-        int: Base iflag (FLG_SWIEPH) to be used in swe.calc_ut-style functions.
-    """
-    global _EPHEMERIS_CONFIG
-    if _EPHEMERIS_CONFIG is None:
-        ephe_path = str(Path(__file__).parents[1].absolute() / "sweph")
-        swe.set_ephe_path(ephe_path)
-        _EPHEMERIS_CONFIG = swe.FLG_SWIEPH
-    return _EPHEMERIS_CONFIG
+    """Return the compatible base flag; LibEphemeris owns its data configuration."""
+    return swe.FLG_SWIEPH
 
 
 def _extract_eclipse_result(result: object) -> Optional[Tuple[int, float]]:
