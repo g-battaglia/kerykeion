@@ -28,6 +28,8 @@ also it can calculate the aspects of a single persone or between two, you can se
 need in the settings in the utility module.
 It also can generate an SVG of a birthchart, a composite chart or a transit chart.
 
+Kerykeion 3.5.0 uses LibEphemeris for NASA-grade calculations directly based on NASA/JPL data, without Swiss Ephemeris.
+
 ## Installation
 
 Kerykeion 3.5 requires **Python 3.12 or higher** because it uses LibEphemeris 4.1.0 instead of PySwissEph. The Kerykeion 3 Python API and chart templates are retained. Install this legacy series explicitly:
@@ -248,6 +250,10 @@ Most of the functions and the classes are self documented by the types and have 
 An auto-generated documentation [is available here](https://g-battaglia.github.io/kerykeion).
 
 Sooner or later I'll try to write an extensive documentation.
+
+## Hosted API
+
+For a commercial or closed-source application, use the [Astrologer API](https://kerykeion.net/astrologer-api). No Swiss Ephemeris license needed for hosted use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 ## Development
 

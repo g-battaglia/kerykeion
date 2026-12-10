@@ -9,7 +9,7 @@ requires-python = ">=3.12"
 license = "AGPL-3.0-only"
 license-files = ["license"]
 readme = "README.md"
-description = "A python library for astrology."
+description = "Astrological calculations and SVG charts using independent LibEphemeris and NASA/JPL ephemerides."
 authors = [{name = "Giacomo Battaglia", email = "battaglia.giacomo@yahoo.it"}]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
