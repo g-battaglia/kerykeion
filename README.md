@@ -22,7 +22,7 @@
 
 Kerykeion is a Python library for astrology. It computes planetary and house positions, detects aspects, and generates SVG charts, including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
 
-Kerykeion 6.1.1 uses LibEphemeris 4.1.0 by default, with NASA/JPL ephemerides.
+Kerykeion is powered by LibEphemeris, an astronomical calculation engine based on NASA/JPL ephemerides.
 
 The main goal of this project is to provide high-precision astrological calculations through a clean, data-driven approach, making them accessible and programmable.
 
