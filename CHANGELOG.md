@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add opt-in `layout="portrait"` to full-chart SVG generation/saving, using
+  native Python composition with centered tables, stacked comparison panels
+  and a separate aspect panel. Standard landscape output remains unchanged.
+
 ## 6.1.1
 
 - Use the published LibEphemeris 4.1.0 in the library and publish the CLI at the same patch version.

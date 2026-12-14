@@ -184,7 +184,7 @@ assert "<svg" in svg
 | Method | Extra kwargs beyond `minify=False, remove_css_variables=False` | Returns |
 |---|---|---|
 | `set_up_theme(theme=None)` | — | `None` (loads `charts/themes/{theme}.css`; `None` clears CSS) |
-| `generate_svg_string(...)` | `*, custom_title=None, style=<ctor>, show_zodiac_background_ring=<ctor>, glyph_size=<ctor>` | `str` |
+| `generate_svg_string(...)` | `*, custom_title=None, style=<ctor>, show_zodiac_background_ring=<ctor>, glyph_size=<ctor>, layout="landscape"` | `str` |
 | `save_svg(output_path=None, filename=None, ...)` | same as above | `None` |
 | `generate_wheel_only_svg_string(...)` | `*, style=<ctor>, show_zodiac_background_ring=<ctor>, glyph_size=<ctor>` | `str` |
 | `save_wheel_only_svg_file(output_path=None, filename=None, ...)` | same as above | `None` |
@@ -195,7 +195,17 @@ assert "<svg" in svg
 override the constructor default for that call only (the aspect-grid-only
 methods take none of the three — there is no wheel to size). `minify=True` runs the full SVG optimizer (XML parsing, path/transform cleanup and serialization). It can cost substantially more CPU than rendering itself: for repeated delivery, generate and minify an asset once in the application, then reuse the result with a cache key covering its data and rendering options; `remove_css_variables=True` inlines the CSS custom-property definitions (needed by SVG consumers that do not resolve `var(...)`, e.g. many raster converters). `output_path=None` writes to the user's HOME directory — always pass a directory. `filename` is the basename without `.svg`; user-supplied names are sanitized (path separators, `..`, leading dots become underscores) and the resolved path must stay inside the output directory or `KerykeionException` is raised.
 
-Layout notes: with more than 24 active points the aspect list/grid moves to a full-height right-side panel instead of below the wheel. `double_chart_aspect_grid_type="table"` renders the dual-chart aspect grid as a matrix instead of the default column list.
+Layout notes: in the default landscape layout, with more than 24 active points the aspect list/grid moves to a full-height right-side panel instead of below the wheel. `double_chart_aspect_grid_type="table"` renders the dual-chart aspect grid as a matrix instead of the default column list.
+
+Full-chart generation/saving also accepts `layout="portrait"`: a separately
+generated 600-unit-wide SVG with location aligned to the Elements column, elements/qualities
+side by side underneath, centered tables, paired reciprocal comparison subtables,
+aspects in their own row, then lunar/general information aligned with Elements. It uses native Python
+composition, without browser measurement or HTML. The default `"landscape"`
+output and wheel-only/grid-only exports are unchanged. The app can cache both
+assets and select one; CSS does not reflow the SVG. Root-space glyph-center
+metadata is rebased with the wheel. Default portrait filenames append
+` - Portrait`; explicit filenames are respected. Dense matrices can need zoom.
 
 Default filenames (a80 — style suffix included):
 

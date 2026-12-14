@@ -389,7 +389,7 @@ Everything after `chart_data` is keyword-only.
 
 **Public Methods:**
 
-All render/save methods accept `minify` and `remove_css_variables`. The full-chart methods (`save_svg`, `generate_svg_string`) additionally accept `custom_title`, `style`, `show_zodiac_background_ring`, and `glyph_size`; the wheel-only methods accept `style`, `show_zodiac_background_ring`, and `glyph_size` (see the method list below):
+All render/save methods accept `minify` and `remove_css_variables`. The full-chart methods (`save_svg`, `generate_svg_string`) additionally accept `custom_title`, `style`, `show_zodiac_background_ring`, `glyph_size`, and `layout`; the wheel-only methods accept `style`, `show_zodiac_background_ring`, and `glyph_size` (see the method list below):
 
 | Parameter              | Type   | Default | Description                                                  |
 | :--------------------- | :----- | :------ | :----------------------------------------------------------- |
@@ -401,7 +401,7 @@ All render/save methods accept `minify` and `remove_css_variables`. The full-cha
 | `glyph_size`           | `KerykeionGlyphSize` | chart default | Per-call planet-cluster size override (modern only). |
 
 - `save_svg(output_path, filename, minify, remove_css_variables, *, custom_title, style, show_zodiac_background_ring, glyph_size) -> None`
-- `generate_svg_string(minify, remove_css_variables, *, custom_title, style, show_zodiac_background_ring, glyph_size) -> str`
+- `generate_svg_string(minify, remove_css_variables, *, custom_title, style, show_zodiac_background_ring, glyph_size, layout="landscape") -> str`
 - `generate_wheel_only_svg_string(minify, remove_css_variables, *, style, show_zodiac_background_ring, glyph_size) -> str`
 - `generate_aspect_grid_only_svg_string(minify, remove_css_variables) -> str`
 - `save_wheel_only_svg_file(output_path, filename, minify, remove_css_variables, *, style, show_zodiac_background_ring, glyph_size)`
