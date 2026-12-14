@@ -11,11 +11,15 @@ from copy import deepcopy
 from functools import lru_cache
 import hashlib
 import json
+import tarfile
+import tempfile
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "libephemeris-4.0.0b1"
+ROTATION_MODEL = "libephemeris-4.2.0"
+ROTATION_QUALIFICATION_SHA256 = "7492b60dd0e1fc16292ee76f4296d73d76974ae5c67f669795eb582523cb0880"
 QUALIFIED_VERSIONS = frozenset({"4.0.0b2", "4.0.0b3", "4.0.0b4", "4.0.0", "4.1.0"})
 MODEL_ROOT = ROOT / "tests/data/model_baselines" / MODEL
 
@@ -36,6 +40,9 @@ def active_model(backend: str | None = None, version: str | None = None) -> str 
         return None
     if version == "4.0.0b1":
         return MODEL
+    if version == "4.2.0":
+        rotation_root()
+        return ROTATION_MODEL
     if version in QUALIFIED_VERSIONS:
         return patch_qualification(version)["model"]
     raise AssertionError(
@@ -128,8 +135,40 @@ def patch_qualification(version: str) -> dict:
 
 
 @lru_cache(maxsize=1)
-def manifest() -> dict:
+def _rotation_snapshot() -> tempfile.TemporaryDirectory:
+    """Open the independently qualified model without changing the historical files."""
+    if not __debug__:
+        raise RuntimeError("Model verification requires Python assertions")
+    path = ROOT / "tests/data/model_qualifications/libephemeris-4.2.0.json"
+    record = json.loads(verify_file(path, ROTATION_QUALIFICATION_SHA256).read_text())
+    verify_file(MODEL_ROOT / "manifest.json", record["base_manifest_sha256"])
+    archive = verify_file(MODEL_ROOT.with_name(ROTATION_MODEL + ".tar.xz"), record["archive_sha256"])
+    snapshot = tempfile.TemporaryDirectory(prefix="kerykeion-4.2.0-")
+    with tarfile.open(archive, "r:xz") as tar:
+        tar.extractall(snapshot.name, filter="data")
+    path = verify_file(Path(snapshot.name) / "manifest.json", record["manifest_sha256"])
+    data = json.loads(path.read_text())
+    assert data["model"] == ROTATION_MODEL and data["engine_version"] == "4.2.0"
+    assert data["producer_version"] == record["producer_version"]
+    assert data["independent_qualification"] == record["independent_qualification"]
+    for field in ("legacy_files", "inputs", "recipe_modules"):
+        assert data[field] == manifest()[field], f"Changed model inputs: {field}"
+    for collection in ("svg", "reports"):
+        assert data[collection].keys() == manifest()[collection].keys()
+    return snapshot
+
+
+def rotation_root() -> Path:
+    """Return the process-local reference location."""
+    return Path(_rotation_snapshot().name)
+
+
+@lru_cache(maxsize=2)
+def manifest(model: str = MODEL) -> dict:
     """Load and validate the selected immutable producer manifest."""
+    if model == ROTATION_MODEL:
+        return json.loads((rotation_root() / "manifest.json").read_text())
+    assert model == MODEL
     data = json.loads((MODEL_ROOT / "manifest.json").read_text())
     assert data["schema"] == 1 and data["model"] == MODEL and data["engine_version"] == "4.0.0b1"
     return data
@@ -173,21 +212,23 @@ def require_temporal_snapshot_inputs(subject_id: str, *, producer_inputs: dict[s
         verify_file(medium[0], inputs["medium_core.leb2"])
 
 
-@lru_cache(maxsize=1)
-def numeric() -> dict:
+@lru_cache(maxsize=2)
+def numeric(model: str = MODEL) -> dict:
     """Load the verified numeric fixture for the active model."""
-    path = verify_file(MODEL_ROOT / "positions.json", manifest()["numeric_sha256"])
+    root = rotation_root() if model == ROTATION_MODEL else MODEL_ROOT
+    path = verify_file(root / "positions.json", manifest(model)["numeric_sha256"])
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def positions_for_model(legacy: dict) -> dict:
     """Return position references for the explicitly selected model."""
-    if active_model() is None:
+    model = active_model()
+    if model is None:
         return legacy
-    data = manifest()
+    data = manifest(model)
     path = ROOT / "tests/data/expected_positions.py"
     verify_file(path, data["legacy_files"][path.relative_to(ROOT).as_posix()])
-    overlay = numeric()["positions"]
+    overlay = numeric(model)["positions"]
     assert set(overlay) == set(legacy), "a subject disappeared from the v4 position reference"
     selected = deepcopy(legacy)
     for identifier, groups in overlay.items():
@@ -200,12 +241,13 @@ def positions_for_model(legacy: dict) -> dict:
 
 def arabic_parts_for_model(legacy: dict) -> dict:
     """Return Arabic-part references from the verified model fixtures."""
-    if active_model() is None:
+    model = active_model()
+    if model is None:
         return legacy
-    data = manifest()
+    data = manifest(model)
     path = ROOT / "tests/data/expected_arabic_parts.py"
     verify_file(path, data["legacy_files"][path.relative_to(ROOT).as_posix()])
-    overlay = numeric()["arabic_parts"]
+    overlay = numeric(model)["arabic_parts"]
     assert set(overlay) == set(legacy), "a subject disappeared from the v4 Arabic Parts reference"
     for identifier in legacy:
         assert set(overlay[identifier]["arabic_parts"]) == set(legacy[identifier]["arabic_parts"])
@@ -218,15 +260,19 @@ def fixture_path(path: Path, backend: str | None = None, version: str | None = N
     parent = path.parent.resolve()
     svg_root = ROOT / "tests/data/svg"
     report_root = ROOT / "tests/fixtures"
-    if parent not in (svg_root, report_root) or active_model(backend=backend, version=version) is None:
+    if parent not in (svg_root, report_root):
         return path
-    data = manifest()
+    model = active_model(backend=backend, version=version)
+    if model is None:
+        return path
+    data = manifest(model)
     collection = "svg" if parent == svg_root else "reports"
-    assert path.name in data[collection], f"No {MODEL} reference registered for {path.name}"
+    assert path.name in data[collection], f"No {model} reference registered for {path.name}"
     entry = data[collection][path.name]
     if entry["storage"] == "legacy":
         relative = path.resolve().relative_to(ROOT).as_posix()
         assert data["legacy_files"][relative] == entry["sha256"]
         return verify_file(path, entry["sha256"])
     assert entry["storage"] == "v4", "unknown model-reference storage"
-    return verify_file(MODEL_ROOT / collection / path.name, entry["sha256"])
+    root = rotation_root() if model == ROTATION_MODEL else MODEL_ROOT
+    return verify_file(root / collection / path.name, entry["sha256"])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a separate, audited LibEphemeris 4.0.0b1 fixture set.
+"""Reproduce the audited native fixture set for the selected LibEphemeris model.
 
 Legacy fixtures are read-only. Existing v4 sets are also read-only: --check
 recomputes and compares them in a temporary directory without replacing them.
@@ -307,7 +307,18 @@ def main() -> None:
     args = parser.parse_args()
     require_library_from_this_checkout(__file__)
     assert BACKEND_NAME == "libephemeris"
-    if ephe.__version__ != "4.0.0b1":
+    if not __debug__:
+        raise SystemExit("Qualification requires Python assertions")
+    destination = DESTINATION
+    model = MODEL
+    if ephe.__version__ == "4.2.0":
+        if not args.check:
+            parser.error("4.2.0 has a separate immutable model. Use --check")
+        from tests.data.model_fixtures import ROTATION_MODEL, rotation_root
+
+        model = ROTATION_MODEL
+        destination = rotation_root()
+    elif ephe.__version__ != "4.0.0b1":
         assert args.check, "only the original producer may generate this immutable model"
         from tests.data.model_fixtures import patch_qualification
         patch_qualification(ephe.__version__)
@@ -316,7 +327,7 @@ def main() -> None:
         parser.error("the model set already exists; use --check, never overwrite immutable references")
     before = legacy_inventory()
     DESTINATION.parent.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="v4-baseline-staging-", dir=DESTINATION.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix="v4-baseline-staging-", dir=None if args.check else DESTINATION.parent) as temporary:
         stage = Path(temporary)
         numeric, qualification = numeric_fixtures(args.geometry_python)
         numeric_path = stage / "positions.json"
@@ -327,7 +338,7 @@ def main() -> None:
 
         manifest = {
             "schema": 1,
-            "model": MODEL,
+            "model": model,
             "engine_version": ephe.__version__,
             "sidereal_model": "continuous VCW pole/CIO transport, UT1 rotation and TT precession",
             "producer_version": importlib.metadata.version("kerykeion"),
@@ -343,16 +354,16 @@ def main() -> None:
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         assert before == legacy_inventory(), "legacy fixtures were modified"
         if args.check:
-            assert DESTINATION.is_dir()
+            assert destination.is_dir()
             generated = {p.relative_to(stage).as_posix(): digest(p) for p in stage.rglob("*") if p.is_file()}
-            stored = {p.relative_to(DESTINATION).as_posix(): digest(p) for p in DESTINATION.rglob("*") if p.is_file()}
+            stored = {p.relative_to(destination).as_posix(): digest(p) for p in destination.rglob("*") if p.is_file()}
             # Provenance describes the ORIGINAL producer, not each compatible
             # consumer. Keep it immutable; require every reference byte and all
             # scientific/input qualification fields to reproduce unchanged.
             generated.pop("manifest.json")
             stored.pop("manifest.json")
             assert generated == stored, "the frozen model reference bytes do not reproduce"
-            original_manifest = json.loads((DESTINATION / "manifest.json").read_text(encoding="utf-8"))
+            original_manifest = json.loads((destination / "manifest.json").read_text(encoding="utf-8"))
             for field in ("producer_source_sha256", "producer_version", "engine_version"):
                 print(field, "original:", original_manifest.pop(field), "current:", manifest.pop(field))
             assert manifest == original_manifest, "model/input qualification changed; review a separate reference version"

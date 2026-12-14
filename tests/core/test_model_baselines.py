@@ -20,7 +20,8 @@ def test_model_selection_is_explicit():
     assert fixtures.active_model("libephemeris", "4.0.0b2") == fixtures.MODEL
     assert fixtures.active_model("libephemeris", "4.0.0") == fixtures.MODEL
     assert fixtures.active_model("libephemeris", "4.1.0") == fixtures.MODEL
-    for version in ("4.1.0rc1", "4.1.1", "4.0.0rc1", "4.0.0.post1", "4.0.0b5", "4.0.1", "5.0.0"):
+    assert fixtures.active_model("libephemeris", "4.2.0") == fixtures.ROTATION_MODEL
+    for version in ("4.2.0rc1", "4.2.1", "4.2.0.post1", "4.1.0rc1", "4.1.1", "4.0.0rc1", "4.0.0.post1", "4.0.0b5", "4.0.1", "5.0.0"):
         with pytest.raises(AssertionError, match="No qualified model fixtures"):
             fixtures.active_model("libephemeris", version)
 
@@ -307,3 +308,35 @@ def test_b4_path_contract_keeps_the_qualified_scientific_model():
     assert record["schema"] == 2
     assert record["reference_verification"]["reference_bytes_identical"] is True
     assert fixtures.manifest()["engine_version"] == "4.0.0b1"
+
+
+def test_rotation_model_preserves_original_subjects_and_chart_inventory():
+    """Both models must remain selectable in a single process."""
+    model = fixtures.ROTATION_MODEL
+    data = fixtures.manifest(model)
+    assert data["engine_version"] == "4.2.0"
+    assert fixtures.manifest()["engine_version"] == "4.0.0b1"
+    for group in ("positions", "arabic_parts"):
+        assert fixtures.numeric(model)[group].keys() == fixtures.numeric()[group].keys()
+    expected = {"positions.json", "manifest.json"}
+    for kind, directory in (("svg", "tests/data/svg"), ("reports", "tests/fixtures")):
+        for name, entry in data[kind].items():
+            path = fixtures.fixture_path(fixtures.ROOT / directory / name, backend="libephemeris", version="4.2.0")
+            fixtures.verify_file(path, entry["sha256"])
+            if entry["storage"] == "v4":
+                expected.add(f"{kind}/{name}")
+    root = fixtures.rotation_root()
+    assert expected == {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+
+
+def test_rotation_archive_tampering_is_rejected(monkeypatch, tmp_path):
+    """The new exact version cannot authorize an arbitrary fixture archive."""
+    import shutil
+
+    root = tmp_path / fixtures.MODEL
+    root.mkdir()
+    shutil.copy2(fixtures.MODEL_ROOT / "manifest.json", root)
+    root.with_name(fixtures.ROTATION_MODEL + ".tar.xz").write_bytes(b"modified")
+    monkeypatch.setattr(fixtures, "MODEL_ROOT", root)
+    with pytest.raises(AssertionError, match="Frozen model reference changed"):
+        fixtures._rotation_snapshot.__wrapped__()

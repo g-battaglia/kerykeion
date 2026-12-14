@@ -53,3 +53,20 @@ source and bundled LEB2 tree. The check above reproduced the frozen native
 LEB references with the indexed reader, automatic file selection and all
 12 coefficient files. The qualification record includes the candidate
 commit and wheel digest in `tests/data/model_qualifications/libephemeris-4.1.0.json`.
+
+## LibEphemeris 4.2.0 candidate
+
+The 4.2.0 clock includes the IERS complementary terms. The earlier reference
+set stays frozen. The new archive holds the 41 numeric cases, one report and
+32 versioned charts. The other 322 charts retain their verified legacy files.
+Four charts cross a displayed whole-second boundary for the interpolated
+perigee square to the MC and IC. The underlying change is about 0.000879″.
+
+The [qualification record](../model_qualifications/libephemeris-4.2.0.json)
+identifies the locally built Kerykeion and CLI 6.1.2 wheels and the 4.2.0
+wheel. Production dependency pins are independent of this candidate check.
+Run the same `--check` command above in the candidate environment with
+`LIBEPHEMERIS_LEB_READER=indexed` and the complete 12-file inventory.
+It verifies the archive, regenerates every recipe in temporary storage and
+checks the reference bytes, geometry and input inventory. Published wheels
+need their own artifact verification before promotion.
