@@ -291,7 +291,7 @@ wheels = [
 
 [[package]]
 name = "kerykeion"
-version = "6.1.1"
+version = "6.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },
@@ -345,7 +345,7 @@ requires-dist = [
     { name = "kerykeion", extras = ["cli"], marker = "extra == 'all'" },
     { name = "kerykeion", extras = ["swiss"], marker = "extra == 'all'" },
     { name = "kerykeion-cli", marker = "extra == 'cli'", editable = "cli" },
-    { name = "libephemeris", specifier = "==4.1.0" },
+    { name = "libephemeris", specifier = "==4.2.0" },
     { name = "pydantic", specifier = ">=2.5" },
     { name = "pyswisseph", marker = "extra == 'swiss'", specifier = ">=2.10.3.1" },
     { name = "requests", specifier = ">=2.33.0" },
@@ -381,7 +381,7 @@ dev = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "6.1.1"
+version = "6.1.2"
 source = { editable = "cli" }
 dependencies = [
     { name = "kerykeion" },
@@ -392,16 +392,16 @@ requires-dist = [{ name = "kerykeion", editable = "." }]
 
 [[package]]
 name = "libephemeris"
-version = "4.1.0"
+version = "4.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/df/ba60c027b98dbd97b092ef3167bd729eafa05b770c5dc3d2add898e45b47/libephemeris-4.1.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:a5c888c090f4f04b2790e847c75b2f41645beb6a52d834f76124bc9e940a15dd", size = 16848795, upload-time = "2026-12-03T19:17:14.558Z" },
-    { url = "https://files.pythonhosted.org/packages/20/96/9d3c6b2d9acebff32ad54caf4bf60d84eeb3be2fa13d3d8767fb93101f4c/libephemeris-4.1.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:de4cad5891d770a4d034183c46906f7679726a8b441501ca2a936ee9c3c57d08", size = 17298497, upload-time = "2026-12-03T19:17:19.065Z" },
-    { url = "https://files.pythonhosted.org/packages/b0/ea/907f873438c401b4637951fefb0e8fe623756d44dd77897dc31c2a2333f2/libephemeris-4.1.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:433676e75fbab00113390e36fc4497f75afd5aa7cf0f80faec1e799bd4320c6a", size = 17491382, upload-time = "2026-12-03T19:17:23.499Z" },
-    { url = "https://files.pythonhosted.org/packages/cf/dc/767d0336377c88793c8e0eb890f2315ded3ddbe1a7dc450ae91b348b0f38/libephemeris-4.1.0-cp312-abi3-win_amd64.whl", hash = "sha256:cc49d9d47093b6939de03e9f809948eb8fec3364b2020aaf5feed9a6d429dd84", size = 17017481, upload-time = "2026-12-03T19:17:29.118Z" },
+    { url = "https://files.pythonhosted.org/packages/35/34/cc4983d9ebe05ff6dc5185d259fc4711e1673bb98bdd88d97ad0f555953b/libephemeris-4.2.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:c7b702738e19cd202e13d18256c3d007eca0d774bd07ae8b28071b21a6f59cc1", size = 16911451, upload-time = "2026-12-15T09:26:09.944Z" },
+    { url = "https://files.pythonhosted.org/packages/82/0e/9d7bc36aad7fabadf08cc05122fb465b3a7c36dd40064ca0233bd169c101/libephemeris-4.2.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b76435c512a6b9978448cfcb706cc4265fce7eb3ec46447a38bb3a2907a3dfc5", size = 17340813, upload-time = "2026-12-15T09:26:14.996Z" },
+    { url = "https://files.pythonhosted.org/packages/6a/31/f6ef24c03aab6a328e521b5b53ade54a41f1d4ce1cdb251fa3de3ca3429c/libephemeris-4.2.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0eff171521f9f2e427337a619dfd6a6e338547b95da8c5aa7b0b2459640111c1", size = 17548235, upload-time = "2026-12-15T09:26:20.725Z" },
+    { url = "https://files.pythonhosted.org/packages/60/ee/ed9e2787b14214daf98801f812c5805afba76d18c199dc0d580e1993092d/libephemeris-4.2.0-cp312-abi3-win_amd64.whl", hash = "sha256:40583ce8d1a00d749c8829681e553c010c9ad4ffd0c7fe7324e0ddb36ceb7870", size = 17074095, upload-time = "2026-12-15T09:26:26.174Z" },
 ]
 
 [[package]]
