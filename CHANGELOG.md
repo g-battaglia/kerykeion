@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.1.2
+
+- Pin LibEphemeris 4.2.0 and align the CLI with Kerykeion 6.1.2.
+- Account for the IERS complementary terms in apparent sidereal rotation. Small changes to angles and house cusps can move a displayed aspect across a whole-second boundary.
+- Preserve earlier reference data and numerical tolerances alongside the [new model qualification](release_notes/v6.1.2.md).
+
 ## 6.1.1
 
 - Use the published LibEphemeris 4.1.0 in the library and publish the CLI at the same patch version.

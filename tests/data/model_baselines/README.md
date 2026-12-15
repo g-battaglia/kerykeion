@@ -53,3 +53,25 @@ source and bundled LEB2 tree. The check above reproduced the frozen native
 LEB references with the indexed reader, automatic file selection and all
 12 coefficient files. The qualification record includes the candidate
 commit and wheel digest in `tests/data/model_qualifications/libephemeris-4.1.0.json`.
+
+## LibEphemeris 4.2.0
+
+The 4.2.0 clock includes the IERS complementary terms. The earlier reference
+set stays frozen. The new archive holds the 41 numeric cases, one report and
+32 versioned charts. The other 322 charts retain their verified legacy files.
+Four charts cross a displayed whole-second boundary for the interpolated
+perigee square to the MC and IC. The underlying change is about 0.000879″.
+
+The [qualification record](../model_qualifications/libephemeris-4.2.0.json)
+identifies the locally built Kerykeion and CLI 6.1.2 wheels and the 4.2.0
+wheel.
+
+The release check replayed the same references with the published macOS
+arm64 wheel from [python-v4.2.0](https://github.com/g-battaglia/libephemeris/releases/tag/python-v4.2.0).
+The release commit is `bec02dc0828f748be0846f0f979cddfef87b5a84`.
+The five PyPI file hashes are pinned in `uv.lock`.
+
+Run the same `--check` command above with `LIBEPHEMERIS_LEB_READER=indexed`
+and the complete 12-file inventory. It verifies the archive, regenerates
+every recipe in temporary storage and checks the reference bytes, geometry
+and input inventory.
