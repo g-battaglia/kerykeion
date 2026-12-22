@@ -3,11 +3,14 @@
 use std::any::type_name_of_val;
 use std::fmt::Debug;
 
+/// Preserve the public symbol order, concrete types and debug representations.
 pub(super) fn values() -> Vec<(&'static str, &'static str, String)> {
+    /// Capture the compiler's type name before erasing the value's type.
     fn describe<T: Debug>(name: &'static str, value: &T) -> (&'static str, &'static str, String) {
         (name, type_name_of_val(value), format!("{value:?}"))
     }
 
+    /// Record the fully qualified paths as seen by an external consumer.
     macro_rules! exported_constants {
         ($($constant:path),+ $(,)?) => {
             vec![$(describe(stringify!($constant), &$constant)),+]
@@ -209,6 +212,7 @@ pub(super) fn values() -> Vec<(&'static str, &'static str, String)> {
     )
 }
 
+/// Check release metadata against Cargo and all other values against the frozen fixture.
 #[cfg(test)]
 #[test]
 fn public_constants_retain_the_packaged_types_and_values() {
@@ -222,6 +226,15 @@ fn public_constants_retain_the_packaged_types_and_values() {
     {
         assert_eq!(*symbol, expected_symbol.as_str());
         assert_eq!(*kind, expected_kind.as_str(), "{symbol} type");
-        assert_eq!(*value, expected_value, "{symbol} value");
+        // The fixture names the stable release. A prerelease must expose its
+        // full SemVer suffix while retaining that release's numeric version.
+        if *symbol == "kerykeion_core::foundation::exports::CRATE_VERSION" {
+            let version = env!("CARGO_PKG_VERSION");
+            let release = version.split(['-', '+']).next().unwrap();
+            assert_eq!(format!("{release:?}"), expected_value, "{symbol} release");
+            assert_eq!(*value, format!("{version:?}"), "{symbol} value");
+        } else {
+            assert_eq!(*value, expected_value, "{symbol} value");
+        }
     }
 }
