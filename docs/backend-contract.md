@@ -13,8 +13,12 @@ The application reference is Kerykeion 6.1.1 at
 selected engine and configuration on both sides. The default adapter pins
 `libephemeris-core` 2.0.0 at packaged revision
 `ecb69ef1a37cee908719e66de5c341dfdb60ea6d`. The default build enables `bundled-data`,
-`nbody` and `analytical`. Auto tries LEB, local JPL and then DE441-H1 for
-supported planetary positions. It does not consult the Horizons cache. Its Rust imports use `libephemeris_core`. The native `Runtime`
+`nbody` and `analytical`. With no mode override, supported planetary positions
+try LEB, local JPL and then DE441-H1. Other calculations, including fixed-star
+and planetocentric places, keep the sealed LEB path. Explicitly setting
+`KERYKEION_LEB_MODE=auto` requests the SDK's full Auto routing, which can require
+a local main SPK even within Base coverage. Neither route consults the Horizons
+cache. Rust imports use `libephemeris_core`. The native `Runtime`
 captures configuration and retains resources. The primary `Session` dispatches
 `calc` and `calc_ut` synchronously. The adapter carries the selected SDK's
 result and typed diagnostics across the Core boundary.

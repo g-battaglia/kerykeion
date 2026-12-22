@@ -63,7 +63,11 @@ def native_static_resolver(native):
     factory, replace the published owner or execute the inspected function.
     """
     filename = getattr(native, "__file__", None)
-    dladdr = getattr(ctypes.CDLL(None), "dladdr", None) if filename else None
+    # CDLL(None) looks up the current process only on POSIX. Other loaders
+    # must still prove native entry through a named owner or a verified delegate.
+    if not filename or os.name != "posix":
+        return lambda function: False
+    dladdr = getattr(ctypes.CDLL(None), "dladdr", None)
     if dladdr is None:
         return lambda function: False
     image = Path(filename).resolve()

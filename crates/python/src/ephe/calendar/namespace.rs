@@ -221,6 +221,17 @@ fn ephe_create<'py>(
             ));
         }
     };
+    // Reset callbacks need the effective pin, while discovery must distinguish
+    // implicit planetary fallback from an explicit full SDK Auto request.
+    let mode = mode.or_else(|| match &selection {
+        Selection::Import { path, .. } if path.as_os_str().is_empty() => Some(
+            kerykeion_core::backend::diagnostics::LebCalculationMode::default()
+                .as_str()
+                .to_owned(),
+        ),
+        Selection::Import { .. } => Some("leb".to_owned()),
+        _ => None,
+    });
     create_handle(py, selection, mode, backend == "libephemeris", |logger| {
         finish_logging.call1((logger,)).map(|_| ())
     })

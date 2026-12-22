@@ -97,6 +97,39 @@ class NativeBackendDefaults(unittest.TestCase):
             self.assertEqual(self.fresh(source, extra=env), "auto")
             self.assertEqual(self.fresh(source, extra={**env, "KERYKEION_LEB_MODE": "leb"}), "leb")
 
+    def test_planetary_fallback_preserves_offline_stars_centers_and_minor_bodies(self):
+        """The bundled LEB service must not require a separate main SPK in Auto."""
+        source = """
+            import json
+            from kerykeion import AstrologicalSubjectFactory
+            from kerykeion.ephemeris_backend.backend import ephe
+
+            def places():
+                ephe.set_topo(12.5, 41.9, 100.0)
+                return [ephe.fixstar2_ut('Sirius', 2451545.0, 32770),
+                        ephe.calc_pctr(2451545.0, 4, 5, 258),
+                        ephe.calc_ut(2451545.0, 15, 258)]
+
+            def chart(perspective, points):
+                return AstrologicalSubjectFactory.from_birth_data(
+                    name='Base only', year=2000, month=1, day=1, hour=12, minute=0,
+                    lng=12.5, lat=41.9, tz_str='UTC', online=False,
+                    perspective_type=perspective, active_points=points, calculate_lunar_phase=False,
+                )
+
+            before = places()
+            natal = chart('Apparent Geocentric', ['Sun', 'Venus', 'Chiron'])
+            centered = chart('Selenocentric', ['Sun', 'Venus'])
+            assert natal.chiron is not None and centered.venus is not None
+            assert before == places()
+            print(json.dumps([before, natal.chiron.model_dump(mode='json'), centered.venus.abs_pos]))
+        """
+        with tempfile.TemporaryDirectory() as home:
+            env = {"HOME": home, "USERPROFILE": home, "LIBEPHEMERIS_DATA_DIR": home,
+                   "LIBEPHEMERIS_PRECISION": "base", "LIBEPHEMERIS_NETWORK_POLICY": "sealed"}
+            strict = self.fresh(source, extra={**env, "KERYKEION_LEB_MODE": "leb"})
+            self.assertEqual(self.fresh(source, extra=env), strict)
+
     def test_calendar_method_retains_its_public_signature_and_docstring(self):
         # Public Python metadata belongs in the Python contract checks. The
         # native binding reads typed values rather than Python documentation.

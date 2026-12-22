@@ -201,6 +201,8 @@ pub(super) fn resolve_discovered_tier(
 pub struct LebLifecycle {
     /// Requested native provider mode; no different engine is substituted.
     requested: LebCalculationMode,
+    /// Unconfigured discovery extends only planetary positions, not other SDK routes.
+    pub(super) planetary_fallback_only: bool,
     /// Recorded network policy for the bound contexts and diagnostics.
     /// Uses [`NetworkPolicy::Sealed`] for LEB/Auto, mirroring the pinned source
     /// `set_network_policy("sealed")` leb-mode pin, or Auto for explicit
@@ -236,6 +238,7 @@ impl LebLifecycle {
     ) -> Self {
         LebLifecycle {
             requested,
+            planetary_fallback_only: false,
             source,
             requested_label,
             network_policy: if matches!(
@@ -268,6 +271,14 @@ impl LebLifecycle {
     /// Preserved source selection (for re-bind and diagnostics).
     pub fn source(&self) -> &LebSourceSelection {
         &self.source
+    }
+
+    /// Whether this owner uses the SDK Auto chain for this center-free body.
+    /// An explicit Auto selection keeps the SDK's full provider policy.
+    pub(super) fn uses_auto_position(&self, body: i32) -> bool {
+        self.requested == LebCalculationMode::Auto
+            && (!self.planetary_fallback_only
+                || libephemeris_core::positions::is_leb_stored_state_body(body))
     }
 
     /// Requested calculation mode pin.

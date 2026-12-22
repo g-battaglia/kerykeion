@@ -6,7 +6,11 @@ set -euo pipefail
 # Bash 3.2 treats empty arrays as unset under nounset on macOS.
 build_args=(--release --locked -j 2)
 if [[ $(uname -s) == Linux ]]; then
-  export PATH="/opt/python/cp312-cp312/bin:$HOME/.cargo/bin:$PATH"
+  # The image can contain its own Rust installation. Never repair or update
+  # its partial toolchain when installing this repository's pinned compiler.
+  rust_root=$(mktemp -d)
+  export RUSTUP_HOME="$rust_root/rustup" CARGO_HOME="$rust_root/cargo"
+  export PATH="/opt/python/cp312-cp312/bin:$CARGO_HOME/bin:$PATH"
   target="$(uname -m)-unknown-linux-gnu"
   curl -fsSL "https://static.rust-lang.org/rustup/archive/1.29.4/$target/rustup-init" -o /tmp/rustup-init
   printf '%s  /tmp/rustup-init\n' "$RUSTUP_SHA" | sha256sum --check -

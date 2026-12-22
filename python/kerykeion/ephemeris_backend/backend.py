@@ -15,9 +15,11 @@ never retries through another backend.
 
 LibEphemeris calculation mode
 ----------------------------
-The default ``KERYKEION_LEB_MODE=auto`` tries LEB, local JPL and then offline
-DE441-H1 for supported planetary positions. Set ``leb`` before import to require
-LEB for planets. Explicit ``skyfield`` and ``horizons`` modes use
+With no ``KERYKEION_LEB_MODE`` override, supported planetary positions try LEB,
+local JPL and then offline DE441-H1. Other operations retain sealed LEB.
+Explicit ``auto`` selects full SDK routing, which can require a local SPK for
+planetocentric positions and topocentric stars. Set ``leb`` before import to
+require LEB for planets. Explicit ``skyfield`` and ``horizons`` modes use
 the SDK's native provider policies. The historical ``skyfield`` mode name
 selects the Rust JPL pipeline; it does not import Python Skyfield.
 

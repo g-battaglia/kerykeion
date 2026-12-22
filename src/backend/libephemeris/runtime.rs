@@ -48,8 +48,10 @@ impl From<KerykeionError> for ContextAdmissionError {
 /// an owner is opened. Capturing them opens no calculation session or data file.
 #[derive(Clone)]
 pub struct CapturedNativeConfiguration {
+    /// Configuration files and environment captured before the first session.
     sources: ConfigurationSources,
-    mode: LebCalculationMode,
+    /// Keep absence distinct from an explicit SDK Auto selection.
+    mode: Option<LebCalculationMode>,
 }
 
 impl CapturedNativeConfiguration {
@@ -73,11 +75,9 @@ impl CapturedNativeConfiguration {
 
     /// Apply the product default only to unconfigured discovery. Explicit files
     /// and cumulative inventories retain their strict constructor policies.
-    fn startup_mode(mode: Option<&str>) -> Result<LebCalculationMode> {
-        match mode {
-            Some(value) => super::metadata::validate_setup_mode(Some(value)),
-            None => Ok(LebCalculationMode::default()),
-        }
+    fn startup_mode(mode: Option<&str>) -> Result<Option<LebCalculationMode>> {
+        mode.map(|value| super::metadata::validate_setup_mode(Some(value)))
+            .transpose()
     }
 
     /// Bind a new explicit mode to the existing SDK configuration capture.
@@ -95,19 +95,20 @@ impl CapturedNativeConfiguration {
     ///
     /// Invalid SDK configuration is returned before an owner can serve.
     pub fn open(&self) -> Result<LibEphemerisBackend> {
-        let network_policy = if matches!(
-            self.mode,
-            LebCalculationMode::Leb | LebCalculationMode::Auto
-        ) {
+        let mode = self.mode.unwrap_or_default();
+        let network_policy = if matches!(mode, LebCalculationMode::Leb | LebCalculationMode::Auto) {
             "sealed"
         } else {
             "auto"
         };
-        LibEphemerisBackend::with_native_sources_and_policy(
+        let mut backend = LibEphemerisBackend::with_native_sources_and_policy(
             self.sources.clone(),
-            self.mode.as_str(),
+            mode.as_str(),
             Some(network_policy),
-        )
+        )?;
+        backend.lifecycle.planetary_fallback_only =
+            self.mode.is_none() && mode == LebCalculationMode::Auto;
+        Ok(backend)
     }
 
     /// SDK diagnostics from configuration capture, in their original order.
@@ -515,6 +516,45 @@ mod tests {
     use crate::backend::{DataIdentityService, HouseService, TimeAngleService};
     use libephemeris_core::constants::{FLG_SPEED, FLG_SWIEPH, SUN};
     use std::collections::BTreeMap;
+
+    /// Unconfigured discovery extends planetary coverage without giving stored
+    /// vectors or topocentric stars the SDK Auto requirement for a main SPK.
+    #[test]
+    fn implicit_planetary_fallback_is_distinct_from_explicit_auto() {
+        use libephemeris_core::constants::CHIRON;
+        use libephemeris_core::context::ProviderMode;
+
+        let configuration = CapturedNativeConfiguration {
+            sources: ConfigurationSources::load(BTreeMap::new(), None, None),
+            mode: None,
+        };
+        let mut backend = configuration.open().unwrap();
+        let fallback = cfg!(feature = "analytical");
+        assert_eq!(backend.lifecycle.uses_auto_position(SUN), fallback);
+        assert!(!backend.lifecycle.uses_auto_position(CHIRON));
+        assert_eq!(
+            backend.context_for(None).unwrap().mode(),
+            ProviderMode::SealedLeb
+        );
+        backend.close();
+        backend.reopen().unwrap();
+        assert_eq!(backend.lifecycle.uses_auto_position(SUN), fallback);
+        assert_eq!(
+            backend.context_for(None).unwrap().mode(),
+            ProviderMode::SealedLeb
+        );
+
+        let explicit = configuration
+            .for_mode(Some("auto"))
+            .unwrap()
+            .open()
+            .unwrap();
+        assert!(explicit.lifecycle.uses_auto_position(CHIRON));
+        assert_eq!(
+            explicit.context_for(None).unwrap().mode(),
+            ProviderMode::Auto
+        );
+    }
 
     #[test]
     fn empty_implicit_directory_matches_only_unset_sealed_discovery() {

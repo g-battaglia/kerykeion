@@ -118,9 +118,7 @@ impl LibEphemerisBackend {
         if self.lifecycle.requested_mode() == LebCalculationMode::Horizons {
             return self.horizons_typed_position(request, body, lunar, sidereal);
         }
-        if self.lifecycle.requested_mode() == LebCalculationMode::Auto
-            && request.planetocentric_center.is_none()
-        {
+        if self.lifecycle.uses_auto_position(body) && request.planetocentric_center.is_none() {
             return self.auto_typed_position(request, body, lunar, sidereal);
         }
         let retained = if request.perspective == Perspective::Topocentric {
@@ -419,9 +417,7 @@ impl EquatorialService for LibEphemerisBackend {
         if self.lifecycle.requested_mode() == LebCalculationMode::Horizons {
             return self.horizons_typed_equatorial(request, body, lunar);
         }
-        if self.lifecycle.requested_mode() == LebCalculationMode::Auto
-            && request.planetocentric_center.is_none()
-        {
+        if self.lifecycle.uses_auto_position(body) && request.planetocentric_center.is_none() {
             return self.auto_typed_equatorial(request, body, lunar);
         }
         let retained = if request.planetocentric_center.is_none()

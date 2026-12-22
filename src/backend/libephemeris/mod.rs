@@ -1420,7 +1420,21 @@ impl LibEphemerisBackend {
         &self,
         sidereal: Option<(i32, f64, f64)>,
     ) -> Result<EphemerisContext> {
-        self.configure_context(self.base_context()?, sidereal)
+        let context = self.non_planetary_context(self.base_context()?);
+        self.configure_context(context, sidereal)
+    }
+
+    /// Keep stored-vector operations on their original offline provider.
+    ///
+    /// SDK Auto requires a main SPK for planetocentric and topocentric star
+    /// places even inside Base coverage. Select the LEB route before dispatch,
+    /// without retrying failures or modifying the owner's provider or images.
+    fn non_planetary_context(&self, context: EphemerisContext) -> EphemerisContext {
+        if self.lifecycle.planetary_fallback_only && context.mode() == ProviderMode::Auto {
+            context.with_mode(ProviderMode::SealedLeb)
+        } else {
+            context
+        }
     }
 
     /// Capture raw UT/TT configuration from the selected native owner.

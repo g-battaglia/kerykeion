@@ -232,9 +232,12 @@ impl LibEphemerisBackend {
             || self.runtime.is_none()
             || self.lifecycle.requested_mode() != LebCalculationMode::Skyfield
         {
-            return self
-                .raw_position_context_observed()
-                .map(|context| (context, None));
+            let context = self.raw_position_context_observed()?;
+            return Ok(if self.lifecycle.uses_auto_position(body) {
+                (context, None)
+            } else {
+                (self.non_planetary_context(context), None)
+            });
         }
         let lifecycle = self
             .main_image

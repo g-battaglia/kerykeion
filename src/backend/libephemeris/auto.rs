@@ -38,7 +38,7 @@ impl LibEphemerisBackend {
         lunar: bool,
         sidereal: Option<(i32, f64, f64)>,
     ) -> crate::foundation::error::Result<EclipticPosition> {
-        let mut context = self.context_for(sidereal)?;
+        let mut context = self.configure_context(self.base_context()?, sidereal)?;
         if self.runtime.is_none() {
             context = context.with_jpl_data_dir(
                 self.lifecycle
