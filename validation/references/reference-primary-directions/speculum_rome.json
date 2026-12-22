@@ -1,0 +1,101 @@
+[
+ {
+  "name": "Sun",
+  "ecliptic_longitude": 280.7718,
+  "right_ascension": 281.7151,
+  "declination": -23.0053,
+  "meridian_distance": 3.3803,
+  "semi_arc": 67.6047,
+  "is_above_horizon": true,
+  "pole": 2.6354,
+  "oblique_ascension": 282.8349
+ },
+ {
+  "name": "Moon",
+  "ecliptic_longitude": 332.7066,
+  "right_ascension": 334.1492,
+  "declination": -9.1839,
+  "meridian_distance": 55.8144,
+  "semi_arc": 81.6582,
+  "is_above_horizon": true,
+  "pole": 31.5706,
+  "oblique_ascension": 339.8509
+ },
+ {
+  "name": "Mercury",
+  "ecliptic_longitude": 295.6849,
+  "right_ascension": 297.5424,
+  "declination": -20.4025,
+  "meridian_distance": 19.2076,
+  "semi_arc": 70.5028,
+  "is_above_horizon": true,
+  "pole": 13.9766,
+  "oblique_ascension": 302.8542
+ },
+ {
+  "name": "Venus",
+  "ecliptic_longitude": 306.2274,
+  "right_ascension": 308.1181,
+  "declination": -16.8861,
+  "meridian_distance": 29.7832,
+  "semi_arc": 74.1932,
+  "is_above_horizon": true,
+  "pole": 20.0056,
+  "oblique_ascension": 314.4633
+ },
+ {
+  "name": "Mars",
+  "ecliptic_longitude": 249.9708,
+  "right_ascension": 248.3247,
+  "declination": -21.9801,
+  "meridian_distance": -30.0101,
+  "semi_arc": 68.7655,
+  "is_above_horizon": true,
+  "pole": 21.7507,
+  "oblique_ascension": 239.0577
+ },
+ {
+  "name": "Jupiter",
+  "ecliptic_longitude": 95.1544,
+  "right_ascension": 95.6103,
+  "declination": 23.2249,
+  "meridian_distance": 177.2755,
+  "semi_arc": 67.3524,
+  "is_above_horizon": false,
+  "pole": 2.1338,
+  "oblique_ascension": 94.6942
+ },
+ {
+  "name": "Saturn",
+  "ecliptic_longitude": 285.6526,
+  "right_ascension": 286.9459,
+  "declination": -22.2328,
+  "meridian_distance": 8.6111,
+  "semi_arc": 68.4819,
+  "is_above_horizon": true,
+  "pole": 6.5878,
+  "oblique_ascension": 289.6517
+ },
+ {
+  "name": "Ascendant",
+  "ecliptic_longitude": 14.7449,
+  "right_ascension": 13.5748,
+  "declination": 5.8113,
+  "meridian_distance": 95.24,
+  "semi_arc": 95.24,
+  "is_above_horizon": true,
+  "pole": 41.9028,
+  "oblique_ascension": 8.3348
+ },
+ {
+  "name": "Medium_Coeli",
+  "ecliptic_longitude": 277.6554,
+  "right_ascension": 278.3348,
+  "declination": -23.2211,
+  "meridian_distance": 0.0,
+  "semi_arc": 67.3568,
+  "is_above_horizon": true,
+  "pole": 0.0,
+  "oblique_ascension": 278.3348
+ }
+]

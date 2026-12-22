@@ -1,0 +1,28 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "MidpointFactory.compute / compute_active_midpoint_points direct calls",
+ "cases": {
+  "rome": "1990-06-15 14:30 Europe/Rome, Placidus",
+  "sydney": "1985-12-03 08:15 Australia/Sydney, Placidus",
+  "whole": "1990-01-01 12:00 Europe/Rome, Whole Sign",
+  "subset": [
+   "Sun",
+   "Moon",
+   "Mars"
+  ],
+  "narrow": "orb 3.0, conjunction/opposition only",
+  "pairs": [
+   "Sun_Moon",
+   "Moon_Sun",
+   "Sun_Moon",
+   "Sun_True_North_Lunar_Node",
+   "Ascendant_Medium_Coeli",
+   "Sun_Pluto",
+   "Nope_Nada"
+  ]
+ }
+}

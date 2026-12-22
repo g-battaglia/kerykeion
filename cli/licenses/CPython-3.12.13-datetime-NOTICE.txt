@@ -1,0 +1,14 @@
+The ISO lexical primitives in src/foundation/time.rs adapt portions of
+CPython 3.12.13, Modules/_datetimemodule.c:
+https://github.com/python/cpython/blob/v3.12.13/Modules/_datetimemodule.c
+Source SHA256: cd11d1f38e9e637c7404c98ff45e355053b7f7e8251015d58a4c1f17e6d5f8a8
+
+The complete original copyright notices and license grants are retained in
+CPython-3.12.13-LICENSE.txt beside this notice.
+
+Summary of changes: the lexical primitives are implemented in Rust with
+bounds-checked UTF-8/ASCII access, chrono calendar construction, integer
+microsecond offsets and checked native errors. UTC preparation and display
+share the field parser; explicit offset profiles preserve the established
+runtime differences. The Rust implementation retains fields separately from
+UTC projection so factory conversion occurs after location/timezone resolution.

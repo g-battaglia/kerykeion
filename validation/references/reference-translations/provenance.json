@@ -1,0 +1,7 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (pure string tables, no ephemeris)",
+  "methods": "LANGUAGE_SETTINGS leaves plus the real get_translations / load_language_pair / load_language_settings from the pinned kerykeion/settings/translations.py"
+}

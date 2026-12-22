@@ -1,0 +1,39 @@
+{
+ "rome_default": {
+  "line_count": 40,
+  "planets": [
+   "Sun",
+   "Moon",
+   "Mercury",
+   "Venus",
+   "Mars",
+   "Jupiter",
+   "Saturn",
+   "Uranus",
+   "Neptune",
+   "Pluto"
+  ]
+ },
+ "sydney_default": {
+  "line_count": 40
+ },
+ "sidereal_identity": {
+  "zodiac_type": "Sidereal",
+  "sidereal_mode": "LAHIRI",
+  "ayanamsa_value": 23.727297581377982,
+  "bit_identical_to_tropical": true
+ },
+ "subset": {
+  "line_count": 12
+ },
+ "dedup": {
+  "line_count": 8
+ },
+ "empty_planets": {
+  "line_count": 0
+ },
+ "tolerance_ignored": true,
+ "equatorial_rome": {
+  "gst_deg": 91.03206901665419
+ }
+}

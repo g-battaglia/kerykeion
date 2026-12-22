@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "family": "firdaria",
+  "owner": "PORT-14-b",
+  "search": false,
+  "independent_processes": true,
+  "cases": [
+    {
+      "id": "day",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "night",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": false
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "unknown_sect",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": null
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "small_cap",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04",
+        "life_cap_years": 0
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "bce",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": -550,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "-0550-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "-0500-01-01"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "bad_target",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "not-a-date"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "fractional_seconds",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:12.345",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "explicit_seconds",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true,
+            "seconds": 12.345
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "iso_only",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": null,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:12.345Z",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "fractional_cap",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04",
+        "life_cap_years": 10.5
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "wrong_sect_before_target",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": 1
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "bad"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "invalid_birth_conversion",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": "not-a-month",
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "target_offset",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04T12:00:00Z"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "target_quoted",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "can't-parse"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "nonstring_target",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": 20260604
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "clock_default",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {},
+      "patches": [
+        {
+          "target": "kerykeion.firdaria.factory.resolve_subject_local_now",
+          "return_value": {
+            "$datetime": "2026-06-04T12:34:56.123456"
+          }
+        }
+      ],
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "unicode_target",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": 1990,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "1990-06-15T14:30:00",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "\u0662\u0660\u0662\u0666-\u0660\u0666-\u0660\u0664"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    },
+    {
+      "id": "unicode_anchor",
+      "call": "kerykeion.FirdariaFactory.from_subject",
+      "args": [
+        {
+          "$model": "kerykeion.schemas.models.AstrologicalSubjectModel",
+          "fields": {
+            "name": "Synthetic",
+            "year": null,
+            "month": 6,
+            "day": 15,
+            "hour": 14,
+            "minute": 30,
+            "iso_formatted_local_datetime": "\u0661\u0669\u0669\u0660-\u0660\u0666-\u0661\u0665T\u0661\u0664:\u0663\u0660:\u0661\u0662.\u0663\u0664\u0665Z",
+            "tz_str": "Europe/Rome",
+            "is_diurnal": true
+          }
+        }
+      ],
+      "kwargs": {
+        "target_date": "2026-06-04"
+      },
+      "synthetic_calendar": {
+        "calendar": "uniform360"
+      }
+    }
+  ]
+}

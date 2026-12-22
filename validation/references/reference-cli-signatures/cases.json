@@ -1,0 +1,3421 @@
+{
+  "commands": [
+    {
+      "path": [
+        "natal"
+      ],
+      "func": "natal",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "name",
+          "entry": "shared",
+          "alias": "SubjectName",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "date",
+          "entry": "shared",
+          "alias": "SubjectDate",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "time",
+          "entry": "shared",
+          "alias": "SubjectTime",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "seconds",
+          "entry": "shared",
+          "alias": "SubjectSeconds",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "iso_utc",
+          "entry": "shared",
+          "alias": "SubjectIsoUtc",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "city",
+          "entry": "shared",
+          "alias": "SubjectCity",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "nation",
+          "entry": "shared",
+          "alias": "SubjectNation",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "online",
+          "entry": "shared",
+          "alias": "OnlineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "offline",
+          "entry": "shared",
+          "alias": "OfflineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "altitude",
+          "entry": "shared",
+          "alias": "SubjectAltitude",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealModeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "houses",
+          "entry": "shared",
+          "alias": "HousesSystemOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "perspective",
+          "entry": "shared",
+          "alias": "PerspectiveOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "points",
+          "entry": "shared",
+          "alias": "PointsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fixed_stars",
+          "entry": "shared",
+          "alias": "FixedStarsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "with_flags",
+          "entry": "shared",
+          "alias": "WithFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "without_flags",
+          "entry": "shared",
+          "alias": "WithoutFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "set_flags",
+          "entry": "shared",
+          "alias": "SetFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "now"
+      ],
+      "func": "now",
+      "params": [
+        {
+          "dest": "name",
+          "entry": "shared",
+          "alias": "SubjectName",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "city",
+          "entry": "shared",
+          "alias": "SubjectCity",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "nation",
+          "entry": "shared",
+          "alias": "SubjectNation",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "online",
+          "entry": "shared",
+          "alias": "OnlineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "offline",
+          "entry": "shared",
+          "alias": "OfflineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "altitude",
+          "entry": "shared",
+          "alias": "SubjectAltitude",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealModeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "houses",
+          "entry": "shared",
+          "alias": "HousesSystemOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "perspective",
+          "entry": "shared",
+          "alias": "PerspectiveOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "points",
+          "entry": "shared",
+          "alias": "PointsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fixed_stars",
+          "entry": "shared",
+          "alias": "FixedStarsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "with_flags",
+          "entry": "shared",
+          "alias": "WithFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "without_flags",
+          "entry": "shared",
+          "alias": "WithoutFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "set_flags",
+          "entry": "shared",
+          "alias": "SetFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "synastry"
+      ],
+      "func": "synastry",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "Subject2Profile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "transit"
+      ],
+      "func": "transit",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "city",
+          "entry": "shared",
+          "alias": "SubjectCity",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "nation",
+          "entry": "shared",
+          "alias": "SubjectNation",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "online",
+          "entry": "shared",
+          "alias": "OnlineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "offline",
+          "entry": "shared",
+          "alias": "OfflineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "altitude",
+          "entry": "shared",
+          "alias": "SubjectAltitude",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to_date",
+          "entry": "shared",
+          "alias": "ToDateOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to_time",
+          "entry": "shared",
+          "alias": "ToTimeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "composite"
+      ],
+      "func": "composite",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "Subject2Profile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "return"
+      ],
+      "func": "return_chart",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "return_type",
+          "entry": "shared",
+          "alias": "ReturnTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "year",
+          "entry": "shared",
+          "alias": "YearOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "month",
+          "entry": "shared",
+          "alias": "MonthOpt",
+          "default": {
+            "type": "int",
+            "value": 1
+          }
+        },
+        {
+          "dest": "day",
+          "entry": "shared",
+          "alias": "DayOpt",
+          "default": {
+            "type": "int",
+            "value": 1
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "city",
+          "entry": "shared",
+          "alias": "SubjectCity",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "nation",
+          "entry": "shared",
+          "alias": "SubjectNation",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "online",
+          "entry": "shared",
+          "alias": "OnlineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "offline",
+          "entry": "shared",
+          "alias": "OfflineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "progression"
+      ],
+      "func": "progression",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_year",
+          "entry": "shared",
+          "alias": "TargetYearOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "aspects"
+      ],
+      "func": "aspects",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "Subject2Profile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "declinations",
+          "entry": "shared",
+          "alias": "DeclinationsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "aspect_list",
+          "entry": "shared",
+          "alias": "AspectsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "axis_orb_limit",
+          "entry": "shared",
+          "alias": "AxisOrbLimitOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "orb",
+          "entry": "shared",
+          "alias": "DeclinationOrbOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "dominants"
+      ],
+      "func": "dominants",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "method",
+          "entry": "shared",
+          "alias": "DominantMethodOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "distribution_method",
+          "entry": "shared",
+          "alias": "DistributionMethodOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "custom_weights",
+          "entry": "shared",
+          "alias": "CustomWeightsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "accidental_dignities",
+          "entry": "shared",
+          "alias": "AccidentalDignitiesFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "score_breakdown",
+          "entry": "shared",
+          "alias": "ScoreBreakdownFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "moon"
+      ],
+      "func": "moon",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "using_default_location",
+          "entry": "shared",
+          "alias": "UsingDefaultLocationFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "location_precision",
+          "entry": "shared",
+          "alias": "LocationPrecisionOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "relationship-score"
+      ],
+      "func": "relationship_score",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "Subject2Profile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "all_aspects",
+          "entry": "shared",
+          "alias": "AllAspectsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "axis_orb_limit",
+          "entry": "shared",
+          "alias": "AxisOrbLimitOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "profections"
+      ],
+      "func": "profections",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_date",
+          "entry": "shared",
+          "alias": "TargetDateOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "years_before",
+          "entry": "shared",
+          "alias": "YearsBeforeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "years_after",
+          "entry": "shared",
+          "alias": "YearsAfterOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "firdaria"
+      ],
+      "func": "firdaria",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_date",
+          "entry": "shared",
+          "alias": "TargetDateOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "life_cap_years",
+          "entry": "shared",
+          "alias": "LifeCapOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "zr"
+      ],
+      "func": "zr",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lot",
+          "entry": "shared",
+          "alias": "LotOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "levels",
+          "entry": "shared",
+          "alias": "LotLevelsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_date",
+          "entry": "shared",
+          "alias": "TargetDateOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "life_cap_years",
+          "entry": "shared",
+          "alias": "LifeCapOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "receptions"
+      ],
+      "func": "receptions",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "horary"
+      ],
+      "func": "horary",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "is_moon_void",
+          "entry": "shared",
+          "alias": "IsMoonVoidOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "midpoints"
+      ],
+      "func": "midpoints",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "orb",
+          "entry": "shared",
+          "alias": "MidpointOrbOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "directions"
+      ],
+      "func": "directions",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "max_years",
+          "entry": "shared",
+          "alias": "MaxYearsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "rate",
+          "entry": "shared",
+          "alias": "RateKeyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "aspects",
+          "entry": "shared",
+          "alias": "AspectsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "acg"
+      ],
+      "func": "acg",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "step",
+          "entry": "shared",
+          "alias": "AcgStepOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat_range",
+          "entry": "shared",
+          "alias": "AcgLatRangeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "heliacal"
+      ],
+      "func": "heliacal",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "count",
+          "entry": "shared",
+          "alias": "CountOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "relocate"
+      ],
+      "func": "relocate",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "new_lat",
+          "entry": "shared",
+          "alias": "RelocateLatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "new_lng",
+          "entry": "shared",
+          "alias": "RelocateLngOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "new_city",
+          "entry": "shared",
+          "alias": "RelocateCityOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "new_nation",
+          "entry": "shared",
+          "alias": "RelocateNationOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "new_tz",
+          "entry": "shared",
+          "alias": "RelocateTzOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": true,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "nodes"
+      ],
+      "func": "nodes",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "method",
+          "entry": "shared",
+          "alias": "MethodOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "house-comparison"
+      ],
+      "func": "house_comparison",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "Subject2Profile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "solar-arc"
+      ],
+      "func": "solar_arc",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_year",
+          "entry": "shared",
+          "alias": "TargetYearOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "target_iso",
+          "entry": "shared",
+          "alias": "TargetIsoOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "compute_aspects",
+          "entry": "shared",
+          "alias": "ComputeAspectsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "aspect_orb",
+          "entry": "shared",
+          "alias": "AspectOrbOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "aspects",
+          "entry": "shared",
+          "alias": "AspectsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "technique",
+        "fixed-stars"
+      ],
+      "func": "fixed_stars",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "orb",
+          "entry": "shared",
+          "alias": "StarOrbOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "sun-times"
+      ],
+      "func": "sun_times",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "hours"
+      ],
+      "func": "hours",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "voc"
+      ],
+      "func": "voc",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "eclipses"
+      ],
+      "func": "eclipses",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "start_year",
+          "entry": "shared",
+          "alias": "StartYearOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "count",
+          "entry": "shared",
+          "alias": "CountOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "lunations"
+      ],
+      "func": "lunations",
+      "params": [
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "phase",
+          "entry": "shared",
+          "alias": "PhaseOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "ingresses"
+      ],
+      "func": "ingresses",
+      "params": [
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "periods",
+          "entry": "shared",
+          "alias": "PeriodsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "stations"
+      ],
+      "func": "stations",
+      "params": [
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "periods",
+          "entry": "shared",
+          "alias": "PeriodsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "mundane"
+      ],
+      "func": "mundane",
+      "params": [
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "aspects",
+          "entry": "shared",
+          "alias": "AspectsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealSkyOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "phenomena"
+      ],
+      "func": "phenomena",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planets",
+          "entry": "shared",
+          "alias": "PlanetsOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "sky",
+        "occultations"
+      ],
+      "func": "occultations",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "planet",
+          "entry": "shared",
+          "alias": "PlanetIdOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "count",
+          "entry": "shared",
+          "alias": "CountOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "ephemeris"
+      ],
+      "func": "ephemeris",
+      "params": [
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "step_type",
+          "entry": "shared",
+          "alias": "StepTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "step",
+          "entry": "shared",
+          "alias": "SeriesStepOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealModeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "houses",
+          "entry": "shared",
+          "alias": "HousesSystemOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "calculate_dignities",
+          "entry": "shared",
+          "alias": "CalculateDignitiesFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "no_limit",
+          "entry": "shared",
+          "alias": "NoLimitFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "transits"
+      ],
+      "func": "transits",
+      "params": [
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "from_",
+          "entry": "shared",
+          "alias": "FromOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "to",
+          "entry": "shared",
+          "alias": "ToOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "step_type",
+          "entry": "shared",
+          "alias": "StepTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "step",
+          "entry": "shared",
+          "alias": "SeriesStepOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "include_subjects",
+          "entry": "shared",
+          "alias": "IncludeSubjectsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "calculate_dignities",
+          "entry": "shared",
+          "alias": "CalculateDignitiesFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "no_limit",
+          "entry": "shared",
+          "alias": "NoLimitFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "events",
+          "entry": "shared",
+          "alias": "EventsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "refine",
+          "entry": "shared",
+          "alias": "RefineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "subject",
+        "save"
+      ],
+      "func": "save",
+      "params": [
+        {
+          "dest": "store_name",
+          "entry": "positional",
+          "help": "Name under which the profile is stored.",
+          "default": {
+            "type": "required"
+          }
+        },
+        {
+          "dest": "name",
+          "entry": "shared",
+          "alias": "SubjectName",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "date",
+          "entry": "shared",
+          "alias": "SubjectDate",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "time",
+          "entry": "shared",
+          "alias": "SubjectTime",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "seconds",
+          "entry": "shared",
+          "alias": "SubjectSeconds",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "iso_utc",
+          "entry": "shared",
+          "alias": "SubjectIsoUtc",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lat",
+          "entry": "shared",
+          "alias": "SubjectLat",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "lng",
+          "entry": "shared",
+          "alias": "SubjectLng",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "tz",
+          "entry": "shared",
+          "alias": "SubjectTz",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "city",
+          "entry": "shared",
+          "alias": "SubjectCity",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "nation",
+          "entry": "shared",
+          "alias": "SubjectNation",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "online",
+          "entry": "shared",
+          "alias": "OnlineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "offline",
+          "entry": "shared",
+          "alias": "OfflineFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "altitude",
+          "entry": "shared",
+          "alias": "SubjectAltitude",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "zodiac",
+          "entry": "shared",
+          "alias": "ZodiacTypeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "sidereal_mode",
+          "entry": "shared",
+          "alias": "SiderealModeOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "houses",
+          "entry": "shared",
+          "alias": "HousesSystemOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "perspective",
+          "entry": "shared",
+          "alias": "PerspectiveOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "points",
+          "entry": "shared",
+          "alias": "PointsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fixed_stars",
+          "entry": "shared",
+          "alias": "FixedStarsFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "with_flags",
+          "entry": "shared",
+          "alias": "WithFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "without_flags",
+          "entry": "shared",
+          "alias": "WithoutFlags",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "set_flags",
+          "entry": "shared",
+          "alias": "SetFlags",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": false,
+      "has_envelope": false
+    },
+    {
+      "path": [
+        "subject",
+        "show"
+      ],
+      "func": "show",
+      "params": [
+        {
+          "dest": "profile_spec",
+          "entry": "positional",
+          "help": "Profile name or file path.",
+          "default": {
+            "type": "required"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "subject",
+        "list"
+      ],
+      "func": "list_cmd",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "subject",
+        "path"
+      ],
+      "func": "path_cmd",
+      "params": [
+        {
+          "dest": "profile_spec",
+          "entry": "positional",
+          "help": "Profile name or file path.",
+          "default": {
+            "type": "required"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": false,
+      "has_envelope": false
+    },
+    {
+      "path": [
+        "subject",
+        "verify"
+      ],
+      "func": "verify",
+      "params": [
+        {
+          "dest": "profile_spec",
+          "entry": "positional",
+          "help": "Profile name or file path.",
+          "default": {
+            "type": "required"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "info",
+        "literals"
+      ],
+      "func": "literals",
+      "params": [
+        {
+          "dest": "name",
+          "entry": "positional",
+          "help": "One alias to show (e.g. HousesSystemIdentifier). Omit for all.",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "info",
+        "points"
+      ],
+      "func": "points",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "info",
+        "stars"
+      ],
+      "func": "stars",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "info",
+        "houses"
+      ],
+      "func": "houses",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "info",
+        "methods"
+      ],
+      "func": "methods",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "status"
+      ],
+      "func": "status",
+      "params": [
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "check",
+          "entry": "local_flag",
+          "names": [
+            "--check"
+          ],
+          "help": "Also run the install checks (a real calculation included); exit 6 if one fails.",
+          "default": {
+            "type": "bool",
+            "value": false
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    },
+    {
+      "path": [
+        "call"
+      ],
+      "func": "call",
+      "params": [
+        {
+          "dest": "target_arg",
+          "entry": "positional",
+          "help": "Call target: Factory.method or a bare function.",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "list_flag",
+          "entry": "shared",
+          "alias": "ListFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "explain_flag",
+          "entry": "shared",
+          "alias": "ExplainFlag",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "profile",
+          "entry": "shared",
+          "alias": "SubjectProfile",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "subject2",
+          "entry": "shared",
+          "alias": "CallSubject2Opt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "param",
+          "entry": "shared",
+          "alias": "ParamOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "fmt",
+          "entry": "shared",
+          "alias": "FormatOpt",
+          "default": {
+            "type": "none"
+          }
+        },
+        {
+          "dest": "output",
+          "entry": "shared",
+          "alias": "OutputOpt",
+          "default": {
+            "type": "none"
+          }
+        }
+      ],
+      "render_flags": false,
+      "has_fmt": true,
+      "has_envelope": true
+    }
+  ],
+  "render_flags": [
+    {
+      "dest": "no_aspects",
+      "alias": "NoAspectsFlag",
+      "param": null
+    },
+    {
+      "dest": "max_aspects",
+      "alias": "MaxAspectsOpt",
+      "param": "max_aspects"
+    },
+    {
+      "dest": "theme",
+      "alias": "ThemeOpt",
+      "param": "theme"
+    },
+    {
+      "dest": "chart_language",
+      "alias": "ChartLanguageOpt",
+      "param": "chart_language"
+    },
+    {
+      "dest": "style",
+      "alias": "ChartStyleOpt",
+      "param": "style"
+    },
+    {
+      "dest": "custom_title",
+      "alias": "CustomTitleOpt",
+      "param": "custom_title"
+    },
+    {
+      "dest": "padding",
+      "alias": "PaddingOpt",
+      "param": "padding"
+    },
+    {
+      "dest": "external_view",
+      "alias": "ExternalViewFlag",
+      "param": "external_view"
+    },
+    {
+      "dest": "transparent_background",
+      "alias": "TransparentBackgroundFlag",
+      "param": "transparent_background"
+    },
+    {
+      "dest": "cusp_position_comparison",
+      "alias": "CuspComparisonFlag",
+      "param": "show_cusp_position_comparison"
+    },
+    {
+      "dest": "auto_size",
+      "alias": "AutoSizeFlag",
+      "param": "auto_size"
+    },
+    {
+      "dest": "degree_indicators",
+      "alias": "DegreeIndicatorsFlag",
+      "param": "show_degree_indicators"
+    },
+    {
+      "dest": "aspect_icons",
+      "alias": "AspectIconsFlag",
+      "param": "show_aspect_icons"
+    },
+    {
+      "dest": "zodiac_ring",
+      "alias": "ZodiacRingFlag",
+      "param": "show_zodiac_background_ring"
+    },
+    {
+      "dest": "diurnality",
+      "alias": "DiurnalityFlag",
+      "param": "show_diurnality"
+    },
+    {
+      "dest": "show_ephemeris_notes",
+      "alias": "EphemerisNotesFlag",
+      "param": "show_ephemeris_notes"
+    },
+    {
+      "dest": "house_position_comparison",
+      "alias": "HousePositionComparisonFlag",
+      "param": "show_house_position_comparison"
+    },
+    {
+      "dest": "aspect_grid_type",
+      "alias": "AspectGridTypeOpt",
+      "param": "double_chart_aspect_grid_type"
+    },
+    {
+      "dest": "svg_variant",
+      "alias": "SvgVariantOpt",
+      "param": "svg_variant"
+    },
+    {
+      "dest": "chart_settings",
+      "alias": "ChartSettingsOpt",
+      "param": "chart_settings"
+    }
+  ]
+}

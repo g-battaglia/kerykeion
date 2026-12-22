@@ -1,0 +1,38 @@
+[
+ {
+  "event_type": "morning_last",
+  "julian_day": 2460335.737410567,
+  "planet_name": "Mercury",
+  "datestamp": "2024-01-26"
+ },
+ {
+  "event_type": "evening_first",
+  "julian_day": 2460381.237084194,
+  "planet_name": "Mercury",
+  "datestamp": "2024-03-11"
+ },
+ {
+  "event_type": "morning_last",
+  "julian_day": 2460392.696257429,
+  "planet_name": "Venus",
+  "datestamp": "2024-03-23"
+ },
+ {
+  "event_type": "heliacal_setting",
+  "julian_day": 2460401.2613661857,
+  "planet_name": "Mercury",
+  "datestamp": "2024-03-31"
+ },
+ {
+  "event_type": "evening_first",
+  "julian_day": 2460491.311520507,
+  "planet_name": "Mercury",
+  "datestamp": "2024-06-29"
+ },
+ {
+  "event_type": "evening_first",
+  "julian_day": 2460510.2905315836,
+  "planet_name": "Venus",
+  "datestamp": "2024-07-18"
+ }
+]

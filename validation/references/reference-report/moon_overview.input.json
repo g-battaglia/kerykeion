@@ -1,0 +1,137 @@
+{
+  "datestamp": "Fri, 15 Jun 1990 08:30:00 +0000",
+  "location": {
+    "latitude": "41.9028",
+    "longitude": "12.4964",
+    "note": null,
+    "precision": 0,
+    "using_default_location": false
+  },
+  "moon": {
+    "age_days": 22,
+    "age_days_precise": 21.863113425925928,
+    "detailed": {
+      "illumination_details": {
+        "percentage": 59.0,
+        "phase_angle": 259.4229586510576,
+        "visible_fraction": 0.5917787348386424
+      },
+      "position": null,
+      "upcoming_phases": {
+        "first_quarter": {
+          "last": {
+            "datestamp": "Thu, 31 May 1990 08:10:43 +0000",
+            "days_ago": 15,
+            "days_ahead": null,
+            "description": null,
+            "name": null,
+            "timestamp": 644141443
+          },
+          "next": {
+            "datestamp": "Fri, 29 Jun 1990 22:07:27 +0000",
+            "days_ago": null,
+            "days_ahead": 15,
+            "description": null,
+            "name": null,
+            "timestamp": 646697247
+          }
+        },
+        "full_moon": {
+          "last": {
+            "datestamp": "Fri, 08 Jun 1990 11:01:07 +0000",
+            "days_ago": 7,
+            "days_ahead": null,
+            "description": null,
+            "name": null,
+            "timestamp": 644842867
+          },
+          "next": {
+            "datestamp": "Sun, 08 Jul 1990 01:23:28 +0000",
+            "days_ago": null,
+            "days_ahead": 23,
+            "description": null,
+            "name": null,
+            "timestamp": 647400208
+          }
+        },
+        "last_quarter": {
+          "last": {
+            "datestamp": "Thu, 17 May 1990 19:44:56 +0000",
+            "days_ago": 29,
+            "days_ahead": null,
+            "description": null,
+            "name": null,
+            "timestamp": 642973496
+          },
+          "next": {
+            "datestamp": "Sat, 16 Jun 1990 04:47:41 +0000",
+            "days_ago": null,
+            "days_ahead": 1,
+            "description": null,
+            "name": null,
+            "timestamp": 645511661
+          }
+        },
+        "new_moon": {
+          "last": {
+            "datestamp": "Thu, 24 May 1990 11:47:07 +0000",
+            "days_ago": 22,
+            "days_ahead": null,
+            "description": null,
+            "name": null,
+            "timestamp": 643549627
+          },
+          "next": {
+            "datestamp": "Fri, 22 Jun 1990 18:54:35 +0000",
+            "days_ago": null,
+            "days_ahead": 7,
+            "description": null,
+            "name": null,
+            "timestamp": 646080875
+          }
+        }
+      },
+      "visibility": null
+    },
+    "emoji": "\ud83c\udf17",
+    "events": null,
+    "illumination": "59%",
+    "lunar_cycle": "72.062%",
+    "major_phase": "Last Quarter",
+    "moonrise": "1990-06-15T00:35:51.892076+02:00",
+    "moonrise_timestamp": 645402951,
+    "moonset": "1990-06-15T12:21:37.430044+02:00",
+    "moonset_timestamp": 645445297,
+    "next_lunar_eclipse": {
+      "datestamp": "Mon, 06 Aug 1990 14:12:21 +0000",
+      "timestamp": 649951941,
+      "type": "Partial Lunar Eclipse",
+      "visibility_regions": null
+    },
+    "phase": 0.7206193295862712,
+    "phase_name": "Last Quarter",
+    "stage": "waning",
+    "zodiac": {
+      "moon_sign": "Pis",
+      "sun_sign": "Gem"
+    }
+  },
+  "sun": {
+    "day_length": 54753.387465,
+    "next_solar_eclipse": {
+      "datestamp": "Sun, 22 Jul 1990 03:02:10 +0000",
+      "timestamp": 648615730,
+      "type": "Total Solar Eclipse",
+      "visibility_regions": null
+    },
+    "position": {
+      "altitude": 51.919825287882965,
+      "azimuth": 106.46093022202416,
+      "distance": 151954170.5984344
+    },
+    "solar_noon": "1990-06-15T13:10:23.004279+02:00",
+    "sunrise": "1990-06-15T05:34:10.103746+02:00",
+    "sunset": "1990-06-15T20:46:43.491211+02:00"
+  },
+  "timestamp": 645438600
+}

@@ -1,0 +1,7734 @@
+{
+  "public_names": [
+    {
+      "name": "AstrologicalSubjectFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "CompositeSubjectFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "PlanetaryReturnFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ChartDataFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "EphemerisDataFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "TransitsTimeRangeFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "MoonPhaseDetailsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "SunTimesFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "PlanetaryHoursFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "VoidOfCourseMoonFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "PlanetaryPhenomenaFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "EclipseFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "EclipseSearchResultModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SolarEclipseModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "LunarEclipseModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "LunationFinderFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "LunationModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "LunationsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RetrogradeStationFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "StationModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RetrogradePeriodModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RetrogradePeriodsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RetrogradeStationsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SignIngressFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "IngressModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SignPeriodModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SignPeriodsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SignIngressesCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MundaneAspectFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "MundaneAspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MundaneAspectsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryNodesFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "PlanetaryNodeModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryNodesCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "HeliacalFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "HeliacalEventModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "OccultationFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "OccultationModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RelocatedChartFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "FixedStarDiscoveryFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "FixedStarMetadataModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PrimaryDirectionsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "PrimaryDirectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SpeculumEntryModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "AstroCartographyFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ACGLineModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ACGLinePointModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MidpointFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "MidpointModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MidpointAspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ProgressedPointModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ProgressedToNatalAspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SecondaryProgressionFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "SecondaryProgressionsResultModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SolarArcFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "SolarArcDirectedAspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SolarArcDirectedPointModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SolarArcSubjectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "AspectsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "RelationshipScoreFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "HouseComparisonFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "DominantsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "BaseDominantStrategy",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ZodiacalReleasingFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ProfectionsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "FirdariaFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "MutualReceptionsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "HoraryIndicatorsFactory",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ChartDrawer",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "ReportGenerator",
+      "is_type": true,
+      "is_callable": true,
+      "category": "factory",
+      "is_model": false
+    },
+    {
+      "name": "AstrologicalSubjectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "CompositeSubjectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "KerykeionPointModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "EphemerisWarningModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "AspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ChartDataModel",
+      "is_type": false,
+      "is_callable": true,
+      "category": "other"
+    },
+    {
+      "name": "AngularityModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "StelliumModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SingleChartDataModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DualChartDataModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SingleChartAspectsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DualChartAspectsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ElementDistributionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "QualityDistributionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "HouseComparisonModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetReturnModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "TransitEventModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "TransitEventsTimeRangeModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "TransitsTimeRangeModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryPhenomenaModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryPhenomenaCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MoonPhaseOverviewModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "SunTimesModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryHourModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "PlanetaryHoursModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "VoidOfCourseAspectModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "VoidOfCourseMoonModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "VoidOfCourseWindowModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "VoidOfCourseWindowsCollectionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DominantsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "TriplicityLordsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DominantScoreModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DominantBreakdownItemModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ZodiacalReleasingModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ZRPeriodModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ProfectionsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "ProfectionYearModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "FirdariaModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "FirdariaPeriodModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "FirdariaSubPeriodModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MutualReceptionModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "MutualReceptionsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "HoraryIndicatorsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "HorarySignificatorModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "HoraryConsiderationModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "RelationshipScoreModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "EphemerisDictModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "DominantMethod",
+      "is_type": false,
+      "is_callable": true,
+      "category": "other"
+    },
+    {
+      "name": "KerykeionSettingsModel",
+      "is_type": true,
+      "is_callable": true,
+      "category": "model",
+      "is_model": true
+    },
+    {
+      "name": "to_context",
+      "is_type": false,
+      "is_callable": true,
+      "category": "function"
+    },
+    {
+      "name": "PTOLEMAIC_ASPECTS",
+      "is_type": false,
+      "is_callable": false,
+      "category": "other"
+    },
+    {
+      "name": "BACKEND_NAME",
+      "is_type": false,
+      "is_callable": false,
+      "category": "other"
+    }
+  ],
+  "surface": [
+    {
+      "name": "AstrologicalSubjectFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_birth_data",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "name",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "year",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "hour",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minute",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "city",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lng",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "tz_str",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "geonames_username",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "online",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "houses_system_identifier",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "perspective_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "cache_expire_after_days",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "is_dst",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "altitude",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_lunar_phase",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_ayan_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_dignities",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nakshatra",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nakshatra_ayanamsa",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_gauquelin",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nutation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_local_space",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_fixed_stars",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "seconds",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "suppress_geonames_warning",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "_lmt_offset_seconds",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "from_current_time",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "name",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "city",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lng",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "tz_str",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "geonames_username",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "online",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "houses_system_identifier",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "perspective_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_lunar_phase",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "suppress_geonames_warning",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_ayan_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "altitude",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_fixed_stars",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_dignities",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nakshatra",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nakshatra_ayanamsa",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_gauquelin",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nutation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_local_space",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_iso_utc_time",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "iso_utc_time",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "city",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "tz_str",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "online",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lng",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "geonames_username",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "houses_system_identifier",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "perspective_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "altitude",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_lunar_phase",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "suppress_geonames_warning",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_ayanamsa_ayan_t0",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_fixed_stars",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_dignities",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nakshatra",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "nakshatra_ayanamsa",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_gauquelin",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_nutation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "calculate_local_space",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "CompositeSubjectFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "chart_name",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "house_anchor",
+          "required": false,
+          "kind": "pos"
+        }
+      ],
+      "members": [
+        {
+          "name": "get_davison_composite_subject_model",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "custom_ayanamsa_t0",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_ayanamsa_ayan_t0",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "get_midpoint_composite_subject_model",
+          "kind": "instance",
+          "params": []
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "PlanetaryReturnFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "city",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "nation",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "tz_str",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "online",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "geonames_username",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "cache_expire_after_days",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "active_fixed_stars",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "calculate_dignities",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "calculate_nakshatra",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "nakshatra_ayanamsa",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "calculate_gauquelin",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "calculate_nutation",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "calculate_local_space",
+          "required": false,
+          "kind": "kwonly"
+        }
+      ],
+      "members": [
+        {
+          "name": "next_heliocentric_return",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "planet_name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_heliocentric_return_from_date",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "planet_name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_heliocentric_return_from_iso_formatted_time",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "planet_name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "iso_formatted_time",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_heliocentric_return_from_year",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "planet_name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_lunar_node_crossing",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_lunar_node_crossing_from_date",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_lunar_node_crossing_from_iso_formatted_time",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "iso_formatted_time",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_lunar_node_crossing_from_year",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_return_from_date",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "return_type",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "next_return_from_iso_formatted_time",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "iso_formatted_time",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "return_type",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "backwards",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_return_from_month_and_year",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "return_type",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "next_return_from_year",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "return_type",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "ChartDataFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "create_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "chart_type",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "first_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "second_subject",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_house_comparison",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_relationship_score",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_composite_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "composite_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_natal_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_progression_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "progressed_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_house_comparison",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_return_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "return_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_house_comparison",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_single_wheel_return_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "return_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_synastry_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "first_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "second_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_house_comparison",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_relationship_score",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "create_transit_chart_data",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "transit_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "include_house_comparison",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_distribution_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "EphemerisDataFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "start_datetime",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "end_datetime",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "step_type",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "step",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "tz_str",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "is_dst",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "zodiac_type",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "sidereal_mode",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "houses_system_identifier",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "perspective_type",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "max_days",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "max_hours",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "max_minutes",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "active_fixed_stars",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "calculate_dignities",
+          "required": false,
+          "kind": "pos"
+        }
+      ],
+      "members": [
+        {
+          "name": "get_ephemeris_data",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "as_model",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "get_ephemeris_data_as_astrological_subjects",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "as_model",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "iter_ephemeris_data",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "as_model",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "TransitsTimeRangeFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "natal_chart",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "ephemeris_data_points",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "active_aspects",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "settings_file",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "axis_orb_limit",
+          "required": false,
+          "kind": "kwonly"
+        }
+      ],
+      "members": [
+        {
+          "name": "get_transit_events",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "refine_exact_moments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "refinement_iterations",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "get_transit_moments",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "include_subjects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "MoonPhaseDetailsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "using_default_location",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "location_precision",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "SunTimesFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_date",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "latitude",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "longitude",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "tz_str",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "PlanetaryHoursFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_datetime",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "hour",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minute",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "latitude",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "longitude",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "tz_str",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "VoidOfCourseMoonFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_datetime",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "hour",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minute",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "tz_str",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "from_iso_range",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "PlanetaryPhenomenaFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "solar_phase_thresholds",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_subject",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "solar_phase_thresholds",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "EclipseFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "search_from_location",
+          "kind": "static",
+          "params": [
+            {
+              "name": "lat",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lng",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "start_year",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "count",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "search_global",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_year",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "count",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "EclipseSearchResultModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SolarEclipseModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "LunarEclipseModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "LunationFinderFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "phases",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "phases",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "LunationModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "LunationsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RetrogradeStationFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "retrograde_periods_from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "retrograde_periods_from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "StationModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RetrogradePeriodModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RetrogradePeriodsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RetrogradeStationsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SignIngressFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "sign_periods_from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "sign_periods_from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "IngressModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SignPeriodModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SignPeriodsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SignIngressesCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MundaneAspectFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_date",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "start_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "end_jd",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "points",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "zodiac_type",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "sidereal_mode",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "MundaneAspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MundaneAspectsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryNodesFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_julian_day",
+          "kind": "static",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "method",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_subject",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "method",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "PlanetaryNodeModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryNodesCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "HeliacalFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "ephe_path",
+          "required": false,
+          "kind": "pos"
+        }
+      ],
+      "members": [
+        {
+          "name": "next_heliacal_rising",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planet_name_or_star",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "geopos",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "atmo",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "observer",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "lng",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "altitude",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "search_events",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "geopos",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "count",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "event_types",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "atmo",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "observer",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "lng",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "altitude",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "HeliacalEventModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "OccultationFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "search_global",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planet_id",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "count",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "search_local",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "julian_day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "planet_id",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lat",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lng",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "count",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "OccultationModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RelocatedChartFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "relocate",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "new_lat",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "new_lng",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "new_city",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "new_nation",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "new_tz_str",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "FixedStarDiscoveryFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "find_prominent_stars",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "orb",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "FixedStarMetadataModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PrimaryDirectionsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "max_years",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "rate_key",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "compute_speculum",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": [
+        "ASPECT_ANGLES",
+        "DIRECTION_POINTS"
+      ]
+    },
+    {
+      "name": "PrimaryDirectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SpeculumEntryModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "AstroCartographyFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "step",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "tolerance",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "lat_range",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "planets",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": [
+        "MAX_PROJECTED_POINTS",
+        "PLANETS"
+      ]
+    },
+    {
+      "name": "ACGLineModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ACGLinePointModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MidpointFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "compute_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspect_orb",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "compute_active_midpoint_points",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "pair_names",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "MidpointModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MidpointAspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ProgressedPointModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ProgressedToNatalAspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SecondaryProgressionFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_iso_utc_datetime",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "target_year",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "progressed_subject_name",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "compute_full",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_iso_utc_datetime",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "target_year",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "progressed_subject_name",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "compute_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspect_orb",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "SecondaryProgressionsResultModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SolarArcFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_iso_utc_datetime",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "target_year",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "compute_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspect_orb",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "compute_directed_subject",
+          "kind": "static",
+          "params": [
+            {
+              "name": "natal_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_iso_utc_datetime",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "target_year",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "SolarArcDirectedAspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SolarArcDirectedPointModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SolarArcSubjectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "AspectsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "dual_chart_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "first_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "second_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "first_subject_is_fixed",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "second_subject_is_fixed",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "dual_chart_declination_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "first_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "second_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "orb",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "natal_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "single_chart_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustments",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "point_orb_adjustment_strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "single_chart_declination_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "orb",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "synastry_aspects",
+          "kind": "static",
+          "params": [
+            {
+              "name": "first_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "second_subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "axis_orb_limit",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "RelationshipScoreFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "use_only_major_aspects",
+          "required": false,
+          "kind": "pos"
+        },
+        {
+          "name": "axis_orb_limit",
+          "required": false,
+          "kind": "kwonly"
+        }
+      ],
+      "members": [
+        {
+          "name": "get_relationship_score",
+          "kind": "instance",
+          "params": []
+        }
+      ],
+      "data_members": [
+        "MAJOR_ASPECTS",
+        "SCORE_MAPPING"
+      ]
+    },
+    {
+      "name": "HouseComparisonFactory",
+      "category": "factory",
+      "init": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "pos"
+        }
+      ],
+      "members": [
+        {
+          "name": "get_house_comparison",
+          "kind": "instance",
+          "params": []
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "DominantsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "available_methods",
+          "kind": "static",
+          "params": []
+        },
+        {
+          "name": "from_birth_data",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "name",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "year",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "month",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "day",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "hour",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minute",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "include_accidental_dignities",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "include_score_breakdown",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "subject_kwargs",
+              "required": true,
+              "kind": "VAR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "strategy",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "active_points",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "distribution_method",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "custom_weights",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "include_accidental_dignities",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "include_score_breakdown",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "BaseDominantStrategy",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "build_model",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "categories",
+              "required": true,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "breakdown",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "compute",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "config",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": [
+        "method",
+        "name"
+      ]
+    },
+    {
+      "name": "ZodiacalReleasingFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "lot",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "levels",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "target_date",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "life_cap_years",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "ProfectionsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_date",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "years_before",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "years_after",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "FirdariaFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "target_date",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "life_cap_years",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "MutualReceptionsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "HoraryIndicatorsFactory",
+      "category": "factory",
+      "init": [],
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod",
+          "params": [
+            {
+              "name": "subject",
+              "required": true,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "is_moon_void",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "ChartDrawer",
+      "category": "factory",
+      "init": [
+        {
+          "name": "chart_data",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "theme",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "double_chart_aspect_grid_type",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "chart_language",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "language_pack",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "external_view",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "transparent_background",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "colors_settings",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "celestial_points_settings",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "aspects_settings",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "custom_title",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_house_position_comparison",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_cusp_position_comparison",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "auto_size",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_degree_indicators",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_aspect_icons",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_zodiac_background_ring",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "glyph_size",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_diurnality",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_motion_state",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_out_of_bounds",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_aspect_movement",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_relationship_score",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_ayanamsa_value",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_polar_fallback_note",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "show_ephemeris_notes",
+          "required": false,
+          "kind": "kwonly"
+        }
+      ],
+      "members": [
+        {
+          "name": "generate_aspect_grid_only_svg_string",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "generate_svg_string",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_title",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "style",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "show_zodiac_background_ring",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "glyph_size",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "generate_wheel_only_svg_string",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "style",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "show_zodiac_background_ring",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "glyph_size",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "save_aspect_grid_only_svg_file",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "output_path",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "filename",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        },
+        {
+          "name": "save_svg",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "output_path",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "filename",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "custom_title",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "style",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "show_zodiac_background_ring",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "glyph_size",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "save_wheel_only_svg_file",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "output_path",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "filename",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "minify",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "remove_css_variables",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            },
+            {
+              "name": "style",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "show_zodiac_background_ring",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "glyph_size",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "set_up_theme",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "theme",
+              "required": false,
+              "kind": "POSITIONAL_OR_KEYWORD"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "ReportGenerator",
+      "category": "factory",
+      "init": [
+        {
+          "name": "model",
+          "required": true,
+          "kind": "pos"
+        },
+        {
+          "name": "include_aspects",
+          "required": false,
+          "kind": "kwonly"
+        },
+        {
+          "name": "max_aspects",
+          "required": false,
+          "kind": "kwonly"
+        }
+      ],
+      "members": [
+        {
+          "name": "generate_report",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "include_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "max_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        },
+        {
+          "name": "print_report",
+          "kind": "instance",
+          "params": [
+            {
+              "name": "include_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            },
+            {
+              "name": "max_aspects",
+              "required": false,
+              "kind": "KEYWORD_ONLY"
+            }
+          ]
+        }
+      ],
+      "data_members": []
+    },
+    {
+      "name": "AstrologicalSubjectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "CompositeSubjectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "KerykeionPointModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "EphemerisWarningModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "AspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ChartDataModel",
+      "category": "other",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [
+        {
+          "name": "args",
+          "required": true,
+          "kind": "VAR_POSITIONAL"
+        },
+        {
+          "name": "kwargs",
+          "required": true,
+          "kind": "VAR_KEYWORD"
+        }
+      ],
+      "signature_error": null
+    },
+    {
+      "name": "AngularityModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "StelliumModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SingleChartDataModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DualChartDataModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SingleChartAspectsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DualChartAspectsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ElementDistributionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "QualityDistributionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "HouseComparisonModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetReturnModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "TransitEventModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "TransitEventsTimeRangeModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "TransitsTimeRangeModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryPhenomenaModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryPhenomenaCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MoonPhaseOverviewModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "SunTimesModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryHourModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "PlanetaryHoursModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "VoidOfCourseAspectModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "VoidOfCourseMoonModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "VoidOfCourseWindowModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "VoidOfCourseWindowsCollectionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DominantsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "TriplicityLordsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DominantScoreModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DominantBreakdownItemModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ZodiacalReleasingModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ZRPeriodModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ProfectionsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "ProfectionYearModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "FirdariaModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "FirdariaPeriodModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "FirdariaSubPeriodModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MutualReceptionModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "MutualReceptionsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "HoraryIndicatorsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "HorarySignificatorModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "HoraryConsiderationModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "RelationshipScoreModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "EphemerisDictModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "DominantMethod",
+      "category": "other",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [
+        {
+          "name": "args",
+          "required": true,
+          "kind": "VAR_POSITIONAL"
+        },
+        {
+          "name": "kwargs",
+          "required": true,
+          "kind": "VAR_KEYWORD"
+        }
+      ],
+      "signature_error": null
+    },
+    {
+      "name": "KerykeionSettingsModel",
+      "category": "model",
+      "init": [],
+      "members": [],
+      "callable": true,
+      "params": [],
+      "signature_error": null
+    },
+    {
+      "name": "to_context",
+      "category": "function",
+      "init": [],
+      "members": [],
+      "params": [
+        {
+          "name": "model",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "name": "PTOLEMAIC_ASPECTS",
+      "category": "other",
+      "init": [],
+      "members": [],
+      "callable": false,
+      "params": null,
+      "signature_error": null
+    },
+    {
+      "name": "BACKEND_NAME",
+      "category": "other",
+      "init": [],
+      "members": [],
+      "callable": false,
+      "params": null,
+      "signature_error": null
+    }
+  ],
+  "resolve": [
+    {
+      "spec": "to_context",
+      "ok": true,
+      "owner": "to_context",
+      "member": null,
+      "kind": "function",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "model",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "ChartDataFactory.create_natal_chart_data",
+      "ok": true,
+      "owner": "ChartDataFactory",
+      "member": "create_natal_chart_data",
+      "kind": "static",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_aspects",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "axis_orb_limit",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "point_orb_adjustments",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "point_orb_adjustment_strategy",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "distribution_method",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_distribution_weights",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "AstrologicalSubjectFactory.from_birth_data",
+      "ok": true,
+      "owner": "AstrologicalSubjectFactory",
+      "member": "from_birth_data",
+      "kind": "classmethod",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "name",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "year",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "month",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "day",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "hour",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "minute",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "city",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "nation",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "tz_str",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "geonames_username",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "online",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "zodiac_type",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "sidereal_mode",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "houses_system_identifier",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "perspective_type",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "cache_expire_after_days",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "is_dst",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_lunar_phase",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_dignities",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_nakshatra",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "nakshatra_ayanamsa",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_gauquelin",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_nutation",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_local_space",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_fixed_stars",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "seconds",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "suppress_geonames_warning",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "_lmt_offset_seconds",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "CompositeSubjectFactory.get_midpoint_composite_subject_model",
+      "ok": true,
+      "owner": "CompositeSubjectFactory",
+      "member": "get_midpoint_composite_subject_model",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "chart_name",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "house_anchor",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ],
+      "method_params": []
+    },
+    {
+      "spec": "CompositeSubjectFactory.get_davison_composite_subject_model",
+      "ok": true,
+      "owner": "CompositeSubjectFactory",
+      "member": "get_davison_composite_subject_model",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "chart_name",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "house_anchor",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "OccultationFactory.search_local",
+      "ok": true,
+      "owner": "OccultationFactory",
+      "member": "search_local",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "julian_day",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "planet_id",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lat",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lng",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "count",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "ReportGenerator.generate_report",
+      "ok": true,
+      "owner": "ReportGenerator",
+      "member": "generate_report",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "model",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "include_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "max_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "include_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "max_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "ReportGenerator.print_report",
+      "ok": true,
+      "owner": "ReportGenerator",
+      "member": "print_report",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "model",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "include_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "max_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "include_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "max_aspects",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "DominantsFactory.from_birth_data",
+      "ok": true,
+      "owner": "DominantsFactory",
+      "member": "from_birth_data",
+      "kind": "classmethod",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "name",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "year",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "month",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "day",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "hour",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "minute",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "strategy",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "distribution_method",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_weights",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "include_accidental_dignities",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "include_score_breakdown",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "subject_kwargs",
+          "required": true,
+          "kind": "VAR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "DominantsFactory.available_methods",
+      "ok": true,
+      "owner": "DominantsFactory",
+      "member": "available_methods",
+      "kind": "static",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": []
+    },
+    {
+      "spec": "BaseDominantStrategy.compute",
+      "ok": true,
+      "owner": "BaseDominantStrategy",
+      "member": "compute",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "config",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "BaseDominantStrategy.build_model",
+      "ok": true,
+      "owner": "BaseDominantStrategy",
+      "member": "build_model",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "categories",
+          "required": true,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "breakdown",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "PlanetaryReturnFactory.next_return_from_date",
+      "ok": true,
+      "owner": "PlanetaryReturnFactory",
+      "member": "next_return_from_date",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "city",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "nation",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "tz_str",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "online",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "geonames_username",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "cache_expire_after_days",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "active_fixed_stars",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "calculate_dignities",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "calculate_nakshatra",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "nakshatra_ayanamsa",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "calculate_gauquelin",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "calculate_nutation",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "calculate_local_space",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "year",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "month",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "day",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "return_type",
+          "required": true,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "backwards",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "ChartDrawer.save_svg",
+      "ok": true,
+      "owner": "ChartDrawer",
+      "member": "save_svg",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "chart_data",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "theme",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "double_chart_aspect_grid_type",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "chart_language",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "language_pack",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "external_view",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "transparent_background",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "colors_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "celestial_points_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "aspects_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_title",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_house_position_comparison",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_cusp_position_comparison",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "auto_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_degree_indicators",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_aspect_icons",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_zodiac_background_ring",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "glyph_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_diurnality",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_motion_state",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_out_of_bounds",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_aspect_movement",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_relationship_score",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_ayanamsa_value",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_polar_fallback_note",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_ephemeris_notes",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "output_path",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "filename",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "minify",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "remove_css_variables",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_title",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_zodiac_background_ring",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "glyph_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "ChartDrawer.generate_svg_string",
+      "ok": true,
+      "owner": "ChartDrawer",
+      "member": "generate_svg_string",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "chart_data",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "theme",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "double_chart_aspect_grid_type",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "chart_language",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "language_pack",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "external_view",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "transparent_background",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "colors_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "celestial_points_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "aspects_settings",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "custom_title",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_house_position_comparison",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_cusp_position_comparison",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "auto_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_degree_indicators",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_aspect_icons",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_zodiac_background_ring",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "glyph_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_diurnality",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_motion_state",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_out_of_bounds",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_aspect_movement",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_relationship_score",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_ayanamsa_value",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_polar_fallback_note",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_ephemeris_notes",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "minify",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "remove_css_variables",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_title",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "style",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "show_zodiac_background_ring",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "glyph_size",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "RelocatedChartFactory.relocate",
+      "ok": true,
+      "owner": "RelocatedChartFactory",
+      "member": "relocate",
+      "kind": "static",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "new_lat",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "new_lng",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "new_city",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "new_nation",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "new_tz_str",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "HeliacalFactory.search_events",
+      "ok": true,
+      "owner": "HeliacalFactory",
+      "member": "search_events",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "ephe_path",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "julian_day",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "geopos",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "count",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "planets",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "event_types",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "atmo",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "observer",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "EphemerisDataFactory.get_ephemeris_data",
+      "ok": true,
+      "owner": "EphemerisDataFactory",
+      "member": "get_ephemeris_data",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "start_datetime",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "end_datetime",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "step_type",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "step",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lat",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "lng",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "tz_str",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "is_dst",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "zodiac_type",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "sidereal_mode",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "houses_system_identifier",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "perspective_type",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "max_days",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "max_hours",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "max_minutes",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_ayanamsa_t0",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "custom_ayanamsa_ayan_t0",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_fixed_stars",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "altitude",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "calculate_dignities",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "as_model",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "TransitsTimeRangeFactory.get_transit_events",
+      "ok": true,
+      "owner": "TransitsTimeRangeFactory",
+      "member": "get_transit_events",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "natal_chart",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "ephemeris_data_points",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_points",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "active_aspects",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "settings_file",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "axis_orb_limit",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": [
+        {
+          "name": "refine_exact_moments",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        },
+        {
+          "name": "refinement_iterations",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ]
+    },
+    {
+      "spec": "RelationshipScoreFactory.get_relationship_score",
+      "ok": true,
+      "owner": "RelationshipScoreFactory",
+      "member": "get_relationship_score",
+      "kind": "instance",
+      "needs_instance": true,
+      "init_params": [
+        {
+          "name": "first_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "second_subject",
+          "required": true,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "use_only_major_aspects",
+          "required": false,
+          "kind": "POSITIONAL_OR_KEYWORD"
+        },
+        {
+          "name": "axis_orb_limit",
+          "required": false,
+          "kind": "KEYWORD_ONLY"
+        }
+      ],
+      "method_params": []
+    },
+    {
+      "spec": "",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid call target ''"
+    },
+    {
+      "spec": "-foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid call target '-foo'"
+    },
+    {
+      "spec": ".foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid call target '.foo'"
+    },
+    {
+      "spec": "foo.",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid call target 'foo.'"
+    },
+    {
+      "spec": "A.B.C",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "call target 'A.B.C' has more than one '.'; expected 'Factory.method' or 'function'"
+    },
+    {
+      "spec": "A.B.C.D",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "call target 'A.B.C.D' has more than one '.'; expected 'Factory.method' or 'function'"
+    },
+    {
+      "spec": "a..b",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "call target 'a..b' has more than one '.'; expected 'Factory.method' or 'function'"
+    },
+    {
+      "spec": " AspectsFactory.natal_aspects",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "' AspectsFactory' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "aspectsFactory.natal_aspects",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'aspectsFactory' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "Nope",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'Nope' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "os.system",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'os' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "KerykeionException",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'KerykeionException' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "DominantStrategy",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'DominantStrategy' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__."
+    },
+    {
+      "spec": "AstrologicalSubjectFactory",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AstrologicalSubjectFactory is a class — call a method: `kerykeion call AstrologicalSubjectFactory.<method>`."
+    },
+    {
+      "spec": "AstrologicalSubjectModel",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AstrologicalSubjectModel is a class — call a method: `kerykeion call AstrologicalSubjectModel.<method>`."
+    },
+    {
+      "spec": "KerykeionSettingsModel",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "KerykeionSettingsModel is a class — call a method: `kerykeion call KerykeionSettingsModel.<method>`."
+    },
+    {
+      "spec": "BACKEND_NAME",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "BACKEND_NAME is not callable."
+    },
+    {
+      "spec": "PTOLEMAIC_ASPECTS",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "PTOLEMAIC_ASPECTS is not callable."
+    },
+    {
+      "spec": "ChartDataModel",
+      "ok": true,
+      "owner": "ChartDataModel",
+      "member": null,
+      "kind": "function",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "args",
+          "required": true,
+          "kind": "VAR_POSITIONAL"
+        },
+        {
+          "name": "kwargs",
+          "required": true,
+          "kind": "VAR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "DominantMethod",
+      "ok": true,
+      "owner": "DominantMethod",
+      "member": null,
+      "kind": "function",
+      "needs_instance": false,
+      "init_params": [],
+      "method_params": [
+        {
+          "name": "args",
+          "required": true,
+          "kind": "VAR_POSITIONAL"
+        },
+        {
+          "name": "kwargs",
+          "required": true,
+          "kind": "VAR_KEYWORD"
+        }
+      ]
+    },
+    {
+      "spec": "to_context.foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "to_context is not a class, so .foo is not a method."
+    },
+    {
+      "spec": "BACKEND_NAME.foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "BACKEND_NAME is not a class, so .foo is not a method."
+    },
+    {
+      "spec": "ChartDataModel.foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "ChartDataModel is not a class, so .foo is not a method."
+    },
+    {
+      "spec": "AstrologicalSubjectModel.from_birth_data",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AstrologicalSubjectModel is a data model, not a factory; it has no callable methods to dispatch."
+    },
+    {
+      "spec": "AspectModel.foo",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AspectModel is a data model, not a factory; it has no callable methods to dispatch."
+    },
+    {
+      "spec": "AspectsFactory._private",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'_private' is private; call targets must not start with '_'."
+    },
+    {
+      "spec": "AspectsFactory.nope",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AspectsFactory has no public member 'nope'; choose from: dual_chart_aspects, dual_chart_declination_aspects, natal_aspects, single_chart_aspects, single_chart_declination_aspects, synastry_aspects"
+    },
+    {
+      "spec": "PrimaryDirectionsFactory.nope",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "PrimaryDirectionsFactory has no public member 'nope'; choose from: ASPECT_ANGLES, DIRECTION_POINTS, compute, compute_speculum"
+    },
+    {
+      "spec": "PlanetaryReturnFactory.nope",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "PlanetaryReturnFactory has no public member 'nope'; choose from: next_heliocentric_return, next_heliocentric_return_from_date, next_heliocentric_return_from_iso_formatted_time, next_heliocentric_return_from_year, next_lunar_node_crossing, next_lunar_node_crossing_from_date, next_lunar_node_crossing_from_iso_formatted_time, next_lunar_node_crossing_from_year, next_return_from_date, next_return_from_iso_formatted_time, next_return_from_month_and_year, next_return_from_year"
+    },
+    {
+      "spec": "PrimaryDirectionsFactory.DIRECTION_POINTS",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "PrimaryDirectionsFactory.DIRECTION_POINTS is not callable"
+    },
+    {
+      "spec": "PrimaryDirectionsFactory.ASPECT_ANGLES",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "PrimaryDirectionsFactory.ASPECT_ANGLES is not callable"
+    },
+    {
+      "spec": "AstroCartographyFactory.PLANETS",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AstroCartographyFactory.PLANETS is not callable"
+    },
+    {
+      "spec": "AstroCartographyFactory.MAX_PROJECTED_POINTS",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "AstroCartographyFactory.MAX_PROJECTED_POINTS is not callable"
+    },
+    {
+      "spec": "RelationshipScoreFactory.SCORE_MAPPING",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "RelationshipScoreFactory.SCORE_MAPPING is not callable"
+    },
+    {
+      "spec": "CompositeSubjectFactory.model",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "CompositeSubjectFactory has no public member 'model'; choose from: get_davison_composite_subject_model, get_midpoint_composite_subject_model"
+    },
+    {
+      "spec": "ChartDrawer.theme",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "ChartDrawer has no public member 'theme'; choose from: generate_aspect_grid_only_svg_string, generate_svg_string, generate_wheel_only_svg_string, save_aspect_grid_only_svg_file, save_svg, save_wheel_only_svg_file, set_up_theme"
+    }
+  ],
+  "list_targets": [
+    {
+      "owner": "AspectsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "dual_chart_aspects",
+          "kind": "static"
+        },
+        {
+          "name": "dual_chart_declination_aspects",
+          "kind": "static"
+        },
+        {
+          "name": "natal_aspects",
+          "kind": "static"
+        },
+        {
+          "name": "single_chart_aspects",
+          "kind": "static"
+        },
+        {
+          "name": "single_chart_declination_aspects",
+          "kind": "static"
+        },
+        {
+          "name": "synastry_aspects",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "AstroCartographyFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "AstrologicalSubjectFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_birth_data",
+          "kind": "classmethod"
+        },
+        {
+          "name": "from_current_time",
+          "kind": "classmethod"
+        },
+        {
+          "name": "from_iso_utc_time",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "BaseDominantStrategy",
+      "kind": "class",
+      "members": [
+        {
+          "name": "build_model",
+          "kind": "instance"
+        },
+        {
+          "name": "compute",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "ChartDataFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "create_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_composite_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_natal_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_progression_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_return_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_single_wheel_return_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_synastry_chart_data",
+          "kind": "static"
+        },
+        {
+          "name": "create_transit_chart_data",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "ChartDataModel",
+      "kind": "function",
+      "members": []
+    },
+    {
+      "owner": "ChartDrawer",
+      "kind": "class",
+      "members": [
+        {
+          "name": "generate_aspect_grid_only_svg_string",
+          "kind": "instance"
+        },
+        {
+          "name": "generate_svg_string",
+          "kind": "instance"
+        },
+        {
+          "name": "generate_wheel_only_svg_string",
+          "kind": "instance"
+        },
+        {
+          "name": "save_aspect_grid_only_svg_file",
+          "kind": "instance"
+        },
+        {
+          "name": "save_svg",
+          "kind": "instance"
+        },
+        {
+          "name": "save_wheel_only_svg_file",
+          "kind": "instance"
+        },
+        {
+          "name": "set_up_theme",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "CompositeSubjectFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "get_davison_composite_subject_model",
+          "kind": "instance"
+        },
+        {
+          "name": "get_midpoint_composite_subject_model",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "DominantMethod",
+      "kind": "function",
+      "members": []
+    },
+    {
+      "owner": "DominantsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "available_methods",
+          "kind": "static"
+        },
+        {
+          "name": "from_birth_data",
+          "kind": "classmethod"
+        },
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "EclipseFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "search_from_location",
+          "kind": "static"
+        },
+        {
+          "name": "search_global",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "EphemerisDataFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "get_ephemeris_data",
+          "kind": "instance"
+        },
+        {
+          "name": "get_ephemeris_data_as_astrological_subjects",
+          "kind": "instance"
+        },
+        {
+          "name": "iter_ephemeris_data",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "FirdariaFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "FixedStarDiscoveryFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "find_prominent_stars",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "HeliacalFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "next_heliacal_rising",
+          "kind": "instance"
+        },
+        {
+          "name": "search_events",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "HoraryIndicatorsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "HouseComparisonFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "get_house_comparison",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "LunationFinderFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "MidpointFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static"
+        },
+        {
+          "name": "compute_active_midpoint_points",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "MoonPhaseDetailsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "MundaneAspectFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "MutualReceptionsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "OccultationFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "search_global",
+          "kind": "instance"
+        },
+        {
+          "name": "search_local",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "PlanetaryHoursFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_datetime",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "PlanetaryNodesFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        },
+        {
+          "name": "from_subject",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "PlanetaryPhenomenaFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        },
+        {
+          "name": "from_subject",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "PlanetaryReturnFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "next_heliocentric_return",
+          "kind": "instance"
+        },
+        {
+          "name": "next_heliocentric_return_from_date",
+          "kind": "instance"
+        },
+        {
+          "name": "next_heliocentric_return_from_iso_formatted_time",
+          "kind": "instance"
+        },
+        {
+          "name": "next_heliocentric_return_from_year",
+          "kind": "instance"
+        },
+        {
+          "name": "next_lunar_node_crossing",
+          "kind": "instance"
+        },
+        {
+          "name": "next_lunar_node_crossing_from_date",
+          "kind": "instance"
+        },
+        {
+          "name": "next_lunar_node_crossing_from_iso_formatted_time",
+          "kind": "instance"
+        },
+        {
+          "name": "next_lunar_node_crossing_from_year",
+          "kind": "instance"
+        },
+        {
+          "name": "next_return_from_date",
+          "kind": "instance"
+        },
+        {
+          "name": "next_return_from_iso_formatted_time",
+          "kind": "instance"
+        },
+        {
+          "name": "next_return_from_month_and_year",
+          "kind": "instance"
+        },
+        {
+          "name": "next_return_from_year",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "PrimaryDirectionsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static"
+        },
+        {
+          "name": "compute_speculum",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "ProfectionsFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "RelationshipScoreFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "get_relationship_score",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "RelocatedChartFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "relocate",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "ReportGenerator",
+      "kind": "class",
+      "members": [
+        {
+          "name": "generate_report",
+          "kind": "instance"
+        },
+        {
+          "name": "print_report",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "RetrogradeStationFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        },
+        {
+          "name": "retrograde_periods_from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "retrograde_periods_from_julian_day",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "SecondaryProgressionFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static"
+        },
+        {
+          "name": "compute_full",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "SignIngressFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "from_julian_day",
+          "kind": "static"
+        },
+        {
+          "name": "sign_periods_from_iso_range",
+          "kind": "static"
+        },
+        {
+          "name": "sign_periods_from_julian_day",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "SolarArcFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "compute",
+          "kind": "static"
+        },
+        {
+          "name": "compute_directed_subject",
+          "kind": "static"
+        }
+      ]
+    },
+    {
+      "owner": "SunTimesFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_date",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "TransitsTimeRangeFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "get_transit_events",
+          "kind": "instance"
+        },
+        {
+          "name": "get_transit_moments",
+          "kind": "instance"
+        }
+      ]
+    },
+    {
+      "owner": "VoidOfCourseMoonFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_datetime",
+          "kind": "classmethod"
+        },
+        {
+          "name": "from_iso_range",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "ZodiacalReleasingFactory",
+      "kind": "class",
+      "members": [
+        {
+          "name": "from_subject",
+          "kind": "classmethod"
+        }
+      ]
+    },
+    {
+      "owner": "to_context",
+      "kind": "function",
+      "members": []
+    }
+  ]
+}

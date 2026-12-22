@@ -1,0 +1,550 @@
+{
+  "tables": {
+    "sidereal_modes": [
+      "ALDEBARAN_15TAU",
+      "ARYABHATA",
+      "ARYABHATA_522",
+      "ARYABHATA_MSUN",
+      "B1950",
+      "BABYL_BRITTON",
+      "BABYL_ETPSC",
+      "BABYL_HUBER",
+      "BABYL_KUGLER1",
+      "BABYL_KUGLER2",
+      "BABYL_KUGLER3",
+      "DELUCE",
+      "DJWHAL_KHUL",
+      "FAGAN_BRADLEY",
+      "GALALIGN_MARDYKS",
+      "GALCENT_0SAG",
+      "GALCENT_COCHRANE",
+      "GALCENT_MULA_WILHELM",
+      "GALCENT_RGILBRAND",
+      "GALEQU_FIORENZA",
+      "GALEQU_IAU1958",
+      "GALEQU_MULA",
+      "GALEQU_TRUE",
+      "HIPPARCHOS",
+      "J1900",
+      "J2000",
+      "JN_BHASIN",
+      "KRISHNAMURTI",
+      "KRISHNAMURTI_VP291",
+      "LAHIRI",
+      "LAHIRI_1940",
+      "LAHIRI_ICRC",
+      "LAHIRI_VP285",
+      "RAMAN",
+      "SASSANIAN",
+      "SS_CITRA",
+      "SS_REVATI",
+      "SURYASIDDHANTA",
+      "SURYASIDDHANTA_MSUN",
+      "TRUE_CITRA",
+      "TRUE_MULA",
+      "TRUE_PUSHYA",
+      "TRUE_REVATI",
+      "TRUE_SHEORAN",
+      "USER",
+      "USHASHASHI",
+      "VALENS_MOON",
+      "YUKTESHWAR"
+    ],
+    "literal_names": [
+      "ApsisKind",
+      "AspectMovementType",
+      "AspectName",
+      "AstrologicalPoint",
+      "ChartType",
+      "ClassicalPlanet",
+      "CompositeChartType",
+      "CompositeHouseAnchor",
+      "CompositeHouseFrame",
+      "DominantMethod",
+      "Element",
+      "Houses",
+      "HousesSystemIdentifier",
+      "KerykeionChartLanguage",
+      "KerykeionChartStyle",
+      "KerykeionChartTheme",
+      "KerykeionGlyphSize",
+      "LunarPhaseEmoji",
+      "LunarPhaseName",
+      "LunarPhaseStage",
+      "MotionState",
+      "PerspectiveType",
+      "PointType",
+      "Quality",
+      "RelationshipScoreDescription",
+      "ReturnType",
+      "SiderealMode",
+      "Sign",
+      "SignsEmoji",
+      "SolarPhase",
+      "VocAspectName",
+      "VocTargetPlanet",
+      "ZodiacType"
+    ],
+    "store_names": [
+      "ada",
+      "ada-natal",
+      "bob",
+      "chart 2024",
+      "natal-chart",
+      "romulus"
+    ]
+  },
+  "cases": {
+    "raw_close_matches": [
+      {
+        "word": "appel",
+        "possibilities": [
+          "ape",
+          "apple",
+          "peach",
+          "puppy"
+        ],
+        "n": 3,
+        "cutoff": 0.6,
+        "expected": [
+          "apple",
+          "ape"
+        ]
+      },
+      {
+        "word": "apple",
+        "possibilities": [
+          "ape",
+          "apple",
+          "peach",
+          "puppy"
+        ],
+        "n": 3,
+        "cutoff": 0.6,
+        "expected": [
+          "apple",
+          "ape"
+        ]
+      },
+      {
+        "word": "apple",
+        "possibilities": [
+          "ape",
+          "apple",
+          "peach",
+          "puppy"
+        ],
+        "n": 1,
+        "cutoff": 0.6,
+        "expected": [
+          "apple"
+        ]
+      },
+      {
+        "word": "xyz",
+        "possibilities": [
+          "ape",
+          "apple",
+          "peach",
+          "puppy"
+        ],
+        "n": 3,
+        "cutoff": 0.6,
+        "expected": []
+      },
+      {
+        "word": "apple",
+        "possibilities": [],
+        "n": 3,
+        "cutoff": 0.6,
+        "expected": []
+      },
+      {
+        "word": "",
+        "possibilities": [
+          "ape",
+          "apple"
+        ],
+        "n": 3,
+        "cutoff": 0.6,
+        "expected": []
+      },
+      {
+        "word": "ab",
+        "possibilities": [
+          "ac",
+          "ad"
+        ],
+        "n": 1,
+        "cutoff": 0.5,
+        "expected": [
+          "ad"
+        ]
+      },
+      {
+        "word": "ab",
+        "possibilities": [
+          "ad",
+          "ac"
+        ],
+        "n": 2,
+        "cutoff": 0.5,
+        "expected": [
+          "ad",
+          "ac"
+        ]
+      },
+      {
+        "word": "Lahir",
+        "possibilities": [
+          "LAHIRI",
+          "LAHIRI_1940",
+          "RAMAN"
+        ],
+        "n": 3,
+        "cutoff": 0.4,
+        "expected": []
+      },
+      {
+        "word": "Lahir",
+        "possibilities": [
+          "LAHIRI",
+          "LAHIRI_1940",
+          "RAMAN"
+        ],
+        "n": 3,
+        "cutoff": 0.9,
+        "expected": []
+      },
+      {
+        "word": "lahiri",
+        "possibilities": [
+          "LAHIRI",
+          "RAMAN"
+        ],
+        "n": 3,
+        "cutoff": 0.5,
+        "expected": []
+      },
+      {
+        "word": "café",
+        "possibilities": [
+          "cafe",
+          "café",
+          "coffee"
+        ],
+        "n": 2,
+        "cutoff": 0.6,
+        "expected": [
+          "café",
+          "cafe"
+        ]
+      }
+    ],
+    "sidereal": [
+      {
+        "in": "LAHIR",
+        "err": "unknown sidereal mode 'LAHIR' (see `kerykeion info literals SiderealMode` for the valid names). Did you mean: LAHIRI, LAHIRI_ICRC, LAHIRI_1940?"
+      },
+      {
+        "in": "lahri",
+        "err": "unknown sidereal mode 'lahri' (see `kerykeion info literals SiderealMode` for the valid names). Did you mean: LAHIRI, LAHIRI_ICRC, LAHIRI_1940?"
+      },
+      {
+        "in": "SIDEREAL",
+        "err": "unknown sidereal mode 'SIDEREAL' (see `kerykeion info literals SiderealMode` for the valid names). Did you mean: USER, SS_CITRA?"
+      },
+      {
+        "in": "FAGAN",
+        "err": "unknown sidereal mode 'FAGAN' (see `kerykeion info literals SiderealMode` for the valid names). Did you mean: RAMAN, FAGAN_BRADLEY?"
+      },
+      {
+        "in": "KRISHNAMURTI ",
+        "ok": "KRISHNAMURTI"
+      },
+      {
+        "in": "USER ",
+        "ok": "USER"
+      },
+      {
+        "in": "lahiri",
+        "ok": "LAHIRI"
+      },
+      {
+        "in": "USHASHASHI",
+        "ok": "USHASHASHI"
+      },
+      {
+        "in": "XYZ",
+        "err": "unknown sidereal mode 'XYZ' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "",
+        "err": "unknown sidereal mode '' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "sidereal-99",
+        "err": "unknown sidereal mode 'sidereal-99' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "o'clock",
+        "err": "unknown sidereal mode \"o'clock\" (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "???",
+        "err": "unknown sidereal mode '???' (see `kerykeion info literals SiderealMode` for the valid names)."
+      }
+    ],
+    "info_literal": [
+      {
+        "name": "Sidereal",
+        "err": "no literal named 'Sidereal' (did you mean 'SiderealMode'?). Run `kerykeion info literals` for the list.",
+        "hinted": true
+      },
+      {
+        "name": "Housessystem",
+        "err": "no literal named 'Housessystem' (did you mean 'Houses'?). Run `kerykeion info literals` for the list.",
+        "hinted": true
+      },
+      {
+        "name": "siderealnode",
+        "err": "no literal named 'siderealnode' (did you mean 'SiderealMode'?). Run `kerykeion info literals` for the list.",
+        "hinted": true
+      },
+      {
+        "name": "zzz",
+        "err": "no literal named 'zzz'. Run `kerykeion info literals` for the list.",
+        "hinted": false
+      },
+      {
+        "name": "",
+        "err": "no literal named ''. Run `kerykeion info literals` for the list.",
+        "hinted": false
+      },
+      {
+        "name": "methods ",
+        "err": "no literal named 'methods '. Run `kerykeion info literals` for the list.",
+        "hinted": false
+      },
+      {
+        "name": "lot",
+        "err": "no literal named 'lot'. Run `kerykeion info literals` for the list.",
+        "hinted": false
+      }
+    ],
+    "coerce_literal": [
+      {
+        "choices": [
+          "ptolemy",
+          "naibod"
+        ],
+        "raw": "ptolem",
+        "err": "'ptolem' is not a valid choice; choose from ['ptolemy', 'naibod'] (did you mean 'ptolemy'?)"
+      },
+      {
+        "choices": [
+          "ptolemy",
+          "naibod"
+        ],
+        "raw": "naibod",
+        "ok": "naibod"
+      },
+      {
+        "choices": [
+          "ptolemy",
+          "naibod"
+        ],
+        "raw": "zzz",
+        "err": "'zzz' is not a valid choice; choose from ['ptolemy', 'naibod']"
+      },
+      {
+        "choices": [
+          "fortune",
+          "spirit"
+        ],
+        "raw": "spiritt",
+        "err": "'spiritt' is not a valid choice; choose from ['fortune', 'spirit'] (did you mean 'spirit'?)"
+      },
+      {
+        "choices": [
+          "fortune",
+          "spirit"
+        ],
+        "raw": "quid",
+        "err": "'quid' is not a valid choice; choose from ['fortune', 'spirit']"
+      },
+      {
+        "choices": [
+          "mean",
+          "osculating"
+        ],
+        "raw": "meen",
+        "err": "'meen' is not a valid choice; choose from ['mean', 'osculating'] (did you mean 'mean'?)"
+      },
+      {
+        "choices": [
+          "classic",
+          "modern"
+        ],
+        "raw": "Modern",
+        "err": "'Modern' is not a valid choice; choose from ['classic', 'modern'] (did you mean 'modern'?)"
+      },
+      {
+        "choices": [
+          "EN",
+          "FR",
+          "PT",
+          "IT"
+        ],
+        "raw": "ENGLISH",
+        "err": "'ENGLISH' is not a valid choice; choose from ['EN', 'FR', 'PT', 'IT']"
+      },
+      {
+        "choices": [
+          "EN",
+          "FR",
+          "PT",
+          "IT"
+        ],
+        "raw": "RU",
+        "err": "'RU' is not a valid choice; choose from ['EN', 'FR', 'PT', 'IT']"
+      },
+      {
+        "choices": [
+          "only"
+        ],
+        "raw": "only",
+        "ok": "only"
+      },
+      {
+        "choices": [
+          "only"
+        ],
+        "raw": "ony",
+        "err": "'ony' is not a valid choice; choose from ['only'] (did you mean 'only'?)"
+      },
+      {
+        "choices": [
+          "only"
+        ],
+        "raw": "zzz",
+        "err": "'zzz' is not a valid choice; choose from ['only']"
+      }
+    ],
+    "profiles": [
+      {
+        "spec": "ada-nata",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'ada-nata' and no such file. Did you mean: ada-natal, ada, natal-chart?",
+        "suggestions": [
+          "ada-natal",
+          "ada",
+          "natal-chart"
+        ],
+        "hinted": true
+      },
+      {
+        "spec": "ada",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'ada' and no such file. Did you mean: ada, ada-natal?",
+        "suggestions": [
+          "ada",
+          "ada-natal"
+        ],
+        "hinted": true
+      },
+      {
+        "spec": "bobb",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'bobb' and no such file. Did you mean: bob?",
+        "suggestions": [
+          "bob"
+        ],
+        "hinted": true
+      },
+      {
+        "spec": "natalchart",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'natalchart' and no such file. Did you mean: natal-chart, ada-natal, chart 2024?",
+        "suggestions": [
+          "natal-chart",
+          "ada-natal",
+          "chart 2024"
+        ],
+        "hinted": true
+      },
+      {
+        "spec": "zzz",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'zzz' and no such file.",
+        "suggestions": [],
+        "hinted": false
+      },
+      {
+        "spec": "-",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named '-' and no such file.",
+        "suggestions": [],
+        "hinted": false
+      },
+      {
+        "spec": "romulu",
+        "store": [
+          "ada",
+          "ada-natal",
+          "bob",
+          "chart 2024",
+          "natal-chart",
+          "romulus"
+        ],
+        "err": "No profile named 'romulu' and no such file. Did you mean: romulus?",
+        "suggestions": [
+          "romulus"
+        ],
+        "hinted": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "VoidOfCourseMoonFactory.from_datetime/from_iso_range direct calls",
+ "moments": {
+  "rome_void": {
+   "args": {
+    "year": 2026,
+    "month": 6,
+    "day": 1,
+    "hour": 9,
+    "minute": 0,
+    "tz_str": "Europe/Rome",
+    "zodiac_type": "Tropical",
+    "sidereal_mode": null
+   }
+  },
+  "rome_fresh": {
+   "args": {
+    "year": 2026,
+    "month": 1,
+    "day": 1,
+    "hour": 12,
+    "minute": 0,
+    "tz_str": "Europe/Rome",
+    "zodiac_type": "Tropical",
+    "sidereal_mode": null
+   }
+  },
+  "pisces_wrap": {
+   "args": {
+    "year": 2026,
+    "month": 1,
+    "day": 21,
+    "hour": 12,
+    "minute": 0,
+    "tz_str": "Europe/Rome",
+    "zodiac_type": "Tropical",
+    "sidereal_mode": null
+   }
+  },
+  "whole_sign": {
+   "args": {
+    "year": 2026,
+    "month": 1,
+    "day": 5,
+    "hour": 12,
+    "minute": 0,
+    "tz_str": "Europe/Rome",
+    "zodiac_type": "Tropical",
+    "sidereal_mode": null
+   }
+  },
+  "sidereal": {
+   "args": {
+    "year": 2026,
+    "month": 6,
+    "day": 1,
+    "hour": 9,
+    "minute": 0,
+    "tz_str": "Europe/Rome",
+    "zodiac_type": "Sidereal",
+    "sidereal_mode": "LAHIRI"
+   }
+  }
+ },
+ "ranges": {
+  "january": {
+   "start": "2026-01-01",
+   "end": "2026-01-31",
+   "kwargs": {},
+   "window_count": 14
+  },
+  "sidereal_short": {
+   "start": "2026-03-01T00:00:00",
+   "end": "2026-03-11T00:00:00",
+   "kwargs": {
+    "zodiac_type": "Sidereal",
+    "sidereal_mode": "LAHIRI"
+   },
+   "window_count": 4
+  },
+  "offset_bounds": {
+   "start": "2026-04-01T00:00:00+02:00",
+   "end": "2026-04-08T00:00:00Z",
+   "kwargs": {},
+   "window_count": 3
+  },
+  "inverted": {
+   "start": "2026-02-01",
+   "end": "2026-01-01",
+   "kwargs": {},
+   "window_count": 0
+  }
+ }
+}

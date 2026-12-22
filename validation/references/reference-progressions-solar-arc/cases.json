@@ -1,0 +1,277 @@
+[
+ {
+  "payload": "full_day_iso.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "full_day_year.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_year": 2026
+  },
+  "error": false
+ },
+ {
+  "payload": "full_night_iso.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "night",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "full_feb29_iso.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "feb29",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "full_sidereal_iso.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "sidereal",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "full_day_noaspects.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "compute_aspects": false
+  },
+  "error": false
+ },
+ {
+  "payload": "full_day_tight.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "aspect_orb": 1.0,
+   "aspects": [
+    "conjunction",
+    "opposition"
+   ]
+  },
+  "error": false
+ },
+ {
+  "payload": "full_day_orbadj.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "point_orb_adjustments": {
+    "Sun": 1.5
+   },
+   "point_orb_adjustment_strategy": "max_explicit"
+  },
+  "error": false
+ },
+ {
+  "payload": "full_day_subset.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "active_points": [
+    "Sun",
+    "Moon",
+    "Ascendant"
+   ]
+  },
+  "error": false
+ },
+ {
+  "payload": "err_both.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "target_year": 2026
+  },
+  "error": true
+ },
+ {
+  "payload": "err_neither.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day"
+  },
+  "error": true
+ },
+ {
+  "payload": "err_naive.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00"
+  },
+  "error": true
+ },
+ {
+  "payload": "err_garbage.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "not-a-dateZ"
+  },
+  "error": true
+ },
+ {
+  "payload": "err_feb30.json",
+  "factory": "progressions_full",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-02-30T00:00:00Z"
+  },
+  "error": true
+ },
+ {
+  "payload": "solar_day_iso.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_year.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_year": 2026
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_night_iso.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "night",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_sidereal_iso.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "sidereal",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_tight.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "aspect_orb": 1.0,
+   "aspects": [
+    "conjunction",
+    "opposition"
+   ]
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_keyed.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "point_orb_adjustments": {
+    "Moon": {
+     "conjunction": 2.0
+    }
+   },
+   "point_orb_adjustment_strategy": "max_explicit"
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_noaspects.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "compute_aspects": false
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_subset.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "active_points": [
+    "Sun",
+    "Moon",
+    "Ascendant"
+   ]
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_day_zero_arc.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "1990-06-15T10:00:00Z"
+  },
+  "error": false
+ },
+ {
+  "payload": "solar_err_both.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z",
+   "target_year": 2026
+  },
+  "error": true
+ },
+ {
+  "payload": "solar_err_neither.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day"
+  },
+  "error": true
+ },
+ {
+  "payload": "solar_err_naive.json",
+  "factory": "solar_arc",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00"
+  },
+  "error": true
+ },
+ {
+  "payload": "directed_day_iso.json",
+  "factory": "directed_subject",
+  "params": {
+   "subject": "day",
+   "target_iso_utc_datetime": "2026-06-04T00:00:00Z"
+  },
+  "error": false
+ }
+]

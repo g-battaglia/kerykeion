@@ -1,0 +1,20 @@
+[
+ {
+  "planet_name": "Mars",
+  "type": "Total",
+  "maximum_jd": 2460435.594312212,
+  "datestamp": "2024-05-05T02:15:49Z"
+ },
+ {
+  "planet_name": "Mars",
+  "type": "Total",
+  "maximum_jd": 2460662.887321102,
+  "datestamp": "2024-12-18T09:17:45Z"
+ },
+ {
+  "planet_name": "Mars",
+  "type": "Total",
+  "maximum_jd": 2460689.6589527857,
+  "datestamp": "2025-01-14T03:48:54Z"
+ }
+]

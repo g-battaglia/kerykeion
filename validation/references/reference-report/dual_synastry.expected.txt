@@ -1,0 +1,345 @@
+============================================
+Marco Rossi & Anna Bianchi — Synastry Report
+============================================
+
++First Subject — Birth Data----------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi               |
+| Date               | 15/06/1990                |
+| Time               | 10:30                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Friday                    |
+| ISO Local Datetime | 1990-06-15T10:30:00+02:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++First Subject — Settings-------------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448057.854167      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Second Subject — Birth Data---------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Anna Bianchi              |
+| Date               | 03/11/1992                |
+| Time               | 18:15                     |
+| City               | Milan                     |
+| Nation             | IT                        |
+| Latitude           | 45.4642°                  |
+| Longitude          | 9.1900°                   |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Tuesday                   |
+| ISO Local Datetime | 1992-11-03T18:15:00+01:00 |
+| Diurnality         | Nocturnal                 |
++--------------------+---------------------------+
+
++Second Subject — Settings------------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448930.218750      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++First Subject Celestial Points--+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Leo ♌ | 23.62°   | +279.3010°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Tau ♉ | 15.83°   | +361.4228°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9551°/d   | Average    | +23.31° | -   | -    | Eleventh House |
+| Moon                  | Pis ♓ | 13.41°   | +13.3102°/d  | Average    | -3.76°  | -   | -    | Seventh House  |
+| Mercury               | Gem ♊ | 5.44°    | +1.7093°/d   | Fast       | +19.55° | -   | -    | Tenth House    |
+| Venus                 | Tau ♉ | 18.61°   | +1.1759°/d   | Average    | +15.49° | -   | -    | Tenth House    |
+| Mars                  | Ari ♈ | 10.94°   | +0.7191°/d   | Fast       | +2.50°  | -   | -    | Eighth House   |
+| Jupiter               | Can ♋ | 15.86°   | +0.2166°/d   | Fast       | +22.68° | -   | -    | Eleventh House |
+| Saturn                | Cap ♑ | 24.04°   | -0.0585°/d   | Retrograde | -21.19° | -   | R    | Fifth House    |
+| Uranus                | Cap ♑ | 8.17°    | -0.0389°/d   | Retrograde | -23.51° | Y   | R    | Fifth House    |
+| Neptune               | Cap ♑ | 13.72°   | -0.0250°/d   | Retrograde | -21.86° | -   | R    | Fifth House    |
+| Pluto                 | Sco ♏ | 15.40°   | -0.0202°/d   | Retrograde | -1.25°  | -   | R    | Third House    |
+| True North Lunar Node | Aqu ♒ | 8.12°    | +0.0155°/d   | -          | -18.24° | -   | -    | Sixth House    |
+| Chiron                | Can ♋ | 16.05°   | +0.1012°/d   | -          | +16.25° | -   | -    | Eleventh House |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Second Subject Celestial Points-+----------+--------------+---------+---------+-----+------+---------------+
+| Point                 | Sign   | Position | Speed        | Motion  | Decl.   | OOB | Ret. | House         |
++-----------------------+--------+----------+--------------+---------+---------+-----+------+---------------+
+| Ascendant             | Gem ♊ | 6.47°    | +429.5958°/d | -       | N/A     | -   | -    | First House   |
+| Medium Coeli          | Aqu ♒ | 8.72°    | +355.5604°/d | -       | N/A     | -   | -    | Tenth House   |
+| Sun                   | Sco ♏ | 11.55°   | +1.0019°/d   | Average | -15.30° | -   | -    | Sixth House   |
+| Moon                  | Aqu ♒ | 26.07°   | +11.8545°/d  | Average | -8.46°  | -   | -    | Tenth House   |
+| Mercury               | Sag ♐ | 4.83°    | +0.8190°/d   | Slow    | -23.91° | Y   | -    | Sixth House   |
+| Venus                 | Sag ♐ | 18.17°   | +1.2091°/d   | Average | -24.59° | Y   | -    | Seventh House |
+| Mars                  | Can ♋ | 23.74°   | +0.2854°/d   | Slow    | +22.72° | -   | -    | Third House   |
+| Jupiter               | Lib ♎ | 4.92°    | +0.1932°/d   | Fast    | -0.92°  | -   | -    | Fifth House   |
+| Saturn                | Aqu ♒ | 12.11°   | +0.0315°/d   | Average | -18.15° | -   | -    | Tenth House   |
+| Uranus                | Cap ♑ | 14.77°   | +0.0340°/d   | Fast    | -23.03° | -   | -    | Eighth House  |
+| Neptune               | Cap ♑ | 16.56°   | +0.0199°/d   | Fast    | -21.72° | -   | -    | Eighth House  |
+| Pluto                 | Sco ♏ | 22.42°   | +0.0396°/d   | Fast    | -4.71°  | -   | -    | Sixth House   |
+| True North Lunar Node | Sag ♐ | 22.38°   | -0.0371°/d   | -       | -23.22° | -   | R    | Seventh House |
+| Chiron                | Leo ♌ | 22.63°   | +0.0566°/d   | -       | +7.80°  | -   | -    | Fourth House  |
++-----------------------+--------+----------+--------------+---------+---------+-----+------+---------------+
+
++First Subject Houses (Placidus)-----+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Leo ♌ | 23.62°   | 143.62°           |
+| Second House   | Vir ♍ | 15.63°   | 165.63°           |
+| Third House    | Lib ♎ | 12.87°   | 192.87°           |
+| Fourth House   | Sco ♏ | 15.83°   | 225.83°           |
+| Fifth House    | Sag ♐ | 21.64°   | 261.64°           |
+| Sixth House    | Cap ♑ | 24.96°   | 294.96°           |
+| Seventh House  | Aqu ♒ | 23.62°   | 323.62°           |
+| Eighth House   | Pis ♓ | 15.63°   | 345.63°           |
+| Ninth House    | Ari ♈ | 12.87°   | 12.87°            |
+| Tenth House    | Tau ♉ | 15.83°   | 45.83°            |
+| Eleventh House | Gem ♊ | 21.64°   | 81.64°            |
+| Twelfth House  | Can ♋ | 24.96°   | 114.96°           |
++----------------+--------+----------+-------------------+
+
++Second Subject Houses (Placidus)----+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Gem ♊ | 6.47°    | 66.47°            |
+| Second House   | Gem ♊ | 28.69°   | 88.69°            |
+| Third House    | Can ♋ | 17.85°   | 107.85°           |
+| Fourth House   | Leo ♌ | 8.72°    | 128.72°           |
+| Fifth House    | Vir ♍ | 6.21°    | 156.21°           |
+| Sixth House    | Lib ♎ | 17.06°   | 197.06°           |
+| Seventh House  | Sag ♐ | 6.47°    | 246.47°           |
+| Eighth House   | Sag ♐ | 28.69°   | 268.69°           |
+| Ninth House    | Cap ♑ | 17.85°   | 287.85°           |
+| Tenth House    | Aqu ♒ | 8.72°    | 308.72°           |
+| Eleventh House | Pis ♓ | 6.21°    | 336.21°           |
+| Twelfth House  | Ari ♈ | 17.06°   | 17.06°            |
++----------------+--------+----------+-------------------+
+
++Lunar Phase--------------+-----------------+
+| Lunar Phase Information | Value           |
++-------------------------+-----------------+
+| Phase Name              | Last Quarter 🌗 |
+| Sun-Moon Angle          | 259.42°         |
+| Lunation Day            | 21              |
++-------------------------+-----------------+
+
++Element Distribution-----------+
+| Element  | Count | Percentage |
++----------+-------+------------+
+| Fire 🔥  | 7.6   | 23%        |
+| Earth 🌍 | 6.0   | 18%        |
+| Air 💨   | 11.5  | 35%        |
+| Water 💧 | 8.1   | 24%        |
+| Total    | 33.2  | 100%       |
++----------+-------+------------+
+
++Quality Distribution-----------+
+| Quality  | Count | Percentage |
++----------+-------+------------+
+| Cardinal | 8.6   | 26%        |
+| Fixed    | 13.6  | 41%        |
+| Mutable  | 11.0  | 33%        |
+| Total    | 33.2  | 100%       |
++----------+-------+------------+
+
++First Subject Angularities-------+
+| Point | Angle        | Distance |
++-------+--------------+----------+
+| Venus | Medium Coeli | 2.78°    |
++-------+--------------+----------+
+
++Second Subject Angularities--------+
+| Point   | Angle        | Distance |
++---------+--------------+----------+
+| Mercury | Descendant   | 1.64°    |
+| Saturn  | Medium Coeli | 3.39°    |
++---------+--------------+----------+
+
++Marco Rossi points in Anna Bianchi houses------------------+---------------------+------+--------+
+| Point                               | Owner House         | Projected House     | Sign | Degree |
++-------------------------------------+---------------------+---------------------+------+--------+
+| Marco Rossi – Sun                   | 11 (Eleventh House) | 1 (First House)     | Gem  | 23.99° |
+| Marco Rossi – Moon                  | 7 (Seventh House)   | 11 (Eleventh House) | Pis  | 13.41° |
+| Marco Rossi – Mercury               | 10 (Tenth House)    | 12 (Twelfth House)  | Gem  | 5.44°  |
+| Marco Rossi – Venus                 | 10 (Tenth House)    | 12 (Twelfth House)  | Tau  | 18.61° |
+| Marco Rossi – Mars                  | 8 (Eighth House)    | 11 (Eleventh House) | Ari  | 10.94° |
+| Marco Rossi – Jupiter               | 11 (Eleventh House) | 2 (Second House)    | Can  | 15.86° |
+| Marco Rossi – Saturn                | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 24.04° |
+| Marco Rossi – Uranus                | 5 (Fifth House)     | 8 (Eighth House)    | Cap  | 8.17°  |
+| Marco Rossi – Neptune               | 5 (Fifth House)     | 8 (Eighth House)    | Cap  | 13.72° |
+| Marco Rossi – Pluto                 | 3 (Third House)     | 6 (Sixth House)     | Sco  | 15.40° |
+| Marco Rossi – True North Lunar Node | 6 (Sixth House)     | 9 (Ninth House)     | Aqu  | 8.12°  |
+| Marco Rossi – Chiron                | 11 (Eleventh House) | 2 (Second House)    | Can  | 16.05° |
+| Marco Rossi – Ascendant             | 1 (First House)     | 4 (Fourth House)    | Leo  | 23.62° |
+| Marco Rossi – Medium Coeli          | 10 (Tenth House)    | 12 (Twelfth House)  | Tau  | 15.83° |
++-------------------------------------+---------------------+---------------------+------+--------+
+
++Anna Bianchi points in Marco Rossi houses-----------------+---------------------+------+--------+
+| Point                                | Owner House       | Projected House     | Sign | Degree |
++--------------------------------------+-------------------+---------------------+------+--------+
+| Anna Bianchi – Sun                   | 6 (Sixth House)   | 3 (Third House)     | Sco  | 11.55° |
+| Anna Bianchi – Moon                  | 10 (Tenth House)  | 7 (Seventh House)   | Aqu  | 26.07° |
+| Anna Bianchi – Mercury               | 6 (Sixth House)   | 4 (Fourth House)    | Sag  | 4.83°  |
+| Anna Bianchi – Venus                 | 7 (Seventh House) | 4 (Fourth House)    | Sag  | 18.17° |
+| Anna Bianchi – Mars                  | 3 (Third House)   | 11 (Eleventh House) | Can  | 23.74° |
+| Anna Bianchi – Jupiter               | 5 (Fifth House)   | 2 (Second House)    | Lib  | 4.92°  |
+| Anna Bianchi – Saturn                | 10 (Tenth House)  | 6 (Sixth House)     | Aqu  | 12.11° |
+| Anna Bianchi – Uranus                | 8 (Eighth House)  | 5 (Fifth House)     | Cap  | 14.77° |
+| Anna Bianchi – Neptune               | 8 (Eighth House)  | 5 (Fifth House)     | Cap  | 16.56° |
+| Anna Bianchi – Pluto                 | 6 (Sixth House)   | 4 (Fourth House)    | Sco  | 22.42° |
+| Anna Bianchi – True North Lunar Node | 7 (Seventh House) | 5 (Fifth House)     | Sag  | 22.38° |
+| Anna Bianchi – Chiron                | 4 (Fourth House)  | 12 (Twelfth House)  | Leo  | 22.63° |
+| Anna Bianchi – Ascendant             | 1 (First House)   | 10 (Tenth House)    | Gem  | 6.47°  |
+| Anna Bianchi – Medium Coeli          | 10 (Tenth House)  | 6 (Sixth House)     | Aqu  | 8.72°  |
++--------------------------------------+-------------------+---------------------+------+--------+
+
++Marco Rossi cusps in Anna Bianchi houses------------+------+--------+
+| Point                        | Projected House     | Sign | Degree |
++------------------------------+---------------------+------+--------+
+| Marco Rossi – First House    | 4 (Fourth House)    | Leo  | 23.62° |
+| Marco Rossi – Second House   | 5 (Fifth House)     | Vir  | 15.63° |
+| Marco Rossi – Third House    | 5 (Fifth House)     | Lib  | 12.87° |
+| Marco Rossi – Fourth House   | 6 (Sixth House)     | Sco  | 15.83° |
+| Marco Rossi – Fifth House    | 7 (Seventh House)   | Sag  | 21.64° |
+| Marco Rossi – Sixth House    | 9 (Ninth House)     | Cap  | 24.96° |
+| Marco Rossi – Seventh House  | 10 (Tenth House)    | Aqu  | 23.62° |
+| Marco Rossi – Eighth House   | 11 (Eleventh House) | Pis  | 15.63° |
+| Marco Rossi – Ninth House    | 11 (Eleventh House) | Ari  | 12.87° |
+| Marco Rossi – Tenth House    | 12 (Twelfth House)  | Tau  | 15.83° |
+| Marco Rossi – Eleventh House | 1 (First House)     | Gem  | 21.64° |
+| Marco Rossi – Twelfth House  | 3 (Third House)     | Can  | 24.96° |
++------------------------------+---------------------+------+--------+
+
++Anna Bianchi cusps in Marco Rossi houses-------------+------+--------+
+| Point                         | Projected House     | Sign | Degree |
++-------------------------------+---------------------+------+--------+
+| Anna Bianchi – First House    | 10 (Tenth House)    | Gem  | 6.47°  |
+| Anna Bianchi – Second House   | 11 (Eleventh House) | Gem  | 28.69° |
+| Anna Bianchi – Third House    | 11 (Eleventh House) | Can  | 17.85° |
+| Anna Bianchi – Fourth House   | 12 (Twelfth House)  | Leo  | 8.72°  |
+| Anna Bianchi – Fifth House    | 1 (First House)     | Vir  | 6.21°  |
+| Anna Bianchi – Sixth House    | 3 (Third House)     | Lib  | 17.06° |
+| Anna Bianchi – Seventh House  | 4 (Fourth House)    | Sag  | 6.47°  |
+| Anna Bianchi – Eighth House   | 5 (Fifth House)     | Sag  | 28.69° |
+| Anna Bianchi – Ninth House    | 5 (Fifth House)     | Cap  | 17.85° |
+| Anna Bianchi – Tenth House    | 6 (Sixth House)     | Aqu  | 8.72°  |
+| Anna Bianchi – Eleventh House | 7 (Seventh House)   | Pis  | 6.21°  |
+| Anna Bianchi – Twelfth House  | 9 (Ninth House)     | Ari  | 17.06° |
++-------------------------------+---------------------+------+--------+
+
++Relationship Score Summary-----+
+| Metric            | Value     |
++-------------------+-----------+
+| Score             | 12        |
+| Description       | Important |
+| Destiny Signature | No        |
++-------------------+-----------+
+
++Score Supporting Aspects+---------+-------+
+| Point 1   | Aspect     | Point 2 | Orb   |
++-----------+------------+---------+-------+
+| Sun       | trine      | Moon    | 2.08° |
+| Moon      | trine      | Sun     | 1.87° |
+| Ascendant | opposition | Moon    | 2.44° |
++-----------+------------+---------+-------+
+
++Active Celestial Points-----+
+| #  | Active Point          |
++----+-----------------------+
+| 1  | Sun                   |
+| 2  | Moon                  |
+| 3  | Mercury               |
+| 4  | Venus                 |
+| 5  | Mars                  |
+| 6  | Jupiter               |
+| 7  | Saturn                |
+| 8  | Uranus                |
+| 9  | Neptune               |
+| 10 | Pluto                 |
+| 11 | True_North_Lunar_Node |
+| 12 | Chiron                |
+| 13 | Ascendant             |
+| 14 | Medium_Coeli          |
++----+-----------------------+
+
++-------------+---------+
+| Aspect      | Orb (°) |
++-------------+---------+
+| conjunction | 6.0     |
+| opposition  | 6.0     |
+| trine       | 6.0     |
+| sextile     | 5.0     |
+| square      | 6.0     |
++-------------+---------+
+
++Aspects----------------+-------------+---------------+-----------------------+--------------+-------+----------+
+| Point 1               | Owner 1     | Aspect        | Point 2               | Owner 2      | Orb   | Movement |
++-----------------------+-------------+---------------+-----------------------+--------------+-------+----------+
+| Sun                   | Marco Rossi | trine △       | Moon                  | Anna Bianchi | 2.08° | Static = |
+| Sun                   | Marco Rossi | opposition ☍  | Venus                 | Anna Bianchi | 5.82° | Static = |
+| Sun                   | Marco Rossi | opposition ☍  | True North Lunar Node | Anna Bianchi | 1.61° | Static = |
+| Sun                   | Marco Rossi | sextile ⚹     | Chiron                | Anna Bianchi | 1.36° | Static = |
+| Moon                  | Marco Rossi | trine △       | Sun                   | Anna Bianchi | 1.87° | Static = |
+| Moon                  | Marco Rossi | square □      | Venus                 | Anna Bianchi | 4.75° | Static = |
+| Moon                  | Marco Rossi | sextile ⚹     | Uranus                | Anna Bianchi | 1.36° | Static = |
+| Moon                  | Marco Rossi | sextile ⚹     | Neptune               | Anna Bianchi | 3.14° | Static = |
+| Moon                  | Marco Rossi | square □      | Ascendant             | Anna Bianchi | 6.94° | Static = |
+| Mercury               | Marco Rossi | opposition ☍  | Mercury               | Anna Bianchi | 0.61° | Static = |
+| Mercury               | Marco Rossi | trine △       | Jupiter               | Anna Bianchi | 0.53° | Static = |
+| Mercury               | Marco Rossi | conjunction ☌ | Ascendant             | Anna Bianchi | 1.03° | Static = |
+| Mercury               | Marco Rossi | trine △       | Medium Coeli          | Anna Bianchi | 3.28° | Static = |
+| Venus                 | Marco Rossi | opposition ☍  | Sun                   | Anna Bianchi | 7.06° | Static = |
+| Venus                 | Marco Rossi | square □      | Moon                  | Anna Bianchi | 7.46° | Static = |
+| Venus                 | Marco Rossi | trine △       | Uranus                | Anna Bianchi | 3.83° | Static = |
+| Venus                 | Marco Rossi | trine △       | Neptune               | Anna Bianchi | 2.05° | Static = |
+| Venus                 | Marco Rossi | opposition ☍  | Pluto                 | Anna Bianchi | 3.81° | Static = |
+| Venus                 | Marco Rossi | square □      | Chiron                | Anna Bianchi | 4.03° | Static = |
+| Mars                  | Marco Rossi | sextile ⚹     | Saturn                | Anna Bianchi | 1.18° | Static = |
+| Mars                  | Marco Rossi | square □      | Uranus                | Anna Bianchi | 3.84° | Static = |
+| Mars                  | Marco Rossi | square □      | Neptune               | Anna Bianchi | 5.62° | Static = |
+| Mars                  | Marco Rossi | sextile ⚹     | Ascendant             | Anna Bianchi | 4.47° | Static = |
+| Mars                  | Marco Rossi | sextile ⚹     | Medium Coeli          | Anna Bianchi | 2.21° | Static = |
+| Jupiter               | Marco Rossi | trine △       | Sun                   | Anna Bianchi | 4.31° | Static = |
+| Jupiter               | Marco Rossi | opposition ☍  | Uranus                | Anna Bianchi | 1.08° | Static = |
+| Jupiter               | Marco Rossi | opposition ☍  | Neptune               | Anna Bianchi | 0.70° | Static = |
+| Saturn                | Marco Rossi | opposition ☍  | Mars                  | Anna Bianchi | 0.30° | Static = |
+| Saturn                | Marco Rossi | sextile ⚹     | Pluto                 | Anna Bianchi | 1.62° | Static = |
+| Uranus                | Marco Rossi | sextile ⚹     | Sun                   | Anna Bianchi | 3.37° | Static = |
+| Uranus                | Marco Rossi | square □      | Jupiter               | Anna Bianchi | 3.26° | Static = |
+| Neptune               | Marco Rossi | sextile ⚹     | Sun                   | Anna Bianchi | 2.18° | Static = |
+| Neptune               | Marco Rossi | conjunction ☌ | Uranus                | Anna Bianchi | 1.05° | Static = |
+| Neptune               | Marco Rossi | conjunction ☌ | Neptune               | Anna Bianchi | 2.84° | Static = |
+| Pluto                 | Marco Rossi | conjunction ☌ | Sun                   | Anna Bianchi | 3.86° | Static = |
+| Pluto                 | Marco Rossi | square □      | Saturn                | Anna Bianchi | 3.29° | Static = |
+| Pluto                 | Marco Rossi | sextile ⚹     | Uranus                | Anna Bianchi | 0.63° | Static = |
+| Pluto                 | Marco Rossi | sextile ⚹     | Neptune               | Anna Bianchi | 1.15° | Static = |
+| True North Lunar Node | Marco Rossi | square □      | Sun                   | Anna Bianchi | 3.43° | Static = |
+| True North Lunar Node | Marco Rossi | sextile ⚹     | Mercury               | Anna Bianchi | 3.29° | Static = |
+| True North Lunar Node | Marco Rossi | trine △       | Jupiter               | Anna Bianchi | 3.20° | Static = |
+| True North Lunar Node | Marco Rossi | conjunction ☌ | Saturn                | Anna Bianchi | 3.99° | Static = |
+| True North Lunar Node | Marco Rossi | trine △       | Ascendant             | Anna Bianchi | 1.65° | Static = |
+| True North Lunar Node | Marco Rossi | conjunction ☌ | Medium Coeli          | Anna Bianchi | 0.60° | Static = |
+| Chiron                | Marco Rossi | trine △       | Sun                   | Anna Bianchi | 4.50° | Static = |
+| Chiron                | Marco Rossi | opposition ☍  | Uranus                | Anna Bianchi | 1.27° | Static = |
+| Chiron                | Marco Rossi | opposition ☍  | Neptune               | Anna Bianchi | 0.51° | Static = |
+| Ascendant             | Marco Rossi | opposition ☍  | Moon                  | Anna Bianchi | 2.44° | Static = |
+| Ascendant             | Marco Rossi | trine △       | Venus                 | Anna Bianchi | 5.46° | Static = |
+| Ascendant             | Marco Rossi | square □      | Pluto                 | Anna Bianchi | 1.21° | Static = |
+| Ascendant             | Marco Rossi | trine △       | True North Lunar Node | Anna Bianchi | 1.25° | Static = |
+| Ascendant             | Marco Rossi | conjunction ☌ | Chiron                | Anna Bianchi | 0.99° | Static = |
+| Medium Coeli          | Marco Rossi | opposition ☍  | Sun                   | Anna Bianchi | 4.29° | Static = |
+| Medium Coeli          | Marco Rossi | square □      | Saturn                | Anna Bianchi | 3.72° | Static = |
+| Medium Coeli          | Marco Rossi | trine △       | Uranus                | Anna Bianchi | 1.06° | Static = |
+| Medium Coeli          | Marco Rossi | trine △       | Neptune               | Anna Bianchi | 0.73° | Static = |
++-----------------------+-------------+---------------+-----------------------+--------------+-------+----------+

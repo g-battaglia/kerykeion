@@ -1,0 +1,15 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "MutualReceptionsFactory/HoraryIndicatorsFactory direct calls; dignities enabled",
+ "cases": {
+  "early": "1990-06-15 01:40 Rome, ASC < 3 deg",
+  "late": "1990-06-15 06:00 Rome, ASC >= 27 deg",
+  "judgeable": "1990-01-01 12:00 Rome + void True/False variants",
+  "whole": "1990-01-01 12:00 Rome, Whole Sign houses",
+  "reception": "1990-01-01 12:00 Rome"
+ }
+}

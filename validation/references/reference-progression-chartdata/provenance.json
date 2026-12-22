@@ -1,0 +1,11 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "SecondaryProgressionFactory.compute(target_year=2020) + ChartDataFactory.create_progression_chart_data, all defaults",
+ "counts": {
+  "progression_aspects": 31
+ }
+}

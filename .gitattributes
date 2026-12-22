@@ -1,0 +1,18 @@
+# Keep source and scripts at the same line endings on every checkout.
+* text=auto eol=lf
+
+# These inputs are compared byte for byte. Preserve their existing bytes while
+# keeping readable diffs for JSON and third-party notices.
+validation/references/** -text !eol
+assets/licenses/** -text !eol
+cli/licenses/** -text !eol
+
+# Binary assets are never subject to newline conversion or textual merges.
+*.otf binary !eol
+*.ttf binary !eol
+*.woff binary !eol
+*.woff2 binary !eol
+*.leb binary !eol
+*.leb2 binary !eol
+*.se1 binary !eol
+*.bsp binary !eol

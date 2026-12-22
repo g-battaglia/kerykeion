@@ -1,0 +1,8 @@
+{
+  "pin": "6ed3438f9ac9bb5b3bef1d3e1386923b3caef292",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "ast parse of `git show <pin>:cli/kerykeion_cli/options.py`; no import, no backend",
+  "files": {
+    "cli/kerykeion_cli/options.py": "134e596b6d5a1a13bd4fab56a451ff11f0f9388a67711398ef981c2424c9699a"
+  }
+}

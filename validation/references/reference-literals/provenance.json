@@ -1,0 +1,15 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "source_paths": [
+    "kerykeion/schemas/literals.py",
+    "kerykeion/settings/translation_strings.py"
+  ],
+  "source_sha256": {
+    "kerykeion/schemas/literals.py": "986fbe8aa7c33e3b185ceb968ebadd2f8e81cd0a286a8c511f98a360656525ee",
+    "kerykeion/settings/translation_strings.py": "8fbf28762396a7f79dcb4581ff7aad516ead5454d3e509d1de656a2409852792"
+  },
+  "backend": "none (pure literal tables and string leaves, no ephemeris)",
+  "methods": "AST extraction of public Literal aliases from the pinned blob, cross-checked at dump time against typing.get_args over the same blob loaded as a module; LANGUAGE_SETTINGS leaf inventory"
+}

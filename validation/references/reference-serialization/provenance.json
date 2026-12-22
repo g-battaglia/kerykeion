@@ -1,0 +1,14 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "modules": [
+  "kerykeion/schemas/literals.py",
+  "kerykeion/schemas/models.py",
+  "kerykeion/schemas/settings_models.py",
+  "kerykeion/schemas/exceptions.py",
+  "kerykeion/utilities/__init__.py",
+  "kerykeion/utilities/core.py"
+ ],
+ "engine": "none (pure-schema probe, no backend import)",
+ "method": "git show at pin into temp dir, stub parent packages"
+}

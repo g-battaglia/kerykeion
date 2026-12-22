@@ -1,0 +1,674 @@
+{
+  "tables": {
+    "return_types": [
+      "Solar",
+      "Lunar"
+    ],
+    "step_types": [
+      "days",
+      "hours",
+      "minutes"
+    ],
+    "active_aspect_defaults": {
+      "conjunction": 6.0,
+      "opposition": 6.0,
+      "trine": 6.0,
+      "sextile": 5.0,
+      "square": 6.0,
+      "quintile": 2.0,
+      "semi-sextile": 2.0,
+      "semi-square": 2.0,
+      "sesquiquadrate": 2.0,
+      "biquintile": 2.0,
+      "quincunx": 2.0
+    },
+    "active_aspect_names_sorted": [
+      "biquintile",
+      "conjunction",
+      "opposition",
+      "quincunx",
+      "quintile",
+      "semi-sextile",
+      "semi-square",
+      "sesquiquadrate",
+      "sextile",
+      "square",
+      "trine"
+    ]
+  },
+  "cases": {
+    "split_csv": [
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": [
+          "Sun,Moon"
+        ],
+        "ok": [
+          "Sun",
+          "Moon"
+        ]
+      },
+      {
+        "in": [
+          " Sun , Moon ",
+          "Mars"
+        ],
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mars"
+        ]
+      },
+      {
+        "in": [
+          ""
+        ],
+        "ok": null
+      },
+      {
+        "in": [
+          " , "
+        ],
+        "ok": null
+      },
+      {
+        "in": [
+          "a",
+          "b,c",
+          " d "
+        ],
+        "ok": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    ],
+    "parse_dt": [
+      {
+        "in": "2024-01-15",
+        "ok": {
+          "iso": "2024-01-15T00:00:00",
+          "aware": false
+        }
+      },
+      {
+        "in": "2024-01-15T10:30",
+        "ok": {
+          "iso": "2024-01-15T10:30:00",
+          "aware": false
+        }
+      },
+      {
+        "in": "2024-01-15T10:30:45",
+        "ok": {
+          "iso": "2024-01-15T10:30:45",
+          "aware": false
+        }
+      },
+      {
+        "in": "2024-01-15 10:30",
+        "ok": {
+          "iso": "2024-01-15T10:30:00",
+          "aware": false
+        }
+      },
+      {
+        "in": "2024-01-15T10:30:00+01:00",
+        "ok": {
+          "iso": "2024-01-15T10:30:00+01:00",
+          "aware": true
+        }
+      },
+      {
+        "in": "2024-01-15T10:30Z",
+        "ok": {
+          "iso": "2024-01-15T10:30:00+00:00",
+          "aware": true
+        }
+      },
+      {
+        "in": "not-a-date",
+        "err": "expected an ISO date or datetime (YYYY-MM-DD or YYYY-MM-DDThh:mm), got 'not-a-date'"
+      },
+      {
+        "in": "",
+        "err": "expected an ISO date or datetime (YYYY-MM-DD or YYYY-MM-DDThh:mm), got ''"
+      },
+      {
+        "in": "2024-13-01",
+        "err": "expected an ISO date or datetime (YYYY-MM-DD or YYYY-MM-DDThh:mm), got '2024-13-01'"
+      },
+      {
+        "in": "2024-01-15T24:00",
+        "ok": {
+          "iso": "2024-01-16T00:00:00",
+          "aware": false
+        }
+      }
+    ],
+    "choose": [
+      {
+        "value": "Fortune",
+        "ok": "fortune"
+      },
+      {
+        "value": "SPIRIT",
+        "ok": "spirit"
+      },
+      {
+        "value": " spirit ",
+        "ok": "spirit"
+      },
+      {
+        "value": null,
+        "ok": null
+      },
+      {
+        "err": "--lot must be fortune or spirit, got 'mars'",
+        "value": "mars"
+      },
+      {
+        "err": "--lot must be fortune or spirit, got ''",
+        "value": ""
+      }
+    ],
+    "parse_aspects": [
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": [
+          "conjunction",
+          "trine:6"
+        ],
+        "ok": [
+          [
+            "conjunction",
+            null
+          ],
+          [
+            "trine",
+            6.0
+          ]
+        ]
+      },
+      {
+        "in": [
+          " trine : 6 "
+        ],
+        "ok": [
+          [
+            "trine",
+            6.0
+          ]
+        ]
+      },
+      {
+        "in": [
+          "square:abc"
+        ],
+        "err": "--aspects: 'abc' is not a number for the orb of 'square' (use e.g. 'trine:6')"
+      },
+      {
+        "in": [
+          ":5"
+        ],
+        "err": "--aspects: empty aspect name in ':5'"
+      },
+      {
+        "in": [
+          "  "
+        ],
+        "ok": null
+      },
+      {
+        "in": [
+          "sextile:5.5",
+          "quincunx"
+        ],
+        "ok": [
+          [
+            "sextile",
+            5.5
+          ],
+          [
+            "quincunx",
+            null
+          ]
+        ]
+      }
+    ],
+    "aspect_names": [
+      {
+        "in": [
+          "conjunction",
+          "trine"
+        ],
+        "ok": [
+          "conjunction",
+          "trine"
+        ]
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "err": "--aspects: solar arc takes aspect names without an orb; drop the ':orb' from 'trine'.",
+        "context": "solar arc"
+      },
+      {
+        "err": "--aspects: primary directions takes aspect names without an orb; drop the ':orb' from 'trine'.",
+        "context": "primary directions"
+      }
+    ],
+    "active_aspects": [
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": [
+          "conjunction",
+          "trine"
+        ],
+        "ok": [
+          {
+            "name": "conjunction",
+            "orb": 6.0
+          },
+          {
+            "name": "trine",
+            "orb": 6.0
+          }
+        ]
+      },
+      {
+        "in": [
+          "trine:6"
+        ],
+        "ok": [
+          {
+            "name": "trine",
+            "orb": 6.0
+          }
+        ]
+      },
+      {
+        "in": [
+          "bogus"
+        ],
+        "err": "--aspects: unknown aspect 'bogus'; choose from biquintile, conjunction, opposition, quincunx, quintile, semi-sextile, semi-square, sesquiquadrate, sextile, square, trine (or give an explicit orb, 'name:6')."
+      },
+      {
+        "in": [
+          "bogus:6"
+        ],
+        "ok": [
+          {
+            "name": "bogus",
+            "orb": 6.0
+          }
+        ]
+      }
+    ],
+    "stored_spec": [
+      {
+        "spec": null,
+        "cmd": "synastry",
+        "flag": "-s",
+        "err": "synastry needs -s <profile>"
+      },
+      {
+        "spec": "",
+        "cmd": "transit",
+        "flag": "-s",
+        "err": "transit needs -s <profile>"
+      },
+      {
+        "spec": null,
+        "cmd": "synastry",
+        "flag": "-S",
+        "err": "synastry needs -S <profile>"
+      }
+    ],
+    "relocation": [
+      {
+        "flags": {
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": null,
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "ok": false
+      },
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": null,
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "ok": true
+      },
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": null,
+          "tz": null,
+          "city": null,
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "err": "a relocated transit needs --lat, --lng and --tz together (or none, to use the natal birthplace); the natal timezone does not match new coordinates."
+      },
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": null,
+          "city": null,
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "err": "a relocated transit needs --lat, --lng and --tz together (or none, to use the natal birthplace); the natal timezone does not match new coordinates."
+      },
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "err": "pass either --city or --lat/--lng/--tz, not both: mixing them silently picks one place and drops the other."
+      },
+      {
+        "flags": {
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": "Rome",
+          "online": null,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "ok": false
+      },
+      {
+        "flags": {
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": "Rome",
+          "online": null,
+          "offline": true,
+          "cmd": "transit"
+        },
+        "err": "--city cannot be resolved with --offline; drop it (geocoding needs the network) or pass --lat/--lng/--tz for an offline relocated transit."
+      },
+      {
+        "flags": {
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": "Rome",
+          "online": false,
+          "offline": null,
+          "cmd": "transit"
+        },
+        "err": "--city cannot be resolved with --offline; drop it (geocoding needs the network) or pass --lat/--lng/--tz for an offline relocated transit."
+      },
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": null,
+          "tz": null,
+          "city": null,
+          "online": null,
+          "offline": null,
+          "cmd": "return"
+        },
+        "err": "a relocated return needs --lat, --lng and --tz together (or none, to use the natal birthplace); the natal timezone does not match new coordinates."
+      },
+      {
+        "flags": {
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": "Rome",
+          "online": null,
+          "offline": true,
+          "cmd": "return"
+        },
+        "err": "--city cannot be resolved with --offline; drop it (geocoding needs the network) or pass --lat/--lng/--tz for an offline relocated return."
+      }
+    ],
+    "transit_pairing": [
+      {
+        "to_date": "2024-01-01",
+        "to_time": null,
+        "err": "--to-date and --to-time go together (omit both to transit the current moment)."
+      },
+      {
+        "to_date": null,
+        "to_time": "10:30",
+        "err": "--to-date and --to-time go together (omit both to transit the current moment)."
+      }
+    ],
+    "return_checks": [
+      {
+        "year": null,
+        "err": "return needs --year"
+      },
+      {
+        "year": 2025,
+        "type": "Mars",
+        "err": "--type must be Solar or Lunar, got 'Mars'"
+      },
+      {
+        "year": 2025,
+        "type": "mars",
+        "err": "--type must be Solar or Lunar, got 'mars'"
+      },
+      {
+        "year": 2025,
+        "type": "lunar",
+        "spec": null,
+        "err": "return needs -s <profile>"
+      }
+    ],
+    "progression_check": [
+      {
+        "target_year": null,
+        "err": "progression needs --target-year"
+      },
+      {
+        "target_year": null,
+        "spec": "x",
+        "err": "progression needs --target-year"
+      }
+    ],
+    "save_name": [
+      {
+        "store_name": "x.json",
+        "err": "profile names cannot end in '.json': -s resolves a .json spec as a file path, so the stored profile would never load back. Drop the suffix (the store adds its own)."
+      },
+      {
+        "store_name": "X.JSON",
+        "ok": "passed-suffix-guard (AttributeError)"
+      }
+    ],
+    "series": [
+      {
+        "cmd": "ephemeris",
+        "from": null,
+        "to": "2024-02-01",
+        "step_type": "days",
+        "step": null,
+        "err": "ephemeris needs --from and --to"
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": null,
+        "step_type": "days",
+        "step": null,
+        "err": "ephemeris needs --from and --to"
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": null,
+        "step": null,
+        "ok": [
+          {
+            "iso": "2024-01-01T00:00:00",
+            "aware": false
+          },
+          {
+            "iso": "2024-02-01T00:00:00",
+            "aware": false
+          },
+          "days",
+          1
+        ]
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "days",
+        "step": null,
+        "ok": [
+          {
+            "iso": "2024-01-01T00:00:00",
+            "aware": false
+          },
+          {
+            "iso": "2024-02-01T00:00:00",
+            "aware": false
+          },
+          "days",
+          1
+        ]
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "hours",
+        "step": 6,
+        "ok": [
+          {
+            "iso": "2024-01-01T00:00:00",
+            "aware": false
+          },
+          {
+            "iso": "2024-02-01T00:00:00",
+            "aware": false
+          },
+          "hours",
+          6
+        ]
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-02-01",
+        "to": "2024-01-01",
+        "step_type": "days",
+        "step": null,
+        "err": "--to must not precede --from."
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-01-01T00:00+01:00",
+        "step_type": "days",
+        "step": null,
+        "err": "--from and --to must use the same ISO form (both offset-aware or both naive); got '2024-01-01T00:00:00' and '2024-01-01T00:00:00+01:00'."
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "years",
+        "step": null,
+        "err": "--step-type must be days or hours or minutes, got 'years'"
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "days",
+        "step": 0,
+        "err": "--step must be a positive integer."
+      },
+      {
+        "cmd": "ephemeris",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "days",
+        "step": -2,
+        "err": "--step must be a positive integer."
+      },
+      {
+        "cmd": "transits",
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "step_type": "minutes",
+        "step": 30,
+        "ok": [
+          {
+            "iso": "2024-01-01T00:00:00",
+            "aware": false
+          },
+          {
+            "iso": "2024-02-01T00:00:00",
+            "aware": false
+          },
+          "minutes",
+          30
+        ]
+      }
+    ],
+    "transits_exclusions": [
+      {
+        "flags": {
+          "refine": true
+        },
+        "err": "--refine sharpens exact moments and requires --events."
+      },
+      {
+        "flags": {
+          "include_subjects": true,
+          "events": true
+        },
+        "err": "--include-subjects applies to transit moments and cannot be combined with --events."
+      },
+      {
+        "flags": {
+          "calculate_dignities": true
+        },
+        "err": "--calculate-dignities on transits requires --include-subjects."
+      }
+    ]
+  }
+}

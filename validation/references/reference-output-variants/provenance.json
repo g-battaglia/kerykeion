@@ -1,0 +1,7 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic strings/rows, pure drawer formatting)",
+  "minify": "minify=True expectations replicate the source svg_polish-fallback formula guarded by check_fallback_matches_pin; svg_polish output itself is never vendored"
+}

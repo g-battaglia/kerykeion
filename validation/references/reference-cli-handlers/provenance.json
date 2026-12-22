@@ -1,0 +1,13 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned helpers exec-ed from `git show <pin>` (commands._shared exec-ed for real and wired in; charts/series/subject exec-ed with stubbed kerykeion_cli options/warnings/rendering/errors/profiles/parser/introspect/subject_resolver and an AST-extracted ALL_ACTIVE_ASPECTS; lazy kerykeion factory/profile/sampling entry points raise if touched)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/charts.py": "6af2afcc47e7149a2db2d97a78a90068acf2718a9e5b7b75f0aa2b359b202af5",
+    "cli/kerykeion_cli/commands/subject.py": "23d9ffb10634cb35137d9c0d72aaf1f99f711fb738f9e45b5a990b286f24fe01",
+    "cli/kerykeion_cli/commands/series.py": "ddcf8857c1a5e4376b18e19f5a3e44477d7592824826d4e89ecfde13348ae170",
+    "kerykeion/settings/config_constants.py": "c925edeadb34703c6cda18e87d8d390a9696a01178794657ac0c2dc14865bfd9"
+  },
+  "scope": "shared parsing (_split_csv/_parse_dt/_choose/_parse_aspects/_aspect_names/_active_aspects), stored-subject spec guard, charts handler guards (_relocation/transit pairing/return year+type+spec/progression target), subject save store-name guard, series._series, transits flag exclusions"
+}

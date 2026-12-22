@@ -1,0 +1,12 @@
+{
+ "invalid_iso": "Invalid ISO date/datetime for mundane aspect range (start_date='not-a-date', end_date='2026-02-01'): Invalid isoformat string: 'not-a-date'",
+ "unknown_points": "Unknown points: Pluto2. Valid: Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn, Chiron, Uranus, Neptune, Pluto, Mean_North_Lunar_Node, True_North_Lunar_Node",
+ "unknown_aspects": "Unknown aspects: parallel. Valid: conjunction, semi-sextile, semi-square, sextile, quintile, square, trine, sesquiquadrate, biquintile, quincunx, opposition",
+ "bad_zodiac": "Unknown zodiac_type: 'Martian' (expected 'Tropical' or 'Sidereal').",
+ "sidereal_no_mode": "sidereal_mode is required when zodiac_type='Sidereal'.",
+ "user_mode": "sidereal_mode='USER' requires custom ayanamsha parameters, which MundaneAspectFactory does not accept.",
+ "unknown_mode": "Unknown sidereal_mode: 'BOGUS'.",
+ "nonfinite": "start_jd must be a finite number",
+ "too_large": "Date range too large to scan at the current resolution (> 2000000 samples). Narrow the date range.",
+ "pre_leb_edge": "Mundane aspect search failed at JD 2086302.50000: calc_ut: Cannot calculate Mercury (ID 2) for JD 2086302.500000 (1000-01-01): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp. This usually means the date falls outside the available ephemeris range; narrow the date range."
+}

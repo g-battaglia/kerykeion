@@ -1,0 +1,88 @@
+{
+ "domicile": {
+  "Ari": "Mars",
+  "Tau": "Venus",
+  "Gem": "Mercury",
+  "Can": "Moon",
+  "Leo": "Sun",
+  "Vir": "Mercury",
+  "Lib": "Venus",
+  "Sco": "Mars",
+  "Sag": "Jupiter",
+  "Cap": "Saturn",
+  "Aqu": "Saturn",
+  "Pis": "Jupiter"
+ },
+ "exaltation": {
+  "Ari": "Sun",
+  "Tau": "Moon",
+  "Gem": null,
+  "Can": "Jupiter",
+  "Leo": null,
+  "Vir": "Mercury",
+  "Lib": "Saturn",
+  "Sco": null,
+  "Sag": null,
+  "Cap": "Mars",
+  "Aqu": null,
+  "Pis": "Venus"
+ },
+ "triplicity": {
+  "Fire_day": {
+   "element": "Fire",
+   "sect": "day",
+   "primary": "Sun",
+   "secondary": "Jupiter",
+   "participating": "Saturn"
+  },
+  "Fire_night": {
+   "element": "Fire",
+   "sect": "night",
+   "primary": "Jupiter",
+   "secondary": "Sun",
+   "participating": "Saturn"
+  },
+  "Earth_day": {
+   "element": "Earth",
+   "sect": "day",
+   "primary": "Venus",
+   "secondary": "Moon",
+   "participating": "Mars"
+  },
+  "Earth_night": {
+   "element": "Earth",
+   "sect": "night",
+   "primary": "Moon",
+   "secondary": "Venus",
+   "participating": "Mars"
+  },
+  "Air_day": {
+   "element": "Air",
+   "sect": "day",
+   "primary": "Saturn",
+   "secondary": "Mercury",
+   "participating": "Jupiter"
+  },
+  "Air_night": {
+   "element": "Air",
+   "sect": "night",
+   "primary": "Mercury",
+   "secondary": "Saturn",
+   "participating": "Jupiter"
+  },
+  "Water_day": {
+   "element": "Water",
+   "sect": "day",
+   "primary": "Venus",
+   "secondary": "Mars",
+   "participating": "Moon"
+  },
+  "Water_night": {
+   "element": "Water",
+   "sect": "night",
+   "primary": "Mars",
+   "secondary": "Venus",
+   "participating": "Moon"
+  }
+ }
+}

@@ -1,0 +1,21 @@
+<chart name="Karl and Jane Composite Chart">
+  <config zodiac="Tropical" house_system="Placidus" perspective="Apparent Geocentric" />
+  <composite_info type="Midpoint" first_subject="Karl" second_subject="Jane" house_anchor="ascendant" house_frame="anchored" />
+  <planets>
+    <point name="Sun" position="10.00" sign="Aries" abs_pos="10.00" quality="Cardinal" element="Fire" />
+  </planets>
+  <houses>
+    <house name="First_House" cusp="0.00" sign="Aries" />
+    <house name="Second_House" cusp="0.00" sign="Aries" />
+    <house name="Third_House" cusp="0.00" sign="Aries" />
+    <house name="Fourth_House" cusp="0.00" sign="Aries" />
+    <house name="Fifth_House" cusp="0.00" sign="Aries" />
+    <house name="Sixth_House" cusp="0.00" sign="Aries" />
+    <house name="Seventh_House" cusp="0.00" sign="Aries" />
+    <house name="Eighth_House" cusp="0.00" sign="Aries" />
+    <house name="Ninth_House" cusp="0.00" sign="Aries" />
+    <house name="Tenth_House" cusp="0.00" sign="Aries" />
+    <house name="Eleventh_House" cusp="0.00" sign="Aries" />
+    <house name="Twelfth_House" cusp="0.00" sign="Aries" />
+  </houses>
+</chart>

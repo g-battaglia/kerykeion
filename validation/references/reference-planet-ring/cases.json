@@ -1,0 +1,962 @@
+[
+  {
+    "name": "natal_medium_comfortable",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 12.5,
+        "sign": "Ari",
+        "house": "First_House"
+      },
+      {
+        "name": "Moon",
+        "abs_pos": 104.2,
+        "sign": "Can",
+        "house": "Fourth_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 168.75,
+        "sign": "Vir",
+        "house": "Sixth_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 235.1,
+        "sign": "Sco",
+        "house": "Eighth_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 312.9,
+        "sign": "Aqu",
+        "house": "Eleventh_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Moon",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Venus",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Mars",
+        "color": "#c0404",
+        "id": 104
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.937\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.937\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"Fourth_House\" kr:sign=\"Can\" kr:absoluteposition=\"104.2\" kr:signposition=\"14.200000000000003\" kr:slug=\"Moon\" kr:cx=\"47.89329476694454\" kr:cy=\"86.53691446771356\" transform=\"rotate(-86.700000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(176.700000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Moon\" kr:slug=\"Moon\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(176.700000 50.0 14.21) translate(0 0.2408)\">14\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(176.700000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Can\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(176.700000 50.0 21.89) translate(0 0.2124)\">12'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Moon\" kr:absoluteposition=\"104.2\" transform=\"rotate(-86.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Sixth_House\" kr:sign=\"Vir\" kr:absoluteposition=\"168.75\" kr:signposition=\"18.75\" kr:slug=\"Mercury\" kr:cx=\"82.08609511468109\" kr:cy=\"67.60303456940417\" transform=\"rotate(-151.250000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(241.250000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(241.250000 50.0 14.21) translate(0 0.2240)\">18\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(241.250000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Vir\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(241.250000 50.0 21.89) translate(0 0.1917)\">45'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"168.75\" transform=\"rotate(-151.250000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Eighth_House\" kr:sign=\"Sco\" kr:absoluteposition=\"235.1\" kr:signposition=\"25.099999999999994\" kr:slug=\"Venus\" kr:cx=\"78.99589945165594\" kr:cy=\"27.670151349606982\" transform=\"rotate(-217.600000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(307.600000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(307.600000 50.0 14.21) translate(0 0.2240)\">25\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(307.600000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Sco\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(307.600000 50.0 21.89) translate(0 0.1917)\">5'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"235.1\" transform=\"rotate(-217.600000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Eleventh_House\" kr:sign=\"Aqu\" kr:absoluteposition=\"312.9\" kr:signposition=\"12.899999999999977\" kr:slug=\"Mars\" kr:cx=\"34.302003561765034\" kr:cy=\"16.94009628590605\" transform=\"rotate(-295.400000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(385.400000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(385.400000 50.0 14.21) translate(0 0.2408)\">12\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(385.400000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Aqu\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(385.400000 50.0 21.89) translate(0 0.1968)\">53'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"312.9\" transform=\"rotate(-295.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"12.5\" kr:signposition=\"12.5\" kr:slug=\"Sun\" kr:cx=\"13.54166491711753\" kr:cy=\"46.8103089892183\" transform=\"rotate(-355.000000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(445.000000) scale(0.199584) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(445.000000 50.0 14.21) translate(0 0.2408)\">12\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(445.000000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(445.000000 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"12.5\" transform=\"rotate(-355.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_tight",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 40.0,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 41.8,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 43.5,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 45.9,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 47.2,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Saturn",
+        "abs_pos": 150.0,
+        "sign": "Vir",
+        "house": "Fifth_House"
+      },
+      {
+        "name": "Uranus",
+        "abs_pos": 260.4,
+        "sign": "Sag",
+        "house": "Ninth_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Venus",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Mars",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0404",
+        "id": 104
+      },
+      {
+        "name": "Saturn",
+        "color": "#c0505",
+        "id": 105
+      },
+      {
+        "name": "Uranus",
+        "color": "#c0606",
+        "id": 106
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"8.029\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"8.029\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"8.029\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"8.029\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"40.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:cx=\"14.322611973164378\" kr:cy=\"58.1552626777196\" transform=\"rotate(-12.875660 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(102.875660) scale(0.199584) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(102.875660 50.0 14.21) translate(0 0.2240)\">10\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(102.875660) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(102.875660 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"40.0\" transform=\"rotate(-22.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 57.2980732678 6.9623974811 L 57.1183465941 8.0222669649\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"41.8\" kr:signposition=\"11.799999999999997\" kr:slug=\"Mercury\" kr:cx=\"15.504103101165505\" kr:cy=\"62.22364196567377\" transform=\"rotate(-19.511812 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(109.511812) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(109.511812 50.0 14.21) translate(0 0.2408)\">11\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(109.511812) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(109.511812 50.0 21.89) translate(0 0.2072)\">47'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"41.8\" transform=\"rotate(-24.300000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 53.6437372533 6.5003415780 L 53.5540044221 7.5715899241\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"43.5\" kr:signposition=\"13.5\" kr:slug=\"Venus\" kr:cx=\"17.122995733797502\" kr:cy=\"66.07752830008715\" transform=\"rotate(-26.059580 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(116.059580) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.059580 50.0 14.21) translate(0 0.2240)\">13\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(116.059580) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.059580 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"43.5\" transform=\"rotate(-26.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"45.9\" kr:signposition=\"15.899999999999999\" kr:slug=\"Mars\" kr:cx=\"19.2084813226301\" kr:cy=\"69.7804626665096\" transform=\"rotate(-32.716677 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(122.716677) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(122.716677 50.0 14.21) translate(0 0.2240)\">15\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(122.716677) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(122.716677 50.0 21.89) translate(0 0.1968)\">53'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"45.9\" transform=\"rotate(-28.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 46.7143584662 6.4718290792 L 46.7952726202 7.5437795910\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"47.2\" kr:signposition=\"17.200000000000003\" kr:slug=\"Jupiter\" kr:cx=\"21.85662736616525\" kr:cy=\"73.39518973107765\" transform=\"rotate(-39.736271 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(129.736271) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(129.736271 50.0 14.21) translate(0 0.2408)\">17\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(129.736271) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(129.736271 50.0 21.89) translate(0 0.2124)\">12'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"47.2\" transform=\"rotate(-29.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 42.3926974907 7.0159791023 L 42.5800394268 8.0745290534\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fifth_House\" kr:sign=\"Vir\" kr:absoluteposition=\"150.0\" kr:signposition=\"0.0\" kr:slug=\"Saturn\" kr:cx=\"74.72498018223489\" kr:cy=\"76.98258106164221\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(222.500000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 14.21) translate(0 0.2240)\">0\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(222.500000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Vir\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"150.0\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Ninth_House\" kr:sign=\"Sag\" kr:absoluteposition=\"260.4\" kr:signposition=\"20.399999999999977\" kr:slug=\"Uranus\" kr:cx=\"66.67185029696931\" kr:cy=\"17.420347861963833\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(332.900000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Uranus\" kr:slug=\"Uranus\" kr:node=\"Glyph\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 14.21) translate(0 0.2240)\">20\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(332.900000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Sag\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 21.89) translate(0 0.1968)\">23'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Uranus\" kr:absoluteposition=\"260.4\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_seam_nomoon",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 355.5,
+        "sign": "Pis",
+        "house": "Twelfth_House"
+      },
+      {
+        "name": "Moon",
+        "abs_pos": 357.2,
+        "sign": "Pis",
+        "house": "Twelfth_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 1.5,
+        "sign": "Ari",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 3.1,
+        "sign": "Ari",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 180.0,
+        "sign": "Lib",
+        "house": "Seventh_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Moon",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Venus",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Mars",
+        "color": "#c0404",
+        "id": 104
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": false,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.824\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.824\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"180.0\" kr:signposition=\"0.0\" kr:slug=\"Mars\" kr:cx=\"87.93886030076447\" kr:cy=\"61.962076704279994\" transform=\"rotate(-162.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(252.500000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(252.500000 50.0 14.21) translate(0 0.2240)\">0\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(252.500000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(252.500000 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"180.0\" transform=\"rotate(-162.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Twelfth_House\" kr:sign=\"Pis\" kr:absoluteposition=\"355.5\" kr:signposition=\"25.5\" kr:slug=\"Sun\" kr:cx=\"14.827240708326357\" kr:cy=\"31.417066867418768\" transform=\"rotate(-332.151023 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(422.151023) scale(0.199584) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(422.151023 50.0 14.21) translate(0 0.2240)\">25\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(422.151023) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Pis\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(422.151023 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"355.5\" transform=\"rotate(-338.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 54.4484307260 6.5752539665 L 54.3388810369 7.6446574757\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Twelfth_House\" kr:sign=\"Pis\" kr:absoluteposition=\"357.2\" kr:signposition=\"27.19999999999999\" kr:slug=\"Moon\" kr:cx=\"12.901094738567203\" kr:cy=\"35.64313305754929\" transform=\"rotate(-338.844112 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(428.844112) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Moon\" kr:slug=\"Moon\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(428.844112 50.0 14.21) translate(0 0.2408)\">27\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(428.844112) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Pis\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(428.844112 50.0 21.89) translate(0 0.2124)\">11'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Moon\" kr:absoluteposition=\"357.2\" transform=\"rotate(-339.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 50.6520517736 6.3528702836 L 50.6359939605 7.4277503451\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"1.5\" kr:signposition=\"1.5\" kr:slug=\"Mercury\" kr:cx=\"11.560866856795869\" kr:cy=\"39.75883584747194\" transform=\"rotate(-345.081486 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(435.081486) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(435.081486 50.0 14.21) translate(0 0.2408)\">1\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(435.081486) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(435.081486 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"1.5\" transform=\"rotate(-344.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 49.1760962649 6.3557760221 L 49.1963862062 7.4305845252\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"3.1\" kr:signposition=\"3.1\" kr:slug=\"Venus\" kr:cx=\"10.68579505955178\" kr:cy=\"43.93026442911744\" transform=\"rotate(-351.223379 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(441.223379) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(441.223379 50.0 14.21) translate(0 0.2240)\">3\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(441.223379) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(441.223379 50.0 21.89) translate(0 0.1968)\">6'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"3.1\" transform=\"rotate(-345.600000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 45.7225851550 6.5580752470 L 45.8279233058 7.6279018096\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_markers",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Saturn",
+        "abs_pos": 200.4,
+        "sign": "Lib",
+        "house": "Seventh_House",
+        "retrograde": true
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 205.9,
+        "sign": "Lib",
+        "house": "Seventh_House",
+        "retrograde": true,
+        "motion_state": "stationary_direct",
+        "speed": 0.0123456789,
+        "declination": -12.345678
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 211.3,
+        "sign": "Sco",
+        "house": "Seventh_House",
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 320.0,
+        "sign": "Aqu",
+        "house": "Eleventh_House",
+        "motion_state": "slow",
+        "magnitude": 1.23456,
+        "near_point": "Sun",
+        "orb": 0.123456,
+        "is_out_of_bounds": true
+      },
+      {
+        "name": "First_House",
+        "abs_pos": 17.5,
+        "sign": "Ari",
+        "house": "First_House",
+        "point_type": "House"
+      },
+      {
+        "name": "Sirius",
+        "abs_pos": 100.75,
+        "sign": "Can",
+        "house": "Fourth_House",
+        "gauquelin_sector": 7.0,
+        "magnitude": -1.4576
+      }
+    ],
+    "settings": [
+      {
+        "name": "Saturn",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mars",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "First_House",
+        "color": "#c0404",
+        "id": 104
+      }
+    ],
+    "missing_settings": [
+      "Sirius"
+    ],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": true,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.847\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.847\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"8.029\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"8.029\" x2=\"50.0\" y2=\"26.596\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"26.596\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"8.029\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"8.029\" x2=\"50.0\" y2=\"23.376\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.376\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"17.5\" kr:signposition=\"17.5\" kr:slug=\"First_House\" kr:cx=\"13.4024\" kr:cy=\"50.0\" transform=\"rotate(-0.000000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(90.000000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#First_House\" kr:slug=\"First_House\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(90.000000 50.0 14.21) translate(0 0.2408)\">17\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(90.000000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(90.000000 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"First_House\" kr:absoluteposition=\"17.5\" transform=\"rotate(-0.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fourth_House\" kr:sign=\"Can\" kr:absoluteposition=\"100.75\" kr:signposition=\"10.75\" kr:slug=\"Sirius\" kr:gauquelinsector=\"7.0\" kr:magnitude=\"-1.46\" kr:cx=\"45.698413342797046\" kr:cy=\"86.34392216025361\" transform=\"rotate(-83.250000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(173.250000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#FixedStar\" kr:slug=\"Sirius\" kr:node=\"Glyph\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(173.250000 50.0 14.21) translate(0 0.2240)\">10\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(173.250000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(173.250000 50.0 21.89) translate(0 0.1917)\">45'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sirius\" kr:absoluteposition=\"100.75\" transform=\"rotate(-83.250000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"200.4\" kr:signposition=\"20.400000000000006\" kr:slug=\"Saturn\" kr:retrograde=\"true\" kr:cx=\"86.55982871108698\" kr:cy=\"48.337697267047574\" transform=\"rotate(-182.603332 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(272.603332) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.603332 50.0 14.21) translate(0 0.2240)\">20\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(272.603332) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.603332 50.0 21.89) translate(0 0.2124)\">24'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"25.25\" font-size=\"1.792\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.603332 50.0 25.25) translate(0 0.1792)\">RX</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"200.4\" transform=\"rotate(-182.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"205.9\" kr:signposition=\"25.900000000000006\" kr:slug=\"Mars\" kr:retrograde=\"true\" kr:motionstate=\"stationary_direct\" kr:speed=\"0.012346\" kr:declination=\"-12.3457\" kr:cx=\"86.21481632588294\" kr:cy=\"44.72066251859546\" transform=\"rotate(-188.294062 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(278.294062) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.294062 50.0 14.21) translate(0 0.2240)\">25\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(278.294062) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.294062 50.0 21.89) translate(0 0.1917)\">54'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"25.25\" font-size=\"1.792\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.294062 50.0 25.25) translate(0 -0.0000)\">SD</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"205.9\" transform=\"rotate(-188.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Sco\" kr:absoluteposition=\"211.3\" kr:signposition=\"1.3000000000000114\" kr:slug=\"Mercury\" kr:retrograde=\"true\" kr:motionstate=\"stationary_retrograde\" kr:cx=\"85.47896483917619\" kr:cy=\"41.0207249902623\" transform=\"rotate(-194.202606 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(284.202606) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(284.202606 50.0 14.21) translate(0 0.2408)\">1\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(284.202606) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(284.202606 50.0 21.89) translate(0 0.1968)\">18'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"25.25\" font-size=\"1.792\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(284.202606 50.0 25.25) translate(0 -0.0000)\">SR</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"211.3\" transform=\"rotate(-193.800000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Eleventh_House\" kr:sign=\"Aqu\" kr:absoluteposition=\"320.0\" kr:signposition=\"20.0\" kr:slug=\"Jupiter\" kr:motionstate=\"slow\" kr:oob=\"true\" kr:magnitude=\"1.23\" kr:nearpoint=\"Sun\" kr:orb=\"0.1235\" kr:cx=\"30.336123853566278\" kr:cy=\"19.133897222718332\" transform=\"rotate(-302.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(392.500000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(392.500000 50.0 14.21) translate(0 0.2240)\">20\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(392.500000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Aqu\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(392.500000 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"320.0\" transform=\"rotate(-302.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_small_markers",
+    "ring": "natal",
+    "size": "small",
+    "points": [
+      {
+        "name": "Saturn",
+        "abs_pos": 200.4,
+        "sign": "Lib",
+        "house": "Seventh_House",
+        "retrograde": true
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 205.9,
+        "sign": "Lib",
+        "house": "Seventh_House",
+        "retrograde": true,
+        "motion_state": "stationary_direct",
+        "speed": 0.0123456789,
+        "declination": -12.345678
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 211.3,
+        "sign": "Sco",
+        "house": "Seventh_House",
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 320.0,
+        "sign": "Aqu",
+        "house": "Eleventh_House",
+        "motion_state": "slow",
+        "magnitude": 1.23456,
+        "near_point": "Sun",
+        "orb": 0.123456,
+        "is_out_of_bounds": true
+      },
+      {
+        "name": "First_House",
+        "abs_pos": 17.5,
+        "sign": "Ari",
+        "house": "First_House",
+        "point_type": "House"
+      },
+      {
+        "name": "Sirius",
+        "abs_pos": 100.75,
+        "sign": "Can",
+        "house": "Fourth_House",
+        "gauquelin_sector": 7.0,
+        "magnitude": -1.4576
+      }
+    ],
+    "settings": [
+      {
+        "name": "Saturn",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mars",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "First_House",
+        "color": "#c0404",
+        "id": 104
+      },
+      {
+        "name": "Sirius",
+        "color": "#c0505",
+        "id": 105
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": true,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.252\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.252\" x2=\"50.0\" y2=\"21.318\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"21.318\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.416\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.416\" x2=\"50.0\" y2=\"21.318\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"21.318\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"17.5\" kr:signposition=\"17.5\" kr:slug=\"First_House\" kr:cx=\"12.678176\" kr:cy=\"50.0\" transform=\"rotate(-0.000000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(90.000000) scale(0.163296) translate(-12 -12)\">\n    <use xlink:href=\"#First_House\" kr:slug=\"First_House\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(90.000000 50.0 13.0238) translate(0 0.2167)\">17\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(90.000000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(90.000000 50.0 19.9358) translate(0 0.1772)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"First_House\" kr:absoluteposition=\"17.5\" transform=\"rotate(-0.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fourth_House\" kr:sign=\"Can\" kr:absoluteposition=\"100.75\" kr:signposition=\"10.75\" kr:slug=\"Sirius\" kr:gauquelinsector=\"7.0\" kr:magnitude=\"-1.46\" kr:cx=\"45.613289938660536\" kr:cy=\"87.06312617042335\" transform=\"rotate(-83.250000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(173.250000) scale(0.163296) translate(-12 -12)\">\n    <use xlink:href=\"#FixedStar\" kr:slug=\"Sirius\" kr:node=\"Glyph\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(173.250000 50.0 13.0238) translate(0 0.2016)\">10\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(173.250000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Can\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(173.250000 50.0 19.9358) translate(0 0.1725)\">45'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sirius\" kr:absoluteposition=\"100.75\" transform=\"rotate(-83.250000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"200.4\" kr:signposition=\"20.400000000000006\" kr:slug=\"Saturn\" kr:retrograde=\"true\" kr:cx=\"87.27402807422133\" kr:cy=\"48.11177919481438\" transform=\"rotate(-182.900000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(272.900000) scale(0.1551312) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.900000 50.0 13.0238) translate(0 0.2016)\">20\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(272.900000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.900000 50.0 19.9358) translate(0 0.1911)\">24'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.9598\" font-size=\"1.6128\" fill=\"var(--kerykeion-modern-retrograde, #c43a5e)\" font-weight=\"500\" transform=\"rotate(272.900000 50.0 22.9598) translate(0 0.1613)\">RX</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"200.4\" transform=\"rotate(-182.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"205.9\" kr:signposition=\"25.900000000000006\" kr:slug=\"Mars\" kr:retrograde=\"true\" kr:motionstate=\"stationary_direct\" kr:speed=\"0.012346\" kr:declination=\"-12.3457\" kr:cx=\"86.92144789891405\" kr:cy=\"44.547914918606715\" transform=\"rotate(-188.400000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(278.400000) scale(0.1551312) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.400000 50.0 13.0238) translate(0 0.2016)\">25\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(278.400000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.400000 50.0 19.9358) translate(0 0.1725)\">54'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.9598\" font-size=\"1.6128\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(278.400000 50.0 22.9598) translate(0 -0.0000)\">SD</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"205.9\" transform=\"rotate(-188.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Sco\" kr:absoluteposition=\"211.3\" kr:signposition=\"1.3000000000000114\" kr:slug=\"Mercury\" kr:retrograde=\"true\" kr:motionstate=\"stationary_retrograde\" kr:cx=\"86.24450267515418\" kr:cy=\"41.09749627814077\" transform=\"rotate(-193.800000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(283.800000) scale(0.163296) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(283.800000 50.0 13.0238) translate(0 0.2167)\">1\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(283.800000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(283.800000 50.0 19.9358) translate(0 0.1772)\">18'</text>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.9598\" font-size=\"1.6128\" fill=\"var(--kerykeion-modern-stationary, #c07c1e)\" font-weight=\"500\" transform=\"rotate(283.800000 50.0 22.9598) translate(0 -0.0000)\">SR</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"211.3\" transform=\"rotate(-193.800000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Eleventh_House\" kr:sign=\"Aqu\" kr:absoluteposition=\"320.0\" kr:signposition=\"20.0\" kr:slug=\"Jupiter\" kr:motionstate=\"slow\" kr:oob=\"true\" kr:magnitude=\"1.23\" kr:nearpoint=\"Sun\" kr:orb=\"0.1235\" kr:cx=\"29.946998582010906\" kr:cy=\"18.52309289626595\" transform=\"rotate(-302.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 9.4328) rotate(392.500000) scale(0.1551312) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"13.0238\" font-size=\"2.016\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(392.500000 50.0 13.0238) translate(0 0.2016)\">20\u00ba</text>\n  <g transform=\"translate(50.0 16.3358) rotate(392.500000) scale(0.0768204) translate(-16 -16)\">\n    <use xlink:href=\"#Aqu\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"19.9358\" font-size=\"1.8648\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(392.500000 50.0 19.9358) translate(0 0.1772)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"320.0\" transform=\"rotate(-302.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_large_tight",
+    "ring": "natal",
+    "size": "large",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 40.0,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 41.8,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 43.5,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 45.9,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 47.2,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Saturn",
+        "abs_pos": 150.0,
+        "sign": "Vir",
+        "house": "Fifth_House"
+      },
+      {
+        "name": "Uranus",
+        "abs_pos": 260.4,
+        "sign": "Sag",
+        "house": "Ninth_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Venus",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Mars",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0404",
+        "id": 104
+      },
+      {
+        "name": "Saturn",
+        "color": "#c0505",
+        "id": 105
+      },
+      {
+        "name": "Uranus",
+        "color": "#c0606",
+        "id": 106
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": false,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.357\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.357\" x2=\"50.0\" y2=\"23.863\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.863\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"7.472\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"7.472\" x2=\"50.0\" y2=\"23.863\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"23.863\" x2=\"50.0\" y2=\"28.000\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"40.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:cx=\"10.6898652030263\" kr:cy=\"56.86805748401667\" transform=\"rotate(-9.910383 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(99.910383) scale(0.24909420289855072) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(99.910383 50.0 14.6234) translate(0 0.2796)\">10\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(99.910383) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(99.910383 50.0 22.3769) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"40.0\" transform=\"rotate(-22.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7602 A 43.8918 43.8918 0 0 1 59.5669371971 7.1635223214 L 59.4541831836 7.6683845030\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"41.8\" kr:signposition=\"11.799999999999997\" kr:slug=\"Mercury\" kr:cx=\"12.045805773424377\" kr:cy=\"62.32623429808851\" transform=\"rotate(-17.992038 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(107.992038) scale(0.22644927536231882) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(107.992038 50.0 14.6234) translate(0 0.3005)\">11\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(107.992038) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(107.992038 50.0 22.3769) translate(0 0.2072)\">47'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"41.8\" transform=\"rotate(-24.300000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7602 A 43.8918 43.8918 0 0 1 54.8224990784 6.3739342837 L 54.7656620662 6.8881023925\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"43.5\" kr:signposition=\"13.5\" kr:slug=\"Venus\" kr:cx=\"14.12127882798228\" kr:cy=\"67.46923806067704\" transform=\"rotate(-25.961307 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(115.961307) scale(0.22644927536231882) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(115.961307 50.0 14.6234) translate(0 0.2796)\">13\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(115.961307) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(115.961307 50.0 22.3769) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"43.5\" transform=\"rotate(-26.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"45.9\" kr:signposition=\"15.899999999999999\" kr:slug=\"Mars\" kr:cx=\"16.962809686939906\" kr:cy=\"72.38305089970196\" transform=\"rotate(-34.118061 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(124.118061) scale(0.21512681159420285) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(124.118061 50.0 14.6234) translate(0 0.2796)\">15\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(124.118061) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(124.118061 50.0 22.3769) translate(0 0.1968)\">53'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"45.9\" transform=\"rotate(-28.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7602 A 43.8918 43.8918 0 0 0 45.6269100071 6.3265962953 L 45.6784503735 6.8413223201\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"47.2\" kr:signposition=\"17.200000000000003\" kr:slug=\"Jupiter\" kr:cx=\"20.776071653023962\" kr:cy=\"77.17386471098305\" transform=\"rotate(-42.918211 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(132.918211) scale(0.21512681159420285) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(132.918211 50.0 14.6234) translate(0 0.3005)\">17\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(132.918211) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(132.918211 50.0 22.3769) translate(0 0.2124)\">12'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"47.2\" transform=\"rotate(-29.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7602 A 43.8918 43.8918 0 0 0 39.9636876639 7.2710573272 L 40.0819736392 7.7746521227\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fifth_House\" kr:sign=\"Vir\" kr:absoluteposition=\"150.0\" kr:signposition=\"0.0\" kr:slug=\"Saturn\" kr:cx=\"76.95983258902749\" kr:cy=\"79.42149449181008\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(222.500000) scale(0.21512681159420285) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 14.6234) translate(0 0.2796)\">0\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(222.500000) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Vir\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 22.3769) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"150.0\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Ninth_House\" kr:sign=\"Sag\" kr:absoluteposition=\"260.4\" kr:signposition=\"20.399999999999977\" kr:slug=\"Uranus\" kr:cx=\"68.17879285009778\" kr:cy=\"14.475523904310222\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.0944) rotate(332.900000) scale(0.21512681159420285) translate(-12 -12)\">\n    <use xlink:href=\"#Uranus\" kr:slug=\"Uranus\" kr:node=\"Glyph\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.6234\" font-size=\"2.79567\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 14.6234) translate(0 0.2796)\">20\u00ba</text>\n  <g transform=\"translate(50.0 18.5275) rotate(332.900000) scale(0.10653030000000001) translate(-16 -16)\">\n    <use xlink:href=\"#Sag\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"22.3769\" font-size=\"2.072\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 22.3769) translate(0 0.1968)\">23'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Uranus\" kr:absoluteposition=\"260.4\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_uniform",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 40.0,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 41.8,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 43.5,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 45.9,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 47.2,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Saturn",
+        "abs_pos": 150.0,
+        "sign": "Vir",
+        "house": "Fifth_House"
+      },
+      {
+        "name": "Uranus",
+        "abs_pos": 260.4,
+        "sign": "Sag",
+        "house": "Ninth_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Venus",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Mars",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0404",
+        "id": 104
+      },
+      {
+        "name": "Saturn",
+        "color": "#c0505",
+        "id": 105
+      },
+      {
+        "name": "Uranus",
+        "color": "#c0606",
+        "id": 106
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": false,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"40.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:cx=\"14.03636022226845\" kr:cy=\"56.78239925819507\" transform=\"rotate(-10.680000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(100.680000) scale(0.199584) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(100.680000 50.0 14.21) translate(0 0.2240)\">10\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(100.680000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(100.680000 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"40.0\" transform=\"rotate(-22.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 58.9415765268 7.2735993417 L 58.7213759686 8.3258049842\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"41.8\" kr:signposition=\"11.799999999999997\" kr:slug=\"Mercury\" kr:cx=\"15.279468647794864\" kr:cy=\"61.57017840746376\" transform=\"rotate(-18.430000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(108.430000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(108.430000 50.0 14.21) translate(0 0.2408)\">11\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(108.430000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(108.430000 50.0 21.89) translate(0 0.2072)\">47'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"41.8\" transform=\"rotate(-24.300000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 1 54.4643641412 6.5768891394 L 54.3544220663 7.6462523799\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"43.5\" kr:signposition=\"13.5\" kr:slug=\"Venus\" kr:cx=\"17.156858865627306\" kr:cy=\"66.14659116308073\" transform=\"rotate(-26.180000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(116.180000) scale(0.18144) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.180000 50.0 14.21) translate(0 0.2240)\">13\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(116.180000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.180000 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"43.5\" transform=\"rotate(-26.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"45.9\" kr:signposition=\"15.899999999999999\" kr:slug=\"Mars\" kr:cx=\"19.634234325976685\" kr:cy=\"70.42803467762643\" transform=\"rotate(-33.930000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(123.930000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(123.930000 50.0 14.21) translate(0 0.2240)\">15\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(123.930000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(123.930000 50.0 21.89) translate(0 0.1968)\">53'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"45.9\" transform=\"rotate(-28.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 45.7933908769 6.5511617683 L 45.8969853241 7.6211585863\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"47.2\" kr:signposition=\"17.200000000000003\" kr:slug=\"Jupiter\" kr:cx=\"22.666337825510908\" kr:cy=\"74.33629466231258\" transform=\"rotate(-41.680000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(131.680000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(131.680000 50.0 14.21) translate(0 0.2408)\">17\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(131.680000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(131.680000 50.0 21.89) translate(0 0.2124)\">12'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"47.2\" transform=\"rotate(-29.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075 A 43.652 43.652 0 0 0 40.9391438733 7.2987354959 L 41.1622818816 8.3503221206\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fifth_House\" kr:sign=\"Vir\" kr:absoluteposition=\"150.0\" kr:signposition=\"0.0\" kr:slug=\"Saturn\" kr:cx=\"74.72498018223489\" kr:cy=\"76.98258106164221\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(222.500000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 14.21) translate(0 0.2240)\">0\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(222.500000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Vir\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 21.89) translate(0 0.1968)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"150.0\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Ninth_House\" kr:sign=\"Sag\" kr:absoluteposition=\"260.4\" kr:signposition=\"20.399999999999977\" kr:slug=\"Uranus\" kr:cx=\"66.67185029696931\" kr:cy=\"17.420347861963833\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(332.900000) scale(0.172368) translate(-12 -12)\">\n    <use xlink:href=\"#Uranus\" kr:slug=\"Uranus\" kr:node=\"Glyph\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 14.21) translate(0 0.2240)\">20\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(332.900000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Sag\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 21.89) translate(0 0.1968)\">23'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Uranus\" kr:absoluteposition=\"260.4\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "dual_outer_medium_tight",
+    "ring": "dual_outer",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 40.0,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 41.8,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 43.5,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 45.9,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 47.2,
+        "sign": "Tau",
+        "house": "First_House"
+      },
+      {
+        "name": "Saturn",
+        "abs_pos": 150.0,
+        "sign": "Vir",
+        "house": "Fifth_House"
+      },
+      {
+        "name": "Uranus",
+        "abs_pos": 260.4,
+        "sign": "Sag",
+        "house": "Ninth_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Venus",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Mars",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Jupiter",
+        "color": "#c0404",
+        "id": 104
+      },
+      {
+        "name": "Saturn",
+        "color": "#c0505",
+        "id": 105
+      },
+      {
+        "name": "Uranus",
+        "color": "#c0606",
+        "id": 106
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\" kr:horoscope=\"1\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 20.5,50.0 A 29.5,29.5 0 1,1 79.5,50.0 A 29.5,29.5 0 1,1 20.5,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring-outer, #d8d9e4)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"6.663\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"6.663\" x2=\"50.0\" y2=\"18.430\" stroke=\"var(--kerykeion-modern-cusp-dim-outer, #babac6)\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"18.430\" x2=\"50.0\" y2=\"20.500\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"6.663\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"6.663\" x2=\"50.0\" y2=\"18.430\" stroke=\"var(--kerykeion-modern-cusp-dim-outer, #babac6)\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"18.430\" x2=\"50.0\" y2=\"20.500\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"20.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"40.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"1\" kr:cx=\"13.305808507696256\" kr:cy=\"60.94034016318247\" transform=\"rotate(-16.601902 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(106.601902) scale(0.14520000000000002) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(106.601902 50.0 11.82) translate(0 0.2120)\">10\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(106.601902) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(106.601902 50.0 17.37) translate(0 0.1159)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"40.0\" kr:horoscope=\"1\" transform=\"rotate(-22.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7 A 43.952 43.952 0 0 1 54.5164860420 6.2806718049 L 54.4445543841 6.9769661655\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"41.8\" kr:signposition=\"11.799999999999997\" kr:slug=\"Mercury\" kr:horoscope=\"1\" kr:cx=\"14.349569224613738\" kr:cy=\"63.97145367130391\" transform=\"rotate(-21.400282 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(111.400282) scale(0.132) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(111.400282 50.0 11.82) translate(0 0.2279)\">11\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(111.400282) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(111.400282 50.0 17.37) translate(0 0.1220)\">47'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"41.8\" kr:horoscope=\"1\" transform=\"rotate(-24.300000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7 A 43.952 43.952 0 0 1 52.2234446299 6.1042758577 L 52.1880330163 6.8033795822\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"43.5\" kr:signposition=\"13.5\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:cx=\"15.62586153043226\" kr:cy=\"66.8693016048378\" transform=\"rotate(-26.139755 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(116.139755) scale(0.132) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.139755 50.0 11.82) translate(0 0.2120)\">13\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(116.139755) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(116.139755 50.0 17.37) translate(0 0.1159)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"43.5\" kr:horoscope=\"1\" transform=\"rotate(-26.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"45.9\" kr:signposition=\"15.899999999999999\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:cx=\"17.151273803640663\" kr:cy=\"69.67526161037296\" transform=\"rotate(-30.920164 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(120.920164) scale(0.1254) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(120.920164 50.0 11.82) translate(0 0.2120)\">15\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(120.920164) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(120.920164 50.0 17.37) translate(0 0.1159)\">53'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"45.9\" kr:horoscope=\"1\" transform=\"rotate(-28.400000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7 A 43.952 43.952 0 0 0 48.0673875242 6.0905099891 L 48.0981672096 6.7898329552\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Tau\" kr:absoluteposition=\"47.2\" kr:signposition=\"17.200000000000003\" kr:slug=\"Jupiter\" kr:horoscope=\"1\" kr:cx=\"18.958863261920413\" kr:cy=\"72.4187993025462\" transform=\"rotate(-35.837896 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(125.837896) scale(0.1254) translate(-12 -12)\">\n    <use xlink:href=\"#Jupiter\" kr:slug=\"Jupiter\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(125.837896 50.0 11.82) translate(0 0.2279)\">17\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(125.837896) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Tau\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(125.837896 50.0 17.37) translate(0 0.1250)\">12'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Jupiter\" kr:absoluteposition=\"47.2\" kr:horoscope=\"1\" transform=\"rotate(-29.700000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7 A 43.952 43.952 0 0 0 45.3005766915 6.2999573848 L 45.3754218934 6.9959445943\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Fifth_House\" kr:sign=\"Vir\" kr:absoluteposition=\"150.0\" kr:signposition=\"0.0\" kr:slug=\"Saturn\" kr:horoscope=\"1\" kr:cx=\"75.86861928568668\" kr:cy=\"78.23064413739438\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(222.500000) scale(0.1254) translate(-12 -12)\">\n    <use xlink:href=\"#Saturn\" kr:slug=\"Saturn\" kr:node=\"Glyph\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 11.82) translate(0 0.2120)\">0\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(222.500000) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Vir\" fill=\"#c0505\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0505\" font-weight=\"500\" transform=\"rotate(222.500000 50.0 17.37) translate(0 0.1159)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Saturn\" kr:absoluteposition=\"150.0\" kr:horoscope=\"1\" transform=\"rotate(-132.500000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Ninth_House\" kr:sign=\"Sag\" kr:absoluteposition=\"260.4\" kr:signposition=\"20.399999999999977\" kr:slug=\"Uranus\" kr:horoscope=\"1\" kr:cx=\"67.4429967159342\" kr:cy=\"15.91339562631812\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <g transform=\"translate(50.0 8.38) rotate(332.900000) scale(0.1254) translate(-12 -12)\">\n    <use xlink:href=\"#Uranus\" kr:slug=\"Uranus\" kr:node=\"Glyph\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"11.82\" font-size=\"2.12\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 11.82) translate(0 0.2120)\">20\u00ba</text>\n  <g transform=\"translate(50.0 14.76) rotate(332.900000) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Sag\" fill=\"#c0606\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"17.37\" font-size=\"1.22\" fill=\"#c0606\" font-weight=\"500\" transform=\"rotate(332.900000 50.0 17.37) translate(0 0.1159)\">23'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Uranus\" kr:absoluteposition=\"260.4\" kr:horoscope=\"1\" transform=\"rotate(-242.900000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 0.7\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "dual_inner_medium_seam",
+    "ring": "dual_inner",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 355.5,
+        "sign": "Pis",
+        "house": "Twelfth_House"
+      },
+      {
+        "name": "Moon",
+        "abs_pos": 357.2,
+        "sign": "Pis",
+        "house": "Twelfth_House"
+      },
+      {
+        "name": "Mercury",
+        "abs_pos": 1.5,
+        "sign": "Ari",
+        "house": "First_House"
+      },
+      {
+        "name": "Venus",
+        "abs_pos": 3.1,
+        "sign": "Ari",
+        "house": "First_House"
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 180.0,
+        "sign": "Lib",
+        "house": "Seventh_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      },
+      {
+        "name": "Moon",
+        "color": "#c0101",
+        "id": 101
+      },
+      {
+        "name": "Mercury",
+        "color": "#c0202",
+        "id": 102
+      },
+      {
+        "name": "Venus",
+        "color": "#c0303",
+        "id": 103
+      },
+      {
+        "name": "Mars",
+        "color": "#c0404",
+        "id": 104
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": true,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\" kr:horoscope=\"0\">\n<path d=\"M 20.5,50.0 A 29.5,29.5 0 1,1 79.5,50.0 A 29.5,29.5 0 1,1 20.5,50.0 M 34.5,50.0 A 15.5,15.5 0 1,1 65.5,50.0 A 15.5,15.5 0 1,1 34.5,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.5\" x2=\"50.0\" y2=\"34.5\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.500\" x2=\"50.0\" y2=\"20.814\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"20.814\" x2=\"50.0\" y2=\"32.730\" stroke=\"var(--kerykeion-modern-cusp-dim, #c4c4cb)\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"32.730\" x2=\"50.0\" y2=\"34.500\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"Seventh_House\" kr:sign=\"Lib\" kr:absoluteposition=\"180.0\" kr:signposition=\"0.0\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:cx=\"73.97110332688622\" kr:cy=\"57.55805984706021\" transform=\"rotate(-162.500000 50.0 50.0)\">\n  <g transform=\"translate(50.0 22.68) rotate(252.500000) scale(0.1254) translate(-12 -12)\">\n    <use xlink:href=\"#Mars\" kr:slug=\"Mars\" kr:node=\"Glyph\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"26.12\" font-size=\"2.12\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(252.500000 50.0 26.12) translate(0 0.2120)\">0\u00ba</text>\n  <g transform=\"translate(50.0 29.06) rotate(252.500000) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Lib\" fill=\"#c0404\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"31.67\" font-size=\"1.22\" fill=\"#c0404\" font-weight=\"500\" transform=\"rotate(252.500000 50.0 31.67) translate(0 0.1159)\">0'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mars\" kr:absoluteposition=\"180.0\" kr:horoscope=\"0\" transform=\"rotate(-162.500000 50.0 50.0)\">\n  <path d=\"M 50.0 20.5 l 0 0.3\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Twelfth_House\" kr:sign=\"Pis\" kr:absoluteposition=\"355.5\" kr:signposition=\"25.5\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"27.98854303507457\" kr:cy=\"37.86600537163314\" transform=\"rotate(-331.133892 50.0 50.0)\">\n  <g transform=\"translate(50.0 22.68) rotate(421.133892) scale(0.14520000000000002) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"26.12\" font-size=\"2.12\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(421.133892 50.0 26.12) translate(0 0.2120)\">25\u00ba</text>\n  <g transform=\"translate(50.0 29.06) rotate(421.133892) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Pis\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"31.67\" font-size=\"1.22\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(421.133892 50.0 31.67) translate(0 0.1159)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"355.5\" kr:horoscope=\"0\" transform=\"rotate(-338.000000 50.0 50.0)\">\n  <path d=\"M 50.0 20.5 l 0 0.3 A 29.2 29.2 0 0 1 53.4908477796 21.0094156358 L 53.4549829051 21.3072641053\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"Twelfth_House\" kr:sign=\"Pis\" kr:absoluteposition=\"357.2\" kr:signposition=\"27.19999999999999\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:cx=\"26.60715107856248\" kr:cy=\"40.806922022586804\" transform=\"rotate(-338.545834 50.0 50.0)\">\n  <g transform=\"translate(50.0 22.68) rotate(428.545834) scale(0.132) translate(-12 -12)\">\n    <use xlink:href=\"#Moon\" kr:slug=\"Moon\" kr:node=\"Glyph\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"26.12\" font-size=\"2.12\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(428.545834 50.0 26.12) translate(0 0.2279)\">27\u00ba</text>\n  <g transform=\"translate(50.0 29.06) rotate(428.545834) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Pis\" fill=\"#c0101\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"31.67\" font-size=\"1.22\" fill=\"#c0101\" font-weight=\"500\" transform=\"rotate(428.545834 50.0 31.67) translate(0 0.1250)\">11'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Moon\" kr:absoluteposition=\"357.2\" kr:horoscope=\"0\" transform=\"rotate(-339.700000 50.0 50.0)\">\n  <path d=\"M 50.0 20.5 l 0 0.3 A 29.2 29.2 0 0 1 50.5881646889 20.8059241917 L 50.5821219010 21.1058633268\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"1.5\" kr:signposition=\"1.5\" kr:slug=\"Mercury\" kr:horoscope=\"0\" kr:cx=\"25.674581183539118\" kr:cy=\"43.67449110634005\" transform=\"rotate(-345.423798 50.0 50.0)\">\n  <g transform=\"translate(50.0 22.68) rotate(435.423798) scale(0.132) translate(-12 -12)\">\n    <use xlink:href=\"#Mercury\" kr:slug=\"Mercury\" kr:node=\"Glyph\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"26.12\" font-size=\"2.12\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(435.423798 50.0 26.12) translate(0 0.2279)\">1\u00ba</text>\n  <g transform=\"translate(50.0 29.06) rotate(435.423798) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0202\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"31.67\" font-size=\"1.22\" fill=\"#c0202\" font-weight=\"500\" transform=\"rotate(435.423798 50.0 31.67) translate(0 0.1159)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Mercury\" kr:absoluteposition=\"1.5\" kr:horoscope=\"0\" transform=\"rotate(-344.000000 50.0 50.0)\">\n  <path d=\"M 50.0 20.5 l 0 0.3 A 29.2 29.2 0 0 0 49.2744556594 20.8090153402 L 49.2819098820 21.1089227168\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"3.1\" kr:signposition=\"3.1\" kr:slug=\"Venus\" kr:horoscope=\"0\" kr:cx=\"25.09835734600587\" kr:cy=\"46.58733879607422\" transform=\"rotate(-352.196476 50.0 50.0)\">\n  <g transform=\"translate(50.0 22.68) rotate(442.196476) scale(0.132) translate(-12 -12)\">\n    <use xlink:href=\"#Venus\" kr:slug=\"Venus\" kr:node=\"Glyph\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"26.12\" font-size=\"2.12\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(442.196476 50.0 26.12) translate(0 0.2120)\">3\u00ba</text>\n  <g transform=\"translate(50.0 29.06) rotate(442.196476) scale(0.051336) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0303\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"31.67\" font-size=\"1.22\" fill=\"#c0303\" font-weight=\"500\" transform=\"rotate(442.196476 50.0 31.67) translate(0 0.1159)\">6'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Venus\" kr:absoluteposition=\"3.1\" kr:horoscope=\"0\" transform=\"rotate(-345.600000 50.0 50.0)\">\n  <path d=\"M 50.0 20.5 l 0 0.3 A 29.2 29.2 0 0 0 46.6456194167 20.9933088598 L 46.6800822309 21.2913228099\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_singleton",
+    "ring": "natal",
+    "size": "medium",
+    "points": [
+      {
+        "name": "Sun",
+        "abs_pos": 12.5,
+        "sign": "Ari",
+        "house": "First_House"
+      }
+    ],
+    "settings": [
+      {
+        "name": "Sun",
+        "color": "#c0000",
+        "id": 100
+      }
+    ],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n<g kr:node=\"ChartPoint\" kr:house=\"First_House\" kr:sign=\"Ari\" kr:absoluteposition=\"12.5\" kr:signposition=\"12.5\" kr:slug=\"Sun\" kr:cx=\"13.54166491711753\" kr:cy=\"46.8103089892183\" transform=\"rotate(-355.000000 50.0 50.0)\">\n  <g transform=\"translate(50.0 10.22) rotate(445.000000) scale(0.199584) translate(-12 -12)\">\n    <use xlink:href=\"#Sun\" kr:slug=\"Sun\" kr:node=\"Glyph\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"14.21\" font-size=\"2.24\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(445.000000 50.0 14.21) translate(0 0.2408)\">12\u00ba</text>\n  <g transform=\"translate(50.0 17.89) rotate(445.000000) scale(0.085356) translate(-16 -16)\">\n    <use xlink:href=\"#Ari\" fill=\"#c0000\" />\n  </g>\n  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"21.89\" font-size=\"2.072\" fill=\"#c0000\" font-weight=\"500\" transform=\"rotate(445.000000 50.0 21.89) translate(0 0.1968)\">30'</text>\n</g>\n<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"12.5\" transform=\"rotate(-355.000000 50.0 50.0)\">\n  <path d=\"M 50.0 5.348 l 0 1.075\" fill=\"transparent\" stroke=\"var(--kerykeion-modern-indicator, #8a8a9e)\" stroke-width=\"0.1\"/>\n</g>\n</g>\n"
+  },
+  {
+    "name": "natal_medium_empty",
+    "ring": "natal",
+    "size": "medium",
+    "points": [],
+    "settings": [],
+    "missing_settings": [],
+    "seventh": 197.5,
+    "house_cusps": [
+      17.5,
+      47.5,
+      77.5,
+      107.5,
+      137.5,
+      167.5,
+      197.5,
+      227.5,
+      257.5,
+      287.5,
+      317.5,
+      347.5
+    ],
+    "show_zodiac_background_ring": true,
+    "show_motion_state": false,
+    "content_aware_separation": true,
+    "svg": "<g kr:node=\"PlanetRing\">\n<path d=\"M 5.347999999999999,50.0 A 44.652,44.652 0 1,1 94.652,50.0 A 44.652,44.652 0 1,1 5.347999999999999,50.0 M 28.0,50.0 A 22.0,22.0 0 1,1 72.0,50.0 A 22.0,22.0 0 1,1 28.0,50.0 Z\" fill=\"var(--kerykeion-modern-planet-ring, #e8e8ed)\" fill-rule=\"evenodd\" stroke=\"var(--kerykeion-modern-stroke, #b0b0bf)\" stroke-width=\"0.25\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-0.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-30.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-60.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-90.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-120.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-150.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-180.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-210.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-240.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.6\" transform=\"rotate(-270.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-300.000000 50.0 50.0)\"/>\n<line x1=\"50.0\" y1=\"5.348\" x2=\"50.0\" y2=\"28.0\" stroke=\"var(--kerykeion-modern-cusp, var(--kerykeion-modern-stroke, #81818d))\" stroke-width=\"0.07\" transform=\"rotate(-330.000000 50.0 50.0)\"/>\n</g>\n"
+  }
+]

@@ -1,0 +1,8 @@
+Owned synthetic fixtures: hand-built point rows rendered by the
+pinned Kerykeion 6.0.3 single-wheel planet emitters
+(kerykeion.charts.draw_planets.draw_planets single-chart arms +
+_generate_point_svg single-wheel identity: horoscope None, scale
+1.0 internal / 0.8 external). No backend, no ephemeris, no
+network. Regenerate read-only with:
+  PYTHONPATH=<pin> <venv>/bin/python tools/dump_single_planets_reference.py
+Source pin: f7608a1dee404afc16a440e4bf565eeeec46bcbd (tag v6.0.3).

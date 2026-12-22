@@ -1,0 +1,400 @@
+{
+ "point_default_keys": [
+  "name",
+  "quality",
+  "element",
+  "sign",
+  "sign_num",
+  "position",
+  "abs_pos",
+  "emoji",
+  "point_type",
+  "house",
+  "retrograde",
+  "speed",
+  "motion_state",
+  "declination",
+  "ecliptic_latitude",
+  "magnitude",
+  "source",
+  "precision_class",
+  "ephemeris_coverage_start_jd",
+  "ephemeris_coverage_end_jd",
+  "source_reviewed",
+  "near_point",
+  "orb",
+  "aspect",
+  "longitude",
+  "latitude",
+  "degree",
+  "decan_number",
+  "decan_ruler",
+  "term_ruler",
+  "essential_dignity",
+  "dignity_score",
+  "nakshatra",
+  "nakshatra_number",
+  "nakshatra_pada",
+  "nakshatra_lord",
+  "gauquelin_sector",
+  "azimuth",
+  "altitude_above_horizon",
+  "is_out_of_bounds"
+ ],
+ "point_default_nulls": [
+  "altitude_above_horizon",
+  "aspect",
+  "azimuth",
+  "decan_number",
+  "decan_ruler",
+  "declination",
+  "degree",
+  "dignity_score",
+  "ecliptic_latitude",
+  "ephemeris_coverage_end_jd",
+  "ephemeris_coverage_start_jd",
+  "essential_dignity",
+  "gauquelin_sector",
+  "house",
+  "is_out_of_bounds",
+  "latitude",
+  "longitude",
+  "magnitude",
+  "motion_state",
+  "nakshatra",
+  "nakshatra_lord",
+  "nakshatra_number",
+  "nakshatra_pada",
+  "near_point",
+  "orb",
+  "precision_class",
+  "retrograde",
+  "source",
+  "source_reviewed",
+  "speed",
+  "term_ruler"
+ ],
+ "point_exclude_none_keys": [
+  "name",
+  "quality",
+  "element",
+  "sign",
+  "sign_num",
+  "position",
+  "abs_pos",
+  "emoji",
+  "point_type"
+ ],
+ "int_for_float": {
+  "value": 12.0,
+  "type": "float"
+ },
+ "str_for_float": {
+  "accepted": 12.5
+ },
+ "extra_field_ignored": true,
+ "lunar_derived": {
+  "major_phase": "Full Moon",
+  "stage": "waning"
+ },
+ "bad_enum": {
+  "error": "ValidationError",
+  "msg": "1 validation error for LunarPhaseModel\nmoon_phase_name\n  Input should be 'New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter' or 'Waning Crescent' [type=literal_error, input_value='Not A Phase', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/literal_error",
+  "errors": [
+   {
+    "loc": [
+     "moon_phase_name"
+    ],
+    "type": "literal_error"
+   }
+  ]
+ },
+ "aspect_defaults": {
+  "p1_speed": 0.0,
+  "p2_speed": 0.0,
+  "nulls": []
+ },
+ "voc_bad_degrees": {
+  "error": "ValidationError",
+  "msg": "1 validation error for VoidOfCourseAspectModel\n  Value error, aspect_degrees must be 120 for 'trine'. [type=value_error, input_value={'planet': 'Mars', 'aspec...4-01-01T00:00:00+00:00'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+  "errors": [
+   {
+    "loc": [],
+    "type": "value_error"
+   }
+  ]
+ },
+ "thresholds_bad": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SolarPhaseThresholdsModel\n  Value error, Solar-phase thresholds must widen outwards: cazimi_deg (9.0) < combust_deg (8.5) < under_beams_deg (17.0). [type=value_error, input_value={'cazimi_deg': 9.0, 'comb...'under_beams_deg': 17.0}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+  "errors": [
+   {
+    "loc": [],
+    "type": "value_error"
+   }
+  ]
+ },
+ "thresholds_zero": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SolarPhaseThresholdsModel\ncazimi_deg\n  Input should be greater than 0 [type=greater_than, input_value=0.0, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.13/v/greater_than",
+  "errors": [
+   {
+    "loc": [
+     "cazimi_deg"
+    ],
+    "type": "greater_than"
+   }
+  ]
+ },
+ "thresholds_negative": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SolarPhaseThresholdsModel\ncombust_deg\n  Input should be greater than 0 [type=greater_than, input_value=-2.0, input_type=float]\n    For further information visit https://errors.pydantic.dev/2.13/v/greater_than",
+  "errors": [
+   {
+    "loc": [
+     "combust_deg"
+    ],
+    "type": "greater_than"
+   }
+  ]
+ },
+ "thresholds_defaults": {
+  "cazimi_deg": 0.2833,
+  "combust_deg": 8.5,
+  "under_beams_deg": 17.0
+ },
+ "settings_point_is_active": {
+  "value": null,
+  "present": true
+ },
+ "naive_datetime": {
+  "error": "ValidationError",
+  "msg": "1 validation error for MoonPhaseSunInfoModel\nsunrise\n  Value error, sun times must be timezone-aware datetimes [type=value_error, input_value='2024-01-01T06:00:00', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+  "errors": [
+   {
+    "loc": [
+     "sunrise"
+    ],
+    "type": "value_error"
+   }
+  ]
+ },
+ "day_length_shapes": [
+  {
+   "micros": 0,
+   "iso": "PT0S"
+  },
+  {
+   "micros": 1,
+   "iso": "PT0.000001S"
+  },
+  {
+   "micros": 1500000,
+   "iso": "PT1.5S"
+  },
+  {
+   "micros": 3000001,
+   "iso": "PT3.000001S"
+  },
+  {
+   "micros": 300000000,
+   "iso": "PT5M"
+  },
+  {
+   "micros": 36003000000,
+   "iso": "PT10H3S"
+  },
+  {
+   "micros": 37443500000,
+   "iso": "PT10H24M3.5S"
+  },
+  {
+   "micros": 88200000000,
+   "iso": "P1DT30M"
+  },
+  {
+   "micros": 172800000000,
+   "iso": "P2D"
+  },
+  {
+   "micros": 7776000000000,
+   "iso": "P90D"
+  },
+  {
+   "micros": 31536000000000,
+   "iso": "P1Y"
+  },
+  {
+   "micros": 31622400000000,
+   "iso": "P1Y1D"
+  },
+  {
+   "micros": 34128000000000,
+   "iso": "P1Y30D"
+  },
+  {
+   "micros": -5000000,
+   "iso": "-PT5S"
+  }
+ ],
+ "day_length_number_input": {
+  "micros": 37443500000,
+  "iso": "PT10H24M3.5S"
+ },
+ "day_length_bool": {
+  "accepted": true,
+  "micros": 1000000,
+  "iso": "PT1S"
+ },
+ "day_length_dict": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SunTimesModel\nday_length\n  Input should be a valid timedelta [type=time_delta_type, input_value={'x': 1}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/time_delta_type",
+  "errors": [
+   {
+    "loc": [
+     "day_length"
+    ],
+    "type": "time_delta_type"
+   }
+  ]
+ },
+ "day_length_garbage": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SunTimesModel\nday_length\n  Input should be a valid timedelta, invalid digit in duration [type=time_delta_parsing, input_value='not-a-duration', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/time_delta_parsing",
+  "errors": [
+   {
+    "loc": [
+     "day_length"
+    ],
+    "type": "time_delta_parsing"
+   }
+  ]
+ },
+ "suntimes_missing_field": {
+  "error": "ValidationError",
+  "msg": "1 validation error for SunTimesModel\ndate\n  Field required [type=missing, input_value={'timezone': 'UTC', 'lati...: 0.0, 'longitude': 0.0}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing",
+  "errors": [
+   {
+    "loc": [
+     "date"
+    ],
+    "type": "missing"
+   }
+  ]
+ },
+ "subject_ayanamsa": {
+  "sidereal_without_mode": {
+   "error": "ValueError",
+   "msg": "sidereal_mode is required when zodiac_type='Sidereal'.",
+   "errors": []
+  },
+  "user_without_pair": {
+   "error": "ValueError",
+   "msg": "custom_ayanamsa_t0 and custom_ayanamsa_ayan_t0 are both required when sidereal_mode is 'USER'.",
+   "errors": []
+  },
+  "lone_t0": {
+   "error": "ValueError",
+   "msg": "custom_ayanamsa_t0 and custom_ayanamsa_ayan_t0 must be both set or both None.",
+   "errors": []
+  },
+  "lone_ayan_t0": {
+   "error": "ValueError",
+   "msg": "custom_ayanamsa_t0 and custom_ayanamsa_ayan_t0 must be both set or both None.",
+   "errors": []
+  },
+  "pair_set": {
+   "accepted": true
+  },
+  "both_absent": {
+   "accepted": true
+  },
+  "sidereal_named": {
+   "accepted": true
+  }
+ },
+ "coincident_group_shape": {
+  "singleton": {
+   "error": "ValueError",
+   "msg": "a group of coincident cusps names at least two houses, not [1]",
+   "errors": []
+  },
+  "unsorted": {
+   "error": "ValueError",
+   "msg": "a group of coincident cusps is listed ascending, not [3, 2]",
+   "errors": []
+  },
+  "shared_house": {
+   "error": "ValueError",
+   "msg": "house 2 cannot be in two groups of coincident cusps",
+   "errors": []
+  },
+  "house_zero": {
+   "error": "ValueError",
+   "msg": "house 0 does not exist: houses are numbered 1 to 12",
+   "errors": []
+  },
+  "house_thirteen": {
+   "error": "ValueError",
+   "msg": "house 13 does not exist: houses are numbered 1 to 12",
+   "errors": []
+  },
+  "two_groups": {
+   "accepted": true
+  }
+ },
+ "coincident_prea88": {
+  "distinct": [],
+  "crowded": [
+   [
+    1,
+    2
+   ]
+  ],
+  "string_degrees": [
+   [
+    1,
+    2
+   ]
+  ],
+  "named_empty": [],
+  "named_null": [
+   [
+    1,
+    2
+   ]
+  ],
+  "non_chart": false
+ },
+ "composite_frame": {
+  "davison_with_anchor": {
+   "error": "ValueError",
+   "msg": "A Davison composite has no house frame to record: it is cast as an ordinary chart. Got house_anchor='ascendant', house_frame=None.",
+   "errors": []
+  },
+  "davison_with_frame": {
+   "error": "ValueError",
+   "msg": "A Davison composite has no house frame to record: it is cast as an ordinary chart. Got house_anchor=None, house_frame='anchored'.",
+   "errors": []
+  },
+  "davison_clean": {
+   "accepted": true
+  },
+  "midpoint_anchor_only": {
+   "error": "ValueError",
+   "msg": "A midpoint composite records both its house anchor and what became of it, or neither \u2014 an a86 payload carries neither and still validates. Got house_anchor='auto', house_frame=None.",
+   "errors": []
+  },
+  "midpoint_frame_only": {
+   "error": "ValueError",
+   "msg": "A midpoint composite records both its house anchor and what became of it, or neither \u2014 an a86 payload carries neither and still validates. Got house_anchor=None, house_frame='gapped'.",
+   "errors": []
+  },
+  "midpoint_both": {
+   "accepted": true
+  },
+  "midpoint_neither": {
+   "accepted": true
+  }
+ }
+}

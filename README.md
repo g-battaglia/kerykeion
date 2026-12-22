@@ -100,7 +100,7 @@ Choose a style with `style="modern"` or `style="classic"`, and a theme with `the
 - [Command-line interface](#command-line-interface)
 - [Documentation](#documentation)
   - [Troubleshooting](#troubleshooting)
-- [Swiss Ephemeris backend](#swiss-ephemeris-backend)
+- [Ephemeris backend](#ephemeris-backend)
 - [AI agent skill](#ai-agent-skill)
 - [Development](#development)
 - [License and commercial use](#license-and-commercial-use)
@@ -117,13 +117,15 @@ Install the current stable release:
 pip install --upgrade "kerykeion"
 ```
 
+To try the **v7 beta**, install `python -m pip install "kerykeion==7.0.0b1"` instead. The Python API now runs on a Rust core. Prebuilt wheels include the engine and base data, so you don't need to install Rust or a separate ephemeris package. See the [v7 migration guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md) for changes including the new default relationship score (V2).
+
 Before upgrading from v4 or v5, read the <a href="https://github.com/g-battaglia/kerykeion/blob/main/release_notes/v6.0.0.md" target="_blank" rel="noopener noreferrer">v6 release notes</a> and the <a href="https://www.kerykeion.net/python-library/docs/v6/migration" target="_blank" rel="noopener noreferrer">migration guide</a>.
 
 ### Supported date ranges
 
 The default reviewed ephemeris tier uses JPL DE440s and covers **1850–2150**.
 
-Install a wider reviewed core through libephemeris:
+For wider coverage, install the optional data download tool with `python -m pip install "libephemeris==5.0.0"` in your v7 environment:
 
 ```python
 # doc-snippet: no-run - downloads ephemeris kernels
@@ -343,7 +345,7 @@ Sunrise and `subject.is_diurnal` intentionally answer different questions. Sunri
 | Text reports | `ReportGenerator` | Reports for subjects, chart data, Moon context, and traditional techniques | <a href="https://www.kerykeion.net/python-library/docs/v6/report" target="_blank" rel="noopener noreferrer">Reports</a> · <a href="https://www.kerykeion.net/content/examples/v6/report" target="_blank" rel="noopener noreferrer">Example</a> |
 | LLM context | `to_context` | Escaped, non-qualitative XML for prompts and agents | <a href="https://www.kerykeion.net/python-library/docs/v6/context_serializer" target="_blank" rel="noopener noreferrer">Context Serializer</a> |
 | AI Agent Skill | `skills/kerykeion`, `kerykeion/llms.txt` | API-grounded instructions for coding agents | [AI Agent Skill](#ai-agent-skill) |
-| Selectable backend | `BACKEND_NAME`, environment variables | Default libephemeris or optional Swiss Ephemeris | <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a> |
+| Ephemeris backend | `BACKEND_NAME`, environment variables | LibEphemeris and its data tiers | [Ephemeris backend](#ephemeris-backend) |
 
 ## Core workflows
 
@@ -711,10 +713,10 @@ The core Kerykeion package is a Python library and does not install a shell comm
 
 ```bash
 # Library and CLI in the current environment
-pip install "kerykeion[cli]"
+pip install "kerykeion[cli]==7.0.0b1"
 
 # Or install the CLI as an isolated tool
-uv tool install "kerykeion-cli"
+uv tool install "kerykeion-cli==7.0.0b1"
 ```
 
 ### CLI overview
@@ -731,7 +733,7 @@ $ kerykeion call ProfectionsFactory.from_subject -s john -f json
 $ kerykeion status --check
 ```
 
-For installation details, command coverage, output behavior and examples, read the <a href="https://github.com/g-battaglia/kerykeion/blob/main/cli/README.md" target="_blank" rel="noopener noreferrer">kerykeion-cli README</a>. The <a href="https://www.kerykeion.net/python-library/docs/v6/cli" target="_blank" rel="noopener noreferrer">CLI documentation</a> provides the complete reference, while the <a href="https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli" target="_blank" rel="noopener noreferrer">CLI Agent Skill</a> contains tested instructions and recipes for coding agents.
+For installation details, command coverage, output behavior and examples, read the <a href="https://github.com/g-battaglia/kerykeion/blob/v7/cli/README.md" target="_blank" rel="noopener noreferrer">kerykeion-cli README</a>. The <a href="https://www.kerykeion.net/python-library/docs/v6/cli" target="_blank" rel="noopener noreferrer">CLI documentation</a> provides the complete reference, while the <a href="https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli" target="_blank" rel="noopener noreferrer">CLI Agent Skill</a> contains tested instructions and recipes for coding agents.
 
 For every commercial CLI workflow, use the <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank" rel="noopener noreferrer">hosted Astrologer API</a>. CLI access through Astrologer API is planned.
 
@@ -755,20 +757,11 @@ Common first-run issues:
 - Ambiguous or nonexistent local times during timezone transitions need an explicit `is_dst` choice or a known UTC instant supplied through `from_iso_utc_time()`. The factory refuses to guess; see the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a> for offset-selection semantics.
 - `online=True` without a GeoNames username fails. Either stay offline with explicit `lng`/`lat`/`tz_str` and `online=False`, or configure `geonames_username` / `KERYKEION_GEONAMES_USERNAME`. See the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a>.
 
-## Swiss Ephemeris backend
+## Ephemeris backend
 
-Kerykeion 6.1.2 uses **libephemeris 4.2.0** by default. To use the optional Swiss Ephemeris backend:
+Kerykeion 7 uses **LibEphemeris Core 2.0.0**, the Rust engine behind LibEphemeris 5. The optional Swiss Ephemeris backend from v6 is no longer included. Leave `KERYKEION_BACKEND` unset and use the default offline `leb` mode for local calculations.
 
-```bash
-pip install "kerykeion[swiss]"
-python -m kerykeion.swisseph_setup
-export KERYKEION_BACKEND=swisseph
-export KERYKEION_EPHE_PATH=~/.kerykeion/sweph
-```
-
-Swiss Ephemeris needs its `.se1` data files for full precision and `sefstars.txt` for fixed-star features. Without complete files, body and date availability can be narrower. See <a href="https://www.kerykeion.net/python-library/docs/v6/swisseph_configuration" target="_blank" rel="noopener noreferrer">Swiss Ephemeris Configuration</a>.
-
-Backend selection happens once at import. `KERYKEION_BACKEND` selects the engine, `KERYKEION_LEB_MODE` controls the libephemeris calculation mode, and `LIBEPHEMERIS_PRECISION` selects the active data tier. See <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a>.
+To use a wider tier after downloading it, set `LIBEPHEMERIS_PRECISION=medium` or `extended` before importing Kerykeion. See [offline data and coverage](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md#real-offline-libephemeris-library-paths).
 
 ## AI agent skill
 
@@ -798,28 +791,19 @@ The library wheel also includes `kerykeion/llms.txt`, a self-contained API guide
 
 ## Development
 
-Kerykeion uses `uv`, pytest, Ruff, MyPy, Pyright, and poethepoet. All project gates run locally; the repository intentionally has no GitHub Actions workflows.
+Building v7 from source requires Python 3.12+, `uv`, the pinned Rust toolchain and a C compiler. See the [v7 development guide](https://github.com/g-battaglia/kerykeion/blob/v7/DEVELOPMENT.md) for setup and tests.
 
 ```bash
-git clone --branch main https://github.com/g-battaglia/kerykeion.git
+git clone --branch v7 https://github.com/g-battaglia/kerykeion.git
 cd kerykeion
-uv sync --dev
-
-uv run poe test:core
-uv run poe check
-uv run poe docs:check
-uv run poe docs:snippets
-uv run poe build:smoke
+uv venv --python 3.12 .venv
+uv pip install 'psutil>=7.2.2' 'maturin>=1.15,<2'
+cargo fetch --locked
+.venv/bin/python tools/dev.py test --scope core
 ```
 
-Test tiers correspond to installed ephemeris coverage. To run the full-range suite, install the extended kernel and select it explicitly:
-
-```bash
-LIBEPHEMERIS_PRECISION=extended uv run poe test:extended
-```
-
-- <a href="https://github.com/g-battaglia/kerykeion/blob/main/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">Development Guide</a>
-- <a href="https://github.com/g-battaglia/kerykeion/blob/main/TEST.md" target="_blank" rel="noopener noreferrer">Test Guide</a>
+- <a href="https://github.com/g-battaglia/kerykeion/blob/v7/DEVELOPMENT.md" target="_blank" rel="noopener noreferrer">Development Guide</a>
+- <a href="https://github.com/g-battaglia/kerykeion/blob/v7/docs/contributing.md" target="_blank" rel="noopener noreferrer">Test Guide</a>
 - <a href="https://github.com/g-battaglia/kerykeion/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing Guide</a>
 - <a href="https://github.com/g-battaglia/kerykeion/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
 

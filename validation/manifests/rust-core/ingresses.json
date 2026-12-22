@@ -1,0 +1,352 @@
+{
+  "schema": 1,
+  "family": "sign_ingresses",
+  "owner": "PORT-20-a",
+  "search": true,
+  "independent_processes": true,
+  "cases": [
+    {
+      "id": "seam",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "replacement",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {
+        "replace_after": 2
+      }
+    },
+    {
+      "id": "periods",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "callback_error",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {
+        "failure": "value_error"
+      }
+    },
+    {
+      "id": "malformed_result",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {
+        "failure": "malformed"
+      }
+    },
+    {
+      "id": "conversion_error",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {
+        "failure": "bad_longitude"
+      }
+    },
+    {
+      "id": "empty",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": []
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "iso",
+      "call": "kerykeion.SignIngressFactory.from_iso_range",
+      "args": [
+        "2000-01-01",
+        "2000-01-06"
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "iso_periods",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_iso_range",
+      "args": [
+        "2000-01-01",
+        "2000-01-06"
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "offset_iso",
+      "call": "kerykeion.SignIngressFactory.from_iso_range",
+      "args": [
+        "2000-01-01T06:00:00+06:00",
+        "2000-01-07T06:00:00+06:00"
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "date_basic",
+      "call": "kerykeion.SignIngressFactory.from_iso_range",
+      "args": [
+        "20000101",
+        "20000106"
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "iso_week",
+      "call": "kerykeion.SignIngressFactory.from_iso_range",
+      "args": [
+        "2000-W01-1",
+        "2000-W01-3"
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "invalid_iso",
+      "call": "kerykeion.SignIngressFactory.from_iso_range",
+      "args": [
+        "broken",
+        "2000-01-06"
+      ],
+      "kwargs": {
+        "planets": []
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "sidereal",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Sun",
+          "Mercury"
+        ],
+        "zodiac_type": "Sidereal",
+        "sidereal_mode": "LAHIRI"
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "deduplicated",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury",
+          "Sun",
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "invalid_planets",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Wrong",
+          "Other",
+          "Wrong"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "invalid_zodiac",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [],
+        "zodiac_type": "???"
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "missing_mode",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [],
+        "zodiac_type": "Sidereal"
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "user_mode",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451544.5,
+        2451550.5
+      ],
+      "kwargs": {
+        "planets": [],
+        "zodiac_type": "Sidereal",
+        "sidereal_mode": "USER"
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "inverted",
+      "call": "kerykeion.SignIngressFactory.from_julian_day",
+      "args": [
+        2451550.5,
+        2451544.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "equal_periods",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_julian_day",
+      "args": [
+        2451544.5,
+        2451544.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "clipped",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_julian_day",
+      "args": [
+        2451545.0,
+        2451549.0
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "on_roots",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_julian_day",
+      "args": [
+        2451545.5,
+        2451549.5
+      ],
+      "kwargs": {
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "synthetic_ephe": {}
+    },
+    {
+      "id": "empty_periods",
+      "call": "kerykeion.SignIngressFactory.sign_periods_from_iso_range",
+      "args": [
+        "2000-01-01",
+        "2000-01-06"
+      ],
+      "kwargs": {
+        "planets": []
+      },
+      "synthetic_ephe": {}
+    }
+  ]
+}

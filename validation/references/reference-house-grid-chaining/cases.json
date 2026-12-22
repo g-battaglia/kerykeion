@@ -1,0 +1,842 @@
+[
+  {
+    "name": "chain_plain@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.3999999999999986,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@EN",
+    "kind": "chaining",
+    "language": "EN",
+    "payload": {
+      "cusp": "Cusp",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 14.399999999999999,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 14.399999999999999,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 14.399999999999999,
+    "main_x": 760,
+    "second_x": 1025
+  },
+  {
+    "name": "chain_plain-shift118@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 14.399999999999999,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 14.399999999999999,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@IT",
+    "kind": "chaining",
+    "language": "IT",
+    "payload": {
+      "cusp": "Cuspide",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 14.399999999999999,
+    "main_x": 878,
+    "second_x": 1025
+  },
+  {
+    "name": "chain_plain@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 10.399999999999999,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 10.399999999999999,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 10.399999999999999,
+    "main_x": 756,
+    "second_x": 1021
+  },
+  {
+    "name": "chain_plain-shift118@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 10.399999999999999,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 10.399999999999999,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@FR",
+    "kind": "chaining",
+    "language": "FR",
+    "payload": {
+      "cusp": "Maison",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 10.399999999999999,
+    "main_x": 874,
+    "second_x": 1021
+  },
+  {
+    "name": "chain_plain@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.3999999999999986,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@ES",
+    "kind": "chaining",
+    "language": "ES",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.3999999999999986,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@DE",
+    "kind": "chaining",
+    "language": "DE",
+    "payload": {
+      "cusp": "Haus",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.3999999999999986,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.3999999999999986,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@PT",
+    "kind": "chaining",
+    "language": "PT",
+    "payload": {
+      "cusp": "Casa",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.3999999999999986,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.0,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@RU",
+    "kind": "chaining",
+    "language": "RU",
+    "payload": {
+      "cusp": "Дом",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.0,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@CN",
+    "kind": "chaining",
+    "language": "CN",
+    "payload": {
+      "cusp": "宮",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.0,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@TR",
+    "kind": "chaining",
+    "language": "TR",
+    "payload": {
+      "cusp": "Ev",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-flag@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": false,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 0
+    },
+    "left": 0.0,
+    "main_x": 750,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift118@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_plain-shift201@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": false,
+      "show_oob": false,
+      "shift": 201
+    },
+    "left": 0.0,
+    "main_x": 951,
+    "second_x": 1015
+  },
+  {
+    "name": "chain_oob-shift118@HI",
+    "kind": "chaining",
+    "language": "HI",
+    "payload": {
+      "cusp": "घर",
+      "has_oob_point": true,
+      "show_oob": true,
+      "shift": 118
+    },
+    "left": 0.0,
+    "main_x": 868,
+    "second_x": 1015
+  }
+]

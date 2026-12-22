@@ -1,0 +1,224 @@
+[
+ {
+  "payload": "profections_day_default.json",
+  "factory": "profections",
+  "params": {
+   "subject": "day",
+   "target_date": "2026-06-04",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_day_on_anniversary.json",
+  "factory": "profections",
+  "params": {
+   "subject": "day",
+   "target_date": "2026-06-15",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_day_before_anniversary.json",
+  "factory": "profections",
+  "params": {
+   "subject": "day",
+   "target_date": "2026-06-14",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_feb29_common_before.json",
+  "factory": "profections",
+  "params": {
+   "subject": "feb29",
+   "target_date": "2025-02-28",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_feb29_common_rolled.json",
+  "factory": "profections",
+  "params": {
+   "subject": "feb29",
+   "target_date": "2025-03-01",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_night_datetime_target.json",
+  "factory": "profections",
+  "params": {
+   "subject": "night",
+   "target_date": "2026-06-04T15:30:00",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_day_window11.json",
+  "factory": "profections",
+  "params": {
+   "subject": "day",
+   "target_date": "2026-06-04",
+   "years_before": 1,
+   "years_after": 1
+  },
+  "error": false
+ },
+ {
+  "payload": "profections_day_prebirth.json",
+  "factory": "profections",
+  "params": {
+   "subject": "day",
+   "target_date": "1980-01-01",
+   "years_before": 3,
+   "years_after": 4
+  },
+  "error": true
+ },
+ {
+  "payload": "firdaria_day.json",
+  "factory": "firdaria",
+  "params": {
+   "subject": "day",
+   "target_date": "2026-06-04",
+   "life_cap_years": 120
+  },
+  "error": false
+ },
+ {
+  "payload": "firdaria_night.json",
+  "factory": "firdaria",
+  "params": {
+   "subject": "night",
+   "target_date": "2026-06-04",
+   "life_cap_years": 120
+  },
+  "error": false
+ },
+ {
+  "payload": "firdaria_day_small_cap.json",
+  "factory": "firdaria",
+  "params": {
+   "subject": "day",
+   "target_date": "1992-06-15",
+   "life_cap_years": 5
+  },
+  "error": false
+ },
+ {
+  "payload": "firdaria_night_datetime_target.json",
+  "factory": "firdaria",
+  "params": {
+   "subject": "night",
+   "target_date": "2026-06-04T12:30:45",
+   "life_cap_years": 120
+  },
+  "error": false
+ },
+ {
+  "payload": "firdaria_day_far_past.json",
+  "factory": "firdaria",
+  "params": {
+   "subject": "day",
+   "target_date": "1800-01-01",
+   "life_cap_years": 120
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_day_fortune_l2.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "fortune",
+   "levels": 2,
+   "target_date": "2026-06-04",
+   "life_cap_years": 100
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_day_spirit_l2.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "spirit",
+   "levels": 2,
+   "target_date": "2026-06-04",
+   "life_cap_years": 100
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_day_fortune_l4.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "fortune",
+   "levels": 4,
+   "target_date": "2026-06-04",
+   "life_cap_years": 100
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_day_fortune_l1_no_target.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "fortune",
+   "levels": 1,
+   "target_date": null,
+   "life_cap_years": 100
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_night_spirit_l3.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "night",
+   "lot": "spirit",
+   "levels": 3,
+   "target_date": "2030-01-01",
+   "life_cap_years": 100
+  },
+  "error": false
+ },
+ {
+  "payload": "zr_day_unknown_lot.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "node",
+   "levels": 2,
+   "target_date": null,
+   "life_cap_years": 100
+  },
+  "error": true
+ },
+ {
+  "payload": "zr_day_tz_aware_target.json",
+  "factory": "zodiacal_releasing",
+  "params": {
+   "subject": "day",
+   "lot": "fortune",
+   "levels": 2,
+   "target_date": "2026-06-04T12:00:00+02:00",
+   "life_cap_years": 100
+  },
+  "error": true
+ }
+]

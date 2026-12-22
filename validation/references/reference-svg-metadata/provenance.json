@@ -1,0 +1,10 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic owned inputs; real drawer methods)",
+  "methods": [
+    "ChartDrawer._rebase_glyph_centers",
+    "ChartDrawer._inject_projected_house_metadata",
+    "ChartDrawer._inject_analysis_metadata"
+  ]
+}

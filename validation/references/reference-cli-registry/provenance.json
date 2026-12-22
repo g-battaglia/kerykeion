@@ -1,0 +1,17 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "ast parse of `git show <pin>:<path>` blobs; no import, no backend",
+  "files": {
+    "cli/kerykeion_cli/app.py": "1c5dd7fff3a94087378054257e0b5e8c52e3f47b2e631113cf73611e9d5e0d30",
+    "cli/kerykeion_cli/commands/charts.py": "6af2afcc47e7149a2db2d97a78a90068acf2718a9e5b7b75f0aa2b359b202af5",
+    "cli/kerykeion_cli/commands/analysis.py": "64f9b9b2dbd91c8a5d48aa7cdc9206d67ea1eaee681e8a7c2c9407506728fd60",
+    "cli/kerykeion_cli/commands/technique.py": "b94aa3ec9cd7d9129037ea8ca10fdaed5cf26a3b2465d02504d9dbae43d197e0",
+    "cli/kerykeion_cli/commands/sky.py": "fa100bc168ba8914a2cc2ca7f68e88d2471c340732537c13762def6cf8bcbbc5",
+    "cli/kerykeion_cli/commands/series.py": "ddcf8857c1a5e4376b18e19f5a3e44477d7592824826d4e89ecfde13348ae170",
+    "cli/kerykeion_cli/commands/subject.py": "23d9ffb10634cb35137d9c0d72aaf1f99f711fb738f9e45b5a990b286f24fe01",
+    "cli/kerykeion_cli/commands/info.py": "8905f7e75ed8501caeab5ce9d77db2ec4d5cc5e0794e4a84d8753afba5ee5b21",
+    "cli/kerykeion_cli/commands/status.py": "7a6d4a65f13a38fc2390d55fae009f94b00a7a4807145a279e53a5bf6f4788b5",
+    "cli/kerykeion_cli/commands/call.py": "7041a13a6b5daca7e6b5b9cd43f257fda070583f4cfcad3293d810baeb9e047f"
+  }
+}

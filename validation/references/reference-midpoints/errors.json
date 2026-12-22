@@ -1,0 +1,4 @@
+{
+ "negative_orb": "`aspect_orb` must be a finite non-negative number.",
+ "nan_orb": "`aspect_orb` must be a finite non-negative number."
+}

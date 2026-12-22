@@ -1,0 +1,288 @@
+[
+ {
+  "file": "subject_day_modern.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_modern_breakdown.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": true,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_modern_top1.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 1
+  }
+ },
+ {
+  "file": "subject_day_almuten.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_almuten_accidental.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": true,
+   "include_score_breakdown": true,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_elemental.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_elemental_breakdown.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": true,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_elemental_pure.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "pure_count",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_elemental_weights.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": {
+    "Sun": 5.0
+   },
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_day_elemental_subset.json",
+  "subject": "subject_day.json",
+  "syzygy": "subject_day_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": [
+    "Sun",
+    "Moon",
+    "Ascendant"
+   ],
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_night_modern.json",
+  "subject": "subject_night.json",
+  "syzygy": "subject_night_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_night_almuten.json",
+  "subject": "subject_night.json",
+  "syzygy": "subject_night_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_night_almuten_accidental.json",
+  "subject": "subject_night.json",
+  "syzygy": "subject_night_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": true,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_night_elemental.json",
+  "subject": "subject_night.json",
+  "syzygy": "subject_night_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_sidereal_modern.json",
+  "subject": "subject_sidereal.json",
+  "syzygy": "subject_sidereal_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_sidereal_almuten.json",
+  "subject": "subject_sidereal.json",
+  "syzygy": "subject_sidereal_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_sidereal_elemental.json",
+  "subject": "subject_sidereal.json",
+  "syzygy": "subject_sidereal_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_southern_modern.json",
+  "subject": "subject_southern.json",
+  "syzygy": "subject_southern_syzygy.json",
+  "strategy": "modern",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_southern_almuten.json",
+  "subject": "subject_southern.json",
+  "syzygy": "subject_southern_syzygy.json",
+  "strategy": "almuten_figuris",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ },
+ {
+  "file": "subject_southern_elemental.json",
+  "subject": "subject_southern.json",
+  "syzygy": "subject_southern_syzygy.json",
+  "strategy": "elemental",
+  "config": {
+   "active_points": null,
+   "distribution_method": "weighted",
+   "custom_weights": null,
+   "include_accidental_dignities": false,
+   "include_score_breakdown": false,
+   "dominant_planet_count": 3
+  }
+ }
+]

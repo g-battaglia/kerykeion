@@ -1,0 +1,26 @@
+[
+ {
+  "event_type": "heliacal_setting",
+  "julian_day": 2460351.222894476,
+  "planet_name": "Saturn",
+  "datestamp": "2024-02-10"
+ },
+ {
+  "event_type": "heliacal_setting",
+  "julian_day": 2460401.2613661857,
+  "planet_name": "Mercury",
+  "datestamp": "2024-03-31"
+ },
+ {
+  "event_type": "heliacal_rising",
+  "julian_day": 2460411.6550219147,
+  "planet_name": "Mars",
+  "datestamp": "2024-04-11"
+ },
+ {
+  "event_type": "heliacal_rising",
+  "julian_day": 2460411.655929562,
+  "planet_name": "Saturn",
+  "datestamp": "2024-04-11"
+ }
+]

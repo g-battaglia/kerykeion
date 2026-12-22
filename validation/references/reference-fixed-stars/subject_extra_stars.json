@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Polaris",
+  "abs_pos": 88.42369437002756,
+  "position": 28.42369437002756,
+  "sign": "Gem",
+  "house": "Ninth_House",
+  "retrograde": false,
+  "speed": 3.2576955391050433e-06,
+  "declination": 89.21930184666255,
+  "ecliptic_latitude": 66.1007496253491,
+  "magnitude": 1.98,
+  "source": "LEB",
+  "precision_class": "ephemeris",
+  "near_point": null,
+  "orb": null,
+  "aspect": null,
+  "longitude": null,
+  "latitude": null,
+  "degree": null
+ },
+ {
+  "name": "Castor",
+  "abs_pos": 110.10565533957006,
+  "position": 20.105655339570063,
+  "sign": "Can",
+  "house": "Tenth_House",
+  "retrograde": false,
+  "speed": -2.0416830864178337e-05,
+  "declination": 31.91198807120372,
+  "ecliptic_latitude": 10.095533686936857,
+  "magnitude": 1.58,
+  "source": "LEB",
+  "precision_class": "ephemeris",
+  "near_point": null,
+  "orb": null,
+  "aspect": null,
+  "longitude": null,
+  "latitude": null,
+  "degree": null
+ }
+]

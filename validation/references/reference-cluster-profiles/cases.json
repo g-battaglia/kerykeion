@@ -1,0 +1,516 @@
+{
+  "constants": {
+    "PLANET_SCALE_BASE": 0.18144,
+    "DEGREES_FONT_SIZE": 2.24,
+    "SIGN_SCALE_BASE": 0.09484,
+    "MINUTES_FONT_SIZE": 2.072,
+    "RX_FONT_SIZE": 1.792,
+    "NATAL_PLANET_GLYPH_Y": 10.22,
+    "NATAL_DEGREES_Y": 14.21,
+    "NATAL_SIGN_Y": 17.89,
+    "NATAL_MINUTES_Y": 21.89,
+    "NATAL_RX_Y": 25.25,
+    "PLANET_MIN_SEPARATION": 7.75,
+    "SYN_OUTER_MIN_SEPARATION": 5.75,
+    "SYN_INNER_MIN_SEPARATION": 9.0,
+    "SYN_PLANET_SCALE": 0.132,
+    "SYN_PLANET_SCALE_INNER": 0.132,
+    "SYN_DEGREES_FONT_SIZE": 2.12,
+    "SYN_DEGREES_FONT_SIZE_INNER": 2.12,
+    "SYN_SIGN_SCALE": 0.05704,
+    "SYN_MINUTES_FONT_SIZE": 1.22,
+    "SYN_RX_FONT_SIZE": 1.02,
+    "SYN_INDICATOR_OUTER_START_Y": 5.348,
+    "SYN_INDICATOR_OUTER_TICK": 0.7,
+    "SYN_INDICATOR_OUTER_ARC_R": 43.952,
+    "SYN_INDICATOR_INNER_START_Y": 20.5,
+    "SYN_INDICATOR_INNER_TICK": 0.3,
+    "SYN_INDICATOR_INNER_ARC_R": 29.2,
+    "SYN_OUTER_PLANET_GLYPH_Y": 8.38,
+    "SYN_OUTER_DEGREES_Y": 11.82,
+    "SYN_OUTER_SIGN_Y": 14.76,
+    "SYN_OUTER_MINUTES_Y": 17.37,
+    "SYN_OUTER_RX_Y": 19.54,
+    "SYN_INNER_PLANET_GLYPH_Y": 22.68,
+    "SYN_INNER_DEGREES_Y": 26.12,
+    "SYN_INNER_SIGN_Y": 29.06,
+    "SYN_INNER_MINUTES_Y": 31.67,
+    "SYN_INNER_RX_Y": 33.84,
+    "HOUSE_LINE_OUTER_Y": 5.348,
+    "MODERN_PAGE_SCALE": 4.8,
+    "MIN_INDICATOR_TICK": 0.25,
+    "ZODIAC_BG_SCALE": 0.92,
+    "RETROGRADE_LABEL": "RX"
+  },
+  "zodiac_default_scale": 0.9,
+  "zodiac_sign_ids": [
+    "Ari",
+    "Tau",
+    "Gem",
+    "Can",
+    "Leo",
+    "Vir",
+    "Lib",
+    "Sco",
+    "Sag",
+    "Cap",
+    "Aqu",
+    "Pis"
+  ],
+  "zodiac_scale_maps": {
+    "Ari": 0.9,
+    "Tau": 0.9,
+    "Gem": 0.9,
+    "Can": 0.9,
+    "Leo": 0.9,
+    "Vir": 0.9,
+    "Lib": 0.9,
+    "Sco": 0.9,
+    "Sag": 0.9,
+    "Cap": 0.9,
+    "Aqu": 0.9,
+    "Pis": 0.9
+  },
+  "glyph_scale_map": {
+    "Sun": 1.1,
+    "Moon": 1.0,
+    "Mercury": 1.0,
+    "Venus": 1.0,
+    "Mars": 0.95,
+    "Jupiter": 0.95,
+    "Saturn": 0.95,
+    "Uranus": 0.95,
+    "Neptune": 0.95,
+    "Pluto": 1.0,
+    "Chiron": 0.95,
+    "Mean_Lilith": 1.0,
+    "True_Lilith": 1.0,
+    "Mean_North_Lunar_Node": 0.95,
+    "True_North_Lunar_Node": 0.95,
+    "Ascendant": 0.95,
+    "Medium_Coeli": 0.95
+  },
+  "profiles": {
+    "small/natal": {
+      "scale_config": {
+        "planet_scale_base": 0.163296,
+        "degrees_font_size": 2.016,
+        "sign_scale_base": 0.085356,
+        "minutes_font_size": 1.8648,
+        "rx_font_size": 1.6128
+      },
+      "planet_y_config": {
+        "glyph_y": 9.4328,
+        "degrees_y": 13.0238,
+        "sign_y": 16.3358,
+        "minutes_y": 19.9358,
+        "rx_y": 22.9598
+      },
+      "min_separation": 6.75,
+      "indicator": {
+        "start_y": 5.348,
+        "tick_length": 0.6675,
+        "start_tick_length": 1.075,
+        "arc_radius": 43.752
+      }
+    },
+    "small/dual_outer": {
+      "scale_config": {
+        "planet_scale_base": 0.1188,
+        "degrees_font_size": 1.908,
+        "sign_scale_base": 0.051336,
+        "minutes_font_size": 1.098,
+        "rx_font_size": 0.918
+      },
+      "planet_y_config": {
+        "glyph_y": 7.7768,
+        "degrees_y": 10.8728,
+        "sign_y": 13.5188,
+        "minutes_y": 15.8678,
+        "rx_y": 17.8208
+      },
+      "min_separation": 5.0,
+      "indicator": {
+        "start_y": 5.348,
+        "tick_length": 0.33,
+        "start_tick_length": 0.5769,
+        "arc_radius": 44.022
+      }
+    },
+    "small/dual_inner": {
+      "scale_config": {
+        "planet_scale_base": 0.1188,
+        "degrees_font_size": 1.908,
+        "sign_scale_base": 0.051336,
+        "minutes_font_size": 1.098,
+        "rx_font_size": 0.918
+      },
+      "planet_y_config": {
+        "glyph_y": 22.3441,
+        "degrees_y": 25.4401,
+        "sign_y": 28.0861,
+        "minutes_y": 30.4351,
+        "rx_y": 32.3881
+      },
+      "min_separation": 8.0,
+      "indicator": {
+        "start_y": 20.5,
+        "tick_length": 0.25,
+        "arc_radius": 29.23
+      }
+    },
+    "medium/natal": {
+      "scale_config": {
+        "planet_scale_base": 0.18144,
+        "degrees_font_size": 2.24,
+        "sign_scale_base": 0.09484,
+        "minutes_font_size": 2.072,
+        "rx_font_size": 1.792
+      },
+      "planet_y_config": {
+        "glyph_y": 10.22,
+        "degrees_y": 14.21,
+        "sign_y": 17.89,
+        "minutes_y": 21.89,
+        "rx_y": 25.25
+      },
+      "min_separation": 7.75,
+      "indicator": null
+    },
+    "medium/dual_outer": {
+      "scale_config": {
+        "planet_scale_base": 0.132,
+        "degrees_font_size": 2.12,
+        "sign_scale_base": 0.05704,
+        "minutes_font_size": 1.22,
+        "rx_font_size": 1.02
+      },
+      "planet_y_config": {
+        "glyph_y": 8.38,
+        "degrees_y": 11.82,
+        "sign_y": 14.76,
+        "minutes_y": 17.37,
+        "rx_y": 19.54
+      },
+      "min_separation": 5.75,
+      "indicator": {
+        "start_y": 5.348,
+        "tick_length": 0.7,
+        "arc_radius": 43.952
+      }
+    },
+    "medium/dual_inner": {
+      "scale_config": {
+        "planet_scale_base": 0.132,
+        "degrees_font_size": 2.12,
+        "sign_scale_base": 0.05704,
+        "minutes_font_size": 1.22,
+        "rx_font_size": 1.02
+      },
+      "planet_y_config": {
+        "glyph_y": 22.68,
+        "degrees_y": 26.12,
+        "sign_y": 29.06,
+        "minutes_y": 31.67,
+        "rx_y": 33.84
+      },
+      "min_separation": 9.0,
+      "indicator": {
+        "start_y": 20.5,
+        "tick_length": 0.3,
+        "arc_radius": 29.2
+      }
+    },
+    "large/natal": {
+      "scale_config": {
+        "planet_scale_base": 0.22644927536231882,
+        "degrees_font_size": 2.79567,
+        "sign_scale_base": 0.118367,
+        "minutes_font_size": 2.072,
+        "rx_font_size": 1.792
+      },
+      "planet_y_config": {
+        "glyph_y": 10.0944,
+        "degrees_y": 14.6234,
+        "sign_y": 18.5275,
+        "minutes_y": 22.3769,
+        "rx_y": 25.3945
+      },
+      "min_separation": 9.5,
+      "indicator": {
+        "start_y": 5.348,
+        "tick_length": 0.5173,
+        "start_tick_length": 1.075,
+        "arc_radius": 43.8918
+      }
+    },
+    "large/dual_outer": {
+      "scale_config": {
+        "planet_scale_base": 0.18115942028985507,
+        "degrees_font_size": 2.12,
+        "sign_scale_base": 0.05704,
+        "minutes_font_size": 1.22,
+        "rx_font_size": 1.02
+      },
+      "planet_y_config": {
+        "glyph_y": 8.6069,
+        "degrees_y": 12.3693,
+        "sign_y": 15.0567,
+        "minutes_y": 17.3886,
+        "rx_y": 19.3356
+      },
+      "min_separation": 7.5,
+      "indicator": {
+        "start_y": 5.348,
+        "tick_length": 0.2513,
+        "start_tick_length": 0.4612,
+        "arc_radius": 44.1007
+      }
+    },
+    "large/dual_inner": {
+      "scale_config": {
+        "planet_scale_base": 0.18115942028985507,
+        "degrees_font_size": 2.12,
+        "sign_scale_base": 0.05704,
+        "minutes_font_size": 1.22,
+        "rx_font_size": 1.02
+      },
+      "planet_y_config": {
+        "glyph_y": 23.1085,
+        "degrees_y": 26.8161,
+        "sign_y": 29.4358,
+        "minutes_y": 31.6931,
+        "rx_y": 33.5804
+      },
+      "min_separation": 11.5,
+      "indicator": {
+        "start_y": 20.5,
+        "tick_length": 0.25,
+        "arc_radius": 29.2808
+      }
+    }
+  },
+  "text_cases": [
+    {
+      "position": 0.0,
+      "degrees": "0\u00ba",
+      "minutes": "0'"
+    },
+    {
+      "position": 0.5,
+      "degrees": "0\u00ba",
+      "minutes": "30'"
+    },
+    {
+      "position": 4.116,
+      "degrees": "4\u00ba",
+      "minutes": "6'"
+    },
+    {
+      "position": 15.0,
+      "degrees": "15\u00ba",
+      "minutes": "0'"
+    },
+    {
+      "position": 23.9999,
+      "degrees": "23\u00ba",
+      "minutes": "59'"
+    },
+    {
+      "position": 29.0,
+      "degrees": "29\u00ba",
+      "minutes": "0'"
+    },
+    {
+      "position": 29.99999,
+      "degrees": "29\u00ba",
+      "minutes": "59'"
+    }
+  ],
+  "marker_cases": [
+    {
+      "motion_state": null,
+      "retrograde": true,
+      "show_motion_state": true,
+      "marker": "RX"
+    },
+    {
+      "motion_state": null,
+      "retrograde": true,
+      "show_motion_state": false,
+      "marker": "RX"
+    },
+    {
+      "motion_state": null,
+      "retrograde": false,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": null,
+      "retrograde": false,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": null,
+      "retrograde": null,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": null,
+      "retrograde": null,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "average",
+      "retrograde": true,
+      "show_motion_state": true,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "average",
+      "retrograde": true,
+      "show_motion_state": false,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "average",
+      "retrograde": false,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": "average",
+      "retrograde": false,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "average",
+      "retrograde": null,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": "average",
+      "retrograde": null,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": true,
+      "show_motion_state": true,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": true,
+      "show_motion_state": false,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": false,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": false,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": null,
+      "show_motion_state": true,
+      "marker": null
+    },
+    {
+      "motion_state": "fast",
+      "retrograde": null,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": true,
+      "show_motion_state": true,
+      "marker": "SD"
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": true,
+      "show_motion_state": false,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": false,
+      "show_motion_state": true,
+      "marker": "SD"
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": false,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": null,
+      "show_motion_state": true,
+      "marker": "SD"
+    },
+    {
+      "motion_state": "stationary_direct",
+      "retrograde": null,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": true,
+      "show_motion_state": true,
+      "marker": "SR"
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": true,
+      "show_motion_state": false,
+      "marker": "RX"
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": false,
+      "show_motion_state": true,
+      "marker": "SR"
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": false,
+      "show_motion_state": false,
+      "marker": null
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": null,
+      "show_motion_state": true,
+      "marker": "SR"
+    },
+    {
+      "motion_state": "stationary_retrograde",
+      "retrograde": null,
+      "show_motion_state": false,
+      "marker": null
+    }
+  ],
+  "station_labels": {
+    "stationary_retrograde": "SR",
+    "stationary_direct": "SD"
+  }
+}

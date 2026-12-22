@@ -1,0 +1,16 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "RelationshipScoreFactory/HouseComparisonFactory direct calls; subjects shared with validation/reference-chartdata (ChartA/ChartB)",
+ "cases": {
+  "score_default": "major-only, no axis limit",
+  "score_all_aspects": "use_only_major_aspects=False",
+  "score_axis2": "axis_orb_limit=2.0",
+  "score_swapped": "subjects swapped (symmetry/order check)",
+  "house_default": "default active points",
+  "house_subset": "active_points=[\"Sun\", \"Moon\", \"Ascendant\"]"
+ }
+}

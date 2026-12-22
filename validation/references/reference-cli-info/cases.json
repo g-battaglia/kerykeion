@@ -1,0 +1,1197 @@
+{
+  "tables": {
+    "literal_names": [
+      "ApsisKind",
+      "AspectMovementType",
+      "AspectName",
+      "AstrologicalPoint",
+      "ChartType",
+      "ClassicalPlanet",
+      "CompositeChartType",
+      "CompositeHouseAnchor",
+      "CompositeHouseFrame",
+      "DominantMethod",
+      "Element",
+      "Houses",
+      "HousesSystemIdentifier",
+      "KerykeionChartLanguage",
+      "KerykeionChartStyle",
+      "KerykeionChartTheme",
+      "KerykeionGlyphSize",
+      "LunarPhaseEmoji",
+      "LunarPhaseName",
+      "LunarPhaseStage",
+      "MotionState",
+      "PerspectiveType",
+      "PointType",
+      "Quality",
+      "RelationshipScoreDescription",
+      "ReturnType",
+      "SiderealMode",
+      "Sign",
+      "SignsEmoji",
+      "SolarPhase",
+      "VocAspectName",
+      "VocTargetPlanet",
+      "ZodiacType"
+    ],
+    "literal_members": {
+      "ApsisKind": [
+        "heliocentric",
+        "geocentric"
+      ],
+      "AspectMovementType": [
+        "Applying",
+        "Separating",
+        "Static"
+      ],
+      "AspectName": [
+        "conjunction",
+        "semi-sextile",
+        "semi-square",
+        "sextile",
+        "quintile",
+        "square",
+        "trine",
+        "sesquiquadrate",
+        "biquintile",
+        "quincunx",
+        "opposition",
+        "parallel",
+        "contra-parallel"
+      ],
+      "AstrologicalPoint": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node",
+        "Mean_South_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "True_Lilith",
+        "Interpolated_Lilith",
+        "Mean_Priapus",
+        "True_Priapus",
+        "Interpolated_Perigee",
+        "White_Moon",
+        "Earth",
+        "Pholus",
+        "Ceres",
+        "Pallas",
+        "Juno",
+        "Vesta",
+        "Eris",
+        "Sedna",
+        "Haumea",
+        "Makemake",
+        "Ixion",
+        "Orcus",
+        "Quaoar",
+        "Regulus",
+        "Spica",
+        "Aldebaran",
+        "Antares",
+        "Sirius",
+        "Fomalhaut",
+        "Algol",
+        "Betelgeuse",
+        "Canopus",
+        "Procyon",
+        "Arcturus",
+        "Pollux",
+        "Deneb",
+        "Altair",
+        "Rigel",
+        "Achernar",
+        "Capella",
+        "Vega",
+        "Alcyone",
+        "Alphecca",
+        "Algorab",
+        "Deneb_Algedi",
+        "Alkaid",
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon",
+        "Pars_Fortunae",
+        "Pars_Spiritus",
+        "Pars_Amoris",
+        "Pars_Fidei",
+        "Vertex",
+        "Anti_Vertex",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ],
+      "ChartType": [
+        "Natal",
+        "Synastry",
+        "Transit",
+        "Composite",
+        "DualReturnChart",
+        "SingleReturnChart",
+        "Progression"
+      ],
+      "ClassicalPlanet": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ],
+      "CompositeChartType": [
+        "Midpoint",
+        "Davison"
+      ],
+      "CompositeHouseAnchor": [
+        "auto",
+        "ascendant",
+        "midheaven"
+      ],
+      "CompositeHouseFrame": [
+        "anchored",
+        "midpoints",
+        "gapped"
+      ],
+      "DominantMethod": [
+        "modern",
+        "almuten_figuris",
+        "elemental"
+      ],
+      "Element": [
+        "Air",
+        "Fire",
+        "Earth",
+        "Water"
+      ],
+      "Houses": [
+        "First_House",
+        "Second_House",
+        "Third_House",
+        "Fourth_House",
+        "Fifth_House",
+        "Sixth_House",
+        "Seventh_House",
+        "Eighth_House",
+        "Ninth_House",
+        "Tenth_House",
+        "Eleventh_House",
+        "Twelfth_House"
+      ],
+      "HousesSystemIdentifier": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I",
+        "i",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y"
+      ],
+      "KerykeionChartLanguage": [
+        "EN",
+        "FR",
+        "PT",
+        "IT",
+        "CN",
+        "ES",
+        "RU",
+        "TR",
+        "DE",
+        "HI"
+      ],
+      "KerykeionChartStyle": [
+        "classic",
+        "modern"
+      ],
+      "KerykeionChartTheme": [
+        "classic",
+        "dark",
+        "black-and-white"
+      ],
+      "KerykeionGlyphSize": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "LunarPhaseEmoji": [
+        "🌑",
+        "🌒",
+        "🌓",
+        "🌔",
+        "🌕",
+        "🌖",
+        "🌗",
+        "🌘"
+      ],
+      "LunarPhaseName": [
+        "New Moon",
+        "Waxing Crescent",
+        "First Quarter",
+        "Waxing Gibbous",
+        "Full Moon",
+        "Waning Gibbous",
+        "Last Quarter",
+        "Waning Crescent"
+      ],
+      "LunarPhaseStage": [
+        "waxing",
+        "waning"
+      ],
+      "MotionState": [
+        "retrograde",
+        "stationary",
+        "stationary_retrograde",
+        "stationary_direct",
+        "slow",
+        "average",
+        "fast"
+      ],
+      "PerspectiveType": [
+        "Apparent Geocentric",
+        "Heliocentric",
+        "Topocentric",
+        "True Geocentric",
+        "Selenocentric",
+        "Mercurycentric",
+        "Venuscentric",
+        "Marscentric",
+        "Jupitercentric",
+        "Saturncentric",
+        "Barycentric"
+      ],
+      "PointType": [
+        "AstrologicalPoint",
+        "House",
+        "Midpoint"
+      ],
+      "Quality": [
+        "Cardinal",
+        "Fixed",
+        "Mutable"
+      ],
+      "RelationshipScoreDescription": [
+        "Minimal",
+        "Medium",
+        "Important",
+        "Very Important",
+        "Exceptional",
+        "Rare Exceptional"
+      ],
+      "ReturnType": [
+        "Lunar",
+        "Solar",
+        "Heliocentric",
+        "Lunar_Node_Crossing"
+      ],
+      "SiderealMode": [
+        "FAGAN_BRADLEY",
+        "LAHIRI",
+        "DELUCE",
+        "RAMAN",
+        "USHASHASHI",
+        "KRISHNAMURTI",
+        "DJWHAL_KHUL",
+        "YUKTESHWAR",
+        "JN_BHASIN",
+        "BABYL_KUGLER1",
+        "BABYL_KUGLER2",
+        "BABYL_KUGLER3",
+        "BABYL_HUBER",
+        "BABYL_ETPSC",
+        "ALDEBARAN_15TAU",
+        "HIPPARCHOS",
+        "SASSANIAN",
+        "J2000",
+        "J1900",
+        "B1950",
+        "ARYABHATA",
+        "ARYABHATA_522",
+        "ARYABHATA_MSUN",
+        "GALCENT_0SAG",
+        "GALCENT_COCHRANE",
+        "GALCENT_MULA_WILHELM",
+        "GALCENT_RGILBRAND",
+        "GALEQU_FIORENZA",
+        "GALEQU_IAU1958",
+        "GALEQU_MULA",
+        "GALEQU_TRUE",
+        "GALALIGN_MARDYKS",
+        "KRISHNAMURTI_VP291",
+        "LAHIRI_1940",
+        "LAHIRI_ICRC",
+        "LAHIRI_VP285",
+        "SURYASIDDHANTA",
+        "SURYASIDDHANTA_MSUN",
+        "SS_CITRA",
+        "SS_REVATI",
+        "TRUE_CITRA",
+        "TRUE_MULA",
+        "TRUE_PUSHYA",
+        "TRUE_REVATI",
+        "TRUE_SHEORAN",
+        "BABYL_BRITTON",
+        "VALENS_MOON",
+        "USER"
+      ],
+      "Sign": [
+        "Ari",
+        "Tau",
+        "Gem",
+        "Can",
+        "Leo",
+        "Vir",
+        "Lib",
+        "Sco",
+        "Sag",
+        "Cap",
+        "Aqu",
+        "Pis"
+      ],
+      "SignsEmoji": [
+        "♈️",
+        "♉️",
+        "♊️",
+        "♋️",
+        "♌️",
+        "♍️",
+        "♎️",
+        "♏️",
+        "♐️",
+        "♑️",
+        "♒️",
+        "♓️"
+      ],
+      "SolarPhase": [
+        "cazimi",
+        "combust",
+        "under_the_beams",
+        "free"
+      ],
+      "VocAspectName": [
+        "conjunction",
+        "sextile",
+        "square",
+        "trine",
+        "opposition"
+      ],
+      "VocTargetPlanet": [
+        "Sun",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ],
+      "ZodiacType": [
+        "Tropical",
+        "Sidereal"
+      ]
+    },
+    "point_lists": {
+      "TRADITIONAL_ASTROLOGY_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "True_North_Lunar_Node",
+        "True_South_Lunar_Node"
+      ],
+      "DEFAULT_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "True_North_Lunar_Node",
+        "Chiron",
+        "Ascendant",
+        "Medium_Coeli"
+      ],
+      "V5_DEFAULT_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "True_North_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ],
+      "ALL_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node",
+        "Mean_South_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "True_Lilith",
+        "Earth",
+        "Pholus",
+        "Ceres",
+        "Pallas",
+        "Juno",
+        "Vesta",
+        "Eris",
+        "Sedna",
+        "Haumea",
+        "Makemake",
+        "Ixion",
+        "Orcus",
+        "Quaoar",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli",
+        "Vertex",
+        "Anti_Vertex",
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon",
+        "Interpolated_Lilith",
+        "Mean_Priapus",
+        "True_Priapus",
+        "Interpolated_Perigee",
+        "White_Moon",
+        "Pars_Fortunae",
+        "Pars_Spiritus",
+        "Pars_Amoris",
+        "Pars_Fidei"
+      ],
+      "URANIAN_ACTIVE_POINTS": [
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon"
+      ],
+      "MAIN_PLANETS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto"
+      ],
+      "LUNAR_NODES": [
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node"
+      ],
+      "AXIAL_POINTS": [
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ]
+    },
+    "star_lists": {
+      "ROYAL_FIXED_STARS": [
+        "Aldebaran",
+        "Regulus",
+        "Antares",
+        "Fomalhaut"
+      ],
+      "BEHENIAN_FIXED_STARS": [
+        "Algol",
+        "Alcyone",
+        "Aldebaran",
+        "Capella",
+        "Sirius",
+        "Procyon",
+        "Regulus",
+        "Algorab",
+        "Spica",
+        "Arcturus",
+        "Alphecca",
+        "Antares",
+        "Vega",
+        "Deneb_Algedi",
+        "Fomalhaut"
+      ],
+      "DEFAULT_FIXED_STARS": [
+        "Regulus",
+        "Spica",
+        "Aldebaran",
+        "Antares",
+        "Sirius",
+        "Fomalhaut",
+        "Algol",
+        "Betelgeuse",
+        "Canopus",
+        "Procyon",
+        "Arcturus",
+        "Pollux",
+        "Deneb",
+        "Altair",
+        "Rigel",
+        "Achernar",
+        "Capella",
+        "Vega",
+        "Alcyone",
+        "Alphecca",
+        "Algorab",
+        "Deneb_Algedi",
+        "Alkaid"
+      ]
+    },
+    "dominant_methods": [
+      "almuten_figuris",
+      "elemental",
+      "modern"
+    ],
+    "chart_choices": {
+      "theme": [
+        "classic",
+        "dark",
+        "black-and-white"
+      ],
+      "chart_language": [
+        "EN",
+        "FR",
+        "PT",
+        "IT",
+        "CN",
+        "ES",
+        "RU",
+        "TR",
+        "DE",
+        "HI"
+      ],
+      "style": [
+        "classic",
+        "modern"
+      ],
+      "double_chart_aspect_grid_type": [
+        "list",
+        "table"
+      ]
+    },
+    "svg_variants": [
+      "aspect-grid",
+      "full",
+      "wheel"
+    ]
+  },
+  "cases": {
+    "literal_match": [
+      {
+        "name": "HousesSystemIdentifier",
+        "ok": "emitted",
+        "emitted": {
+          "HousesSystemIdentifier": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "H",
+            "I",
+            "i",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "W",
+            "X",
+            "Y"
+          ]
+        }
+      },
+      {
+        "name": "housessystemidentifier",
+        "ok": "emitted",
+        "emitted": {
+          "HousesSystemIdentifier": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "H",
+            "I",
+            "i",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "W",
+            "X",
+            "Y"
+          ]
+        }
+      },
+      {
+        "name": "  SiderealMode ",
+        "ok": "emitted",
+        "emitted": {
+          "SiderealMode": [
+            "FAGAN_BRADLEY",
+            "LAHIRI",
+            "DELUCE",
+            "RAMAN",
+            "USHASHASHI",
+            "KRISHNAMURTI",
+            "DJWHAL_KHUL",
+            "YUKTESHWAR",
+            "JN_BHASIN",
+            "BABYL_KUGLER1",
+            "BABYL_KUGLER2",
+            "BABYL_KUGLER3",
+            "BABYL_HUBER",
+            "BABYL_ETPSC",
+            "ALDEBARAN_15TAU",
+            "HIPPARCHOS",
+            "SASSANIAN",
+            "J2000",
+            "J1900",
+            "B1950",
+            "ARYABHATA",
+            "ARYABHATA_522",
+            "ARYABHATA_MSUN",
+            "GALCENT_0SAG",
+            "GALCENT_COCHRANE",
+            "GALCENT_MULA_WILHELM",
+            "GALCENT_RGILBRAND",
+            "GALEQU_FIORENZA",
+            "GALEQU_IAU1958",
+            "GALEQU_MULA",
+            "GALEQU_TRUE",
+            "GALALIGN_MARDYKS",
+            "KRISHNAMURTI_VP291",
+            "LAHIRI_1940",
+            "LAHIRI_ICRC",
+            "LAHIRI_VP285",
+            "SURYASIDDHANTA",
+            "SURYASIDDHANTA_MSUN",
+            "SS_CITRA",
+            "SS_REVATI",
+            "TRUE_CITRA",
+            "TRUE_MULA",
+            "TRUE_PUSHYA",
+            "TRUE_REVATI",
+            "TRUE_SHEORAN",
+            "BABYL_BRITTON",
+            "VALENS_MOON",
+            "USER"
+          ]
+        }
+      },
+      {
+        "name": "SIDEREALMODE",
+        "ok": "emitted",
+        "emitted": {
+          "SiderealMode": [
+            "FAGAN_BRADLEY",
+            "LAHIRI",
+            "DELUCE",
+            "RAMAN",
+            "USHASHASHI",
+            "KRISHNAMURTI",
+            "DJWHAL_KHUL",
+            "YUKTESHWAR",
+            "JN_BHASIN",
+            "BABYL_KUGLER1",
+            "BABYL_KUGLER2",
+            "BABYL_KUGLER3",
+            "BABYL_HUBER",
+            "BABYL_ETPSC",
+            "ALDEBARAN_15TAU",
+            "HIPPARCHOS",
+            "SASSANIAN",
+            "J2000",
+            "J1900",
+            "B1950",
+            "ARYABHATA",
+            "ARYABHATA_522",
+            "ARYABHATA_MSUN",
+            "GALCENT_0SAG",
+            "GALCENT_COCHRANE",
+            "GALCENT_MULA_WILHELM",
+            "GALCENT_RGILBRAND",
+            "GALEQU_FIORENZA",
+            "GALEQU_IAU1958",
+            "GALEQU_MULA",
+            "GALEQU_TRUE",
+            "GALALIGN_MARDYKS",
+            "KRISHNAMURTI_VP291",
+            "LAHIRI_1940",
+            "LAHIRI_ICRC",
+            "LAHIRI_VP285",
+            "SURYASIDDHANTA",
+            "SURYASIDDHANTA_MSUN",
+            "SS_CITRA",
+            "SS_REVATI",
+            "TRUE_CITRA",
+            "TRUE_MULA",
+            "TRUE_PUSHYA",
+            "TRUE_REVATI",
+            "TRUE_SHEORAN",
+            "BABYL_BRITTON",
+            "VALENS_MOON",
+            "USER"
+          ]
+        }
+      },
+      {
+        "name": "KerykeionChartLanguage",
+        "ok": "emitted",
+        "emitted": {
+          "KerykeionChartLanguage": [
+            "EN",
+            "FR",
+            "PT",
+            "IT",
+            "CN",
+            "ES",
+            "RU",
+            "TR",
+            "DE",
+            "HI"
+          ]
+        }
+      },
+      {
+        "name": "AspectName",
+        "ok": "emitted",
+        "emitted": {
+          "AspectName": [
+            "conjunction",
+            "semi-sextile",
+            "semi-square",
+            "sextile",
+            "quintile",
+            "square",
+            "trine",
+            "sesquiquadrate",
+            "biquintile",
+            "quincunx",
+            "opposition",
+            "parallel",
+            "contra-parallel"
+          ]
+        }
+      }
+    ],
+    "literal_errors": [
+      {
+        "name": "zzz",
+        "err": "no literal named 'zzz'. Run `kerykeion info literals` for the list."
+      },
+      {
+        "name": "",
+        "err": "no literal named ''. Run `kerykeion info literals` for the list."
+      },
+      {
+        "name": "houses system",
+        "err": "no literal named 'houses system'. Run `kerykeion info literals` for the list."
+      },
+      {
+        "name": "lot",
+        "err": "no literal named 'lot'. Run `kerykeion info literals` for the list."
+      },
+      {
+        "name": "ENGLISH",
+        "err": "no literal named 'ENGLISH'. Run `kerykeion info literals` for the list."
+      },
+      {
+        "name": "methods ",
+        "err": "no literal named 'methods '. Run `kerykeion info literals` for the list."
+      }
+    ],
+    "points": [
+      {
+        "ok": "emitted",
+        "emitted": {
+          "default": [
+            "Sun",
+            "Moon",
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptune",
+            "Pluto",
+            "True_North_Lunar_Node",
+            "Chiron",
+            "Ascendant",
+            "Medium_Coeli"
+          ],
+          "all": [
+            "Sun",
+            "Moon",
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptune",
+            "Pluto",
+            "Mean_North_Lunar_Node",
+            "True_North_Lunar_Node",
+            "Mean_South_Lunar_Node",
+            "True_South_Lunar_Node",
+            "Chiron",
+            "Mean_Lilith",
+            "True_Lilith",
+            "Earth",
+            "Pholus",
+            "Ceres",
+            "Pallas",
+            "Juno",
+            "Vesta",
+            "Eris",
+            "Sedna",
+            "Haumea",
+            "Makemake",
+            "Ixion",
+            "Orcus",
+            "Quaoar",
+            "Ascendant",
+            "Medium_Coeli",
+            "Descendant",
+            "Imum_Coeli",
+            "Vertex",
+            "Anti_Vertex",
+            "Cupido",
+            "Hades",
+            "Zeus",
+            "Kronos",
+            "Apollon",
+            "Admetos",
+            "Vulkanus",
+            "Poseidon",
+            "Interpolated_Lilith",
+            "Mean_Priapus",
+            "True_Priapus",
+            "Interpolated_Perigee",
+            "White_Moon",
+            "Pars_Fortunae",
+            "Pars_Spiritus",
+            "Pars_Amoris",
+            "Pars_Fidei"
+          ],
+          "traditional": [
+            "Sun",
+            "Moon",
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "True_North_Lunar_Node",
+            "True_South_Lunar_Node"
+          ],
+          "v5": [
+            "Sun",
+            "Moon",
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptune",
+            "Pluto",
+            "True_North_Lunar_Node",
+            "True_South_Lunar_Node",
+            "Chiron",
+            "Mean_Lilith",
+            "Ascendant",
+            "Medium_Coeli",
+            "Descendant",
+            "Imum_Coeli"
+          ],
+          "uranian": [
+            "Cupido",
+            "Hades",
+            "Zeus",
+            "Kronos",
+            "Apollon",
+            "Admetos",
+            "Vulkanus",
+            "Poseidon"
+          ],
+          "main": [
+            "Sun",
+            "Moon",
+            "Mercury",
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Saturn",
+            "Uranus",
+            "Neptune",
+            "Pluto"
+          ],
+          "nodes": [
+            "Mean_North_Lunar_Node",
+            "True_North_Lunar_Node"
+          ],
+          "axes": [
+            "Ascendant",
+            "Medium_Coeli",
+            "Descendant",
+            "Imum_Coeli"
+          ]
+        }
+      }
+    ],
+    "stars": [
+      {
+        "ok": "emitted",
+        "emitted": {
+          "royal": [
+            "Aldebaran",
+            "Regulus",
+            "Antares",
+            "Fomalhaut"
+          ],
+          "behenian": [
+            "Algol",
+            "Alcyone",
+            "Aldebaran",
+            "Capella",
+            "Sirius",
+            "Procyon",
+            "Regulus",
+            "Algorab",
+            "Spica",
+            "Arcturus",
+            "Alphecca",
+            "Antares",
+            "Vega",
+            "Deneb_Algedi",
+            "Fomalhaut"
+          ],
+          "default_stars": [
+            "Regulus",
+            "Spica",
+            "Aldebaran",
+            "Antares",
+            "Sirius",
+            "Fomalhaut",
+            "Algol",
+            "Betelgeuse",
+            "Canopus",
+            "Procyon",
+            "Arcturus",
+            "Pollux",
+            "Deneb",
+            "Altair",
+            "Rigel",
+            "Achernar",
+            "Capella",
+            "Vega",
+            "Alcyone",
+            "Alphecca",
+            "Algorab",
+            "Deneb_Algedi",
+            "Alkaid"
+          ]
+        }
+      }
+    ],
+    "houses": [
+      {
+        "ok": "emitted",
+        "emitted": {
+          "letters": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "F",
+            "H",
+            "I",
+            "K",
+            "L",
+            "M",
+            "N",
+            "O",
+            "P",
+            "Q",
+            "R",
+            "S",
+            "T",
+            "U",
+            "V",
+            "W",
+            "X",
+            "Y",
+            "i"
+          ],
+          "names": {
+            "apc": "Y",
+            "azimuthal": "H",
+            "campanus": "C",
+            "equal": "A",
+            "equal_house": "A",
+            "koch": "K",
+            "meridian": "X",
+            "morinus": "M",
+            "plac": "P",
+            "placidus": "P",
+            "polich_page": "T",
+            "porphyrius": "O",
+            "porphyry": "O",
+            "regiomontanus": "R",
+            "whole": "W",
+            "whole_sign": "W",
+            "wholesign": "W"
+          }
+        }
+      }
+    ],
+    "methods": [
+      {
+        "ok": "emitted",
+        "emitted": {
+          "dominants_method": [
+            "almuten_figuris",
+            "elemental",
+            "modern"
+          ],
+          "lot": [
+            "fortune",
+            "spirit"
+          ],
+          "directions_rate": [
+            "ptolemy",
+            "naibod"
+          ],
+          "nodes_method": [
+            "mean",
+            "osculating"
+          ],
+          "chart_theme": [
+            "classic",
+            "dark",
+            "black-and-white"
+          ],
+          "chart_language": [
+            "EN",
+            "FR",
+            "PT",
+            "IT",
+            "CN",
+            "ES",
+            "RU",
+            "TR",
+            "DE",
+            "HI"
+          ],
+          "chart_style": [
+            "classic",
+            "modern"
+          ],
+          "svg_variant": [
+            "aspect-grid",
+            "full",
+            "wheel"
+          ]
+        }
+      }
+    ]
+  },
+  "hint_cases": [
+    {
+      "name": "Sidereal",
+      "err": "no literal named 'Sidereal' (did you mean 'SiderealMode'?). Run `kerykeion info literals` for the list."
+    },
+    {
+      "name": "Housessystem",
+      "err": "no literal named 'Housessystem' (did you mean 'Houses'?). Run `kerykeion info literals` for the list."
+    }
+  ]
+}

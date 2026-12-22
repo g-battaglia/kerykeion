@@ -1,0 +1,286 @@
+//! Immutable public schema declarations and direct canonical lazy imports.
+use kerykeion_core::foundation::exports::unknown_module_attribute_message;
+use pyo3::{exceptions::PyAttributeError, prelude::*, types::PyList};
+
+/// Public model names and their canonical defining modules. Importing a class
+/// from its original module preserves its identity without a namespace cache.
+const FEATURE_MODEL_HOMES: &[(&str, &str)] = &[
+    (
+        "RelationshipScoreV2Model",
+        "kerykeion.relationship_score.v2.models",
+    ),
+    (
+        "ScoreContactV2Model",
+        "kerykeion.relationship_score.v2.models",
+    ),
+    (
+        "ScoreMetadataV2Model",
+        "kerykeion.relationship_score.v2.models",
+    ),
+    ("LunationModel", "kerykeion.lunations.factory"),
+    ("LunationsCollectionModel", "kerykeion.lunations.factory"),
+    ("StationModel", "kerykeion.retrograde_stations.factory"),
+    (
+        "RetrogradeStationsCollectionModel",
+        "kerykeion.retrograde_stations.factory",
+    ),
+    (
+        "RetrogradePeriodModel",
+        "kerykeion.retrograde_stations.factory",
+    ),
+    (
+        "RetrogradePeriodsCollectionModel",
+        "kerykeion.retrograde_stations.factory",
+    ),
+    ("IngressModel", "kerykeion.sign_ingresses.factory"),
+    (
+        "SignIngressesCollectionModel",
+        "kerykeion.sign_ingresses.factory",
+    ),
+    ("SignPeriodModel", "kerykeion.sign_ingresses.factory"),
+    (
+        "SignPeriodsCollectionModel",
+        "kerykeion.sign_ingresses.factory",
+    ),
+    ("MundaneAspectModel", "kerykeion.mundane_aspects.factory"),
+    (
+        "MundaneAspectsCollectionModel",
+        "kerykeion.mundane_aspects.factory",
+    ),
+    ("MidpointModel", "kerykeion.midpoints.factory"),
+    ("MidpointAspectModel", "kerykeion.midpoints.factory"),
+    (
+        "ProgressedPointModel",
+        "kerykeion.secondary_progressions.factory",
+    ),
+    (
+        "ProgressedToNatalAspectModel",
+        "kerykeion.secondary_progressions.factory",
+    ),
+    (
+        "SecondaryProgressionsResultModel",
+        "kerykeion.secondary_progressions.factory",
+    ),
+    (
+        "SolarArcDirectedAspectModel",
+        "kerykeion.secondary_progressions.solar_arc",
+    ),
+    (
+        "SolarArcDirectedPointModel",
+        "kerykeion.secondary_progressions.solar_arc",
+    ),
+    (
+        "SolarArcSubjectModel",
+        "kerykeion.secondary_progressions.solar_arc",
+    ),
+    ("SolarEclipseModel", "kerykeion.eclipses.factory"),
+    ("LunarEclipseModel", "kerykeion.eclipses.factory"),
+    ("EclipseSearchResultModel", "kerykeion.eclipses.factory"),
+    ("OccultationModel", "kerykeion.occultations.factory"),
+    ("HeliacalEventModel", "kerykeion.heliacal.factory"),
+    ("PlanetaryNodeModel", "kerykeion.planetary_nodes.factory"),
+    (
+        "PlanetaryNodesCollectionModel",
+        "kerykeion.planetary_nodes.factory",
+    ),
+    (
+        "PrimaryDirectionModel",
+        "kerykeion.primary_directions.factory",
+    ),
+    ("SpeculumEntryModel", "kerykeion.primary_directions.factory"),
+    ("ACGLineModel", "kerykeion.astro_cartography.factory"),
+    ("ACGLinePointModel", "kerykeion.astro_cartography.factory"),
+    ("FixedStarMetadataModel", "kerykeion.fixed_stars.catalog"),
+];
+
+/// Declared public imports, schema submodules and lazy model exports. Private
+/// namespace entries and caller-added module attributes are not declarations.
+const PUBLIC_NAMES: &[&str] = &[
+    "ACGLineModel",
+    "ACGLinePointModel",
+    "ActiveAspect",
+    "AngularityModel",
+    "ApsisKind",
+    "AspectModel",
+    "AspectMovementType",
+    "AspectName",
+    "AstrologicalBaseModel",
+    "AstrologicalPoint",
+    "AstrologicalSubjectModel",
+    "ChartDataModel",
+    "ChartTemplateModel",
+    "ChartType",
+    "ClassicalPlanet",
+    "CompositeChartType",
+    "CompositeHouseAnchor",
+    "CompositeHouseFrame",
+    "CompositeSubjectModel",
+    "DominantBreakdownItemModel",
+    "DominantMethod",
+    "DominantScoreModel",
+    "DominantsModel",
+    "DualChartAspectsModel",
+    "DualChartDataModel",
+    "EclipseSearchResultModel",
+    "Element",
+    "ElementDistributionModel",
+    "EphemerisDictModel",
+    "EphemerisWarningModel",
+    "FirdariaModel",
+    "FirdariaPeriodModel",
+    "FirdariaSubPeriodModel",
+    "FixedStarMetadataModel",
+    "HeliacalEventModel",
+    "HoraryConsiderationModel",
+    "HoraryIndicatorsModel",
+    "HorarySignificatorModel",
+    "HouseComparisonModel",
+    "HouseNumbers",
+    "Houses",
+    "HousesSystemIdentifier",
+    "IngressModel",
+    "KerykeionChartLanguage",
+    "KerykeionChartStyle",
+    "KerykeionChartTheme",
+    "KerykeionException",
+    "KerykeionGlyphSize",
+    "KerykeionLanguageCelestialPointModel",
+    "KerykeionLanguageModel",
+    "KerykeionPointModel",
+    "KerykeionSettingsCelestialPointModel",
+    "KerykeionSettingsModel",
+    "LunarEclipseModel",
+    "LunarPhaseEmoji",
+    "LunarPhaseModel",
+    "LunarPhaseName",
+    "LunarPhaseStage",
+    "LunationModel",
+    "LunationsCollectionModel",
+    "MidpointAspectModel",
+    "MidpointModel",
+    "MoonPhaseEclipseModel",
+    "MoonPhaseEventMomentModel",
+    "MoonPhaseEventsModel",
+    "MoonPhaseIlluminationDetailsModel",
+    "MoonPhaseLocationModel",
+    "MoonPhaseMajorPhaseWindowModel",
+    "MoonPhaseMoonDetailedModel",
+    "MoonPhaseMoonPositionModel",
+    "MoonPhaseMoonSummaryModel",
+    "MoonPhaseOptimalViewingPeriodModel",
+    "MoonPhaseOverviewModel",
+    "MoonPhaseSolarEclipseModel",
+    "MoonPhaseSunInfoModel",
+    "MoonPhaseSunPositionModel",
+    "MoonPhaseUpcomingPhasesModel",
+    "MoonPhaseViewingConditionsModel",
+    "MoonPhaseViewingEquipmentModel",
+    "MoonPhaseVisibilityModel",
+    "MoonPhaseZodiacModel",
+    "MotionState",
+    "MundaneAspectModel",
+    "MundaneAspectsCollectionModel",
+    "MutualReceptionModel",
+    "MutualReceptionsModel",
+    "NutationObliquityModel",
+    "OccultationModel",
+    "PerspectiveType",
+    "PlanetReturnModel",
+    "PlanetaryHourModel",
+    "PlanetaryHoursModel",
+    "PlanetaryNodeModel",
+    "PlanetaryNodesCollectionModel",
+    "PlanetaryPhenomenaCollectionModel",
+    "PlanetaryPhenomenaModel",
+    "PointInHouseModel",
+    "PointType",
+    "PolarHouseFallbackModel",
+    "PrimaryDirectionModel",
+    "ProfectionYearModel",
+    "ProfectionsModel",
+    "ProgressedPointModel",
+    "ProgressedToNatalAspectModel",
+    "Quality",
+    "QualityDistributionModel",
+    "RelationshipScoreAspectModel",
+    "RelationshipScoreDescription",
+    "RelationshipScoreModel",
+    "RelationshipScoreV2Model",
+    "RetrogradePeriodModel",
+    "RetrogradePeriodsCollectionModel",
+    "RetrogradeStationsCollectionModel",
+    "ReturnType",
+    "SIGN_CODES",
+    "ScoreBreakdownItemModel",
+    "ScoreContactV2Model",
+    "ScoreMetadataV2Model",
+    "SecondaryProgressionsResultModel",
+    "SiderealMode",
+    "Sign",
+    "SignIngressesCollectionModel",
+    "SignNumbers",
+    "SignPeriodModel",
+    "SignPeriodsCollectionModel",
+    "SignsEmoji",
+    "SingleChartAspectsModel",
+    "SingleChartDataModel",
+    "SolarArcDirectedAspectModel",
+    "SolarArcDirectedPointModel",
+    "SolarArcSubjectModel",
+    "SolarEclipseModel",
+    "SolarPhase",
+    "SolarPhaseThresholdsModel",
+    "SpeculumEntryModel",
+    "StationModel",
+    "StelliumModel",
+    "SubscriptableBaseModel",
+    "SunTimesModel",
+    "TYPE_CHECKING",
+    "TransitEventModel",
+    "TransitEventsTimeRangeModel",
+    "TransitMomentModel",
+    "TransitsTimeRangeModel",
+    "TriplicityLordsModel",
+    "VocAspectName",
+    "VocTargetPlanet",
+    "VoidOfCourseAspectModel",
+    "VoidOfCourseMoonModel",
+    "VoidOfCourseWindowModel",
+    "VoidOfCourseWindowsCollectionModel",
+    "ZRPeriodModel",
+    "ZodiacSignModel",
+    "ZodiacType",
+    "ZodiacalReleasingModel",
+    "chart_template_model",
+    "exceptions",
+    "import_module",
+    "literals",
+    "models",
+    "settings_models",
+];
+
+/// Resolve one public schema name in its defining module.
+#[pyfunction]
+#[pyo3(signature = (*, name))]
+fn schema_export<'py>(py: Python<'py>, name: &str) -> PyResult<Bound<'py, PyAny>> {
+    let home = FEATURE_MODEL_HOMES
+        .iter()
+        .find(|entry| entry.0 == name)
+        .map(|entry| entry.1)
+        .ok_or_else(|| {
+            PyAttributeError::new_err(unknown_module_attribute_message("kerykeion.schemas", name))
+        })?;
+    PyModule::import(py, home)?.getattr(name)
+}
+
+/// List the public schema declarations without importing additional models.
+#[pyfunction]
+fn schema_exports(py: Python<'_>) -> PyResult<Bound<'_, PyList>> {
+    PyList::new(py, PUBLIC_NAMES)
+}
+
+/// Register the direct public schema export operations.
+pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(schema_export, module)?)?;
+    module.add_function(wrap_pyfunction!(schema_exports, module)?)
+}

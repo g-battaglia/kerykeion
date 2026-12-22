@@ -1,0 +1,155 @@
+[
+ {
+  "abs_pos": 0.0,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 1.0,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 3.34,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 2,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 4.0,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 2,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 7.5,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 3,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 11.0,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 4,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 13.33,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 4,
+   "nakshatra_lord": "Ketu"
+  }
+ },
+ {
+  "abs_pos": 13.34,
+  "result": {
+   "nakshatra": "Bharani",
+   "nakshatra_number": 2,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Venus"
+  }
+ },
+ {
+  "abs_pos": 14.0,
+  "result": {
+   "nakshatra": "Bharani",
+   "nakshatra_number": 2,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Venus"
+  }
+ },
+ {
+  "abs_pos": 20.0,
+  "result": {
+   "nakshatra": "Bharani",
+   "nakshatra_number": 2,
+   "nakshatra_pada": 3,
+   "nakshatra_lord": "Venus"
+  }
+ },
+ {
+  "abs_pos": 46.0,
+  "result": {
+   "nakshatra": "Rohini",
+   "nakshatra_number": 4,
+   "nakshatra_pada": 2,
+   "nakshatra_lord": "Moon"
+  }
+ },
+ {
+  "abs_pos": 100.0,
+  "result": {
+   "nakshatra": "Pushya",
+   "nakshatra_number": 8,
+   "nakshatra_pada": 3,
+   "nakshatra_lord": "Saturn"
+  }
+ },
+ {
+  "abs_pos": 200.0,
+  "result": {
+   "nakshatra": "Vishakha",
+   "nakshatra_number": 16,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Jupiter"
+  }
+ },
+ {
+  "abs_pos": 300.0,
+  "result": {
+   "nakshatra": "Dhanishtha",
+   "nakshatra_number": 23,
+   "nakshatra_pada": 3,
+   "nakshatra_lord": "Mars"
+  }
+ },
+ {
+  "abs_pos": 355.0,
+  "result": {
+   "nakshatra": "Revati",
+   "nakshatra_number": 27,
+   "nakshatra_pada": 3,
+   "nakshatra_lord": "Mercury"
+  }
+ },
+ {
+  "abs_pos": 359.999,
+  "result": {
+   "nakshatra": "Revati",
+   "nakshatra_number": 27,
+   "nakshatra_pada": 4,
+   "nakshatra_lord": "Mercury"
+  }
+ },
+ {
+  "abs_pos": 360.0,
+  "result": {
+   "nakshatra": "Ashwini",
+   "nakshatra_number": 1,
+   "nakshatra_pada": 1,
+   "nakshatra_lord": "Ketu"
+  }
+ }
+]

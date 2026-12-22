@@ -1,0 +1,7 @@
+{
+ "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "introspect": "cli/kerykeion_cli/introspect.py",
+ "call": "cli/kerykeion_cli/commands/call.py",
+ "allowances": "none",
+ "notes": "real pinned introspect + call dispatch; synthetic recording factories; no backend/kerykeion import"
+}

@@ -1,0 +1,13 @@
+{
+  "engine": "none (synthetic drawer stubs, no ephemeris)",
+  "source": "kerykeion 6.0.3",
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "methods": [
+    "ChartDrawer._sanitize_output_basename",
+    "ChartDrawer._get_default_filename_suffix",
+    "ChartDrawer._warn_classic_only_options",
+    "ChartDrawer.save_svg/save_wheel_only_svg_file/save_aspect_grid_only_svg_file (suffix lines only)",
+    "ChartDrawer._write_svg_to_disk (message lines only)"
+  ],
+  "allowances": "zero (byte-exact strings)"
+}

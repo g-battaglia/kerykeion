@@ -1,0 +1,295 @@
+================================
+Marco Rossi — Transit 2026-01-15
+================================
+
++Natal Subject — Birth Data----------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi               |
+| Date               | 15/06/1990                |
+| Time               | 10:30                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Friday                    |
+| ISO Local Datetime | 1990-06-15T10:30:00+02:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++Natal Subject — Settings-------------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448057.854167      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Transit Subject — Birth Data--------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Transit 2026              |
+| Date               | 15/01/2026                |
+| Time               | 12:00                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Thursday                  |
+| ISO Local Datetime | 2026-01-15T12:00:00+01:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++Transit Subject — Settings-----------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2461055.958333      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Natal Subject Celestial Points--+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Leo ♌ | 23.62°   | +279.3010°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Tau ♉ | 15.83°   | +361.4228°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9551°/d   | Average    | +23.31° | -   | -    | Eleventh House |
+| Moon                  | Pis ♓ | 13.41°   | +13.3102°/d  | Average    | -3.76°  | -   | -    | Seventh House  |
+| Mercury               | Gem ♊ | 5.44°    | +1.7093°/d   | Fast       | +19.55° | -   | -    | Tenth House    |
+| Venus                 | Tau ♉ | 18.61°   | +1.1759°/d   | Average    | +15.49° | -   | -    | Tenth House    |
+| Mars                  | Ari ♈ | 10.94°   | +0.7191°/d   | Fast       | +2.50°  | -   | -    | Eighth House   |
+| Jupiter               | Can ♋ | 15.86°   | +0.2166°/d   | Fast       | +22.68° | -   | -    | Eleventh House |
+| Saturn                | Cap ♑ | 24.04°   | -0.0585°/d   | Retrograde | -21.19° | -   | R    | Fifth House    |
+| Uranus                | Cap ♑ | 8.17°    | -0.0389°/d   | Retrograde | -23.51° | Y   | R    | Fifth House    |
+| Neptune               | Cap ♑ | 13.72°   | -0.0250°/d   | Retrograde | -21.86° | -   | R    | Fifth House    |
+| Pluto                 | Sco ♏ | 15.40°   | -0.0202°/d   | Retrograde | -1.25°  | -   | R    | Third House    |
+| True North Lunar Node | Aqu ♒ | 8.12°    | +0.0155°/d   | -          | -18.24° | -   | -    | Sixth House    |
+| Chiron                | Can ♋ | 16.05°   | +0.1012°/d   | -          | +16.25° | -   | -    | Eleventh House |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Transit Subject Celestial Points+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Tau ♉ | 7.81°    | +548.4686°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Cap ♑ | 20.72°   | +338.9954°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Cap ♑ | 25.30°   | +1.0188°/d   | Average    | -21.08° | -   | -    | Tenth House    |
+| Moon                  | Sag ♐ | 17.57°   | +11.9687°/d  | Average    | -27.92° | Y   | -    | Eighth House   |
+| Mercury               | Cap ♑ | 21.37°   | +1.6242°/d   | Average    | -23.53° | Y   | -    | Tenth House    |
+| Venus                 | Cap ♑ | 27.39°   | +1.2576°/d   | Average    | -21.65° | -   | -    | Tenth House    |
+| Mars                  | Cap ♑ | 23.84°   | +0.7755°/d   | Fast       | -22.29° | -   | -    | Tenth House    |
+| Jupiter               | Can ♋ | 19.42°   | -0.1336°/d   | Retrograde | +22.30° | -   | R    | Third House    |
+| Saturn                | Pis ♓ | 27.16°   | +0.0791°/d   | Fast       | -3.16°  | -   | -    | Twelfth House  |
+| Uranus                | Tau ♉ | 27.63°   | -0.0168°/d   | Retrograde | +19.44° | -   | R    | First House    |
+| Neptune               | Pis ♓ | 29.74°   | +0.0201°/d   | Fast       | -1.32°  | -   | -    | Twelfth House  |
+| Pluto                 | Aqu ♒ | 3.17°    | +0.0318°/d   | Fast       | -23.13° | -   | -    | Tenth House    |
+| True North Lunar Node | Pis ♓ | 9.96°    | -0.1414°/d   | -          | -7.83°  | -   | R    | Eleventh House |
+| Chiron                | Ari ♈ | 22.68°   | +0.0120°/d   | -          | +9.26°  | -   | -    | Twelfth House  |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Natal Subject Houses (Placidus)-----+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Leo ♌ | 23.62°   | 143.62°           |
+| Second House   | Vir ♍ | 15.63°   | 165.63°           |
+| Third House    | Lib ♎ | 12.87°   | 192.87°           |
+| Fourth House   | Sco ♏ | 15.83°   | 225.83°           |
+| Fifth House    | Sag ♐ | 21.64°   | 261.64°           |
+| Sixth House    | Cap ♑ | 24.96°   | 294.96°           |
+| Seventh House  | Aqu ♒ | 23.62°   | 323.62°           |
+| Eighth House   | Pis ♓ | 15.63°   | 345.63°           |
+| Ninth House    | Ari ♈ | 12.87°   | 12.87°            |
+| Tenth House    | Tau ♉ | 15.83°   | 45.83°            |
+| Eleventh House | Gem ♊ | 21.64°   | 81.64°            |
+| Twelfth House  | Can ♋ | 24.96°   | 114.96°           |
++----------------+--------+----------+-------------------+
+
++Transit Subject Houses (Placidus)---+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Tau ♉ | 7.81°    | 37.81°            |
+| Second House   | Gem ♊ | 8.09°    | 68.09°            |
+| Third House    | Can ♋ | 0.04°    | 90.04°            |
+| Fourth House   | Can ♋ | 20.72°   | 110.72°           |
+| Fifth House    | Leo ♌ | 14.85°   | 134.85°           |
+| Sixth House    | Vir ♍ | 18.87°   | 168.87°           |
+| Seventh House  | Sco ♏ | 7.81°    | 217.81°           |
+| Eighth House   | Sag ♐ | 8.09°    | 248.09°           |
+| Ninth House    | Cap ♑ | 0.04°    | 270.04°           |
+| Tenth House    | Cap ♑ | 20.72°   | 290.72°           |
+| Eleventh House | Aqu ♒ | 14.85°   | 314.85°           |
+| Twelfth House  | Pis ♓ | 18.87°   | 348.87°           |
++----------------+--------+----------+-------------------+
+
++Lunar Phase--------------+-----------------+
+| Lunar Phase Information | Value           |
++-------------------------+-----------------+
+| Phase Name              | Last Quarter 🌗 |
+| Sun-Moon Angle          | 259.42°         |
+| Lunation Day            | 21              |
++-------------------------+-----------------+
+
++Element Distribution-----------+
+| Element  | Count | Percentage |
++----------+-------+------------+
+| Fire 🔥  | 3.5   | 21%        |
+| Earth 🌍 | 5.0   | 30%        |
+| Air 💨   | 4.0   | 24%        |
+| Water 💧 | 4.1   | 25%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Quality Distribution-----------+
+| Quality  | Count | Percentage |
++----------+-------+------------+
+| Cardinal | 5.1   | 31%        |
+| Fixed    | 6.0   | 36%        |
+| Mutable  | 5.5   | 33%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Natal Subject Angularities-------+
+| Point | Angle        | Distance |
++-------+--------------+----------+
+| Venus | Medium Coeli | 2.78°    |
++-------+--------------+----------+
+
++Transit Subject Angularities-------+
+| Point   | Angle        | Distance |
++---------+--------------+----------+
+| Mercury | Medium Coeli | 0.65°    |
+| Jupiter | Imum Coeli   | 1.30°    |
+| Mars    | Medium Coeli | 3.11°    |
+| Sun     | Medium Coeli | 4.58°    |
+| Venus   | Medium Coeli | 6.67°    |
++---------+--------------+----------+
+
++Transit Subject Stelliums------------------+
+| House | Count | Points                    |
++-------+-------+---------------------------+
+| 10    | 4     | Sun, Mercury, Venus, Mars |
++-------+-------+---------------------------+
+
++Marco Rossi points in Transit 2026 houses------------------+---------------------+------+--------+
+| Point                               | Owner House         | Projected House     | Sign | Degree |
++-------------------------------------+---------------------+---------------------+------+--------+
+| Marco Rossi – Sun                   | 11 (Eleventh House) | 2 (Second House)    | Gem  | 23.99° |
+| Marco Rossi – Moon                  | 7 (Seventh House)   | 11 (Eleventh House) | Pis  | 13.41° |
+| Marco Rossi – Mercury               | 10 (Tenth House)    | 1 (First House)     | Gem  | 5.44°  |
+| Marco Rossi – Venus                 | 10 (Tenth House)    | 1 (First House)     | Tau  | 18.61° |
+| Marco Rossi – Mars                  | 8 (Eighth House)    | 12 (Twelfth House)  | Ari  | 10.94° |
+| Marco Rossi – Jupiter               | 11 (Eleventh House) | 3 (Third House)     | Can  | 15.86° |
+| Marco Rossi – Saturn                | 5 (Fifth House)     | 10 (Tenth House)    | Cap  | 24.04° |
+| Marco Rossi – Uranus                | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 8.17°  |
+| Marco Rossi – Neptune               | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 13.72° |
+| Marco Rossi – Pluto                 | 3 (Third House)     | 7 (Seventh House)   | Sco  | 15.40° |
+| Marco Rossi – True North Lunar Node | 6 (Sixth House)     | 10 (Tenth House)    | Aqu  | 8.12°  |
+| Marco Rossi – Chiron                | 11 (Eleventh House) | 3 (Third House)     | Can  | 16.05° |
+| Marco Rossi – Ascendant             | 1 (First House)     | 5 (Fifth House)     | Leo  | 23.62° |
+| Marco Rossi – Medium Coeli          | 10 (Tenth House)    | 1 (First House)     | Tau  | 15.83° |
++-------------------------------------+---------------------+---------------------+------+--------+
+
++Transit 2026 points in Marco Rossi houses-------------------+---------------------+------+--------+
+| Point                                | Owner House         | Projected House     | Sign | Degree |
++--------------------------------------+---------------------+---------------------+------+--------+
+| Transit 2026 – Sun                   | 10 (Tenth House)    | 6 (Sixth House)     | Cap  | 25.30° |
+| Transit 2026 – Moon                  | 8 (Eighth House)    | 4 (Fourth House)    | Sag  | 17.57° |
+| Transit 2026 – Mercury               | 10 (Tenth House)    | 5 (Fifth House)     | Cap  | 21.37° |
+| Transit 2026 – Venus                 | 10 (Tenth House)    | 6 (Sixth House)     | Cap  | 27.39° |
+| Transit 2026 – Mars                  | 10 (Tenth House)    | 5 (Fifth House)     | Cap  | 23.84° |
+| Transit 2026 – Jupiter               | 3 (Third House)     | 11 (Eleventh House) | Can  | 19.42° |
+| Transit 2026 – Saturn                | 12 (Twelfth House)  | 8 (Eighth House)    | Pis  | 27.16° |
+| Transit 2026 – Uranus                | 1 (First House)     | 10 (Tenth House)    | Tau  | 27.63° |
+| Transit 2026 – Neptune               | 12 (Twelfth House)  | 8 (Eighth House)    | Pis  | 29.74° |
+| Transit 2026 – Pluto                 | 10 (Tenth House)    | 6 (Sixth House)     | Aqu  | 3.17°  |
+| Transit 2026 – True North Lunar Node | 11 (Eleventh House) | 7 (Seventh House)   | Pis  | 9.96°  |
+| Transit 2026 – Chiron                | 12 (Twelfth House)  | 9 (Ninth House)     | Ari  | 22.68° |
+| Transit 2026 – Ascendant             | 1 (First House)     | 9 (Ninth House)     | Tau  | 7.81°  |
+| Transit 2026 – Medium Coeli          | 10 (Tenth House)    | 5 (Fifth House)     | Cap  | 20.72° |
++--------------------------------------+---------------------+---------------------+------+--------+
+
++Marco Rossi cusps in Transit 2026 houses------------+------+--------+
+| Point                        | Projected House     | Sign | Degree |
++------------------------------+---------------------+------+--------+
+| Marco Rossi – First House    | 5 (Fifth House)     | Leo  | 23.62° |
+| Marco Rossi – Second House   | 5 (Fifth House)     | Vir  | 15.63° |
+| Marco Rossi – Third House    | 6 (Sixth House)     | Lib  | 12.87° |
+| Marco Rossi – Fourth House   | 7 (Seventh House)   | Sco  | 15.83° |
+| Marco Rossi – Fifth House    | 8 (Eighth House)    | Sag  | 21.64° |
+| Marco Rossi – Sixth House    | 10 (Tenth House)    | Cap  | 24.96° |
+| Marco Rossi – Seventh House  | 11 (Eleventh House) | Aqu  | 23.62° |
+| Marco Rossi – Eighth House   | 11 (Eleventh House) | Pis  | 15.63° |
+| Marco Rossi – Ninth House    | 12 (Twelfth House)  | Ari  | 12.87° |
+| Marco Rossi – Tenth House    | 1 (First House)     | Tau  | 15.83° |
+| Marco Rossi – Eleventh House | 2 (Second House)    | Gem  | 21.64° |
+| Marco Rossi – Twelfth House  | 4 (Fourth House)    | Can  | 24.96° |
++------------------------------+---------------------+------+--------+
+
++Transit 2026 cusps in Marco Rossi houses-------------+------+--------+
+| Point                         | Projected House     | Sign | Degree |
++-------------------------------+---------------------+------+--------+
+| Transit 2026 – First House    | 9 (Ninth House)     | Tau  | 7.81°  |
+| Transit 2026 – Second House   | 10 (Tenth House)    | Gem  | 8.09°  |
+| Transit 2026 – Third House    | 11 (Eleventh House) | Can  | 0.04°  |
+| Transit 2026 – Fourth House   | 11 (Eleventh House) | Can  | 20.72° |
+| Transit 2026 – Fifth House    | 12 (Twelfth House)  | Leo  | 14.85° |
+| Transit 2026 – Sixth House    | 2 (Second House)    | Vir  | 18.87° |
+| Transit 2026 – Seventh House  | 3 (Third House)     | Sco  | 7.81°  |
+| Transit 2026 – Eighth House   | 4 (Fourth House)    | Sag  | 8.09°  |
+| Transit 2026 – Ninth House    | 5 (Fifth House)     | Cap  | 0.04°  |
+| Transit 2026 – Tenth House    | 5 (Fifth House)     | Cap  | 20.72° |
+| Transit 2026 – Eleventh House | 6 (Sixth House)     | Aqu  | 14.85° |
+| Transit 2026 – Twelfth House  | 8 (Eighth House)    | Pis  | 18.87° |
++-------------------------------+---------------------+------+--------+
+
++Active Celestial Points-----+
+| #  | Active Point          |
++----+-----------------------+
+| 1  | Sun                   |
+| 2  | Moon                  |
+| 3  | Mercury               |
+| 4  | Venus                 |
+| 5  | Mars                  |
+| 6  | Jupiter               |
+| 7  | Saturn                |
+| 8  | Uranus                |
+| 9  | Neptune               |
+| 10 | Pluto                 |
+| 11 | True_North_Lunar_Node |
+| 12 | Chiron                |
+| 13 | Ascendant             |
+| 14 | Medium_Coeli          |
++----+-----------------------+
+
++-------------+---------+
+| Aspect      | Orb (°) |
++-------------+---------+
+| conjunction | 3.0     |
+| opposition  | 3.0     |
+| trine       | 3.0     |
+| sextile     | 3.0     |
+| square      | 3.0     |
++-------------+---------+
+
++Aspects----------------+-------------+---------------+-----------------------+--------------+-------+--------------+
+| Point 1               | Owner 1     | Aspect        | Point 2               | Owner 2      | Orb   | Movement     |
++-----------------------+-------------+---------------+-----------------------+--------------+-------+--------------+
+| Sun                   | Marco Rossi | sextile ⚹     | Chiron                | Transit 2026 | 1.31° | Applying →   |
+| Mercury               | Marco Rossi | trine △       | Pluto                 | Transit 2026 | 2.27° | Applying →   |
+| Venus                 | Marco Rossi | trine △       | Mercury               | Transit 2026 | 2.77° | Separating ← |
+| Venus                 | Marco Rossi | sextile ⚹     | Jupiter               | Transit 2026 | 0.82° | Applying →   |
+| Venus                 | Marco Rossi | trine △       | Medium Coeli          | Transit 2026 | 2.12° | Separating ← |
+| Saturn                | Marco Rossi | conjunction ☌ | Sun                   | Transit 2026 | 1.26° | Separating ← |
+| Saturn                | Marco Rossi | conjunction ☌ | Mercury               | Transit 2026 | 2.67° | Applying →   |
+| Saturn                | Marco Rossi | conjunction ☌ | Mars                  | Transit 2026 | 0.20° | Applying →   |
+| Saturn                | Marco Rossi | square □      | Chiron                | Transit 2026 | 1.36° | Applying →   |
+| Uranus                | Marco Rossi | sextile ⚹     | True North Lunar Node | Transit 2026 | 1.79° | Applying →   |
+| Uranus                | Marco Rossi | trine △       | Ascendant             | Transit 2026 | 0.36° | Applying →   |
+| True North Lunar Node | Marco Rossi | square □      | Ascendant             | Transit 2026 | 0.31° | Applying →   |
+| Ascendant             | Marco Rossi | trine △       | Chiron                | Transit 2026 | 0.95° | Applying →   |
++-----------------------+-------------+---------------+-----------------------+--------------+-------+--------------+

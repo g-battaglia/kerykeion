@@ -1,0 +1,63 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "SunTimesFactory.from_date + PlanetaryHoursFactory.from_datetime direct calls",
+ "cases": {
+  "sun_rome": {
+   "input": "2026-05-28 Europe/Rome 41.9028,12.4964"
+  },
+  "sun_sydney": {
+   "input": "2026-01-15 Australia/Sydney -33.8688,151.2093"
+  },
+  "sun_polar_day": {
+   "input": "2026-06-21 Europe/Oslo 78.2232,15.6267"
+  },
+  "sun_polar_night": {
+   "input": "2026-12-21 Europe/Oslo 78.2232,15.6267"
+  },
+  "sun_transition": {
+   "input": "2026-05-17 Europe/Oslo 69.6496,18.9560"
+  },
+  "sun_dst_fold": {
+   "input": "2026-11-01 America/Havana 23.1136,-82.3666"
+  },
+  "sun_dst_gap": {
+   "input": "2026-09-06 America/Santiago -33.4489,-70.6693"
+  },
+  "sun_kathmandu": {
+   "input": "2025-04-14 Asia/Kathmandu 27.7172,85.3240"
+  },
+  "sun_reykjavik": {
+   "input": "2026-04-15 Atlantic/Reykjavik 64.1466,-21.9426"
+  },
+  "hours_rome_day": {
+   "input": "2026-05-28 11:30 Europe/Rome"
+  },
+  "hours_rome_night": {
+   "input": "2026-05-28 02:00 Europe/Rome"
+  },
+  "hours_sydney": {
+   "input": "2026-01-15 22:30 Australia/Sydney"
+  },
+  "hours_transition": {
+   "input": "2026-05-17 12:00 Europe/Oslo"
+  },
+  "hours_fold_clock": {
+   "input": "2026-10-25 02:30 Europe/Rome (fold, second reading)"
+  },
+  "error_probes": {
+   "polar_refusal": "KerykeionException: Planetary hours are undefined when the Sun does not rise and set (polar day/night) at this location and date.",
+   "range_after": "KerykeionException: The ephemeris backend failed to evaluate the Sun for 9999-12-31 at latitude 41.9028: calc_ut: Cannot calculate Sun (ID 0) for JD 5373483.958333 (9999-12-31): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp.",
+   "range_before": "KerykeionException: The ephemeris backend failed to evaluate the Sun for 0001-01-01 at latitude 40.7128: calc_ut: Cannot calculate Sun (ID 0) for JD 1721426.205579 (1-01-01): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp.",
+   "bad_timezone": "KerykeionException: Unknown timezone: 'Not/AZone'. Use a valid IANA timezone name (e.g. 'Europe/Rome', 'America/New_York').",
+   "bad_latitude": "KerykeionException: Latitude 91.0 is out of range; it must be between -90 and 90 degrees.",
+   "bad_longitude": "KerykeionException: Longitude 200.0 is out of range; it must be between -180 and 180 degrees.",
+   "bad_date": "KerykeionException: Invalid or unsupported date (2026-02-30): day 30 must be in range 1..28 for month 2 in year 2026. Supported civil years are 1-9999 CE.",
+   "gap_clock": "KerykeionException: Non-existent local time 2026-03-29 02:30:00 in timezone 'Europe/Rome': it falls inside a DST spring-forward gap, so that wall-clock reading never occurs.",
+   "fold_clock": "UNEXPECTED SUCCESS: PlanetaryHoursModel(date='2026-10-24', timezone='Europe/Rome', latitude=41.9028, longitude=12.4964, day_ruler='Saturn', current_index=21, current_ruler='Moon', sunrise=datetime.datetime(2026, 10, 24, 5, 32, 42, 734771, tzinfo=datetime.timezone.utc), sunset=datetime.datetime(2026, 10, 24, 16, 15, 8, 451909, tzinfo=datetime.timezone.utc), next_sunrise=datetime.datetime(2026, 10, 25, 5, 33, 53, 898939, tzinfo=datetime.timezone.utc), hours=[PlanetaryHourModel(index=1, ruler='Saturn', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 5, 32, 42, 734771, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 6, 26, 14, 877866, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=2, ruler='Jupiter', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 6, 26, 14, 877866, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 7, 19, 47, 20961, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=3, ruler='Mars', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 7, 19, 47, 20961, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 8, 13, 19, 164055, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=4, ruler='Sun', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 8, 13, 19, 164055, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 9, 6, 51, 307150, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=5, ruler='Venus', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 9, 6, 51, 307150, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 10, 0, 23, 450245, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=6, ruler='Mercury', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 10, 0, 23, 450245, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 10, 53, 55, 593340, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=7, ruler='Moon', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 10, 53, 55, 593340, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 11, 47, 27, 736435, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=8, ruler='Saturn', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 11, 47, 27, 736435, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 12, 40, 59, 879530, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=9, ruler='Jupiter', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 12, 40, 59, 879530, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 13, 34, 32, 22625, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=10, ruler='Mars', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 13, 34, 32, 22625, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 14, 28, 4, 165719, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=11, ruler='Sun', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 14, 28, 4, 165719, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 15, 21, 36, 308814, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=12, ruler='Venus', is_diurnal=True, start=datetime.datetime(2026, 10, 24, 15, 21, 36, 308814, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 16, 15, 8, 451909, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=13, ruler='Mercury', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 16, 15, 8, 451909, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 17, 21, 42, 239161, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=14, ruler='Moon', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 17, 21, 42, 239161, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 18, 28, 16, 26414, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=15, ruler='Saturn', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 18, 28, 16, 26414, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 19, 34, 49, 813667, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=16, ruler='Jupiter', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 19, 34, 49, 813667, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 20, 41, 23, 600919, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=17, ruler='Mars', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 20, 41, 23, 600919, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 21, 47, 57, 388172, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=18, ruler='Sun', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 21, 47, 57, 388172, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 24, 22, 54, 31, 175424, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=19, ruler='Venus', is_diurnal=False, start=datetime.datetime(2026, 10, 24, 22, 54, 31, 175424, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 0, 1, 4, 962677, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=20, ruler='Mercury', is_diurnal=False, start=datetime.datetime(2026, 10, 25, 0, 1, 4, 962677, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 1, 7, 38, 749929, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=21, ruler='Moon', is_diurnal=False, start=datetime.datetime(2026, 10, 25, 1, 7, 38, 749929, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 2, 14, 12, 537181, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=22, ruler='Saturn', is_diurnal=False, start=datetime.datetime(2026, 10, 25, 2, 14, 12, 537181, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 3, 20, 46, 324434, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=23, ruler='Jupiter', is_diurnal=False, start=datetime.datetime(2026, 10, 25, 3, 20, 46, 324434, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 4, 27, 20, 111686, tzinfo=datetime.timezone.utc)), PlanetaryHourModel(index=24, ruler='Mars', is_diurnal=False, start=datetime.datetime(2026, 10, 25, 4, 27, 20, 111686, tzinfo=datetime.timezone.utc), end=datetime.datetime(2026, 10, 25, 5, 33, 53, 898939, tzinfo=datetime.timezone.utc))])"
+  }
+ }
+}

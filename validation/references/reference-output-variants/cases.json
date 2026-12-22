@@ -1,0 +1,216 @@
+[
+  {
+    "name": "pp_quotes_plain",
+    "kind": "post",
+    "payload": {
+      "input": "<svg viewBox=\"0 0 100 100\">\n  <g kr:node=\"X\" style=\"fill: none;\">\n    <text>Hi &amp; bye</text>\n  </g>\n</svg>\n",
+      "minify": false,
+      "remove_css_variables": false
+    },
+    "expected": "<svg viewBox='0 0 100 100'>\n  <g kr:node='X' style='fill: none;'>\n    <text>Hi &amp; bye</text>\n  </g>\n</svg>\n"
+  },
+  {
+    "name": "pp_css_inline",
+    "kind": "post",
+    "payload": {
+      "input": "<svg>\n<style>\n:root { --kerykeion-chart-color-paper-1: #fff8f0; --kerykeion-ink: #111; }\n</style>\n<rect style=\"fill: var(--kerykeion-chart-color-paper-1);\" width=\"10\"/>\n<circle style=\"stroke: var(--kerykeion-missing, #abc);\" r=\"2\"/>\n</svg>",
+      "minify": false,
+      "remove_css_variables": true
+    },
+    "expected": "<svg>\n\n<rect style='fill: #fff8f0;' width='10'/>\n<circle style='stroke: #abc;' r='2'/>\n</svg>"
+  },
+  {
+    "name": "pp_min_fallback",
+    "kind": "post",
+    "payload": {
+      "input": "<svg viewBox=\"0 0 100 100\">\n  <g kr:node=\"X\" style=\"fill: none;\">\n    <text>Hi &amp; bye</text>\n  </g>\n</svg>\n",
+      "minify": true,
+      "remove_css_variables": false
+    },
+    "expected": "<svg viewBox='0 0 100 100'><g kr:node='X' style='fill: none;'><text>Hi &amp; bye</text></g></svg>"
+  },
+  {
+    "name": "pp_min_css_fallback",
+    "kind": "post",
+    "payload": {
+      "input": "<svg>\n<style>\n:root { --kerykeion-chart-color-paper-1: #fff8f0; --kerykeion-ink: #111; }\n</style>\n<rect style=\"fill: var(--kerykeion-chart-color-paper-1);\" width=\"10\"/>\n<circle style=\"stroke: var(--kerykeion-missing, #abc);\" r=\"2\"/>\n</svg>",
+      "minify": true,
+      "remove_css_variables": true
+    },
+    "expected": "<svg><rect style='fill: #fff8f0;' width='10'/><circle style='stroke: #abc;' r='2'/></svg>"
+  },
+  {
+    "name": "pp_gaps_collapse",
+    "kind": "post",
+    "payload": {
+      "input": "<svg>   \n\t<g>  a   b  </g>   \n   <h/>  </svg>  ",
+      "minify": true,
+      "remove_css_variables": false
+    },
+    "expected": "<svg><g> a b </g><h/></svg>"
+  },
+  {
+    "name": "wheel_viewbox_240_25",
+    "kind": "viewbox",
+    "payload": {
+      "main_radius": 240.0,
+      "margin": 25
+    },
+    "expected": "75 25 530.0 530.0"
+  },
+  {
+    "name": "wheel_viewbox_240_0",
+    "kind": "viewbox",
+    "payload": {
+      "main_radius": 240.0,
+      "margin": 0
+    },
+    "expected": "100 50 480.0 480.0"
+  },
+  {
+    "name": "wheel_viewbox_240_10",
+    "kind": "viewbox",
+    "payload": {
+      "main_radius": 240.0,
+      "margin": 10
+    },
+    "expected": "90 40 500.0 500.0"
+  },
+  {
+    "name": "wheel_viewbox_100_25",
+    "kind": "viewbox",
+    "payload": {
+      "main_radius": 100.0,
+      "margin": 25
+    },
+    "expected": "75 25 250.0 250.0"
+  },
+  {
+    "name": "dual_grid_union",
+    "kind": "dual_grid",
+    "payload": {
+      "planets": [
+        {
+          "name": "Sun",
+          "id": 0,
+          "is_active": true
+        },
+        {
+          "name": "Moon",
+          "id": 1,
+          "is_active": true
+        },
+        {
+          "name": "Mars",
+          "id": 4,
+          "is_active": true
+        }
+      ],
+      "aspects": [
+        {
+          "p1_name": "Sun",
+          "p1_owner": "first",
+          "p1_abs_pos": 0.0,
+          "p2_name": "Moon",
+          "p2_owner": "second",
+          "p2_abs_pos": 0.0,
+          "aspect": "conjunction",
+          "orbit": 1.0,
+          "aspect_degrees": 0,
+          "diff": 1.0,
+          "p1": 0,
+          "p2": 1,
+          "p1_speed": 1.0,
+          "p2_speed": 1.0,
+          "aspect_movement": "Applying"
+        },
+        {
+          "p1_name": "Moon",
+          "p1_owner": "first",
+          "p1_abs_pos": 0.0,
+          "p2_name": "Sun",
+          "p2_owner": "second",
+          "p2_abs_pos": 0.0,
+          "aspect": "square",
+          "orbit": 2.0,
+          "aspect_degrees": 90,
+          "diff": 2.0,
+          "p1": 1,
+          "p2": 0,
+          "p1_speed": 1.0,
+          "p2_speed": 1.0,
+          "aspect_movement": "Applying"
+        },
+        {
+          "p1_name": "Mars",
+          "p1_owner": "first",
+          "p1_abs_pos": 0.0,
+          "p2_name": "Mars",
+          "p2_owner": "second",
+          "p2_abs_pos": 0.0,
+          "aspect": "trine",
+          "orbit": 0.5,
+          "aspect_degrees": 120,
+          "diff": 0.5,
+          "p1": 4,
+          "p2": 4,
+          "p1_speed": 1.0,
+          "p2_speed": 1.0,
+          "aspect_movement": "Applying"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "degree": 0,
+          "orb": 10.0
+        },
+        {
+          "name": "square",
+          "degree": 90,
+          "orb": 8.0
+        },
+        {
+          "name": "trine",
+          "degree": 120,
+          "orb": 8.0
+        }
+      ],
+      "x": 50,
+      "y": 250,
+      "box": 14,
+      "viewbox": "26 198 76 76"
+    },
+    "expected": "<rect x=\"50\" y=\"250\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"130.0\" y=\"627.5\" xlink:href=\"#Mars\" /><rect x=\"64\" y=\"250\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"165.0\" y=\"627.5\" xlink:href=\"#Moon\" /><rect x=\"78\" y=\"250\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"200.0\" y=\"627.5\" xlink:href=\"#Sun\" /><rect x=\"36\" y=\"236\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"95.0\" y=\"592.5\" xlink:href=\"#Mars\" /><rect x=\"36\" y=\"222\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"95.0\" y=\"557.5\" xlink:href=\"#Moon\" /><rect x=\"36\" y=\"208\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use transform=\"scale(0.4)\" x=\"95.0\" y=\"522.5\" xlink:href=\"#Sun\" /><rect x=\"50\" y=\"236\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"50\" y=\"236\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use  x=\"51\" y=\"237\" xlink:href=\"#orb120\" /><rect x=\"64\" y=\"236\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"78\" y=\"236\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"50\" y=\"222\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"50\" y=\"222\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"64\" y=\"222\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"78\" y=\"222\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use  x=\"79\" y=\"223\" xlink:href=\"#orb90\" /><rect x=\"50\" y=\"208\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"50\" y=\"208\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><rect x=\"64\" y=\"208\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/><use  x=\"65\" y=\"209\" xlink:href=\"#orb0\" /><rect x=\"78\" y=\"208\" width=\"14\" height=\"14\" style=\"stroke:#000000; stroke-width: 0.5px; fill:none\"/>"
+  },
+  {
+    "name": "dual_grid_empty",
+    "kind": "dual_grid",
+    "payload": {
+      "planets": [],
+      "aspects": [],
+      "settings": [
+        {
+          "name": "conjunction",
+          "degree": 0,
+          "orb": 10.0
+        },
+        {
+          "name": "square",
+          "degree": 90,
+          "orb": 8.0
+        },
+        {
+          "name": "trine",
+          "degree": 120,
+          "orb": 8.0
+        }
+      ],
+      "x": 50,
+      "y": 250,
+      "box": 14,
+      "viewbox": "26 226 48 48"
+    },
+    "expected": ""
+  }
+]

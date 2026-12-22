@@ -1,0 +1,597 @@
+{
+  "cases": {
+    "subject_flags": [
+      {
+        "flags": [
+          "name",
+          "date",
+          "time",
+          "seconds",
+          "iso_utc",
+          "lat",
+          "lng",
+          "tz",
+          "city",
+          "nation",
+          "online",
+          "offline",
+          "altitude",
+          "zodiac",
+          "sidereal_mode",
+          "houses",
+          "perspective",
+          "points",
+          "fixed_stars",
+          "with_flags",
+          "without_flags",
+          "set_flags"
+        ]
+      }
+    ],
+    "subject_from": [
+      {
+        "scope": "full",
+        "overrides": {},
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "ok": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "custom_ayanamsa_t0": null,
+          "custom_ayanamsa_ayan_t0": null,
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": [],
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": [],
+          "mode_override": null
+        }
+      },
+      {
+        "scope": "all-none",
+        "overrides": {},
+        "scope_dict": {
+          "name": null,
+          "date": null,
+          "time": null,
+          "seconds": null,
+          "iso_utc": null,
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": null,
+          "nation": null,
+          "online": null,
+          "offline": null,
+          "altitude": null,
+          "zodiac": null,
+          "sidereal_mode": null,
+          "houses": null,
+          "perspective": null,
+          "points": null,
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": null,
+          "set_flags": null
+        },
+        "ok": {
+          "name": null,
+          "date": null,
+          "time": null,
+          "seconds": null,
+          "iso_utc": null,
+          "lat": null,
+          "lng": null,
+          "tz": null,
+          "city": null,
+          "nation": null,
+          "online": null,
+          "offline": null,
+          "altitude": null,
+          "zodiac": null,
+          "sidereal_mode": null,
+          "houses": null,
+          "perspective": null,
+          "custom_ayanamsa_t0": null,
+          "custom_ayanamsa_ayan_t0": null,
+          "points": null,
+          "fixed_stars": null,
+          "with_flags": [],
+          "without_flags": [],
+          "set_flags": [],
+          "mode_override": null
+        }
+      },
+      {
+        "scope": "full",
+        "overrides": {
+          "tz": "UTC",
+          "with_flags": [
+            "dignities"
+          ]
+        },
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "ok": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "UTC",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "custom_ayanamsa_t0": null,
+          "custom_ayanamsa_ayan_t0": null,
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": [
+            "dignities"
+          ],
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": [],
+          "mode_override": null
+        }
+      },
+      {
+        "scope": "full",
+        "overrides": {
+          "date": null,
+          "time": null,
+          "seconds": null,
+          "iso_utc": null,
+          "mode_override": "current"
+        },
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "ok": {
+          "name": "Ada",
+          "date": null,
+          "time": null,
+          "seconds": null,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "custom_ayanamsa_t0": null,
+          "custom_ayanamsa_ayan_t0": null,
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": [],
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": [],
+          "mode_override": "current"
+        }
+      },
+      {
+        "scope": "full",
+        "overrides": {
+          "with_flags": null
+        },
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "ok": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "custom_ayanamsa_t0": null,
+          "custom_ayanamsa_ayan_t0": null,
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": [],
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": [],
+          "mode_override": null
+        }
+      },
+      {
+        "scope": "missing-tz",
+        "overrides": {},
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "err": "subject flags absent from the command signature: tz",
+        "type": "AssertionError"
+      },
+      {
+        "scope": "missing-several",
+        "overrides": {},
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ]
+        },
+        "err": "subject flags absent from the command signature: lat, city, set_flags",
+        "type": "AssertionError"
+      },
+      {
+        "scope": "empty",
+        "overrides": {},
+        "scope_dict": {},
+        "err": "subject flags absent from the command signature: name, date, time, seconds, iso_utc, lat, lng, tz, city, nation, online, offline, altitude, zodiac, sidereal_mode, houses, perspective, points, fixed_stars, with_flags, without_flags, set_flags",
+        "type": "AssertionError"
+      },
+      {
+        "scope": "full",
+        "overrides": {
+          "bogus": 1
+        },
+        "scope_dict": {
+          "name": "Ada",
+          "date": "1990-01-01",
+          "time": "12:00",
+          "seconds": 5,
+          "iso_utc": null,
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome",
+          "nation": "IT",
+          "online": true,
+          "offline": null,
+          "altitude": 20.0,
+          "zodiac": "Tropic",
+          "sidereal_mode": null,
+          "houses": "P",
+          "perspective": "Apparent Geocentric",
+          "points": "default",
+          "fixed_stars": null,
+          "with_flags": null,
+          "without_flags": [
+            "dignities"
+          ],
+          "set_flags": null
+        },
+        "err": "SubjectFlags.__init__() got an unexpected keyword argument 'bogus'",
+        "type": "TypeError"
+      }
+    ],
+    "given": [
+      {
+        "flags": {
+          "lat": 41.9,
+          "lng": null,
+          "tz_str": "Europe/Rome"
+        },
+        "kept": {
+          "lat": 41.9,
+          "tz_str": "Europe/Rome"
+        }
+      },
+      {
+        "flags": {
+          "a": null,
+          "b": null
+        },
+        "kept": {}
+      },
+      {
+        "flags": {
+          "step_type": "days",
+          "step": 1
+        },
+        "kept": {
+          "step_type": "days",
+          "step": 1
+        }
+      }
+    ],
+    "sampling_kwargs": [
+      {
+        "step_type": "days",
+        "step": 1,
+        "no_limit": null,
+        "kwargs": {
+          "step_type": "days",
+          "step": 1
+        }
+      },
+      {
+        "step_type": "days",
+        "step": 1,
+        "no_limit": false,
+        "kwargs": {
+          "step_type": "days",
+          "step": 1
+        }
+      },
+      {
+        "step_type": "days",
+        "step": 1,
+        "no_limit": true,
+        "kwargs": {
+          "step_type": "days",
+          "step": 1,
+          "max_days": null,
+          "max_hours": null,
+          "max_minutes": null
+        }
+      },
+      {
+        "step_type": "hours",
+        "step": 6,
+        "no_limit": true,
+        "kwargs": {
+          "step_type": "hours",
+          "step": 6,
+          "max_days": null,
+          "max_hours": null,
+          "max_minutes": null
+        }
+      },
+      {
+        "step_type": "minutes",
+        "step": 15,
+        "no_limit": null,
+        "kwargs": {
+          "step_type": "minutes",
+          "step": 15
+        }
+      }
+    ],
+    "ceiling": [
+      {
+        "kwargs": {
+          "step_type": "days",
+          "step": 1
+        },
+        "factory_message": "Too many days: 800 > 730",
+        "factory_type": "ValueError",
+        "err": "the series would hold 800 days of ephemeris data; the ceiling is 730. Narrow the date range, increase --step, or pass --no-limit to override (at your own risk).",
+        "type": "SamplingLimitError"
+      },
+      {
+        "kwargs": {
+          "step_type": "minutes",
+          "step": 1
+        },
+        "factory_message": "Too many minutes: 525601 > 525600",
+        "factory_type": "ValueError",
+        "err": "the series would hold 525,601 minutes of ephemeris data; the ceiling is 525,600. Narrow the date range, increase --step, or pass --no-limit to override (at your own risk).",
+        "type": "SamplingLimitError"
+      },
+      {
+        "kwargs": {
+          "step_type": "hours",
+          "step": 6
+        },
+        "factory_message": "Too many hours: 9000 > 8760 (extra)",
+        "factory_type": "ValueError",
+        "err": "the series would hold 9,000 hours of ephemeris data; the ceiling is 8,760. Narrow the date range, increase --step, or pass --no-limit to override (at your own risk).",
+        "type": "SamplingLimitError"
+      },
+      {
+        "kwargs": {
+          "step_type": "days",
+          "step": 1
+        },
+        "factory_message": "boom",
+        "factory_type": "ValueError",
+        "err": "boom",
+        "type": "ValueError"
+      },
+      {
+        "kwargs": {
+          "step_type": "days",
+          "step": 1
+        },
+        "factory_message": "bad operand",
+        "factory_type": "TypeError",
+        "propagated": "bad operand",
+        "type": "TypeError"
+      },
+      {
+        "kwargs": {
+          "step_type": "days",
+          "step": 1,
+          "max_days": null,
+          "max_hours": null,
+          "max_minutes": null
+        },
+        "ok": "constructed",
+        "factory": {
+          "start": "2024-01-01T00:00:00+00:00",
+          "end": "2024-01-05T00:00:00+00:00",
+          "kwargs": {
+            "step_type": "days",
+            "step": 1,
+            "max_days": null,
+            "max_hours": null,
+            "max_minutes": null
+          }
+        }
+      }
+    ]
+  }
+}

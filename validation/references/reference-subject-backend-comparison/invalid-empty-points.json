@@ -1,0 +1,3 @@
+{
+ "error": "KerykeionException: active_points is an empty list. Pass None (or omit it) to use DEFAULT_ACTIVE_POINTS, or list at least one point to calculate."
+}

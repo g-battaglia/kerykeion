@@ -1,90 +1,43 @@
+[build-system]
+requires = ["maturin>=1.15.0,<2"]
+build-backend = "maturin"
+
 [project]
 name = "kerykeion-cli"
-# One version, two wheels: this equals the root pyproject's version, and the pin below
-# says the same number. Nothing in the resolver enforces it — a stale pin would publish
-# a CLI that installs the wrong library — so
-# tests/core/test_cli.py::TestEntryPoint::test_one_version_two_distributions does.
-version = "6.1.2"
-description = "The astrology command line for AI agents and humans: charts, techniques, events and structured output."
-readme = "README.md"
-license = { text = "AGPL-3.0" }
-authors = [
-    { name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }
-]
+version = "7.0.0b1"
+description = "Astrology CLI for natal charts, synastry and planetary transits with SVG, JSON and text output"
+# Keep the CLI long description distinct from Cargo's workspace README.
+readme = "CLI-README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "licenses/**/*"]
+authors = [{ name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }]
 requires-python = ">=3.12"
-keywords = [
-    "astrology",
-    "kerykeion",
-    "cli",
-    "command line",
-    "AI agents",
-    "automation",
-    "JSON",
-    "natal chart",
-    "synastry",
-    "transit",
-    "ephemeris",
-]
+dependencies = []
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
-    "Intended Audience :: Developers",
-    "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: GNU Affero General Public License v3",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3.14",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Rust",
     "Topic :: Scientific/Engineering :: Astronomy",
     "Topic :: Utilities",
 ]
-# The interface is standard library only; the library is the whole dependency.
-dependencies = ["kerykeion==6.1.2"]
 
 [project.urls]
 Homepage = "https://www.kerykeion.net/"
-Documentation = "https://www.kerykeion.net/python-library/docs/v6/cli/"
 Repository = "https://github.com/g-battaglia/kerykeion"
-Changelog = "https://github.com/g-battaglia/kerykeion/blob/main/CHANGELOG.md"
 Issues = "https://github.com/g-battaglia/kerykeion/issues"
 
-[project.scripts]
-kerykeion = "kerykeion_cli:main"
-
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
-# The man page rides the wheel's data payload: pip and uv unpack it into the
-# installation prefix (share/man/man1), where `man kerykeion` works whenever
-# that prefix's share/man is indexed. Isolated installs (uv tool, a venv) keep
-# it inside their own prefix; the README says how to point MANPATH at it.
-[tool.hatch.build.targets.wheel.shared-data]
-"man/man1/kerykeion.1" = "share/man/man1/kerykeion.1"
-
-[tool.hatch.build.targets.wheel]
-packages = ["kerykeion_cli"]
-
-# uv builds the wheel from the sdist, so this list has to be complete.
-[tool.hatch.build.targets.sdist]
+[tool.maturin]
+manifest-path = "../crates/cli/Cargo.toml"
+bindings = "bin"
+strip = true
+# PEP 639 already places every declared grant in this distribution's own
+# .dist-info/licenses directory. Adding them at wheel root would overwrite
+# another installed package's LICENSE/notice files in shared site-packages.
 include = [
-    "/kerykeion_cli",
-    "/man",
-    "/README.md",
-    "/LICENSE",
-    "/pyproject.toml",
+    { path = "LICENSE", format = "sdist" },
+    { path = "licenses/**/*", format = "sdist" },
+    "man/man1/kerykeion.1",
 ]
-
-# Develop against the checkout's library (the workspace root); a published wheel
-# resolves kerykeion from PyPI.
-[tool.uv.sources]
-kerykeion = { workspace = true }
-
-# The root pyproject is the one configuration. ruff discovers the closest
-# pyproject.toml — this one — so it has to be told where the settings live, or
-# these files would silently be linted and formatted under ruff's defaults
-# instead of the repository's. pytest, mypy and pyright are pointed here from
-# the root and need no table.
-[tool.ruff]
-extend = "../pyproject.toml"
+# Cargo already supplies the identical workspace LICENSE at the sdist root.
+# Skip only this second source; wheel license metadata and resources stay intact.
+exclude = [{ path = "/LICENSE", format = "sdist" }]

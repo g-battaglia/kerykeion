@@ -1,0 +1,351 @@
+{
+  "cases": {
+    "zodiac": [
+      {
+        "zodiac": "Tropical",
+        "sidereal_mode": null,
+        "ok": {
+          "zodiac_type": "Tropical"
+        }
+      },
+      {
+        "zodiac": "tropic",
+        "sidereal_mode": null,
+        "ok": {
+          "zodiac_type": "Tropical"
+        }
+      },
+      {
+        "zodiac": "SIDEREAL",
+        "sidereal_mode": null,
+        "ok": {
+          "zodiac_type": "Sidereal"
+        }
+      },
+      {
+        "zodiac": "Mars",
+        "sidereal_mode": null,
+        "err": "--zodiac must be Tropical or Sidereal"
+      },
+      {
+        "zodiac": null,
+        "sidereal_mode": "Lahiri",
+        "ok": {
+          "sidereal_mode": "Lahiri"
+        }
+      },
+      {
+        "zodiac": null,
+        "sidereal_mode": null,
+        "ok": {}
+      },
+      {
+        "zodiac": "Sidereal",
+        "sidereal_mode": "True Citra",
+        "ok": {
+          "sidereal_mode": "True Citra",
+          "zodiac_type": "Sidereal"
+        }
+      }
+    ],
+    "location": [
+      {
+        "cmd": "sun-times",
+        "profile": null,
+        "lat": 41.9,
+        "lng": 12.5,
+        "tz": "Europe/Rome",
+        "require_tz": true,
+        "ok": [
+          41.9,
+          12.5,
+          "Europe/Rome"
+        ]
+      },
+      {
+        "cmd": "eclipses",
+        "profile": null,
+        "lat": 41.9,
+        "lng": 12.5,
+        "tz": null,
+        "require_tz": false,
+        "ok": [
+          41.9,
+          12.5,
+          null
+        ]
+      },
+      {
+        "cmd": "sun-times",
+        "profile": null,
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "require_tz": true,
+        "err": "sun-times needs -s <profile> or --lat/--lng/--tz"
+      },
+      {
+        "cmd": "eclipses",
+        "profile": null,
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "require_tz": false,
+        "err": "eclipses needs -s <profile> or --lat/--lng"
+      },
+      {
+        "cmd": "sun-times",
+        "profile": "natal",
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "require_tz": true,
+        "ok": [
+          41.9,
+          12.5,
+          "Europe/Rome"
+        ]
+      },
+      {
+        "cmd": "sun-times",
+        "profile": "natal",
+        "lat": 48.8,
+        "lng": null,
+        "tz": null,
+        "require_tz": true,
+        "ok": [
+          48.8,
+          12.5,
+          "Europe/Rome"
+        ]
+      },
+      {
+        "cmd": "sun-times",
+        "profile": "natal",
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "require_tz": true,
+        "err": "the sun-times profile has no lat/lng/tz to derive a location from"
+      },
+      {
+        "cmd": "eclipses",
+        "profile": "natal",
+        "lat": null,
+        "lng": null,
+        "tz": null,
+        "require_tz": false,
+        "err": "the eclipses profile has no lat/lng to derive a location from"
+      },
+      {
+        "cmd": "sun-times",
+        "profile": null,
+        "lat": 41.9,
+        "lng": null,
+        "tz": null,
+        "require_tz": true,
+        "err": "sun-times needs -s <profile> or --lat/--lng/--tz"
+      }
+    ],
+    "profile_tz": [
+      {
+        "profile": null,
+        "tz": "Europe/Rome",
+        "ok": "Europe/Rome"
+      },
+      {
+        "profile": null,
+        "tz": null,
+        "ok": null
+      },
+      {
+        "profile": "natal",
+        "tz": null,
+        "ok": "Europe/Rome"
+      },
+      {
+        "profile": "natal",
+        "tz": "Asia/Tokyo",
+        "ok": "Asia/Tokyo"
+      }
+    ],
+    "attach": [
+      {
+        "value": "2024-06-01",
+        "tz": "Europe/Rome",
+        "ok": "2024-06-01T00:00:00+02:00"
+      },
+      {
+        "value": "2024-01-15",
+        "tz": "Europe/Rome",
+        "ok": "2024-01-15T00:00:00+01:00"
+      },
+      {
+        "value": "2024-01-15T10:30:00+01:00",
+        "tz": "Europe/Rome",
+        "ok": "2024-01-15T10:30:00+01:00"
+      },
+      {
+        "value": "2024-01-15",
+        "tz": null,
+        "ok": "2024-01-15"
+      },
+      {
+        "value": "2024-01-15",
+        "tz": "Mars/Nowhere",
+        "err": "voc: unknown timezone 'Mars/Nowhere'"
+      }
+    ],
+    "moment": [
+      {
+        "value": null,
+        "tz": "Europe/Rome",
+        "err": "sun-times needs --from (an ISO date or datetime)"
+      },
+      {
+        "value": "2024-01-15",
+        "tz": "Europe/Rome",
+        "ok": {
+          "iso": "2024-01-15T00:00:00",
+          "aware": false
+        }
+      },
+      {
+        "value": "2024-01-15T10:30",
+        "tz": "Europe/Rome",
+        "ok": {
+          "iso": "2024-01-15T10:30:00",
+          "aware": false
+        }
+      },
+      {
+        "value": "2024-06-01T12:30:00+00:00",
+        "tz": "Europe/Rome",
+        "ok": {
+          "iso": "2024-06-01T14:30:00",
+          "aware": false
+        }
+      },
+      {
+        "value": "2024-10-27T02:30:00+02:00",
+        "tz": "Europe/Rome",
+        "ok": {
+          "iso": "2024-10-27T02:30:00",
+          "aware": false
+        }
+      },
+      {
+        "value": "2024-10-27T02:30:00+01:00",
+        "tz": "Europe/Rome",
+        "err": "sun-times: '2024-10-27T02:30:00+01:00' falls on an ambiguous wall time in 'Europe/Rome' (the second reading of a DST fall-back). The moment factories take wall-clock components without DST disambiguation; use a non-ambiguous moment or drop the UTC offset."
+      },
+      {
+        "value": "2024-06-01T12:30:00+00:00",
+        "tz": null,
+        "ok": {
+          "iso": "2024-06-01T12:30:00+00:00",
+          "aware": true
+        }
+      },
+      {
+        "value": "not-a-date",
+        "tz": "Europe/Rome",
+        "err": "expected an ISO date or datetime (YYYY-MM-DD or YYYY-MM-DDThh:mm), got 'not-a-date'"
+      }
+    ],
+    "range_query": [
+      {
+        "from": null,
+        "to": "2024-02-01",
+        "zodiac": null,
+        "sidereal_mode": null,
+        "err": "lunations needs --from and --to"
+      },
+      {
+        "from": "2024-01-01",
+        "to": null,
+        "zodiac": null,
+        "sidereal_mode": null,
+        "err": "lunations needs --from and --to"
+      },
+      {
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "zodiac": null,
+        "sidereal_mode": null,
+        "ok": [
+          "2024-01-01",
+          "2024-02-01",
+          {}
+        ]
+      },
+      {
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "zodiac": "tropic",
+        "sidereal_mode": "Lahiri",
+        "ok": [
+          "2024-01-01",
+          "2024-02-01",
+          {
+            "sidereal_mode": "Lahiri",
+            "zodiac_type": "Tropical"
+          }
+        ]
+      },
+      {
+        "from": "2024-01-01",
+        "to": "2024-02-01",
+        "zodiac": "Mars",
+        "sidereal_mode": null,
+        "err": "--zodiac must be Tropical or Sidereal"
+      }
+    ],
+    "voc": [
+      {
+        "to": "2024-02-01",
+        "from": null,
+        "err": "voc --to also needs --from"
+      },
+      {
+        "from": "2024-01-15",
+        "err": "voc at a moment needs --tz (or -s a profile with a timezone)"
+      }
+    ],
+    "eclipses": [
+      {
+        "lat": 41.9,
+        "lng": null,
+        "err": "eclipses needs both --lat and --lng (or neither, for a global search)."
+      }
+    ],
+    "phenomena": [
+      {
+        "profile": null,
+        "err": "phenomena needs -s <profile> for the moment to describe"
+      }
+    ],
+    "occultations": [
+      {
+        "profile": null,
+        "err": "occultations needs -s <profile> to fix the moment to search from (use `subject save now-ish ...` for an arbitrary date)."
+      },
+      {
+        "profile": "natal",
+        "planet": null,
+        "err": "occultations needs --planet: the body being occulted by the Moon (e.g. Venus, Mars, Aldebaran)."
+      },
+      {
+        "profile": "natal",
+        "planet": "Venus",
+        "lat": 41.9,
+        "err": "occultations needs both --lat and --lng (or neither)."
+      },
+      {
+        "profile": "natal",
+        "planet": "Venus",
+        "err": "the subject has no julian_day to search occultations from"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "receptions": [
+    {
+      "first_planet": "Moon",
+      "reception_type": "exaltation",
+      "second_planet": "Venus"
+    },
+    {
+      "first_planet": "Moon",
+      "reception_type": "domicile",
+      "second_planet": "Jupiter"
+    }
+  ]
+}

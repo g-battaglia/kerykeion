@@ -1,0 +1,70 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "OccultationFactory.search_global/search_local + HeliacalFactory.next_heliacal_rising/search_events direct calls",
+ "cases": {
+  "occ_global_venus_2024_2": {
+   "start_jd": 2460310.5,
+   "body": "VENUS",
+   "count": 2
+  },
+  "occ_global_saturn_2024_1": {
+   "start_jd": 2460310.5,
+   "body": "SATURN",
+   "count": 1
+  },
+  "occ_global_mars_2024_3": {
+   "start_jd": 2460310.5,
+   "body": "MARS",
+   "count": 3
+  },
+  "occ_global_venus_name_2024_2": {
+   "start_jd": 2460310.5,
+   "body": "Venus(name)",
+   "count": 2
+  },
+  "occ_local_rome_venus_2024_2": {
+   "start_jd": 2460310.5,
+   "body": "VENUS",
+   "lat": 41.9,
+   "lng": 12.5,
+   "count": 2
+  },
+  "occ_local_sydney_mars_2024_1": {
+   "start_jd": 2460310.5,
+   "body": "MARS",
+   "lat": -33.87,
+   "lng": 151.21,
+   "count": 1
+  },
+  "hel_rising_venus_rome": {
+   "start_jd": 2460310.5,
+   "body": "Venus"
+  },
+  "hel_rising_sirius_rome": {
+   "start_jd": 2460310.5,
+   "body": "Sirius"
+  },
+  "hel_search_rome_2024_4": {
+   "start_jd": 2460310.5,
+   "count": 4
+  },
+  "hel_search_inner_2024_6": {
+   "start_jd": 2460310.5,
+   "count": 6,
+   "planets": [
+    "Mercury",
+    "Venus"
+   ],
+   "event_types": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ }
+}

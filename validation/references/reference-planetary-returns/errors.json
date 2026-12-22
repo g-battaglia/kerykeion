@@ -1,0 +1,10 @@
+{
+ "bad_return_type": "Invalid return type Annual. Use 'Solar' or 'Lunar'.",
+ "bad_iso": "Invalid ISO timestamp 'not-a-date': Invalid isoformat string: 'not-a-date'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+ "bad_month": "Invalid month 13. Month must be between 1 and 12.",
+ "bad_day": "Invalid day 30 for 2025-02. Day must be between 1 and 28.",
+ "bad_year": "Invalid year 0. Year must be between 1 and 9999.",
+ "helio_sun": "Heliocentric returns are undefined for Sun: the Sun is the heliocentric origin and the Moon's heliocentric longitude tracks Earth's orbit. Use 'Solar' or 'Lunar' geocentric returns instead.",
+ "helio_unknown": "Unknown planet for heliocentric return: Nibiru",
+ "helio_natal_solar": "Solar and Lunar returns search geocentric crossings, which never match a natal subject computed with perspective_type='Heliocentric'. Use next_heliocentric_return() (or its from_date/from_iso wrappers) for heliocentric returns."
+}

@@ -1,0 +1,1485 @@
+{
+  "constants": {
+    "CLI": "cli",
+    "JSON_ONLY": "json-only",
+    "SUBJECT": "subject",
+    "UNSUPPORTED": "unsupported"
+  },
+  "scalar": [
+    {
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "TRUE",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "False",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "none",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "raw": "NULL",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "raw": "42",
+      "ok": true,
+      "type": "int",
+      "repr": "42"
+    },
+    {
+      "raw": "-7",
+      "ok": true,
+      "type": "int",
+      "repr": "-7"
+    },
+    {
+      "raw": "+8",
+      "ok": true,
+      "type": "int",
+      "repr": "8"
+    },
+    {
+      "raw": "1_0",
+      "ok": true,
+      "type": "int",
+      "repr": "10"
+    },
+    {
+      "raw": "  3  ",
+      "ok": true,
+      "type": "int",
+      "repr": "3"
+    },
+    {
+      "raw": "3.5",
+      "ok": true,
+      "type": "float",
+      "repr": "3.5"
+    },
+    {
+      "raw": "-2e-3",
+      "ok": true,
+      "type": "float",
+      "repr": "-0.002"
+    },
+    {
+      "raw": "nan",
+      "ok": true,
+      "type": "float",
+      "repr": "nan"
+    },
+    {
+      "raw": "inf",
+      "ok": true,
+      "type": "float",
+      "repr": "inf"
+    },
+    {
+      "raw": "hello",
+      "ok": true,
+      "type": "str",
+      "repr": "'hello'"
+    },
+    {
+      "raw": "",
+      "ok": true,
+      "type": "str",
+      "repr": "''"
+    },
+    {
+      "raw": "0x10",
+      "ok": true,
+      "type": "str",
+      "repr": "'0x10'"
+    },
+    {
+      "raw": "1,2",
+      "ok": true,
+      "type": "str",
+      "repr": "'1,2'"
+    },
+    {
+      "raw": "123456789012345678901234567890",
+      "ok": true,
+      "type": "int",
+      "repr": "123456789012345678901234567890"
+    },
+    {
+      "raw": " true ",
+      "ok": true,
+      "type": "str",
+      "repr": "' true '"
+    }
+  ],
+  "bool": [
+    {
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "yes",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "1",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "TRUE",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "Yes",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "raw": "false",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "no",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "0",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "FALSE",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "No",
+      "ok": true,
+      "type": "bool",
+      "repr": "False"
+    },
+    {
+      "raw": "2",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'2' is not a boolean; use true/false."
+    },
+    {
+      "raw": "maybe",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'maybe' is not a boolean; use true/false."
+    },
+    {
+      "raw": "",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'' is not a boolean; use true/false."
+    },
+    {
+      "raw": " true ",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "' true ' is not a boolean; use true/false."
+    },
+    {
+      "raw": "True ",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'True ' is not a boolean; use true/false."
+    },
+    {
+      "raw": " null",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "' null' is not a boolean; use true/false."
+    }
+  ],
+  "literal": [
+    {
+      "annotation": "Literal['tropical', 'sidereal']",
+      "raw": "tropical",
+      "ok": true,
+      "type": "str",
+      "repr": "'tropical'"
+    },
+    {
+      "annotation": "Literal['tropical', 'sidereal']",
+      "raw": "tropica",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'tropica' is not a valid choice; choose from ['tropical', 'sidereal'] (did you mean 'tropical'?)"
+    },
+    {
+      "annotation": "Literal['tropical', 'sidereal']",
+      "raw": "zzz",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'zzz' is not a valid choice; choose from ['tropical', 'sidereal']"
+    },
+    {
+      "annotation": "Literal['a', 'b']",
+      "raw": "a",
+      "ok": true,
+      "type": "str",
+      "repr": "'a'"
+    },
+    {
+      "annotation": "Literal[1, 2]",
+      "raw": "1",
+      "ok": true,
+      "type": "int",
+      "repr": "1"
+    },
+    {
+      "annotation": "Literal[1, 2]",
+      "raw": "01",
+      "ok": true,
+      "type": "int",
+      "repr": "1"
+    },
+    {
+      "annotation": "Literal[1, 2]",
+      "raw": "3",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'3' is not a valid choice; choose from [1, 2]"
+    },
+    {
+      "annotation": "Literal[1, 2]",
+      "raw": "True",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'True' is not a valid choice; choose from [1, 2]"
+    },
+    {
+      "annotation": "Literal[True, False]",
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Literal[True, False]",
+      "raw": "1",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Literal[True, False]",
+      "raw": "yes",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Literal[True, False]",
+      "raw": "maybe",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'maybe' is not a valid choice; choose from [True, False]"
+    },
+    {
+      "annotation": "Literal[1, True]",
+      "raw": "1",
+      "ok": true,
+      "type": "int",
+      "repr": "1"
+    },
+    {
+      "annotation": "Literal[1, True]",
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Literal[1.5, 2.5]",
+      "raw": "1.5",
+      "ok": true,
+      "type": "float",
+      "repr": "1.5"
+    },
+    {
+      "annotation": "Literal[1.5, 2.5]",
+      "raw": "1.6",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'1.6' is not a valid choice; choose from [1.5, 2.5] (did you mean '1.5'?)"
+    },
+    {
+      "annotation": "Literal['a', 1, True]",
+      "raw": "a",
+      "ok": true,
+      "type": "str",
+      "repr": "'a'"
+    },
+    {
+      "annotation": "Literal['a', 1, True]",
+      "raw": "1",
+      "ok": true,
+      "type": "int",
+      "repr": "1"
+    },
+    {
+      "annotation": "Literal['a', 1, True]",
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Literal['a', 1, True]",
+      "raw": "zzz",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'zzz' is not a valid choice; choose from ['a', 1, True]"
+    },
+    {
+      "annotation": "Literal[1.0, 2.0]",
+      "raw": "x",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'x' is not a valid choice; choose from [1.0, 2.0]"
+    },
+    {
+      "annotation": "Literal[1.0, 2.0]",
+      "raw": "2.0",
+      "ok": true,
+      "type": "float",
+      "repr": "2.0"
+    },
+    {
+      "annotation": "Literal['a', None]",
+      "raw": "a",
+      "ok": true,
+      "type": "str",
+      "repr": "'a'"
+    },
+    {
+      "annotation": "Literal['a', None]",
+      "raw": "none",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'none' is not a valid choice; choose from ['a', None] (did you mean 'None'?)"
+    }
+  ],
+  "union": [
+    {
+      "annotation": "int | None",
+      "raw": "none",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "annotation": "int | None",
+      "raw": "NULL",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "annotation": "int | None",
+      "raw": "5",
+      "ok": true,
+      "type": "int",
+      "repr": "5"
+    },
+    {
+      "annotation": "int | None",
+      "raw": "abc",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: 'abc'"
+    },
+    {
+      "annotation": "int",
+      "raw": "none",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: 'none'"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "3",
+      "ok": true,
+      "type": "int",
+      "repr": "3"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "3.5",
+      "ok": true,
+      "type": "float",
+      "repr": "3.5"
+    },
+    {
+      "annotation": "int | str",
+      "raw": "x",
+      "ok": true,
+      "type": "str",
+      "repr": "'x'"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "z",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'z' matches none of ['int', 'float']"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "2",
+      "ok": true,
+      "type": "int",
+      "repr": "2"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "2.5",
+      "ok": true,
+      "type": "float",
+      "repr": "2.5"
+    },
+    {
+      "annotation": "int | float",
+      "raw": "z",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'z' matches none of ['int', 'float']"
+    },
+    {
+      "annotation": "int | str | None",
+      "raw": "none",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "annotation": "int | str | None",
+      "raw": "7",
+      "ok": true,
+      "type": "int",
+      "repr": "7"
+    }
+  ],
+  "any": [
+    {
+      "annotation": "any",
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "any",
+      "raw": "42",
+      "ok": true,
+      "type": "int",
+      "repr": "42"
+    },
+    {
+      "annotation": "any",
+      "raw": "4.5",
+      "ok": true,
+      "type": "float",
+      "repr": "4.5"
+    },
+    {
+      "annotation": "any",
+      "raw": "hello",
+      "ok": true,
+      "type": "str",
+      "repr": "'hello'"
+    },
+    {
+      "annotation": "any",
+      "raw": "none",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    },
+    {
+      "annotation": "Any",
+      "raw": "true",
+      "ok": true,
+      "type": "bool",
+      "repr": "True"
+    },
+    {
+      "annotation": "Any",
+      "raw": "42",
+      "ok": true,
+      "type": "int",
+      "repr": "42"
+    },
+    {
+      "annotation": "Any",
+      "raw": "4.5",
+      "ok": true,
+      "type": "float",
+      "repr": "4.5"
+    },
+    {
+      "annotation": "Any",
+      "raw": "hello",
+      "ok": true,
+      "type": "str",
+      "repr": "'hello'"
+    },
+    {
+      "annotation": "Any",
+      "raw": "none",
+      "ok": true,
+      "type": "NoneType",
+      "repr": "None"
+    }
+  ],
+  "numbers": [
+    {
+      "annotation": "int",
+      "raw": "abc",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: 'abc'"
+    },
+    {
+      "annotation": "int",
+      "raw": "12.5",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: '12.5'"
+    },
+    {
+      "annotation": "int",
+      "raw": "  -42 ",
+      "ok": true,
+      "type": "int",
+      "repr": "-42"
+    },
+    {
+      "annotation": "int",
+      "raw": "",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: ''"
+    },
+    {
+      "annotation": "int",
+      "raw": "123456789012345678901234567890",
+      "ok": true,
+      "type": "int",
+      "repr": "123456789012345678901234567890"
+    },
+    {
+      "annotation": "float",
+      "raw": "abc",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "could not convert string to float: 'abc'"
+    },
+    {
+      "annotation": "float",
+      "raw": "nan",
+      "ok": true,
+      "type": "float",
+      "repr": "nan"
+    },
+    {
+      "annotation": "float",
+      "raw": "inf",
+      "ok": true,
+      "type": "float",
+      "repr": "inf"
+    },
+    {
+      "annotation": "float",
+      "raw": "1e3",
+      "ok": true,
+      "type": "float",
+      "repr": "1000.0"
+    },
+    {
+      "annotation": "str",
+      "raw": "anything",
+      "ok": true,
+      "type": "str",
+      "repr": "'anything'"
+    },
+    {
+      "annotation": "str",
+      "raw": "",
+      "ok": true,
+      "type": "str",
+      "repr": "''"
+    }
+  ],
+  "dates": [
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01T10:30:00",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 10, 30)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 0, 0)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01 10:30:00",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 10, 30)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01T10:30:00.123456",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 10, 30, 0, 123456)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01T10:30:00+00:00",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 10, 30, tzinfo=datetime.timezone.utc)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01T12:30:00+02:00",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 12, 30, tzinfo=datetime.timezone(datetime.timedelta(seconds=7200)))"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "2025-06-01T10:30:00Z",
+      "ok": true,
+      "type": "datetime",
+      "repr": "datetime.datetime(2025, 6, 1, 10, 30, tzinfo=datetime.timezone.utc)"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "not-a-date",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "Invalid isoformat string: 'not-a-date'"
+    },
+    {
+      "annotation": "datetime",
+      "raw": "",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "Invalid isoformat string: ''"
+    },
+    {
+      "annotation": "date",
+      "raw": "2025-06-01",
+      "ok": true,
+      "type": "date",
+      "repr": "datetime.date(2025, 6, 1)"
+    },
+    {
+      "annotation": "date",
+      "raw": "2025-06-01T10:30:00",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "Invalid isoformat string: '2025-06-01T10:30:00'"
+    },
+    {
+      "annotation": "date",
+      "raw": "1990-13-40",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "month must be in 1..12, not 13"
+    }
+  ],
+  "sequences": [
+    {
+      "annotation": "List[int]",
+      "raw": "1,2,3",
+      "ok": true,
+      "type": "list",
+      "repr": "[1, 2, 3]"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "1, ,2,",
+      "ok": true,
+      "type": "list",
+      "repr": "[1, 2]"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "",
+      "ok": true,
+      "type": "list",
+      "repr": "[]"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "1,x,3",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: 'x'"
+    },
+    {
+      "annotation": "List[str]",
+      "raw": "[\"a\", \"b\"]",
+      "ok": true,
+      "type": "list",
+      "repr": "['a', 'b']"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "[1, 2]",
+      "ok": true,
+      "type": "list",
+      "repr": "[1, 2]"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "[1, x]",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: '[1'"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "[1, 2",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "invalid literal for int() with base 10: '[1'"
+    },
+    {
+      "annotation": "Set[int]",
+      "raw": "1,2,2",
+      "ok": true,
+      "type": "set",
+      "repr": "{1, 2}"
+    },
+    {
+      "annotation": "Tuple[int, str]",
+      "raw": "1,a",
+      "ok": true,
+      "type": "tuple",
+      "repr": "(1, 'a')"
+    },
+    {
+      "annotation": "Tuple[int, str]",
+      "raw": "1,a,b",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "expected 2 comma-separated values, got 3"
+    },
+    {
+      "annotation": "Tuple[int, str]",
+      "raw": "1",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "expected 2 comma-separated values, got 1"
+    },
+    {
+      "annotation": "Tuple[int, str]",
+      "raw": "1,",
+      "ok": true,
+      "type": "tuple",
+      "repr": "(1, '')"
+    },
+    {
+      "annotation": "Tuple[int, ...]",
+      "raw": "1,2",
+      "ok": true,
+      "type": "tuple",
+      "repr": "('1', '2')"
+    },
+    {
+      "annotation": "Sequence[str]",
+      "raw": "a,b",
+      "ok": true,
+      "type": "list",
+      "repr": "['a', 'b']"
+    },
+    {
+      "annotation": "Sequence[str]",
+      "raw": "",
+      "ok": true,
+      "type": "list",
+      "repr": "[]"
+    },
+    {
+      "annotation": "List[datetime.datetime]",
+      "raw": "2025-06-01T10:30:00,2025-06-02T10:30:00",
+      "ok": true,
+      "type": "list",
+      "repr": "[datetime.datetime(2025, 6, 1, 10, 30), datetime.datetime(2025, 6, 2, 10, 30)]"
+    },
+    {
+      "annotation": "List[Literal['a', 'b']]",
+      "raw": "a,b",
+      "ok": true,
+      "type": "list",
+      "repr": "['a', 'b']"
+    },
+    {
+      "annotation": "List[Literal['a', 'b']]",
+      "raw": "a,z",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'z' is not a valid choice; choose from ['a', 'b']"
+    },
+    {
+      "annotation": "List[int]",
+      "raw": "[\"a\"]",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "1 validation error for list[int]\n0\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='a', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing"
+    },
+    {
+      "annotation": "FrozenSet[int]",
+      "raw": "1,2,2",
+      "ok": true,
+      "type": "frozenset",
+      "repr": "frozenset({1, 2})"
+    },
+    {
+      "annotation": "List[__main__.Widget]",
+      "raw": "[{\"x\": 1}, {\"x\": 2}]",
+      "ok": true,
+      "type": "list",
+      "repr": "[Widget(x=1), Widget(x=2)]"
+    },
+    {
+      "annotation": "List[__main__.Widget]",
+      "raw": "\"x\"",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "1 validation error for list[Widget]\n  Input should be a valid array [type=list_type, input_value='x', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/list_type"
+    }
+  ],
+  "mappings": [
+    {
+      "annotation": "dict",
+      "raw": "{\"a\": 1}",
+      "ok": true,
+      "type": "dict",
+      "repr": "{'a': 1}"
+    },
+    {
+      "annotation": "dict",
+      "raw": "not json",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'not json' is not valid JSON for a mapping parameter"
+    },
+    {
+      "annotation": "dict",
+      "raw": "[1,2]",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'[1,2]' parsed to a list, not a JSON object"
+    },
+    {
+      "annotation": "dict",
+      "raw": "42",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'42' parsed to a int, not a JSON object"
+    },
+    {
+      "annotation": "dict",
+      "raw": "{\"a\": 1,",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "'{\"a\": 1,' is not valid JSON for a mapping parameter"
+    },
+    {
+      "annotation": "Dict[str, int]",
+      "raw": "{\"a\": 1}",
+      "ok": true,
+      "type": "dict",
+      "repr": "{'a': 1}"
+    },
+    {
+      "annotation": "Mapping[str, int]",
+      "raw": "{\"a\": 1}",
+      "ok": true,
+      "type": "dict",
+      "repr": "{'a': 1}"
+    }
+  ],
+  "models": [
+    {
+      "annotation": "Widget",
+      "raw": "missing_model.json",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "parameter of type Widget needs a path to a JSON file (got 'missing_model.json'); produce one with the matching command and -f json, then pass its path here."
+    },
+    {
+      "annotation": "Widget",
+      "raw": "<tmp>/widget.json",
+      "ok": true,
+      "type": "Widget",
+      "repr": "Widget(x=3)"
+    },
+    {
+      "annotation": "Widget",
+      "ok": false,
+      "error_kind": "ValueError",
+      "error": "1 validation error for Widget\nx\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='not-an-int', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+      "raw": "<tmp>/broken.json"
+    }
+  ],
+  "fallthrough": [
+    {
+      "annotation": "Custom",
+      "raw": "raw-text",
+      "ok": true,
+      "type": "str",
+      "repr": "'raw-text'"
+    }
+  ],
+  "classify": [
+    {
+      "label": "empty",
+      "annotation": "any",
+      "csv_scalar": false,
+      "class": "cli"
+    },
+    {
+      "label": "Any",
+      "annotation": "Any",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "bool",
+      "annotation": "bool",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "int",
+      "annotation": "int",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "float",
+      "annotation": "float",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "str",
+      "annotation": "str",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "datetime",
+      "annotation": "datetime",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "date",
+      "annotation": "date",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "Literal[str]",
+      "annotation": "Literal['a', 'b']",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "Literal[int]",
+      "annotation": "Literal[1, 2]",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "List[int]",
+      "annotation": "List[int]",
+      "csv_scalar": false,
+      "class": "cli"
+    },
+    {
+      "label": "Set[int]",
+      "annotation": "Set[int]",
+      "csv_scalar": false,
+      "class": "cli"
+    },
+    {
+      "label": "Tuple[int,str]",
+      "annotation": "Tuple[int, str]",
+      "csv_scalar": false,
+      "class": "cli"
+    },
+    {
+      "label": "Sequence[str]",
+      "annotation": "Sequence[str]",
+      "csv_scalar": false,
+      "class": "cli"
+    },
+    {
+      "label": "Dict",
+      "annotation": "dict",
+      "csv_scalar": false,
+      "class": "json-only"
+    },
+    {
+      "label": "Dict[str,int]",
+      "annotation": "Dict[str, int]",
+      "csv_scalar": false,
+      "class": "json-only"
+    },
+    {
+      "label": "Mapping[str,int]",
+      "annotation": "Mapping[str, int]",
+      "csv_scalar": false,
+      "class": "json-only"
+    },
+    {
+      "label": "Union[int,float]",
+      "annotation": "int | float",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "Union[int,dict]",
+      "annotation": "int | dict",
+      "csv_scalar": false,
+      "class": "json-only"
+    },
+    {
+      "label": "Optional[int]",
+      "annotation": "int | None",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "PEP604",
+      "annotation": "int | float",
+      "csv_scalar": true,
+      "class": "cli"
+    },
+    {
+      "label": "Subject",
+      "annotation": "AstrologicalSubjectModel",
+      "csv_scalar": false,
+      "class": "subject"
+    },
+    {
+      "label": "Optional[Subject]",
+      "annotation": "__main__.AstrologicalSubjectModel | None",
+      "csv_scalar": false,
+      "class": "subject"
+    },
+    {
+      "label": "Union[Subject,int]",
+      "annotation": "__main__.AstrologicalSubjectModel | int",
+      "csv_scalar": false,
+      "class": "subject"
+    },
+    {
+      "label": "Model",
+      "annotation": "Widget",
+      "csv_scalar": false,
+      "class": "json-only"
+    },
+    {
+      "label": "Custom",
+      "annotation": "Custom",
+      "csv_scalar": false,
+      "class": "json-only"
+    }
+  ],
+  "annotation_names": [
+    {
+      "label": "empty",
+      "name": "any"
+    },
+    {
+      "label": "Any",
+      "name": "Any"
+    },
+    {
+      "label": "bool",
+      "name": "bool"
+    },
+    {
+      "label": "int",
+      "name": "int"
+    },
+    {
+      "label": "float",
+      "name": "float"
+    },
+    {
+      "label": "str",
+      "name": "str"
+    },
+    {
+      "label": "datetime",
+      "name": "datetime"
+    },
+    {
+      "label": "date",
+      "name": "date"
+    },
+    {
+      "label": "Literal[str]",
+      "name": "Literal['a', 'b']"
+    },
+    {
+      "label": "Literal[int]",
+      "name": "Literal[1, 2]"
+    },
+    {
+      "label": "List[int]",
+      "name": "List[int]"
+    },
+    {
+      "label": "Set[int]",
+      "name": "Set[int]"
+    },
+    {
+      "label": "Tuple[int,str]",
+      "name": "Tuple[int, str]"
+    },
+    {
+      "label": "Sequence[str]",
+      "name": "Sequence[str]"
+    },
+    {
+      "label": "Dict",
+      "name": "dict"
+    },
+    {
+      "label": "Dict[str,int]",
+      "name": "Dict[str, int]"
+    },
+    {
+      "label": "Mapping[str,int]",
+      "name": "Mapping[str, int]"
+    },
+    {
+      "label": "Union[int,float]",
+      "name": "int | float"
+    },
+    {
+      "label": "Union[int,dict]",
+      "name": "int | dict"
+    },
+    {
+      "label": "Optional[int]",
+      "name": "int | None"
+    },
+    {
+      "label": "PEP604",
+      "name": "int | float"
+    },
+    {
+      "label": "Subject",
+      "name": "AstrologicalSubjectModel"
+    },
+    {
+      "label": "Optional[Subject]",
+      "name": "__main__.AstrologicalSubjectModel | None"
+    },
+    {
+      "label": "Union[Subject,int]",
+      "name": "__main__.AstrologicalSubjectModel | int"
+    },
+    {
+      "label": "Model",
+      "name": "Widget"
+    },
+    {
+      "label": "Custom",
+      "name": "Custom"
+    }
+  ],
+  "subjects": [
+    {
+      "label": "empty",
+      "is_subject": false
+    },
+    {
+      "label": "Any",
+      "is_subject": false
+    },
+    {
+      "label": "bool",
+      "is_subject": false
+    },
+    {
+      "label": "int",
+      "is_subject": false
+    },
+    {
+      "label": "float",
+      "is_subject": false
+    },
+    {
+      "label": "str",
+      "is_subject": false
+    },
+    {
+      "label": "datetime",
+      "is_subject": false
+    },
+    {
+      "label": "date",
+      "is_subject": false
+    },
+    {
+      "label": "Literal[str]",
+      "is_subject": false
+    },
+    {
+      "label": "Literal[int]",
+      "is_subject": false
+    },
+    {
+      "label": "List[int]",
+      "is_subject": false
+    },
+    {
+      "label": "Set[int]",
+      "is_subject": false
+    },
+    {
+      "label": "Tuple[int,str]",
+      "is_subject": false
+    },
+    {
+      "label": "Sequence[str]",
+      "is_subject": false
+    },
+    {
+      "label": "Dict",
+      "is_subject": false
+    },
+    {
+      "label": "Dict[str,int]",
+      "is_subject": false
+    },
+    {
+      "label": "Mapping[str,int]",
+      "is_subject": false
+    },
+    {
+      "label": "Union[int,float]",
+      "is_subject": false
+    },
+    {
+      "label": "Union[int,dict]",
+      "is_subject": false
+    },
+    {
+      "label": "Optional[int]",
+      "is_subject": false
+    },
+    {
+      "label": "PEP604",
+      "is_subject": false
+    },
+    {
+      "label": "Subject",
+      "is_subject": true
+    },
+    {
+      "label": "Optional[Subject]",
+      "is_subject": true
+    },
+    {
+      "label": "Union[Subject,int]",
+      "is_subject": true
+    },
+    {
+      "label": "Model",
+      "is_subject": false
+    },
+    {
+      "label": "Custom",
+      "is_subject": false
+    }
+  ],
+  "union_helpers": [
+    {
+      "label": "typing-optional",
+      "annotation": "Optional[int]",
+      "is_union": true,
+      "stripped": "int"
+    },
+    {
+      "label": "pep604-optional",
+      "annotation": "int | None",
+      "is_union": true,
+      "stripped": "int"
+    },
+    {
+      "label": "plain",
+      "annotation": "int",
+      "is_union": false,
+      "stripped": "int"
+    },
+    {
+      "label": "multi-union",
+      "annotation": "Union[int, str, None]",
+      "is_union": true,
+      "stripped": "int | str | None"
+    }
+  ],
+  "explain": [
+    {
+      "label": "mixed",
+      "params": [
+        {
+          "name": "name",
+          "annotation": "str",
+          "cli": "cli",
+          "default": "'x'"
+        },
+        {
+          "name": "count",
+          "annotation": "int",
+          "cli": "cli",
+          "default": "<required>"
+        },
+        {
+          "name": "subject",
+          "annotation": "AstrologicalSubjectModel",
+          "cli": "subject",
+          "default": "<required>"
+        },
+        {
+          "name": "payload",
+          "annotation": "Widget",
+          "cli": "json-only",
+          "default": "None"
+        },
+        {
+          "name": "mode",
+          "annotation": "Literal['tropical', 'sidereal']",
+          "cli": "cli",
+          "default": "'tropical'"
+        },
+        {
+          "name": "tags",
+          "annotation": "List[str] | None",
+          "cli": "cli",
+          "default": "None"
+        },
+        {
+          "name": "extra",
+          "annotation": "Dict[str, int]",
+          "cli": "json-only",
+          "default": "<required>"
+        }
+      ]
+    },
+    {
+      "label": "override",
+      "params": [
+        {
+          "name": "mode",
+          "annotation": "int",
+          "cli": "cli",
+          "default": "'b'"
+        }
+      ]
+    }
+  ],
+  "parser": {
+    "summary_with_doc": "First line summary.",
+    "summary_no_doc": "",
+    "unwrap_optional": {
+      "base": "Annotated",
+      "meta_names": null,
+      "meta_help": null,
+      "annotated_first_base": "str",
+      "annotated_first_meta": [
+        "--x"
+      ]
+    },
+    "opt_shape": {
+      "names": [
+        "--a",
+        "--alpha"
+      ],
+      "help": "H.",
+      "group": "G"
+    },
+    "arg_shape": {
+      "help": "P."
+    },
+    "usage": "kerykeion demo [pos] [req] [flags]",
+    "prog": "kerykeion demo",
+    "usage_required_positional": "kerykeion needs req [flags]",
+    "parse": {
+      "alpha": "v",
+      "flag": true,
+      "items": [
+        1,
+        2
+      ],
+      "pos": "posval",
+      "req": null
+    },
+    "missing_required": {
+      "exit": 2
+    },
+    "group": {
+      "help": "Group help.",
+      "description": "Group help.",
+      "menu_default": true,
+      "subcommands": [
+        "demo"
+      ]
+    }
+  }
+}

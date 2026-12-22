@@ -1,0 +1,1292 @@
+{
+  "tables": {
+    "sidereal_modes": [
+      "FAGAN_BRADLEY",
+      "LAHIRI",
+      "DELUCE",
+      "RAMAN",
+      "USHASHASHI",
+      "KRISHNAMURTI",
+      "DJWHAL_KHUL",
+      "YUKTESHWAR",
+      "JN_BHASIN",
+      "BABYL_KUGLER1",
+      "BABYL_KUGLER2",
+      "BABYL_KUGLER3",
+      "BABYL_HUBER",
+      "BABYL_ETPSC",
+      "ALDEBARAN_15TAU",
+      "HIPPARCHOS",
+      "SASSANIAN",
+      "J2000",
+      "J1900",
+      "B1950",
+      "ARYABHATA",
+      "ARYABHATA_522",
+      "ARYABHATA_MSUN",
+      "GALCENT_0SAG",
+      "GALCENT_COCHRANE",
+      "GALCENT_MULA_WILHELM",
+      "GALCENT_RGILBRAND",
+      "GALEQU_FIORENZA",
+      "GALEQU_IAU1958",
+      "GALEQU_MULA",
+      "GALEQU_TRUE",
+      "GALALIGN_MARDYKS",
+      "KRISHNAMURTI_VP291",
+      "LAHIRI_1940",
+      "LAHIRI_ICRC",
+      "LAHIRI_VP285",
+      "SURYASIDDHANTA",
+      "SURYASIDDHANTA_MSUN",
+      "SS_CITRA",
+      "SS_REVATI",
+      "TRUE_CITRA",
+      "TRUE_MULA",
+      "TRUE_PUSHYA",
+      "TRUE_REVATI",
+      "TRUE_SHEORAN",
+      "BABYL_BRITTON",
+      "VALENS_MOON",
+      "USER"
+    ],
+    "perspectives": [
+      "Apparent Geocentric",
+      "Heliocentric",
+      "Topocentric",
+      "True Geocentric",
+      "Selenocentric",
+      "Mercurycentric",
+      "Venuscentric",
+      "Marscentric",
+      "Jupitercentric",
+      "Saturncentric",
+      "Barycentric"
+    ],
+    "house_letters": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "F",
+      "H",
+      "I",
+      "i",
+      "K",
+      "L",
+      "M",
+      "N",
+      "O",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T",
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y"
+    ],
+    "houses_by_name": {
+      "placidus": "P",
+      "plac": "P",
+      "koch": "K",
+      "whole_sign": "W",
+      "wholesign": "W",
+      "whole": "W",
+      "campanus": "C",
+      "regiomontanus": "R",
+      "equal": "A",
+      "equal_house": "A",
+      "morinus": "M",
+      "porphyry": "O",
+      "porphyrius": "O",
+      "meridian": "X",
+      "azimuthal": "H",
+      "polich_page": "T",
+      "apc": "Y"
+    },
+    "calc_keys": {
+      "lunar_phase": "calculate_lunar_phase",
+      "dignities": "calculate_dignities",
+      "nakshatra": "calculate_nakshatra",
+      "gauquelin": "calculate_gauquelin",
+      "nutation": "calculate_nutation",
+      "local_space": "calculate_local_space"
+    },
+    "point_presets": {
+      "DEFAULT_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "True_North_Lunar_Node",
+        "Chiron",
+        "Ascendant",
+        "Medium_Coeli"
+      ],
+      "ALL_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node",
+        "Mean_South_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "True_Lilith",
+        "Earth",
+        "Pholus",
+        "Ceres",
+        "Pallas",
+        "Juno",
+        "Vesta",
+        "Eris",
+        "Sedna",
+        "Haumea",
+        "Makemake",
+        "Ixion",
+        "Orcus",
+        "Quaoar",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli",
+        "Vertex",
+        "Anti_Vertex",
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon",
+        "Interpolated_Lilith",
+        "Mean_Priapus",
+        "True_Priapus",
+        "Interpolated_Perigee",
+        "White_Moon",
+        "Pars_Fortunae",
+        "Pars_Spiritus",
+        "Pars_Amoris",
+        "Pars_Fidei"
+      ],
+      "TRADITIONAL_ASTROLOGY_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "True_North_Lunar_Node",
+        "True_South_Lunar_Node"
+      ],
+      "V5_DEFAULT_ACTIVE_POINTS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "True_North_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ],
+      "URANIAN_ACTIVE_POINTS": [
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon"
+      ],
+      "MAIN_PLANETS": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto"
+      ],
+      "LUNAR_NODES": [
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node"
+      ],
+      "AXIAL_POINTS": [
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ]
+    },
+    "star_presets": {
+      "ROYAL_FIXED_STARS": [
+        "Aldebaran",
+        "Regulus",
+        "Antares",
+        "Fomalhaut"
+      ],
+      "BEHENIAN_FIXED_STARS": [
+        "Algol",
+        "Alcyone",
+        "Aldebaran",
+        "Capella",
+        "Sirius",
+        "Procyon",
+        "Regulus",
+        "Algorab",
+        "Spica",
+        "Arcturus",
+        "Alphecca",
+        "Antares",
+        "Vega",
+        "Deneb_Algedi",
+        "Fomalhaut"
+      ],
+      "DEFAULT_FIXED_STARS": [
+        "Regulus",
+        "Spica",
+        "Aldebaran",
+        "Antares",
+        "Sirius",
+        "Fomalhaut",
+        "Algol",
+        "Betelgeuse",
+        "Canopus",
+        "Procyon",
+        "Arcturus",
+        "Pollux",
+        "Deneb",
+        "Altair",
+        "Rigel",
+        "Achernar",
+        "Capella",
+        "Vega",
+        "Alcyone",
+        "Alphecca",
+        "Algorab",
+        "Deneb_Algedi",
+        "Alkaid"
+      ]
+    },
+    "profile_input_fields": [
+      "name",
+      "mode",
+      "date",
+      "time",
+      "seconds",
+      "iso_utc_time",
+      "lat",
+      "lng",
+      "tz_str",
+      "city",
+      "nation",
+      "online",
+      "altitude",
+      "is_dst",
+      "zodiac_type",
+      "sidereal_mode",
+      "houses_system_identifier",
+      "perspective_type",
+      "geonames_username",
+      "cache_expire_after_days",
+      "active_points",
+      "active_fixed_stars",
+      "custom_ayanamsa_t0",
+      "custom_ayanamsa_ayan_t0",
+      "calculate_lunar_phase",
+      "calculate_dignities",
+      "calculate_nakshatra",
+      "calculate_gauquelin",
+      "calculate_nutation",
+      "calculate_local_space",
+      "extra"
+    ]
+  },
+  "cases": {
+    "parse_date": [
+      {
+        "in": "1990-07-15",
+        "ok": [
+          1990,
+          7,
+          15
+        ]
+      },
+      {
+        "in": " 1990-7-5 ",
+        "ok": [
+          1990,
+          7,
+          5
+        ]
+      },
+      {
+        "in": "-500-03-21",
+        "ok": [
+          -500,
+          3,
+          21
+        ]
+      },
+      {
+        "in": "12345-12-31",
+        "ok": [
+          12345,
+          12,
+          31
+        ]
+      },
+      {
+        "in": "2024-02-30",
+        "ok": [
+          2024,
+          2,
+          30
+        ]
+      },
+      {
+        "in": "1990-13-01",
+        "err": "month out of range in '1990-13-01'"
+      },
+      {
+        "in": "1990-00-10",
+        "err": "month out of range in '1990-00-10'"
+      },
+      {
+        "in": "1990-07-00",
+        "err": "day out of range in '1990-07-00'"
+      },
+      {
+        "in": "1990-07-32",
+        "err": "day out of range in '1990-07-32'"
+      },
+      {
+        "in": "15/07/1990",
+        "err": "invalid date '15/07/1990'; expected YYYY-MM-DD (negative year = BCE)"
+      },
+      {
+        "in": "1990-07",
+        "err": "invalid date '1990-07'; expected YYYY-MM-DD (negative year = BCE)"
+      },
+      {
+        "in": "1990-07-1'5",
+        "err": "invalid date \"1990-07-1'5\"; expected YYYY-MM-DD (negative year = BCE)"
+      },
+      {
+        "in": "not-a-date",
+        "err": "invalid date 'not-a-date'; expected YYYY-MM-DD (negative year = BCE)"
+      },
+      {
+        "in": "",
+        "err": "invalid date ''; expected YYYY-MM-DD (negative year = BCE)"
+      }
+    ],
+    "parse_time": [
+      {
+        "in": "10:30",
+        "ok": [
+          10,
+          30,
+          0
+        ]
+      },
+      {
+        "in": "10:30:45",
+        "ok": [
+          10,
+          30,
+          45
+        ]
+      },
+      {
+        "in": " 0:00 ",
+        "ok": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "in": "23:59:59",
+        "ok": [
+          23,
+          59,
+          59
+        ]
+      },
+      {
+        "in": "24:00",
+        "err": "hour out of range in '24:00'"
+      },
+      {
+        "in": "10:60",
+        "err": "minute out of range in '10:60'"
+      },
+      {
+        "in": "10:30:60",
+        "err": "seconds out of range in '10:30:60'"
+      },
+      {
+        "in": "10",
+        "err": "invalid time '10'; expected HH:MM or HH:MM:SS"
+      },
+      {
+        "in": "10:3",
+        "err": "invalid time '10:3'; expected HH:MM or HH:MM:SS"
+      },
+      {
+        "in": "10:3'0",
+        "err": "invalid time \"10:3'0\"; expected HH:MM or HH:MM:SS"
+      },
+      {
+        "in": "noon",
+        "err": "invalid time 'noon'; expected HH:MM or HH:MM:SS"
+      },
+      {
+        "in": "",
+        "err": "invalid time ''; expected HH:MM or HH:MM:SS"
+      }
+    ],
+    "resolve_sidereal_mode": [
+      {
+        "in": "LAHIRI",
+        "ok": "LAHIRI"
+      },
+      {
+        "in": "lahiri",
+        "ok": "LAHIRI"
+      },
+      {
+        "in": " Lahiri ",
+        "ok": "LAHIRI"
+      },
+      {
+        "in": "FAGAN_BRADLEY",
+        "ok": "FAGAN_BRADLEY"
+      },
+      {
+        "in": "fagan_bradley",
+        "ok": "FAGAN_BRADLEY"
+      },
+      {
+        "in": "USER",
+        "ok": "USER"
+      },
+      {
+        "in": "user",
+        "ok": "USER"
+      },
+      {
+        "in": "J2000",
+        "ok": "J2000"
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": "XYZ",
+        "err": "unknown sidereal mode 'XYZ' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "",
+        "err": "unknown sidereal mode '' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "sidereal-99",
+        "err": "unknown sidereal mode 'sidereal-99' (see `kerykeion info literals SiderealMode` for the valid names)."
+      },
+      {
+        "in": "o'clock",
+        "err": "unknown sidereal mode \"o'clock\" (see `kerykeion info literals SiderealMode` for the valid names)."
+      }
+    ],
+    "resolve_perspective": [
+      {
+        "in": "Apparent Geocentric",
+        "ok": "Apparent Geocentric"
+      },
+      {
+        "in": "apparent-geocentric",
+        "ok": "Apparent Geocentric"
+      },
+      {
+        "in": "APPARENT_GEOCENTRIC",
+        "ok": "Apparent Geocentric"
+      },
+      {
+        "in": " true geocentric ",
+        "ok": "True Geocentric"
+      },
+      {
+        "in": "Heliocentric",
+        "ok": "Heliocentric"
+      },
+      {
+        "in": "heliocentric",
+        "ok": "Heliocentric"
+      },
+      {
+        "in": "Topocentric",
+        "ok": "Topocentric"
+      },
+      {
+        "in": "TOPOcentric",
+        "ok": "Topocentric"
+      },
+      {
+        "in": "Barycentric",
+        "ok": "Barycentric"
+      },
+      {
+        "in": "selenocentric",
+        "ok": "Selenocentric"
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": "Earth",
+        "err": "unknown perspective 'Earth'; give one of: Apparent Geocentric, Barycentric, Heliocentric, Jupitercentric, Marscentric, Mercurycentric, Saturncentric, Selenocentric, Topocentric, True Geocentric, Venuscentric."
+      },
+      {
+        "in": "geocentric?",
+        "err": "unknown perspective 'geocentric?'; give one of: Apparent Geocentric, Barycentric, Heliocentric, Jupitercentric, Marscentric, Mercurycentric, Saturncentric, Selenocentric, Topocentric, True Geocentric, Venuscentric."
+      },
+      {
+        "in": "",
+        "err": "unknown perspective ''; give one of: Apparent Geocentric, Barycentric, Heliocentric, Jupitercentric, Marscentric, Mercurycentric, Saturncentric, Selenocentric, Topocentric, True Geocentric, Venuscentric."
+      },
+      {
+        "in": "e'arth",
+        "err": "unknown perspective \"e'arth\"; give one of: Apparent Geocentric, Barycentric, Heliocentric, Jupitercentric, Marscentric, Mercurycentric, Saturncentric, Selenocentric, Topocentric, True Geocentric, Venuscentric."
+      }
+    ],
+    "resolve_house_system": [
+      {
+        "in": "P",
+        "ok": "P"
+      },
+      {
+        "in": "p",
+        "ok": "P"
+      },
+      {
+        "in": "i",
+        "ok": "i"
+      },
+      {
+        "in": "I",
+        "ok": "I"
+      },
+      {
+        "in": "W",
+        "ok": "W"
+      },
+      {
+        "in": "y",
+        "ok": "Y"
+      },
+      {
+        "in": "placidus",
+        "ok": "P"
+      },
+      {
+        "in": "Placidus",
+        "ok": "P"
+      },
+      {
+        "in": "KOCH",
+        "ok": "K"
+      },
+      {
+        "in": "whole-sign",
+        "ok": "W"
+      },
+      {
+        "in": "whole_sign",
+        "ok": "W"
+      },
+      {
+        "in": "porphyry",
+        "ok": "O"
+      },
+      {
+        "in": "Porphyrius",
+        "ok": "O"
+      },
+      {
+        "in": "apc",
+        "ok": "Y"
+      },
+      {
+        "in": "APC",
+        "ok": "Y"
+      },
+      {
+        "in": "meridian",
+        "ok": "X"
+      },
+      {
+        "in": "Azimuthal",
+        "ok": "H"
+      },
+      {
+        "in": "equal_house",
+        "ok": "A"
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": "Z",
+        "err": "unknown house-system letter 'Z'; give a valid letter (A, B, C, D, F, H, I, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, i) or a name (placidus, koch, whole-sign, porphyry, …)."
+      },
+      {
+        "in": "z",
+        "err": "unknown house-system letter 'z'; give a valid letter (A, B, C, D, F, H, I, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, i) or a name (placidus, koch, whole-sign, porphyry, …)."
+      },
+      {
+        "in": "?",
+        "err": "unknown house system '?'; give a letter (P, K, W, C, R, A, M, …) or a name (placidus, koch, whole-sign, …)."
+      },
+      {
+        "in": "BLAH",
+        "err": "unknown house system 'BLAH'; give a letter (P, K, W, C, R, A, M, …) or a name (placidus, koch, whole-sign, …)."
+      },
+      {
+        "in": "placid",
+        "err": "unknown house system 'placid'; give a letter (P, K, W, C, R, A, M, …) or a name (placidus, koch, whole-sign, …)."
+      },
+      {
+        "in": "P'x",
+        "err": "unknown house system \"P'x\"; give a letter (P, K, W, C, R, A, M, …) or a name (placidus, koch, whole-sign, …)."
+      }
+    ],
+    "resolve_points": [
+      {
+        "in": "default",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto",
+          "True_North_Lunar_Node",
+          "Chiron",
+          "Ascendant",
+          "Medium_Coeli"
+        ]
+      },
+      {
+        "in": "DEFAULT",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto",
+          "True_North_Lunar_Node",
+          "Chiron",
+          "Ascendant",
+          "Medium_Coeli"
+        ]
+      },
+      {
+        "in": " All ",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto",
+          "Mean_North_Lunar_Node",
+          "True_North_Lunar_Node",
+          "Mean_South_Lunar_Node",
+          "True_South_Lunar_Node",
+          "Chiron",
+          "Mean_Lilith",
+          "True_Lilith",
+          "Earth",
+          "Pholus",
+          "Ceres",
+          "Pallas",
+          "Juno",
+          "Vesta",
+          "Eris",
+          "Sedna",
+          "Haumea",
+          "Makemake",
+          "Ixion",
+          "Orcus",
+          "Quaoar",
+          "Ascendant",
+          "Medium_Coeli",
+          "Descendant",
+          "Imum_Coeli",
+          "Vertex",
+          "Anti_Vertex",
+          "Cupido",
+          "Hades",
+          "Zeus",
+          "Kronos",
+          "Apollon",
+          "Admetos",
+          "Vulkanus",
+          "Poseidon",
+          "Interpolated_Lilith",
+          "Mean_Priapus",
+          "True_Priapus",
+          "Interpolated_Perigee",
+          "White_Moon",
+          "Pars_Fortunae",
+          "Pars_Spiritus",
+          "Pars_Amoris",
+          "Pars_Fidei"
+        ]
+      },
+      {
+        "in": "traditional",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "True_North_Lunar_Node",
+          "True_South_Lunar_Node"
+        ]
+      },
+      {
+        "in": "v5",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto",
+          "True_North_Lunar_Node",
+          "True_South_Lunar_Node",
+          "Chiron",
+          "Mean_Lilith",
+          "Ascendant",
+          "Medium_Coeli",
+          "Descendant",
+          "Imum_Coeli"
+        ]
+      },
+      {
+        "in": "uranian",
+        "ok": [
+          "Cupido",
+          "Hades",
+          "Zeus",
+          "Kronos",
+          "Apollon",
+          "Admetos",
+          "Vulkanus",
+          "Poseidon"
+        ]
+      },
+      {
+        "in": "main",
+        "ok": [
+          "Sun",
+          "Moon",
+          "Mercury",
+          "Venus",
+          "Mars",
+          "Jupiter",
+          "Saturn",
+          "Uranus",
+          "Neptune",
+          "Pluto"
+        ]
+      },
+      {
+        "in": "nodes",
+        "ok": [
+          "Mean_North_Lunar_Node",
+          "True_North_Lunar_Node"
+        ]
+      },
+      {
+        "in": "axes",
+        "ok": [
+          "Ascendant",
+          "Medium_Coeli",
+          "Descendant",
+          "Imum_Coeli"
+        ]
+      },
+      {
+        "in": "Sun, Moon",
+        "ok": [
+          "Sun",
+          "Moon"
+        ]
+      },
+      {
+        "in": " Sun ,Moon ",
+        "ok": [
+          "Sun",
+          "Moon"
+        ]
+      },
+      {
+        "in": "Ascendant",
+        "ok": [
+          "Ascendant"
+        ]
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": "",
+        "err": "empty point set ''"
+      },
+      {
+        "in": "   ",
+        "err": "empty point set '   '"
+      },
+      {
+        "in": ",,,",
+        "err": "empty point set ',,,'"
+      }
+    ],
+    "resolve_fixed_stars": [
+      {
+        "in": "royal",
+        "ok": [
+          "Aldebaran",
+          "Regulus",
+          "Antares",
+          "Fomalhaut"
+        ]
+      },
+      {
+        "in": "ROYAL",
+        "ok": [
+          "Aldebaran",
+          "Regulus",
+          "Antares",
+          "Fomalhaut"
+        ]
+      },
+      {
+        "in": "behenian",
+        "ok": [
+          "Algol",
+          "Alcyone",
+          "Aldebaran",
+          "Capella",
+          "Sirius",
+          "Procyon",
+          "Regulus",
+          "Algorab",
+          "Spica",
+          "Arcturus",
+          "Alphecca",
+          "Antares",
+          "Vega",
+          "Deneb_Algedi",
+          "Fomalhaut"
+        ]
+      },
+      {
+        "in": "default-stars",
+        "ok": [
+          "Regulus",
+          "Spica",
+          "Aldebaran",
+          "Antares",
+          "Sirius",
+          "Fomalhaut",
+          "Algol",
+          "Betelgeuse",
+          "Canopus",
+          "Procyon",
+          "Arcturus",
+          "Pollux",
+          "Deneb",
+          "Altair",
+          "Rigel",
+          "Achernar",
+          "Capella",
+          "Vega",
+          "Alcyone",
+          "Alphecca",
+          "Algorab",
+          "Deneb_Algedi",
+          "Alkaid"
+        ]
+      },
+      {
+        "in": "Default_Stars",
+        "ok": [
+          "Regulus",
+          "Spica",
+          "Aldebaran",
+          "Antares",
+          "Sirius",
+          "Fomalhaut",
+          "Algol",
+          "Betelgeuse",
+          "Canopus",
+          "Procyon",
+          "Arcturus",
+          "Pollux",
+          "Deneb",
+          "Altair",
+          "Rigel",
+          "Achernar",
+          "Capella",
+          "Vega",
+          "Alcyone",
+          "Alphecca",
+          "Algorab",
+          "Deneb_Algedi",
+          "Alkaid"
+        ]
+      },
+      {
+        "in": "Sirius,Vega",
+        "ok": [
+          "Sirius",
+          "Vega"
+        ]
+      },
+      {
+        "in": " Sirius , Vega ",
+        "ok": [
+          "Sirius",
+          "Vega"
+        ]
+      },
+      {
+        "in": null,
+        "ok": null
+      },
+      {
+        "in": "",
+        "err": "empty fixed-star set ''"
+      },
+      {
+        "in": "   ",
+        "err": "empty fixed-star set '   '"
+      }
+    ],
+    "calc_feature": [
+      {
+        "in": "lunar_phase",
+        "ok": "calculate_lunar_phase"
+      },
+      {
+        "in": "dignities",
+        "ok": "calculate_dignities"
+      },
+      {
+        "in": "nakshatra",
+        "ok": "calculate_nakshatra"
+      },
+      {
+        "in": "gauquelin",
+        "ok": "calculate_gauquelin"
+      },
+      {
+        "in": "nutation",
+        "ok": "calculate_nutation"
+      },
+      {
+        "in": "local_space",
+        "ok": "calculate_local_space"
+      },
+      {
+        "in": "calculate_lunar_phase",
+        "ok": "calculate_lunar_phase"
+      },
+      {
+        "in": "Calculate_Dignities ",
+        "ok": "calculate_dignities"
+      },
+      {
+        "in": "bogus",
+        "err": "unknown feature 'bogus' for --with/--without; choose from dignities, gauquelin, local_space, lunar_phase, nakshatra, nutation."
+      },
+      {
+        "in": "",
+        "err": "unknown feature '' for --with/--without; choose from dignities, gauquelin, local_space, lunar_phase, nakshatra, nutation."
+      },
+      {
+        "in": "b'gus",
+        "err": "unknown feature \"b'gus\" for --with/--without; choose from dignities, gauquelin, local_space, lunar_phase, nakshatra, nutation."
+      },
+      {
+        "in": "calculate_bogus",
+        "err": "unknown feature 'calculate_bogus' for --with/--without; choose from dignities, gauquelin, local_space, lunar_phase, nakshatra, nutation."
+      }
+    ],
+    "set_flag_shape": [
+      {
+        "in": [
+          "oops"
+        ],
+        "err": "--set expects key=value, got 'oops'"
+      },
+      {
+        "in": [
+          "o'ops"
+        ],
+        "err": "--set expects key=value, got \"o'ops\""
+      },
+      {
+        "in": [
+          "_x=1"
+        ],
+        "err": "--set refuses private parameter '_x'"
+      },
+      {
+        "in": [
+          "_private = 2"
+        ],
+        "err": "--set refuses private parameter '_private'"
+      }
+    ],
+    "merge_exclusions": [
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "online": true,
+          "offline": true
+        },
+        "err": "--online and --offline are mutually exclusive; pass one (or use --no-online, which means the same as --offline)."
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9
+        },
+        "err": "coordinates are all-or-nothing: only --lat given. Pass --lat, --lng and --tz together, or none of them (and let the city/geocode default supply the place); a partial group silently mixes your values with geocoded defaults."
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lng": 12.5,
+          "tz": "Europe/Rome"
+        },
+        "err": "coordinates are all-or-nothing: only --lng, --tz given. Pass --lat, --lng and --tz together, or none of them (and let the city/geocode default supply the place); a partial group silently mixes your values with geocoded defaults."
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "city": "Rome"
+        },
+        "err": "pass either --city or --lat/--lng/--tz, not both: mixing them silently picks one place and drops the other."
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "city": "Rome",
+          "offline": true
+        },
+        "err": "--city cannot be resolved with --offline; drop it (geocoding needs the network) or pass --lat/--lng/--tz for an offline subject."
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "online": true
+        },
+        "mode": "birth",
+        "online": true
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "offline": true
+        },
+        "mode": "birth",
+        "online": false
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "online": false
+        },
+        "mode": "birth",
+        "online": false
+      }
+    ],
+    "merge_mode_online": [
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome"
+        },
+        "mode": "birth",
+        "online": false
+      },
+      {
+        "flags": {
+          "iso_utc": "1990-07-15T10:30:00+00:00",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome"
+        },
+        "mode": "iso_utc",
+        "online": false
+      },
+      {
+        "flags": {
+          "iso_utc": "1990-07-15T10:30:00+00:00"
+        },
+        "mode": "iso_utc",
+        "online": true
+      },
+      {
+        "flags": {
+          "city": "Rome",
+          "date": "1990-07-15",
+          "time": "10:30"
+        },
+        "mode": "birth",
+        "online": true
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "mode_override": "current"
+        },
+        "mode": "current",
+        "online": true
+      },
+      {
+        "flags": {
+          "date": "1990-07-15",
+          "time": "10:30",
+          "lat": 41.9,
+          "lng": 12.5,
+          "tz": "Europe/Rome",
+          "with_flags": [
+            "lunar_phase"
+          ],
+          "without_flags": [
+            "dignities"
+          ]
+        },
+        "mode": "birth",
+        "online": false
+      }
+    ],
+    "moment_requirements": [
+      {
+        "merged": {
+          "mode": "iso_utc",
+          "name": "X"
+        },
+        "err": "iso_utc mode needs --iso-utc"
+      },
+      {
+        "merged": {
+          "mode": "birth",
+          "name": "X",
+          "time": "10:30"
+        },
+        "err": "birth mode needs --date (or a profile with a date)"
+      },
+      {
+        "merged": {
+          "mode": "birth",
+          "name": "X",
+          "date": "1990-07-15"
+        },
+        "err": "birth mode needs --time (HH:MM[:SS]); a natal chart requires a birth time. Pass --time, or use `kerykeion now` for the current moment."
+      }
+    ]
+  }
+}

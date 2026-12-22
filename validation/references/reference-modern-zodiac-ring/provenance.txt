@@ -1,0 +1,6 @@
+Owned synthetic fixtures: fixed seventh-house longitudes rendered
+by the pinned Kerykeion 6.0.3
+kerykeion.charts.draw_modern._draw_zodiac_background_ring helper.
+No backend, no ephemeris, no network. Regenerate read-only with:
+  PYTHONPATH=<pin> <venv>/bin/python tools/dump_modern_zodiac_ring_reference.py
+Source pin: f7608a1dee404afc16a440e4bf565eeeec46bcbd (tag v6.0.3).

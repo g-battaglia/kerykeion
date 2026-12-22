@@ -1,0 +1,7 @@
+{
+ "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "source_tag": "v6.0.3",
+ "backend": "libephemeris",
+ "engine_package": "libephemeris 3.2.1",
+ "calc_mode": "auto"
+}

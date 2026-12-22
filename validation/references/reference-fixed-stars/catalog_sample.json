@@ -1,0 +1,53 @@
+{
+ "count": 1447,
+ "sample": [
+  {
+   "name": "Regulus",
+   "slug": "Regulus",
+   "hip_number": 49669,
+   "nomenclature": "alLeo",
+   "magnitude": 1.4,
+   "constellation": "Leo"
+  },
+  {
+   "name": "Deneb Algedi",
+   "slug": "Deneb_Algedi",
+   "hip_number": 107556,
+   "nomenclature": "deCap",
+   "magnitude": 2.81,
+   "constellation": "Capricornus"
+  },
+  {
+   "name": "Nunki",
+   "slug": "Nunki",
+   "hip_number": 92855,
+   "nomenclature": "siSgr",
+   "magnitude": 2.02,
+   "constellation": "Sagittarius"
+  },
+  {
+   "name": "Polaris",
+   "slug": "Polaris",
+   "hip_number": 11767,
+   "nomenclature": "alUMi",
+   "magnitude": 1.98,
+   "constellation": "Ursa Minor"
+  },
+  {
+   "name": "Sirius",
+   "slug": "Sirius",
+   "hip_number": 32349,
+   "nomenclature": "alCMa",
+   "magnitude": -1.46,
+   "constellation": "Canis Major"
+  },
+  {
+   "name": "Vindemiatrix",
+   "slug": "Vindemiatrix",
+   "hip_number": 63608,
+   "nomenclature": "epVir",
+   "magnitude": 2.83,
+   "constellation": "Virgo"
+  }
+ ]
+}

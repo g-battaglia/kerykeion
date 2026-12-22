@@ -1,0 +1,146 @@
+============================================
+Marco Rossi Solar Return — Solar Return 2026
+============================================
+
++Solar Return Chart — Birth Data-----------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi Solar Return  |
+| Return Type        | Solar                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Monday                    |
+| ISO Local Datetime | 2026-06-15T03:23:50+02:00 |
+| Diurnality         | Nocturnal                 |
++--------------------+---------------------------+
+
++Solar Return Chart — Settings--------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2461206.558218      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Solar Return Chart Celestial Points--------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Tau ♉ | 14.31°   | +518.7229°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Cap ♑ | 24.87°   | +342.2128°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9558°/d   | Average    | +23.30° | -   | -    | Second House   |
+| Moon                  | Gem ♊ | 23.09°   | +15.3143°/d  | Average    | +27.96° | Y   | -    | Second House   |
+| Mercury               | Can ♋ | 18.47°   | +1.0066°/d   | Slow       | +23.29° | -   | -    | Third House    |
+| Venus                 | Leo ♌ | 1.87°    | +1.1628°/d   | Average    | +21.72° | -   | -    | Fourth House   |
+| Mars                  | Tau ♉ | 20.09°   | +0.7280°/d   | Fast       | +17.30° | -   | -    | First House    |
+| Jupiter               | Can ♋ | 26.83°   | +0.2033°/d   | Fast       | +21.21° | -   | -    | Fourth House   |
+| Saturn                | Ari ♈ | 13.31°   | +0.0666°/d   | Fast       | +3.12°  | -   | -    | Twelfth House  |
+| Uranus                | Gem ♊ | 2.86°    | +0.0555°/d   | Fast       | +20.58° | -   | -    | First House    |
+| Neptune               | Ari ♈ | 4.28°    | +0.0122°/d   | Fast       | +0.46°  | -   | -    | Twelfth House  |
+| Pluto                 | Aqu ♒ | 5.17°    | -0.0162°/d   | Retrograde | -23.03° | -   | R    | Tenth House    |
+| True North Lunar Node | Pis ♓ | 2.28°    | -0.1584°/d   | -          | -10.66° | -   | R    | Eleventh House |
+| Chiron                | Ari ♈ | 29.81°   | +0.0402°/d   | -          | +11.68° | -   | -    | Twelfth House  |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Solar Return Chart Houses (Placidus)+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Tau ♉ | 14.31°   | 44.31°            |
+| Second House   | Gem ♊ | 12.67°   | 72.67°            |
+| Third House    | Can ♋ | 4.05°    | 94.05°            |
+| Fourth House   | Can ♋ | 24.87°   | 114.87°           |
+| Fifth House    | Leo ♌ | 19.80°   | 139.80°           |
+| Sixth House    | Vir ♍ | 25.30°   | 175.30°           |
+| Seventh House  | Sco ♏ | 14.31°   | 224.31°           |
+| Eighth House   | Sag ♐ | 12.67°   | 252.67°           |
+| Ninth House    | Cap ♑ | 4.05°    | 274.05°           |
+| Tenth House    | Cap ♑ | 24.87°   | 294.87°           |
+| Eleventh House | Aqu ♒ | 19.80°   | 319.80°           |
+| Twelfth House  | Pis ♓ | 25.30°   | 355.30°           |
++----------------+--------+----------+-------------------+
+
++Lunar Phase--------------+-------------+
+| Lunar Phase Information | Value       |
++-------------------------+-------------+
+| Phase Name              | New Moon 🌑 |
+| Sun-Moon Angle          | 359.10°     |
+| Lunation Day            | 28          |
++-------------------------+-------------+
+
++Element Distribution-----------+
+| Element  | Count | Percentage |
++----------+-------+------------+
+| Fire 🔥  | 3.6   | 22%        |
+| Earth 🌍 | 5.0   | 30%        |
+| Air 💨   | 5.0   | 30%        |
+| Water 💧 | 3.0   | 18%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Quality Distribution-----------+
+| Quality  | Count | Percentage |
++----------+-------+------------+
+| Cardinal | 6.1   | 37%        |
+| Fixed    | 5.5   | 33%        |
+| Mutable  | 5.0   | 30%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Angularities----------+----------+
+| Point   | Angle      | Distance |
++---------+------------+----------+
+| Jupiter | Imum Coeli | 1.96°    |
+| Mars    | Ascendant  | 5.78°    |
+| Mercury | Imum Coeli | 6.41°    |
+| Venus   | Imum Coeli | 7.00°    |
++---------+------------+----------+
+
++Active Celestial Points-----+
+| #  | Active Point          |
++----+-----------------------+
+| 1  | Sun                   |
+| 2  | Moon                  |
+| 3  | Mercury               |
+| 4  | Venus                 |
+| 5  | Mars                  |
+| 6  | Jupiter               |
+| 7  | Saturn                |
+| 8  | Uranus                |
+| 9  | Neptune               |
+| 10 | Pluto                 |
+| 11 | True_North_Lunar_Node |
+| 12 | Chiron                |
+| 13 | Ascendant             |
+| 14 | Medium_Coeli          |
++----+-----------------------+
+
++-------------+---------+
+| Aspect      | Orb (°) |
++-------------+---------+
+| conjunction | 3.0     |
+| opposition  | 3.0     |
+| trine       | 3.0     |
+| sextile     | 3.0     |
+| square      | 3.0     |
++-------------+---------+
+
++Aspects----------------+---------------+-----------------------+-------+--------------+
+| Point 1               | Aspect        | Point 2               | Orb   | Movement     |
++-----------------------+---------------+-----------------------+-------+--------------+
+| Sun                   | conjunction ☌ | Moon                  | 0.90° | Applying →   |
+| Mercury               | sextile ⚹     | Mars                  | 1.62° | Applying →   |
+| Venus                 | sextile ⚹     | Uranus                | 0.99° | Applying →   |
+| Venus                 | trine △       | Neptune               | 2.41° | Applying →   |
+| Venus                 | square □      | Chiron                | 2.06° | Separating ← |
+| Jupiter               | square □      | Chiron                | 2.99° | Applying →   |
+| Jupiter               | opposition ☍  | Medium Coeli          | 1.96° | Applying →   |
+| Uranus                | sextile ⚹     | Neptune               | 1.42° | Applying →   |
+| Uranus                | trine △       | Pluto                 | 2.31° | Applying →   |
+| Uranus                | square □      | True North Lunar Node | 0.58° | Separating ← |
+| Neptune               | sextile ⚹     | Pluto                 | 0.89° | Applying →   |
+| True North Lunar Node | sextile ⚹     | Chiron                | 2.47° | Applying →   |
++-----------------------+---------------+-----------------------+-------+--------------+

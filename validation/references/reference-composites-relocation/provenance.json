@@ -1,0 +1,21 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "CompositeSubjectFactory/RelocatedChartFactory direct calls; parents shared with validation/reference-chartdata (ChartA/ChartB)",
+ "cases": {
+  "midpoint_default": "anchor auto",
+  "midpoint_asc": "house_anchor=\"ascendant\"",
+  "midpoint_mc": "house_anchor=\"midheaven\"",
+  "midpoint_wholesign": "whole-sign pair (angles off cusps)",
+  "midpoint_polar": "78N pair (Porphyry fallback inheritance)",
+  "davison_default": "recast at the time/space midpoint",
+  "relocated_nyc": "ChartA to New York/America/New_York",
+  "relocated_polar": "ChartA to Longyearbyen (polar fallback)",
+  "error_zodiac_mismatch": "tropical vs sidereal parents",
+  "error_topo_relocate": "topocentric relocation refused",
+  "error_davison_user": "USER recast without custom definition"
+ }
+}

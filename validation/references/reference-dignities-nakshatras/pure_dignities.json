@@ -1,0 +1,2508 @@
+[
+ {
+  "planet": "Sun",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Sun",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": -2
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Moon",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 9
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 9
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 4
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -9
+  }
+ },
+ {
+  "planet": "Mercury",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -9
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": -1
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Triplicity",
+   "dignity_score": -2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 7
+  }
+ },
+ {
+  "planet": "Venus",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 4
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Triplicity",
+   "dignity_score": -1
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 4
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 4
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Face",
+   "dignity_score": 1
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 4
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Term",
+   "dignity_score": 2
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Jupiter",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Fall",
+   "dignity_score": -4
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Tau",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Triplicity",
+   "dignity_score": 3
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Gem",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Can",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Detriment",
+   "dignity_score": -5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Term",
+   "dignity_score": -3
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Leo",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Term",
+   "dignity_score": -3
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Vir",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Venus",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Lib",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Saturn",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Exaltation",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Sco",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Sag",
+  "element": "Fire",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Moon",
+   "term_ruler": "Venus",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Cap",
+  "element": "Earth",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 8
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Mercury",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Saturn",
+  "sign": "Pis",
+  "element": "Water",
+  "position": 15.0,
+  "is_diurnal": false,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Jupiter",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Peregrine",
+   "dignity_score": 0
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 0.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 1,
+   "decan_ruler": "Mars",
+   "term_ruler": "Jupiter",
+   "essential_dignity": "Domicile",
+   "dignity_score": 6
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 9.999,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 1,
+   "decan_ruler": "Mars",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 6
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Venus",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 19.999,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 2,
+   "decan_ruler": "Sun",
+   "term_ruler": "Mercury",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 20.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 3,
+   "decan_ruler": "Venus",
+   "term_ruler": "Mars",
+   "essential_dignity": "Domicile",
+   "dignity_score": 7
+  }
+ },
+ {
+  "planet": "Mars",
+  "sign": "Ari",
+  "element": "Fire",
+  "position": 29.999,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": 3,
+   "decan_ruler": "Venus",
+   "term_ruler": "Saturn",
+   "essential_dignity": "Domicile",
+   "dignity_score": 5
+  }
+ },
+ {
+  "planet": "Uranus",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": null,
+   "decan_ruler": null,
+   "term_ruler": null,
+   "essential_dignity": null,
+   "dignity_score": null
+  }
+ },
+ {
+  "planet": "Neptune",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": null,
+   "decan_ruler": null,
+   "term_ruler": null,
+   "essential_dignity": null,
+   "dignity_score": null
+  }
+ },
+ {
+  "planet": "Pluto",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": null,
+   "decan_ruler": null,
+   "term_ruler": null,
+   "essential_dignity": null,
+   "dignity_score": null
+  }
+ },
+ {
+  "planet": "Chiron",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": null,
+   "decan_ruler": null,
+   "term_ruler": null,
+   "essential_dignity": null,
+   "dignity_score": null
+  }
+ },
+ {
+  "planet": "Ascendant",
+  "sign": "Aqu",
+  "element": "Air",
+  "position": 10.0,
+  "is_diurnal": true,
+  "result": {
+   "decan_number": null,
+   "decan_ruler": null,
+   "term_ruler": null,
+   "essential_dignity": null,
+   "dignity_score": null
+  }
+ }
+]

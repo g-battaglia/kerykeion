@@ -1,0 +1,224 @@
+{
+  "tables": {
+    "aspect_angles": {
+      "conjunction": 0,
+      "sextile": 60,
+      "square": 90,
+      "trine": 120,
+      "opposition": 180
+    },
+    "aspect_angles_sorted": [
+      "conjunction",
+      "opposition",
+      "sextile",
+      "square",
+      "trine"
+    ]
+  },
+  "cases": {
+    "zr_levels": [
+      {
+        "levels": null,
+        "ok": "passed-guard"
+      },
+      {
+        "levels": 1,
+        "ok": "passed-guard"
+      },
+      {
+        "levels": 2,
+        "ok": "passed-guard"
+      },
+      {
+        "levels": 4,
+        "ok": "passed-guard"
+      },
+      {
+        "levels": 0,
+        "err": "--levels must be between 1 and 4"
+      },
+      {
+        "levels": 5,
+        "err": "--levels must be between 1 and 4"
+      }
+    ],
+    "directions_aspects": [
+      {
+        "aspects": null,
+        "ok": "passed-guard"
+      },
+      {
+        "aspects": [
+          "conjunction",
+          "trine"
+        ],
+        "ok": "passed-guard"
+      },
+      {
+        "aspects": [
+          "conjunction",
+          "sextile",
+          "square",
+          "trine",
+          "opposition"
+        ],
+        "ok": "passed-guard"
+      },
+      {
+        "aspects": [
+          "mars"
+        ],
+        "err": "--aspects must be one of conjunction, opposition, sextile, square, trine; got ['mars']."
+      },
+      {
+        "aspects": [
+          "trine",
+          "mars",
+          "venus"
+        ],
+        "err": "--aspects must be one of conjunction, opposition, sextile, square, trine; got ['mars', 'venus']."
+      },
+      {
+        "aspects": [],
+        "ok": "passed-guard"
+      }
+    ],
+    "acg_lat_range": [
+      {
+        "lat_range": null,
+        "ok": "passed-guard"
+      },
+      {
+        "lat_range": "10,20",
+        "ok": "passed-guard"
+      },
+      {
+        "lat_range": "-90,90",
+        "ok": "passed-guard"
+      },
+      {
+        "lat_range": " 10 , 20 ",
+        "ok": "passed-guard"
+      },
+      {
+        "lat_range": "10",
+        "err": "--lat-range needs 'min,max', got '10'"
+      },
+      {
+        "lat_range": "a,b",
+        "err": "--lat-range needs 'min,max', got 'a,b'"
+      },
+      {
+        "lat_range": "1,2,3",
+        "err": "--lat-range needs 'min,max', got '1,2,3'"
+      },
+      {
+        "lat_range": "",
+        "err": "--lat-range needs 'min,max', got ''"
+      },
+      {
+        "lat_range": "10,",
+        "err": "--lat-range needs 'min,max', got '10,'"
+      },
+      {
+        "lat_range": "nan,inf",
+        "ok": "passed-guard"
+      }
+    ],
+    "heliacal": [
+      {
+        "subject": {
+          "julian_day": null,
+          "lat": 41.9,
+          "lng": 12.5
+        },
+        "err": "the subject has no julian_day to search heliacal events from"
+      },
+      {
+        "subject": {
+          "julian_day": 2460310.5,
+          "lat": null,
+          "lng": 12.5
+        },
+        "err": "heliacal search needs the subject's lat/lng"
+      },
+      {
+        "subject": {
+          "julian_day": 2460310.5,
+          "lat": 41.9,
+          "lng": null
+        },
+        "err": "heliacal search needs the subject's lat/lng"
+      },
+      {
+        "subject": {
+          "julian_day": 2460310.5,
+          "lat": null,
+          "lng": null
+        },
+        "err": "heliacal search needs the subject's lat/lng"
+      },
+      {
+        "subject": {
+          "julian_day": 2460310.5,
+          "lat": 41.9,
+          "lng": 12.5
+        },
+        "ok": "passed-guard"
+      },
+      {
+        "subject": {
+          "julian_day": 2460310.5,
+          "lat": 41.9,
+          "lng": 12.5,
+          "altitude": 100.0
+        },
+        "ok": "passed-guard"
+      }
+    ],
+    "relocate": [
+      {
+        "new_lat": null,
+        "new_lng": null,
+        "err": "relocate needs --new-lat and --new-lng"
+      },
+      {
+        "new_lat": 41.9,
+        "new_lng": null,
+        "err": "relocate needs --new-lat and --new-lng"
+      },
+      {
+        "new_lat": null,
+        "new_lng": 12.5,
+        "err": "relocate needs --new-lat and --new-lng"
+      },
+      {
+        "new_lat": 41.9,
+        "new_lng": 12.5,
+        "ok": "passed-guard"
+      }
+    ],
+    "solar_arc": [
+      {
+        "target_year": null,
+        "target_iso": null,
+        "err": "solar-arc needs --target-year or --target-iso"
+      },
+      {
+        "target_year": 2030,
+        "target_iso": null,
+        "ok": "passed-guard"
+      },
+      {
+        "target_year": null,
+        "target_iso": "2030-06-01T12:00",
+        "ok": "passed-guard"
+      },
+      {
+        "target_year": 2030,
+        "target_iso": "2030-06-01T12:00",
+        "ok": "passed-guard"
+      }
+    ]
+  }
+}

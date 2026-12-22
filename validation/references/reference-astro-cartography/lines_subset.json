@@ -1,0 +1,1562 @@
+[
+ {
+  "planet": "Sun",
+  "line_type": "MC",
+  "points": [
+   {
+    "longitude": -7.4048,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -7.4048,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Sun",
+  "line_type": "IC",
+  "points": [
+   {
+    "longitude": 172.5952,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 172.5952,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Sun",
+  "line_type": "ASC",
+  "points": [
+   {
+    "longitude": -82.9983,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -84.1589,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -85.2719,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -86.3432,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -87.378,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -88.3809,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -89.3559,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -90.3067,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -91.2368,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -92.1493,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -93.047,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -93.9326,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -94.8088,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -95.678,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -96.5425,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -97.4048,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -98.267,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -99.1316,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -100.0008,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -100.877,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -101.7626,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -102.6603,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -103.5728,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -104.5029,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -105.4537,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -106.4287,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -107.4316,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -108.4664,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -109.5377,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -110.6507,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -111.8113,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Sun",
+  "line_type": "DSC",
+  "points": [
+   {
+    "longitude": 68.1887,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 69.3493,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 70.4623,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 71.5336,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 72.5684,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 73.5713,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 74.5463,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 75.4971,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 76.4272,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 77.3397,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 78.2374,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 79.123,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 79.9992,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 80.8684,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 81.733,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 82.5952,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 83.4575,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 84.322,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 85.1912,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 86.0674,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 86.953,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 87.8507,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 88.7632,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 89.6933,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 90.6441,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 91.6191,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 92.622,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 93.6568,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 94.7281,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 95.8411,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 97.0017,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Moon",
+  "line_type": "MC",
+  "points": [
+   {
+    "longitude": -105.4743,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -105.4743,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Moon",
+  "line_type": "IC",
+  "points": [
+   {
+    "longitude": 74.5257,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 74.5257,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Moon",
+  "line_type": "ASC",
+  "points": [
+   {
+    "longitude": 162.9317,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 163.0578,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 163.1792,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 163.2966,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 163.4103,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 163.5209,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 163.6287,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 163.7341,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 163.8374,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 163.9389,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 164.039,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 164.1378,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 164.2356,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 164.3327,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 164.4293,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 164.5257,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 164.6221,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 164.7188,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 164.8159,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 164.9137,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 165.0125,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 165.1125,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 165.214,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 165.3173,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 165.4227,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 165.5305,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 165.6411,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 165.7549,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 165.8723,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 165.9937,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 166.1197,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Moon",
+  "line_type": "DSC",
+  "points": [
+   {
+    "longitude": -13.8803,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -14.0063,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -14.1277,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -14.2451,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -14.3589,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -14.4695,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -14.5773,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -14.6827,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -14.786,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -14.8875,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -14.9875,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -15.0863,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -15.1841,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -15.2812,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -15.3779,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -15.4743,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -15.5707,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -15.6673,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -15.7644,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -15.8622,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -15.961,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -16.0611,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -16.1626,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -16.2659,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -16.3713,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -16.4791,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -16.5897,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -16.7034,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -16.8208,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -16.9422,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -17.0683,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Mars",
+  "line_type": "MC",
+  "points": [
+   {
+    "longitude": -80.0904,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -80.0904,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Mars",
+  "line_type": "IC",
+  "points": [
+   {
+    "longitude": 99.9096,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 99.9096,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Mars",
+  "line_type": "ASC",
+  "points": [
+   {
+    "longitude": -168.6181,
+    "latitude": -30.0
+   },
+   {
+    "longitude": -168.7345,
+    "latitude": -28.0
+   },
+   {
+    "longitude": -168.8466,
+    "latitude": -26.0
+   },
+   {
+    "longitude": -168.955,
+    "latitude": -24.0
+   },
+   {
+    "longitude": -169.0601,
+    "latitude": -22.0
+   },
+   {
+    "longitude": -169.1623,
+    "latitude": -20.0
+   },
+   {
+    "longitude": -169.2619,
+    "latitude": -18.0
+   },
+   {
+    "longitude": -169.3592,
+    "latitude": -16.0
+   },
+   {
+    "longitude": -169.4546,
+    "latitude": -14.0
+   },
+   {
+    "longitude": -169.5484,
+    "latitude": -12.0
+   },
+   {
+    "longitude": -169.6408,
+    "latitude": -10.0
+   },
+   {
+    "longitude": -169.732,
+    "latitude": -8.0
+   },
+   {
+    "longitude": -169.8224,
+    "latitude": -6.0
+   },
+   {
+    "longitude": -169.9121,
+    "latitude": -4.0
+   },
+   {
+    "longitude": -170.0014,
+    "latitude": -2.0
+   },
+   {
+    "longitude": -170.0904,
+    "latitude": 0.0
+   },
+   {
+    "longitude": -170.1795,
+    "latitude": 2.0
+   },
+   {
+    "longitude": -170.2687,
+    "latitude": 4.0
+   },
+   {
+    "longitude": -170.3584,
+    "latitude": 6.0
+   },
+   {
+    "longitude": -170.4488,
+    "latitude": 8.0
+   },
+   {
+    "longitude": -170.54,
+    "latitude": 10.0
+   },
+   {
+    "longitude": -170.6324,
+    "latitude": 12.0
+   },
+   {
+    "longitude": -170.7262,
+    "latitude": 14.0
+   },
+   {
+    "longitude": -170.8216,
+    "latitude": 16.0
+   },
+   {
+    "longitude": -170.919,
+    "latitude": 18.0
+   },
+   {
+    "longitude": -171.0185,
+    "latitude": 20.0
+   },
+   {
+    "longitude": -171.1207,
+    "latitude": 22.0
+   },
+   {
+    "longitude": -171.2258,
+    "latitude": 24.0
+   },
+   {
+    "longitude": -171.3342,
+    "latitude": 26.0
+   },
+   {
+    "longitude": -171.4464,
+    "latitude": 28.0
+   },
+   {
+    "longitude": -171.5628,
+    "latitude": 30.0
+   }
+  ]
+ },
+ {
+  "planet": "Mars",
+  "line_type": "DSC",
+  "points": [
+   {
+    "longitude": 8.4372,
+    "latitude": -30.0
+   },
+   {
+    "longitude": 8.5536,
+    "latitude": -28.0
+   },
+   {
+    "longitude": 8.6658,
+    "latitude": -26.0
+   },
+   {
+    "longitude": 8.7742,
+    "latitude": -24.0
+   },
+   {
+    "longitude": 8.8793,
+    "latitude": -22.0
+   },
+   {
+    "longitude": 8.9815,
+    "latitude": -20.0
+   },
+   {
+    "longitude": 9.081,
+    "latitude": -18.0
+   },
+   {
+    "longitude": 9.1784,
+    "latitude": -16.0
+   },
+   {
+    "longitude": 9.2738,
+    "latitude": -14.0
+   },
+   {
+    "longitude": 9.3676,
+    "latitude": -12.0
+   },
+   {
+    "longitude": 9.46,
+    "latitude": -10.0
+   },
+   {
+    "longitude": 9.5512,
+    "latitude": -8.0
+   },
+   {
+    "longitude": 9.6416,
+    "latitude": -6.0
+   },
+   {
+    "longitude": 9.7313,
+    "latitude": -4.0
+   },
+   {
+    "longitude": 9.8205,
+    "latitude": -2.0
+   },
+   {
+    "longitude": 9.9096,
+    "latitude": 0.0
+   },
+   {
+    "longitude": 9.9986,
+    "latitude": 2.0
+   },
+   {
+    "longitude": 10.0879,
+    "latitude": 4.0
+   },
+   {
+    "longitude": 10.1776,
+    "latitude": 6.0
+   },
+   {
+    "longitude": 10.268,
+    "latitude": 8.0
+   },
+   {
+    "longitude": 10.3592,
+    "latitude": 10.0
+   },
+   {
+    "longitude": 10.4516,
+    "latitude": 12.0
+   },
+   {
+    "longitude": 10.5454,
+    "latitude": 14.0
+   },
+   {
+    "longitude": 10.6408,
+    "latitude": 16.0
+   },
+   {
+    "longitude": 10.7381,
+    "latitude": 18.0
+   },
+   {
+    "longitude": 10.8377,
+    "latitude": 20.0
+   },
+   {
+    "longitude": 10.9399,
+    "latitude": 22.0
+   },
+   {
+    "longitude": 11.045,
+    "latitude": 24.0
+   },
+   {
+    "longitude": 11.1534,
+    "latitude": 26.0
+   },
+   {
+    "longitude": 11.2655,
+    "latitude": 28.0
+   },
+   {
+    "longitude": 11.3819,
+    "latitude": 30.0
+   }
+  ]
+ }
+]

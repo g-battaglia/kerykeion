@@ -1,0 +1,10 @@
+{
+ "engine": "none (synthetic drawer stubs, no ephemeris)",
+ "source": "kerykeion 6.0.3",
+ "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "methods": [
+  "ChartDrawer._write_svg_to_disk (overwrite + extension behavior)",
+  "ChartDrawer._apply_svg_post_processing (non-minify quote arm)"
+ ],
+ "allowances": "zero (byte-exact strings)"
+}

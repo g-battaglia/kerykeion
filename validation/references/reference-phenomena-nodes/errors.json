@@ -1,0 +1,9 @@
+{
+ "phenomena_unknown": "Unknown planets: Venuss, mercury. Valid: Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto",
+ "phenomena_nonfinite": "julian_day must be a finite number",
+ "bad_thresholds": "1 validation error for SolarPhaseThresholdsModel\n  Value error, Solar-phase thresholds must widen outwards: cazimi_deg (8.5) < combust_deg (0.2833) < under_beams_deg (17.0). [type=value_error, input_value={'cazimi_deg': 8.5, 'comb...'under_beams_deg': 17.0}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/value_error",
+ "nodes_bad_method": "Invalid nodes method 'Mean': expected 'mean' or 'osculating'.",
+ "nodes_sun": "The Sun has no geocentric orbital nodes or apsides (the ephemeris returns all-zero placeholders for it). Remove 'Sun' from the requested planets.",
+ "nodes_unknown": "Unknown planets: Pluot. Valid: Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto",
+ "nodes_nonfinite": "julian_day must be a finite number"
+}

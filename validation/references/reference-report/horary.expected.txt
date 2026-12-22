@@ -1,0 +1,29 @@
+=================
+Horary Indicators
+=================
+
++Significators-----+------+--------+------------+-------------+---------+------+
+| Role     | House | Sign | Ruler  | Ruler Sign | Ruler House | Dignity | Ret. |
++----------+-------+------+--------+------------+-------------+---------+------+
+| Querent  | 1     | Leo  | Sun    | Gem        | 11          | -       | -    |
+| Quesited | 7     | Aqu  | Saturn | Cap        | 5           | -       | R    |
++----------+-------+------+--------+------------+-------------+---------+------+
+
++Ascendant---------+--------+
+| Field            | Value  |
++------------------+--------+
+| Ascendant Degree | 23.62° |
++------------------+--------+
+
++Considerations Before Judgment------+-----------+
+| Consideration                      | Status    |
++------------------------------------+-----------+
+| Ascendant in the judgeable degrees | Favorable |
++------------------------------------+-----------+
+
++Mutual Receptions-------------+------------+
+| First Planet | Second Planet | Type       |
++--------------+---------------+------------+
+| Moon         | Venus         | Exaltation |
+| Moon         | Jupiter       | Domicile   |
++--------------+---------------+------------+

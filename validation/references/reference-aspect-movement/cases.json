@@ -1,0 +1,250 @@
+{
+ "cases": {
+  "classic_separating_off": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "square",
+     "p1_name": "Sun",
+     "p1_owner": "first",
+     "p1_abs_pos": 120.0,
+     "p1": 0,
+     "p2_name": "Mars",
+     "p2_owner": "first",
+     "p2_abs_pos": 210.5,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 90,
+     "diff": 89.5,
+     "aspect_movement": "Separating"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": false,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Sun\" kr:tooriginaldegrees=\"120.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"210.5\" kr:orb=\"0.5\" kr:aspectdegrees=\"90\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Separating\"><line class=\"aspect\" x1=\"89.64918067425467\" y1=\"294.72322293210703\" x2=\"294.72322293210703\" y2=\"390.35081932574536\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9;\"/><use x=\"186.18620180318084\" y=\"336.5370211289262\" xlink:href=\"#orb90\" /></g>"
+  },
+  "classic_separating_on": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "square",
+     "p1_name": "Sun",
+     "p1_owner": "first",
+     "p1_abs_pos": 120.0,
+     "p1": 0,
+     "p2_name": "Mars",
+     "p2_owner": "first",
+     "p2_abs_pos": 210.5,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 90,
+     "diff": 89.5,
+     "aspect_movement": "Separating"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": true,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Sun\" kr:tooriginaldegrees=\"120.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"210.5\" kr:orb=\"0.5\" kr:aspectdegrees=\"90\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Separating\"><line class=\"aspect\" x1=\"89.64918067425467\" y1=\"294.72322293210703\" x2=\"294.72322293210703\" y2=\"390.35081932574536\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9; stroke-dasharray: 5 3.2;\"/><use x=\"186.18620180318084\" y=\"336.5370211289262\" xlink:href=\"#orb90\" /></g>"
+  },
+  "classic_applying_off": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "trine",
+     "p1_name": "Venus",
+     "p1_owner": "first",
+     "p1_abs_pos": 10.25,
+     "p1": 0,
+     "p2_name": "Jupiter",
+     "p2_owner": "first",
+     "p2_abs_pos": 130.75,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 120,
+     "diff": 89.5,
+     "aspect_movement": "Applying"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": false,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Venus\" kr:tooriginaldegrees=\"10.25\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"130.75\" kr:orb=\"0.5\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Applying\"><line class=\"aspect\" x1=\"239.99999999999997\" y1=\"80.0\" x2=\"101.4359353944898\" y2=\"320.0\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9;\"/><use x=\"164.7179676972449\" y=\"194.0\" xlink:href=\"#orb120\" /></g>"
+  },
+  "classic_applying_on": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "trine",
+     "p1_name": "Venus",
+     "p1_owner": "first",
+     "p1_abs_pos": 10.25,
+     "p1": 0,
+     "p2_name": "Jupiter",
+     "p2_owner": "first",
+     "p2_abs_pos": 130.75,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 120,
+     "diff": 89.5,
+     "aspect_movement": "Applying"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": true,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Venus\" kr:tooriginaldegrees=\"10.25\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"130.75\" kr:orb=\"0.5\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Applying\"><line class=\"aspect\" x1=\"239.99999999999997\" y1=\"80.0\" x2=\"101.4359353944898\" y2=\"320.0\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9;\"/><use x=\"164.7179676972449\" y=\"194.0\" xlink:href=\"#orb120\" /></g>"
+  },
+  "classic_static_off": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "opposition",
+     "p1_name": "Moon",
+     "p1_owner": "first",
+     "p1_abs_pos": 300.0,
+     "p1": 0,
+     "p2_name": "Saturn",
+     "p2_owner": "first",
+     "p2_abs_pos": 100.0,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 180,
+     "diff": 89.5,
+     "aspect_movement": "Static"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": false,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"opposition\" kr:to=\"Moon\" kr:tooriginaldegrees=\"300.0\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"100.0\" kr:orb=\"0.5\" kr:aspectdegrees=\"180\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Static\"><line class=\"aspect\" x1=\"390.35081932574536\" y1=\"185.27677706789302\" x2=\"80.0\" y2=\"240.00000000000003\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9;\"/><use x=\"229.17540966287268\" y=\"206.6383885339465\" xlink:href=\"#orb180\" /></g>"
+  },
+  "classic_static_on": {
+   "inputs": {
+    "r": 240.0,
+    "ar": 160.0,
+    "aspect": {
+     "aspect": "opposition",
+     "p1_name": "Moon",
+     "p1_owner": "first",
+     "p1_abs_pos": 300.0,
+     "p1": 0,
+     "p2_name": "Saturn",
+     "p2_owner": "first",
+     "p2_abs_pos": 100.0,
+     "p2": 2,
+     "orbit": 0.5,
+     "aspect_degrees": 180,
+     "diff": 89.5,
+     "aspect_movement": "Static"
+    },
+    "color": "#ff0000",
+    "seventh": 280.0
+   },
+   "movement_flag": true,
+   "svg": "<g kr:node=\"Aspect\" kr:aspectname=\"opposition\" kr:to=\"Moon\" kr:tooriginaldegrees=\"300.0\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"100.0\" kr:orb=\"0.5\" kr:aspectdegrees=\"180\" kr:planetsdiff=\"89.5\" kr:aspectmovement=\"Static\"><line class=\"aspect\" x1=\"390.35081932574536\" y1=\"185.27677706789302\" x2=\"80.0\" y2=\"240.00000000000003\" style=\"stroke: #ff0000; stroke-width: 1; stroke-opacity: .9;\"/><use x=\"229.17540966287268\" y=\"206.6383885339465\" xlink:href=\"#orb180\" /></g>"
+  },
+  "modern_off": {
+   "inputs": {
+    "aspects": [
+     {
+      "aspect": "conjunction",
+      "p1_name": "Sun",
+      "p1_abs_pos": 120.0,
+      "p2_name": "Mars",
+      "p2_abs_pos": 121.5,
+      "aspect_movement": "Separating"
+     },
+     {
+      "aspect": "sextile",
+      "p1_name": "Venus",
+      "p1_abs_pos": 10.25,
+      "p2_name": "Jupiter",
+      "p2_abs_pos": 70.75,
+      "aspect_movement": "Applying"
+     },
+     {
+      "aspect": "square",
+      "p1_name": "Moon",
+      "p1_abs_pos": 300.0,
+      "p2_name": "Saturn",
+      "p2_abs_pos": 30.5,
+      "aspect_movement": "Static"
+     }
+    ],
+    "settings": [
+     {
+      "name": "conjunction",
+      "color": "#111111"
+     },
+     {
+      "name": "sextile",
+      "color": "#222222"
+     },
+     {
+      "name": "square",
+      "color": "#333333"
+     }
+    ],
+    "seventh": 280.0,
+    "core_radius": 19.5
+   },
+   "movement_flag": false,
+   "svg": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"conjunction\" kr:to=\"Sun\" kr:tooriginaldegrees=\"120.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"121.5\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Separating\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"31.974614\" y1=\"0.475659\" x2=\"30.684395\" y2=\"0.964480\" stroke=\"#111111\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(31.329504 0.720069) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb0\" fill=\"#111111\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"sextile\" kr:to=\"Venus\" kr:tooriginaldegrees=\"10.25\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"70.75\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"102.702201\" y1=\"49.770042\" x2=\"75.751660\" y2=\"4.017102\" stroke=\"#222222\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(89.226931 26.893572) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb60\" fill=\"#222222\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Moon\" kr:tooriginaldegrees=\"300.0\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"30.5\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Static\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"68.025386\" y1=\"99.524341\" x2=\"99.365156\" y2=\"31.543125\" stroke=\"#333333\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(83.695271 65.533733) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb90\" fill=\"#333333\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "modern_on": {
+   "inputs": {
+    "aspects": [
+     {
+      "aspect": "conjunction",
+      "p1_name": "Sun",
+      "p1_abs_pos": 120.0,
+      "p2_name": "Mars",
+      "p2_abs_pos": 121.5,
+      "aspect_movement": "Separating"
+     },
+     {
+      "aspect": "sextile",
+      "p1_name": "Venus",
+      "p1_abs_pos": 10.25,
+      "p2_name": "Jupiter",
+      "p2_abs_pos": 70.75,
+      "aspect_movement": "Applying"
+     },
+     {
+      "aspect": "square",
+      "p1_name": "Moon",
+      "p1_abs_pos": 300.0,
+      "p2_name": "Saturn",
+      "p2_abs_pos": 30.5,
+      "aspect_movement": "Static"
+     }
+    ],
+    "settings": [
+     {
+      "name": "conjunction",
+      "color": "#111111"
+     },
+     {
+      "name": "sextile",
+      "color": "#222222"
+     },
+     {
+      "name": "square",
+      "color": "#333333"
+     }
+    ],
+    "seventh": 280.0,
+    "core_radius": 19.5
+   },
+   "movement_flag": true,
+   "svg": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"conjunction\" kr:to=\"Sun\" kr:tooriginaldegrees=\"120.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"121.5\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Separating\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"31.974614\" y1=\"0.475659\" x2=\"30.684395\" y2=\"0.964480\" stroke=\"#111111\" stroke-width=\"0.32\" stroke-dasharray=\"1.5 1\"/>\n  <g transform=\"translate(31.329504 0.720069) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb0\" fill=\"#111111\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"sextile\" kr:to=\"Venus\" kr:tooriginaldegrees=\"10.25\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"70.75\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"102.702201\" y1=\"49.770042\" x2=\"75.751660\" y2=\"4.017102\" stroke=\"#222222\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(89.226931 26.893572) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb60\" fill=\"#222222\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Moon\" kr:tooriginaldegrees=\"300.0\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"30.5\" kr:orb=\"\" kr:aspectdegrees=\"\" kr:planetsdiff=\"\" kr:aspectmovement=\"Static\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"68.025386\" y1=\"99.524341\" x2=\"99.365156\" y2=\"31.543125\" stroke=\"#333333\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(83.695271 65.533733) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb90\" fill=\"#333333\"/>\n  </g>\n</g>\n</g>\n"
+  }
+ }
+}

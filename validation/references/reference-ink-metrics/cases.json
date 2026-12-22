@@ -1,0 +1,2546 @@
+{
+  "reference_font_size": 10.0,
+  "tables": {
+    "GLYPH_INK_HALF_WIDTH": {
+      "Admetos": 5.1,
+      "Anti_Vertex": 12.0,
+      "Apollon": 7.7,
+      "Ascendant": 11.55,
+      "Ceres": 4.9,
+      "Chiron": 6.05,
+      "Cupido": 7.2,
+      "Descendant": 11.5,
+      "Earth": 10.1,
+      "East_Point": 10.1,
+      "Eris": 5.05,
+      "FixedStar": 10.1,
+      "Hades": 7.45,
+      "Haumea": 9.5,
+      "Imum_Coeli": 8.05,
+      "Interpolated_Lilith": 4.6,
+      "Interpolated_Perigee": 4.5,
+      "Ixion": 9.75,
+      "Juno": 5.75,
+      "Jupiter": 8.55,
+      "Kronos": 9.55,
+      "Makemake": 10.1,
+      "Mars": 10.1,
+      "Mean_Lilith": 4.6,
+      "Mean_North_Lunar_Node": 10.0,
+      "Mean_Priapus": 4.5,
+      "Mean_South_Lunar_Node": 10.0,
+      "Medium_Coeli": 12.05,
+      "Mercury": 5.3,
+      "Midpoint": 9.2,
+      "Moon": 8.3,
+      "Neptune": 10.1,
+      "Orcus": 10.1,
+      "Pallas": 6.1,
+      "Pars_Amoris": 9.75,
+      "Pars_Fidei": 9.75,
+      "Pars_Fortunae": 9.75,
+      "Pars_Spiritus": 9.75,
+      "Pholus": 5.65,
+      "Pluto": 7.15,
+      "Poseidon": 8.7,
+      "Quaoar": 10.0,
+      "Saturn": 6.25,
+      "Sedna": 8.3,
+      "Sun": 9.75,
+      "True_Lilith": 4.6,
+      "True_North_Lunar_Node": 10.0,
+      "True_Priapus": 4.5,
+      "True_South_Lunar_Node": 10.0,
+      "Uranus": 9.35,
+      "Venus": 6.65,
+      "Vertex": 11.95,
+      "Vesta": 8.8,
+      "Vulkanus": 10.1,
+      "White_Moon": 5.75,
+      "Zeus": 6.8
+    },
+    "GLYPH_INK_HALF_HEIGHT": {
+      "Admetos": 10.1,
+      "Anti_Vertex": 7.5,
+      "Apollon": 10.1,
+      "Ascendant": 7.85,
+      "Ceres": 10.1,
+      "Chiron": 10.1,
+      "Cupido": 10.1,
+      "Descendant": 7.8,
+      "Earth": 10.1,
+      "East_Point": 7.75,
+      "Eris": 10.1,
+      "FixedStar": 10.6,
+      "Hades": 10.1,
+      "Haumea": 10.1,
+      "Imum_Coeli": 7.8,
+      "Interpolated_Lilith": 10.1,
+      "Interpolated_Perigee": 10.1,
+      "Ixion": 9.75,
+      "Juno": 10.1,
+      "Jupiter": 10.1,
+      "Kronos": 10.1,
+      "Makemake": 9.6,
+      "Mars": 10.1,
+      "Mean_Lilith": 10.1,
+      "Mean_North_Lunar_Node": 7.55,
+      "Mean_Priapus": 10.1,
+      "Mean_South_Lunar_Node": 7.55,
+      "Medium_Coeli": 6.95,
+      "Mercury": 10.1,
+      "Midpoint": 2.2,
+      "Moon": 10.1,
+      "Neptune": 9.3,
+      "Orcus": 10.1,
+      "Pallas": 10.1,
+      "Pars_Amoris": 9.75,
+      "Pars_Fidei": 9.75,
+      "Pars_Fortunae": 9.75,
+      "Pars_Spiritus": 9.75,
+      "Pholus": 10.1,
+      "Pluto": 10.25,
+      "Poseidon": 10.1,
+      "Quaoar": 10.1,
+      "Saturn": 10.1,
+      "Sedna": 10.1,
+      "Sun": 9.75,
+      "True_Lilith": 10.1,
+      "True_North_Lunar_Node": 7.55,
+      "True_Priapus": 10.1,
+      "True_South_Lunar_Node": 7.55,
+      "Uranus": 10.1,
+      "Venus": 10.1,
+      "Vertex": 7.7,
+      "Vesta": 10.1,
+      "Vulkanus": 9.65,
+      "White_Moon": 10.15,
+      "Zeus": 10.1
+    },
+    "SIGN_INK_HALF_WIDTH": {
+      "Aqu": 13.45,
+      "Ari": 13.45,
+      "Can": 13.45,
+      "Cap": 13.45,
+      "Gem": 13.15,
+      "Leo": 10.55,
+      "Lib": 13.45,
+      "Pis": 10.85,
+      "Sag": 13.45,
+      "Sco": 12.25,
+      "Tau": 12.85,
+      "Vir": 11.1
+    },
+    "SIGN_INK_HALF_HEIGHT": {
+      "Aqu": 9.05,
+      "Ari": 12.75,
+      "Can": 10.55,
+      "Cap": 12.85,
+      "Gem": 13.45,
+      "Leo": 13.45,
+      "Lib": 11.3,
+      "Pis": 13.45,
+      "Sag": 13.45,
+      "Sco": 13.45,
+      "Tau": 13.45,
+      "Vir": 13.45
+    },
+    "TEXT_INK_HALF_WIDTH": {
+      "0'": 3.5,
+      "0\u00ba": 4.5,
+      "1'": 3.5,
+      "10'": 6.5,
+      "10\u00ba": 7.5,
+      "11'": 6.0,
+      "11\u00ba": 7.0,
+      "12'": 6.5,
+      "12\u00ba": 7.5,
+      "13'": 6.5,
+      "13\u00ba": 7.5,
+      "14'": 6.5,
+      "14\u00ba": 7.5,
+      "15'": 6.5,
+      "15\u00ba": 7.5,
+      "16'": 6.5,
+      "16\u00ba": 7.5,
+      "17'": 6.5,
+      "17\u00ba": 7.5,
+      "18'": 6.5,
+      "18\u00ba": 7.5,
+      "19'": 6.5,
+      "19\u00ba": 7.5,
+      "1\u00ba": 4.5,
+      "2'": 3.5,
+      "20'": 6.5,
+      "20\u00ba": 7.5,
+      "21'": 6.5,
+      "21\u00ba": 7.5,
+      "22'": 6.5,
+      "22\u00ba": 7.5,
+      "23'": 6.5,
+      "23\u00ba": 7.5,
+      "24'": 6.5,
+      "24\u00ba": 7.5,
+      "25'": 6.5,
+      "25\u00ba": 7.5,
+      "26'": 6.5,
+      "26\u00ba": 7.5,
+      "27'": 6.5,
+      "27\u00ba": 7.5,
+      "28'": 6.5,
+      "28\u00ba": 7.5,
+      "29'": 6.5,
+      "29\u00ba": 7.5,
+      "2\u00ba": 4.5,
+      "3'": 3.5,
+      "30'": 6.5,
+      "31'": 6.5,
+      "32'": 6.5,
+      "33'": 6.5,
+      "34'": 6.5,
+      "35'": 6.5,
+      "36'": 6.5,
+      "37'": 6.5,
+      "38'": 6.5,
+      "39'": 6.5,
+      "3\u00ba": 4.5,
+      "4'": 4.0,
+      "40'": 6.5,
+      "41'": 6.5,
+      "42'": 6.5,
+      "43'": 6.5,
+      "44'": 6.5,
+      "45'": 6.5,
+      "46'": 6.5,
+      "47'": 6.5,
+      "48'": 6.5,
+      "49'": 6.5,
+      "4\u00ba": 5.0,
+      "5'": 3.5,
+      "50'": 6.5,
+      "51'": 6.5,
+      "52'": 6.5,
+      "53'": 6.5,
+      "54'": 6.5,
+      "55'": 6.5,
+      "56'": 6.5,
+      "57'": 6.5,
+      "58'": 6.5,
+      "59'": 6.5,
+      "5\u00ba": 4.5,
+      "6'": 3.5,
+      "6\u00ba": 4.5,
+      "7'": 3.5,
+      "7\u00ba": 4.5,
+      "8'": 3.5,
+      "8\u00ba": 4.5,
+      "9'": 3.5,
+      "9\u00ba": 4.5,
+      "RX": 7.0
+    },
+    "TEXT_INK_HALF_HEIGHT": {
+      "0'": 5.0,
+      "0\u00ba": 5.0,
+      "1'": 5.0,
+      "10'": 5.0,
+      "10\u00ba": 5.0,
+      "11'": 5.0,
+      "11\u00ba": 5.0,
+      "12'": 5.0,
+      "12\u00ba": 5.0,
+      "13'": 5.0,
+      "13\u00ba": 5.0,
+      "14'": 5.0,
+      "14\u00ba": 5.0,
+      "15'": 5.0,
+      "15\u00ba": 5.0,
+      "16'": 5.0,
+      "16\u00ba": 5.0,
+      "17'": 5.0,
+      "17\u00ba": 5.0,
+      "18'": 5.0,
+      "18\u00ba": 5.0,
+      "19'": 5.0,
+      "19\u00ba": 5.0,
+      "1\u00ba": 5.0,
+      "2'": 5.0,
+      "20'": 5.0,
+      "20\u00ba": 5.0,
+      "21'": 5.0,
+      "21\u00ba": 5.0,
+      "22'": 5.0,
+      "22\u00ba": 5.0,
+      "23'": 5.0,
+      "23\u00ba": 5.0,
+      "24'": 5.0,
+      "24\u00ba": 5.0,
+      "25'": 5.0,
+      "25\u00ba": 5.0,
+      "26'": 5.0,
+      "26\u00ba": 5.0,
+      "27'": 5.0,
+      "27\u00ba": 5.0,
+      "28'": 5.0,
+      "28\u00ba": 5.0,
+      "29'": 5.0,
+      "29\u00ba": 5.0,
+      "2\u00ba": 5.0,
+      "3'": 5.0,
+      "30'": 5.0,
+      "31'": 5.0,
+      "32'": 5.0,
+      "33'": 5.0,
+      "34'": 5.0,
+      "35'": 5.0,
+      "36'": 5.0,
+      "37'": 5.0,
+      "38'": 5.0,
+      "39'": 5.0,
+      "3\u00ba": 5.0,
+      "4'": 5.0,
+      "40'": 5.0,
+      "41'": 5.0,
+      "42'": 5.0,
+      "43'": 5.0,
+      "44'": 5.0,
+      "45'": 5.0,
+      "46'": 5.0,
+      "47'": 5.0,
+      "48'": 5.0,
+      "49'": 5.0,
+      "4\u00ba": 5.0,
+      "5'": 5.0,
+      "50'": 5.0,
+      "51'": 5.0,
+      "52'": 5.0,
+      "53'": 5.0,
+      "54'": 5.0,
+      "55'": 5.0,
+      "56'": 5.0,
+      "57'": 5.0,
+      "58'": 5.0,
+      "59'": 5.0,
+      "5\u00ba": 5.0,
+      "6'": 5.0,
+      "6\u00ba": 5.0,
+      "7'": 5.0,
+      "7\u00ba": 5.0,
+      "8'": 5.0,
+      "8\u00ba": 5.0,
+      "9'": 5.0,
+      "9\u00ba": 5.0,
+      "RX": 5.0
+    },
+    "GLYPH_INK_CENTRE": {
+      "Admetos": 0.0,
+      "Anti_Vertex": 0.0,
+      "Apollon": 0.0,
+      "Ascendant": 0.0,
+      "Ceres": 0.0,
+      "Chiron": 0.0,
+      "Cupido": 0.0,
+      "Descendant": 0.0,
+      "Earth": 0.0,
+      "East_Point": 0.0,
+      "Eris": 0.0,
+      "FixedStar": 0.0,
+      "Hades": 0.0,
+      "Haumea": 0.0,
+      "Imum_Coeli": 0.0,
+      "Interpolated_Lilith": 0.0,
+      "Interpolated_Perigee": 0.0,
+      "Ixion": 0.0,
+      "Juno": 0.0,
+      "Jupiter": -0.025,
+      "Kronos": 0.0,
+      "Makemake": 0.0,
+      "Mars": 0.0,
+      "Mean_Lilith": 0.0,
+      "Mean_North_Lunar_Node": 0.0,
+      "Mean_Priapus": 0.0,
+      "Mean_South_Lunar_Node": 0.0,
+      "Medium_Coeli": -0.025,
+      "Mercury": 0.0,
+      "Midpoint": 0.0,
+      "Moon": 0.0,
+      "Neptune": 0.0,
+      "Orcus": 0.0,
+      "Pallas": 0.0,
+      "Pars_Amoris": 0.0,
+      "Pars_Fidei": 0.0,
+      "Pars_Fortunae": 0.0,
+      "Pars_Spiritus": 0.0,
+      "Pholus": 0.0,
+      "Pluto": 0.0,
+      "Poseidon": 0.0,
+      "Quaoar": 0.0,
+      "Saturn": 0.0,
+      "Sedna": 0.0,
+      "Sun": 0.0,
+      "True_Lilith": 0.0,
+      "True_North_Lunar_Node": 0.0,
+      "True_Priapus": 0.0,
+      "True_South_Lunar_Node": 0.0,
+      "Uranus": 0.0,
+      "Venus": 0.0,
+      "Vertex": 0.0,
+      "Vesta": 0.0,
+      "Vulkanus": 0.0,
+      "White_Moon": 0.0,
+      "Zeus": 0.0
+    },
+    "SIGN_INK_CENTRE": {
+      "Aqu": 0.0,
+      "Ari": 0.0,
+      "Can": 0.0,
+      "Cap": 0.0,
+      "Gem": 0.0,
+      "Leo": -0.0,
+      "Lib": 0.0,
+      "Pis": 0.0,
+      "Sag": 0.0,
+      "Sco": 0.0,
+      "Tau": 0.0,
+      "Vir": 0.0
+    },
+    "TEXT_INK_CENTRE": {
+      "0'": -0.025,
+      "0\u00ba": 0.075,
+      "1'": 0.3,
+      "10'": 0.325,
+      "10\u00ba": 0.425,
+      "11'": 0.3,
+      "11\u00ba": 0.45,
+      "12'": 0.325,
+      "12\u00ba": 0.425,
+      "13'": 0.325,
+      "13\u00ba": 0.425,
+      "14'": 0.325,
+      "14\u00ba": 0.425,
+      "15'": 0.325,
+      "15\u00ba": 0.425,
+      "16'": 0.325,
+      "16\u00ba": 0.425,
+      "17'": 0.325,
+      "17\u00ba": 0.425,
+      "18'": 0.325,
+      "18\u00ba": 0.425,
+      "19'": 0.325,
+      "19\u00ba": 0.425,
+      "1\u00ba": 0.425,
+      "2'": -0.1,
+      "20'": -0.075,
+      "20\u00ba": 0.025,
+      "21'": -0.075,
+      "21\u00ba": 0.025,
+      "22'": -0.075,
+      "22\u00ba": 0.025,
+      "23'": -0.075,
+      "23\u00ba": 0.025,
+      "24'": -0.075,
+      "24\u00ba": 0.025,
+      "25'": -0.075,
+      "25\u00ba": 0.025,
+      "26'": -0.075,
+      "26\u00ba": 0.025,
+      "27'": -0.075,
+      "27\u00ba": 0.025,
+      "28'": -0.075,
+      "28\u00ba": 0.025,
+      "29'": -0.075,
+      "29\u00ba": 0.025,
+      "2\u00ba": 0.025,
+      "3'": -0.025,
+      "30'": -0.025,
+      "31'": -0.025,
+      "32'": -0.025,
+      "33'": -0.025,
+      "34'": -0.025,
+      "35'": -0.025,
+      "36'": -0.025,
+      "37'": -0.025,
+      "38'": -0.025,
+      "39'": -0.025,
+      "3\u00ba": 0.075,
+      "4'": -0.175,
+      "40'": -0.175,
+      "41'": -0.175,
+      "42'": -0.175,
+      "43'": -0.175,
+      "44'": -0.175,
+      "45'": -0.175,
+      "46'": -0.175,
+      "47'": -0.175,
+      "48'": -0.175,
+      "49'": -0.175,
+      "4\u00ba": -0.075,
+      "5'": -0.025,
+      "50'": -0.025,
+      "51'": -0.025,
+      "52'": -0.025,
+      "53'": -0.025,
+      "54'": -0.025,
+      "55'": -0.025,
+      "56'": -0.025,
+      "57'": -0.025,
+      "58'": -0.025,
+      "59'": -0.025,
+      "5\u00ba": 0.075,
+      "6'": -0.05,
+      "6\u00ba": 0.05,
+      "7'": 0.0,
+      "7\u00ba": 0.1,
+      "8'": -0.025,
+      "8\u00ba": 0.075,
+      "9'": -0.025,
+      "9\u00ba": 0.075,
+      "RX": 0.35
+    },
+    "GLYPH_INK_CENTRE_Y": {
+      "Admetos": 0.0,
+      "Anti_Vertex": 0.0,
+      "Apollon": 0.0,
+      "Ascendant": 0.0,
+      "Ceres": 0.0,
+      "Chiron": 0.0,
+      "Cupido": 0.0,
+      "Descendant": 0.0,
+      "Earth": 0.0,
+      "East_Point": 0.0,
+      "Eris": 0.0,
+      "FixedStar": -1.0,
+      "Hades": 0.0,
+      "Haumea": 0.0,
+      "Imum_Coeli": 0.0,
+      "Interpolated_Lilith": 0.0,
+      "Interpolated_Perigee": 0.0,
+      "Ixion": 0.0,
+      "Juno": 0.0,
+      "Jupiter": 0.0,
+      "Kronos": 0.0,
+      "Makemake": 0.0,
+      "Mars": 0.0,
+      "Mean_Lilith": 0.0,
+      "Mean_North_Lunar_Node": 0.025,
+      "Mean_Priapus": 0.0,
+      "Mean_South_Lunar_Node": -0.025,
+      "Medium_Coeli": 0.0,
+      "Mercury": 0.0,
+      "Midpoint": 0.0,
+      "Moon": 0.0,
+      "Neptune": 0.025,
+      "Orcus": 0.0,
+      "Pallas": 0.0,
+      "Pars_Amoris": 0.0,
+      "Pars_Fidei": 0.0,
+      "Pars_Fortunae": 0.0,
+      "Pars_Spiritus": 0.0,
+      "Pholus": 0.0,
+      "Pluto": 0.5,
+      "Poseidon": 0.0,
+      "Quaoar": 0.0,
+      "Saturn": 0.0,
+      "Sedna": 0.0,
+      "Sun": 0.0,
+      "True_Lilith": 0.0,
+      "True_North_Lunar_Node": 0.025,
+      "True_Priapus": 0.0,
+      "True_South_Lunar_Node": -0.025,
+      "Uranus": 0.0,
+      "Venus": 0.0,
+      "Vertex": 0.0,
+      "Vesta": 0.0,
+      "Vulkanus": 0.0,
+      "White_Moon": 0.05,
+      "Zeus": 0.0
+    },
+    "SIGN_INK_CENTRE_Y": {
+      "Aqu": -0.0,
+      "Ari": 0.0,
+      "Can": -0.0,
+      "Cap": 0.0,
+      "Gem": 0.0,
+      "Leo": 0.0,
+      "Lib": 0.025,
+      "Pis": 0.0,
+      "Sag": 0.0,
+      "Sco": 0.0,
+      "Tau": 0.0,
+      "Vir": 0.0
+    },
+    "TEXT_INK_CENTRE_Y": {
+      "0'": -0.95,
+      "0\u00ba": -1.0,
+      "1'": -1.025,
+      "10'": -0.95,
+      "10\u00ba": -1.0,
+      "11'": -1.025,
+      "11\u00ba": -1.075,
+      "12'": -1.025,
+      "12\u00ba": -1.075,
+      "13'": -0.95,
+      "13\u00ba": -1.0,
+      "14'": -1.025,
+      "14\u00ba": -1.075,
+      "15'": -0.95,
+      "15\u00ba": -1.0,
+      "16'": -0.95,
+      "16\u00ba": -1.0,
+      "17'": -1.025,
+      "17\u00ba": -1.075,
+      "18'": -0.95,
+      "18\u00ba": -1.0,
+      "19'": -0.95,
+      "19\u00ba": -1.0,
+      "1\u00ba": -1.075,
+      "2'": -1.025,
+      "20'": -0.95,
+      "20\u00ba": -1.0,
+      "21'": -1.025,
+      "21\u00ba": -1.075,
+      "22'": -1.025,
+      "22\u00ba": -1.075,
+      "23'": -0.95,
+      "23\u00ba": -1.0,
+      "24'": -1.025,
+      "24\u00ba": -1.075,
+      "25'": -0.95,
+      "25\u00ba": -1.0,
+      "26'": -0.95,
+      "26\u00ba": -1.0,
+      "27'": -1.025,
+      "27\u00ba": -1.075,
+      "28'": -0.95,
+      "28\u00ba": -1.0,
+      "29'": -0.95,
+      "29\u00ba": -1.0,
+      "2\u00ba": -1.075,
+      "3'": -0.95,
+      "30'": -0.95,
+      "31'": -0.95,
+      "32'": -0.95,
+      "33'": -0.95,
+      "34'": -0.95,
+      "35'": -0.95,
+      "36'": -0.95,
+      "37'": -0.95,
+      "38'": -0.95,
+      "39'": -0.95,
+      "3\u00ba": -1.0,
+      "4'": -1.0,
+      "40'": -0.95,
+      "41'": -1.025,
+      "42'": -1.025,
+      "43'": -0.95,
+      "44'": -1.0,
+      "45'": -0.925,
+      "46'": -0.95,
+      "47'": -1.0,
+      "48'": -0.95,
+      "49'": -0.95,
+      "4\u00ba": -1.075,
+      "5'": -0.925,
+      "50'": -0.95,
+      "51'": -0.95,
+      "52'": -0.95,
+      "53'": -0.95,
+      "54'": -0.925,
+      "55'": -0.925,
+      "56'": -0.95,
+      "57'": -0.925,
+      "58'": -0.95,
+      "59'": -0.95,
+      "5\u00ba": -1.0,
+      "6'": -0.95,
+      "6\u00ba": -1.0,
+      "7'": -1.0,
+      "7\u00ba": -1.075,
+      "8'": -0.95,
+      "8\u00ba": -1.0,
+      "9'": -0.95,
+      "9\u00ba": -1.0,
+      "RX": -1.0
+    }
+  },
+  "fallbacks": {
+    "glyph": [
+      12.05,
+      10.6
+    ],
+    "sign": [
+      13.45,
+      13.45
+    ],
+    "text": [
+      7.5,
+      5.0
+    ]
+  },
+  "glyph_scale_map": {
+    "Sun": 1.1,
+    "Moon": 1.0,
+    "Mercury": 1.0,
+    "Venus": 1.0,
+    "Mars": 0.95,
+    "Jupiter": 0.95,
+    "Saturn": 0.95,
+    "Uranus": 0.95,
+    "Neptune": 0.95,
+    "Pluto": 1.0,
+    "Chiron": 0.95,
+    "Mean_Lilith": 1.0,
+    "True_Lilith": 1.0,
+    "Mean_North_Lunar_Node": 0.95,
+    "True_North_Lunar_Node": 0.95,
+    "Ascendant": 0.95,
+    "Medium_Coeli": 0.95
+  },
+  "zodiac_inner_scale_map": {
+    "Ari": 0.9,
+    "Tau": 0.9,
+    "Gem": 0.9,
+    "Can": 0.9,
+    "Leo": 0.9,
+    "Vir": 0.9,
+    "Lib": 0.9,
+    "Sco": 0.9,
+    "Sag": 0.9,
+    "Cap": 0.9,
+    "Aqu": 0.9,
+    "Pis": 0.9
+  },
+  "reach_cases": [
+    {
+      "text": "0\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.0080000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "0\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        0.9324,
+        1.036
+      ]
+    },
+    {
+      "text": "0\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        0.8064,
+        0.896
+      ]
+    },
+    {
+      "text": "0\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        0.9540000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "4\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.12,
+        1.12
+      ]
+    },
+    {
+      "text": "4\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        1.036,
+        1.036
+      ]
+    },
+    {
+      "text": "4\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        0.896,
+        0.896
+      ]
+    },
+    {
+      "text": "4\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        1.06,
+        1.06
+      ]
+    },
+    {
+      "text": "15\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "15\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "15\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "15\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "23\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "23\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "23\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "23\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "29\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "29\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "29\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "29\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "0'",
+      "font_size": 2.24,
+      "reach": [
+        0.7840000000000001,
+        1.12
+      ]
+    },
+    {
+      "text": "0'",
+      "font_size": 2.072,
+      "reach": [
+        0.7252,
+        1.036
+      ]
+    },
+    {
+      "text": "0'",
+      "font_size": 1.792,
+      "reach": [
+        0.6272,
+        0.896
+      ]
+    },
+    {
+      "text": "0'",
+      "font_size": 2.12,
+      "reach": [
+        0.7420000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "7'",
+      "font_size": 2.24,
+      "reach": [
+        0.7840000000000001,
+        1.12
+      ]
+    },
+    {
+      "text": "7'",
+      "font_size": 2.072,
+      "reach": [
+        0.7252,
+        1.036
+      ]
+    },
+    {
+      "text": "7'",
+      "font_size": 1.792,
+      "reach": [
+        0.6272,
+        0.896
+      ]
+    },
+    {
+      "text": "7'",
+      "font_size": 2.12,
+      "reach": [
+        0.7420000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "30'",
+      "font_size": 2.24,
+      "reach": [
+        1.4560000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "30'",
+      "font_size": 2.072,
+      "reach": [
+        1.3468,
+        1.036
+      ]
+    },
+    {
+      "text": "30'",
+      "font_size": 1.792,
+      "reach": [
+        1.1648,
+        0.896
+      ]
+    },
+    {
+      "text": "30'",
+      "font_size": 2.12,
+      "reach": [
+        1.3780000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "49'",
+      "font_size": 2.24,
+      "reach": [
+        1.4560000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "49'",
+      "font_size": 2.072,
+      "reach": [
+        1.3468,
+        1.036
+      ]
+    },
+    {
+      "text": "49'",
+      "font_size": 1.792,
+      "reach": [
+        1.1648,
+        0.896
+      ]
+    },
+    {
+      "text": "49'",
+      "font_size": 2.12,
+      "reach": [
+        1.3780000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "59'",
+      "font_size": 2.24,
+      "reach": [
+        1.4560000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "59'",
+      "font_size": 2.072,
+      "reach": [
+        1.3468,
+        1.036
+      ]
+    },
+    {
+      "text": "59'",
+      "font_size": 1.792,
+      "reach": [
+        1.1648,
+        0.896
+      ]
+    },
+    {
+      "text": "59'",
+      "font_size": 2.12,
+      "reach": [
+        1.3780000000000001,
+        1.06
+      ]
+    },
+    {
+      "text": "RX",
+      "font_size": 2.24,
+      "reach": [
+        1.5680000000000003,
+        1.12
+      ]
+    },
+    {
+      "text": "RX",
+      "font_size": 2.072,
+      "reach": [
+        1.4504,
+        1.036
+      ]
+    },
+    {
+      "text": "RX",
+      "font_size": 1.792,
+      "reach": [
+        1.2544,
+        0.896
+      ]
+    },
+    {
+      "text": "RX",
+      "font_size": 2.12,
+      "reach": [
+        1.4840000000000002,
+        1.06
+      ]
+    },
+    {
+      "text": "SR",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "SR",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "SR",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "SR",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "SD",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "SD",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "SD",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "SD",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "99\u00ba",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "99\u00ba",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "99\u00ba",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "99\u00ba",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "99'",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "99'",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "99'",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "99'",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    },
+    {
+      "text": "",
+      "font_size": 2.24,
+      "reach": [
+        1.6800000000000002,
+        1.12
+      ]
+    },
+    {
+      "text": "",
+      "font_size": 2.072,
+      "reach": [
+        1.554,
+        1.036
+      ]
+    },
+    {
+      "text": "",
+      "font_size": 1.792,
+      "reach": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "text": "",
+      "font_size": 2.12,
+      "reach": [
+        1.59,
+        1.06
+      ]
+    }
+  ],
+  "offset_cases": [
+    {
+      "text": "0\u00ba",
+      "font_size": 2.24,
+      "offset": 0.22400000000000003
+    },
+    {
+      "text": "0\u00ba",
+      "font_size": 2.072,
+      "offset": 0.20720000000000002
+    },
+    {
+      "text": "16\u00ba",
+      "font_size": 2.24,
+      "offset": 0.22400000000000003
+    },
+    {
+      "text": "16\u00ba",
+      "font_size": 2.072,
+      "offset": 0.20720000000000002
+    },
+    {
+      "text": "4'",
+      "font_size": 2.24,
+      "offset": 0.22400000000000003
+    },
+    {
+      "text": "4'",
+      "font_size": 2.072,
+      "offset": 0.20720000000000002
+    },
+    {
+      "text": "59'",
+      "font_size": 2.24,
+      "offset": 0.21280000000000002
+    },
+    {
+      "text": "59'",
+      "font_size": 2.072,
+      "offset": 0.19684000000000001
+    },
+    {
+      "text": "RX",
+      "font_size": 2.24,
+      "offset": 0.22400000000000003
+    },
+    {
+      "text": "RX",
+      "font_size": 2.072,
+      "offset": 0.20720000000000002
+    },
+    {
+      "text": "SR",
+      "font_size": 2.24,
+      "offset": -0.0
+    },
+    {
+      "text": "SR",
+      "font_size": 2.072,
+      "offset": -0.0
+    },
+    {
+      "text": "SD",
+      "font_size": 2.24,
+      "offset": -0.0
+    },
+    {
+      "text": "SD",
+      "font_size": 2.072,
+      "offset": -0.0
+    },
+    {
+      "text": "missing",
+      "font_size": 2.24,
+      "offset": -0.0
+    },
+    {
+      "text": "missing",
+      "font_size": 2.072,
+      "offset": -0.0
+    }
+  ],
+  "profile_cases": [
+    {
+      "point": "sun",
+      "spec": {
+        "name": "Sun",
+        "point_type": "AstrologicalPoint",
+        "sign": "Leo",
+        "position": 4.116,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.9459440000000001,
+        1.9459440000000001
+      ],
+      "degrees": [
+        1.12,
+        1.12
+      ],
+      "sign": [
+        0.9005058,
+        1.1480382
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "sun",
+      "spec": {
+        "name": "Sun",
+        "point_type": "AstrologicalPoint",
+        "sign": "Leo",
+        "position": 4.116,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.9459440000000001,
+        1.9459440000000001
+      ],
+      "degrees": [
+        1.12,
+        1.12
+      ],
+      "sign": [
+        0.9005058,
+        1.1480382
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "sun",
+      "spec": {
+        "name": "Sun",
+        "point_type": "AstrologicalPoint",
+        "sign": "Leo",
+        "position": 4.116,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.4157000000000002,
+        1.4157000000000002
+      ],
+      "degrees": [
+        1.06,
+        1.06
+      ],
+      "sign": [
+        0.5415948,
+        0.6904692
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "sun",
+      "spec": {
+        "name": "Sun",
+        "point_type": "AstrologicalPoint",
+        "sign": "Leo",
+        "position": 4.116,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.4157000000000002,
+        1.4157000000000002
+      ],
+      "degrees": [
+        1.06,
+        1.06
+      ],
+      "sign": [
+        0.5415948,
+        0.6904692
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "moon",
+      "spec": {
+        "name": "Moon",
+        "point_type": "AstrologicalPoint",
+        "sign": "Tau",
+        "position": 23.9999,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.505952,
+        1.8325439999999997
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.0968246,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "moon",
+      "spec": {
+        "name": "Moon",
+        "point_type": "AstrologicalPoint",
+        "sign": "Tau",
+        "position": 23.9999,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.505952,
+        1.8325439999999997
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.0968246,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "moon",
+      "spec": {
+        "name": "Moon",
+        "point_type": "AstrologicalPoint",
+        "sign": "Tau",
+        "position": 23.9999,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.0956000000000001,
+        1.3332
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6596676,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "moon",
+      "spec": {
+        "name": "Moon",
+        "point_type": "AstrologicalPoint",
+        "sign": "Tau",
+        "position": 23.9999,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.0956000000000001,
+        1.3332
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6596676,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "mercury_rx",
+      "spec": {
+        "name": "Mercury",
+        "point_type": "AstrologicalPoint",
+        "sign": "Vir",
+        "position": 29.99999,
+        "retrograde": true,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        0.9616319999999999,
+        1.8325439999999997
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        0.9474516,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": [
+        1.2544,
+        0.896
+      ]
+    },
+    {
+      "point": "mercury_rx",
+      "spec": {
+        "name": "Mercury",
+        "point_type": "AstrologicalPoint",
+        "sign": "Vir",
+        "position": 29.99999,
+        "retrograde": true,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        0.9616319999999999,
+        1.8325439999999997
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        0.9474516,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": [
+        1.2544,
+        0.896
+      ]
+    },
+    {
+      "point": "mercury_rx",
+      "spec": {
+        "name": "Mercury",
+        "point_type": "AstrologicalPoint",
+        "sign": "Vir",
+        "position": 29.99999,
+        "retrograde": true,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        0.6996,
+        1.3332
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.5698295999999999,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": [
+        0.7140000000000001,
+        0.51
+      ]
+    },
+    {
+      "point": "mercury_rx",
+      "spec": {
+        "name": "Mercury",
+        "point_type": "AstrologicalPoint",
+        "sign": "Vir",
+        "position": 29.99999,
+        "retrograde": true,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        0.6996,
+        1.3332
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.5698295999999999,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": [
+        0.7140000000000001,
+        0.51
+      ]
+    },
+    {
+      "point": "node_sd",
+      "spec": {
+        "name": "True_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Ari",
+        "position": 0.0,
+        "retrograde": true,
+        "motion_state": "stationary_direct"
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.7236799999999999,
+        1.3013784
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        1.088289
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": [
+        1.2544,
+        0.896
+      ]
+    },
+    {
+      "point": "node_sd",
+      "spec": {
+        "name": "True_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Ari",
+        "position": 0.0,
+        "retrograde": true,
+        "motion_state": "stationary_direct"
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.7236799999999999,
+        1.3013784
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        1.088289
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "point": "node_sd",
+      "spec": {
+        "name": "True_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Ari",
+        "position": 0.0,
+        "retrograde": true,
+        "motion_state": "stationary_direct"
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.254,
+        0.9467700000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.654534
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": [
+        0.7140000000000001,
+        0.51
+      ]
+    },
+    {
+      "point": "node_sd",
+      "spec": {
+        "name": "True_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Ari",
+        "position": 0.0,
+        "retrograde": true,
+        "motion_state": "stationary_direct"
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.254,
+        0.9467700000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.654534
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": [
+        0.765,
+        0.51
+      ]
+    },
+    {
+      "point": "node_sr",
+      "spec": {
+        "name": "Mean_South_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Lib",
+        "position": 15.5,
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.8144,
+        1.369872
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        0.9645228000000001
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": [
+        1.2544,
+        0.896
+      ]
+    },
+    {
+      "point": "node_sr",
+      "spec": {
+        "name": "Mean_South_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Lib",
+        "position": 15.5,
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.8144,
+        1.369872
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        0.9645228000000001
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": [
+        1.344,
+        0.896
+      ]
+    },
+    {
+      "point": "node_sr",
+      "spec": {
+        "name": "Mean_South_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Lib",
+        "position": 15.5,
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.32,
+        0.9966
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.5800968000000001
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": [
+        0.7140000000000001,
+        0.51
+      ]
+    },
+    {
+      "point": "node_sr",
+      "spec": {
+        "name": "Mean_South_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Lib",
+        "position": 15.5,
+        "retrograde": true,
+        "motion_state": "stationary_retrograde"
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.32,
+        0.9966
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.5800968000000001
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": [
+        0.765,
+        0.51
+      ]
+    },
+    {
+      "point": "node_plain",
+      "spec": {
+        "name": "Mean_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Pis",
+        "position": 7.25,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.7236799999999999,
+        1.3013784
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        0.9261126,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "node_plain",
+      "spec": {
+        "name": "Mean_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Pis",
+        "position": 7.25,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.7236799999999999,
+        1.3013784
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        0.9261126,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "node_plain",
+      "spec": {
+        "name": "Mean_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Pis",
+        "position": 7.25,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.254,
+        0.9467700000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.5569955999999999,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "node_plain",
+      "spec": {
+        "name": "Mean_North_Lunar_Node",
+        "point_type": "AstrologicalPoint",
+        "sign": "Pis",
+        "position": 7.25,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.254,
+        0.9467700000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.5569955999999999,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "midpoint",
+      "spec": {
+        "name": "Sun_Moon_Midpoint",
+        "point_type": "Midpoint",
+        "sign": "Sco",
+        "position": 12.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.6692479999999998,
+        0.399168
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.045611,
+        1.1480382
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "midpoint",
+      "spec": {
+        "name": "Sun_Moon_Midpoint",
+        "point_type": "Midpoint",
+        "sign": "Sco",
+        "position": 12.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.6692479999999998,
+        0.399168
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.045611,
+        1.1480382
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "midpoint",
+      "spec": {
+        "name": "Sun_Moon_Midpoint",
+        "point_type": "Midpoint",
+        "sign": "Sco",
+        "position": 12.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.2144,
+        0.29040000000000005
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.628866,
+        0.6904692
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "midpoint",
+      "spec": {
+        "name": "Sun_Moon_Midpoint",
+        "point_type": "Midpoint",
+        "sign": "Sco",
+        "position": 12.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.2144,
+        0.29040000000000005
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.628866,
+        0.6904692
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "house_cusp",
+      "spec": {
+        "name": "First_House",
+        "point_type": "House",
+        "sign": "Cap",
+        "position": 0.5,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        2.186352,
+        1.9232639999999999
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        1.0968246
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "house_cusp",
+      "spec": {
+        "name": "First_House",
+        "point_type": "House",
+        "sign": "Cap",
+        "position": 0.5,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        2.186352,
+        1.9232639999999999
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        1.0968246
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "house_cusp",
+      "spec": {
+        "name": "First_House",
+        "point_type": "House",
+        "sign": "Cap",
+        "position": 0.5,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.5906000000000002,
+        1.3992
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.6596676
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "house_cusp",
+      "spec": {
+        "name": "First_House",
+        "point_type": "House",
+        "sign": "Cap",
+        "position": 0.5,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.5906000000000002,
+        1.3992
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.6596676
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "star",
+      "spec": {
+        "name": "Sirius",
+        "point_type": "AstrologicalPoint",
+        "sign": "Can",
+        "position": 29.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.8325439999999997,
+        1.9232639999999999
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        0.9005058
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "star",
+      "spec": {
+        "name": "Sirius",
+        "point_type": "AstrologicalPoint",
+        "sign": "Can",
+        "position": 29.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.8325439999999997,
+        1.9232639999999999
+      ],
+      "degrees": [
+        1.6800000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1480382,
+        0.9005058
+      ],
+      "minutes": [
+        0.7252,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "star",
+      "spec": {
+        "name": "Sirius",
+        "point_type": "AstrologicalPoint",
+        "sign": "Can",
+        "position": 29.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.3332,
+        1.3992
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.5415948
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "star",
+      "spec": {
+        "name": "Sirius",
+        "point_type": "AstrologicalPoint",
+        "sign": "Can",
+        "position": 29.0,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.3332,
+        1.3992
+      ],
+      "degrees": [
+        1.59,
+        1.06
+      ],
+      "sign": [
+        0.6904692,
+        0.5415948
+      ],
+      "minutes": [
+        0.427,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "pars",
+      "spec": {
+        "name": "Pars_Fortunae",
+        "point_type": "AstrologicalPoint",
+        "sign": "Gem",
+        "position": 3.75,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": false,
+      "glyph": [
+        1.76904,
+        1.76904
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1224314,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "pars",
+      "spec": {
+        "name": "Pars_Fortunae",
+        "point_type": "AstrologicalPoint",
+        "sign": "Gem",
+        "position": 3.75,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "natal",
+      "show_motion_state": true,
+      "glyph": [
+        1.76904,
+        1.76904
+      ],
+      "degrees": [
+        1.0080000000000002,
+        1.12
+      ],
+      "sign": [
+        1.1224314,
+        1.1480382
+      ],
+      "minutes": [
+        1.3468,
+        1.036
+      ],
+      "rx": null
+    },
+    {
+      "point": "pars",
+      "spec": {
+        "name": "Pars_Fortunae",
+        "point_type": "AstrologicalPoint",
+        "sign": "Gem",
+        "position": 3.75,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": false,
+      "glyph": [
+        1.2870000000000001,
+        1.2870000000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6750684,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    },
+    {
+      "point": "pars",
+      "spec": {
+        "name": "Pars_Fortunae",
+        "point_type": "AstrologicalPoint",
+        "sign": "Gem",
+        "position": 3.75,
+        "retrograde": null,
+        "motion_state": null
+      },
+      "scales": "dual",
+      "show_motion_state": true,
+      "glyph": [
+        1.2870000000000001,
+        1.2870000000000001
+      ],
+      "degrees": [
+        0.9540000000000001,
+        1.06
+      ],
+      "sign": [
+        0.6750684,
+        0.6904692
+      ],
+      "minutes": [
+        0.7929999999999999,
+        0.61
+      ],
+      "rx": null
+    }
+  ]
+}

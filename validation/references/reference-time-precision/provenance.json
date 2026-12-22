@@ -1,0 +1,53 @@
+{
+  "source_pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repository": "https://github.com/g-battaglia/kerykeion",
+  "source_paths": [
+    "kerykeion/utilities/core.py",
+    "kerykeion/firdaria/factory.py",
+    "kerykeion/astrological_subject/factory.py"
+  ],
+  "generator": "tools/dump_time_precision_reference.py",
+  "python_version": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "engine": "NONE (pure time/formatting/rounding helpers; no ephemeris imports)",
+  "data_identity": {
+    "zoneinfo_tzpath": [
+      "/usr/share/zoneinfo",
+      "/usr/lib/zoneinfo",
+      "/usr/share/lib/zoneinfo",
+      "/etc/zoneinfo"
+    ],
+    "tzif_files": {
+      "America/New_York": {
+        "path": "/usr/share/zoneinfo/America/New_York",
+        "sha256": "e9ed07d7bee0c76a9d442d091ef1f01668fee7c4f26014c0a868b19fe6c18a95"
+      },
+      "Asia/Kathmandu": {
+        "path": "/usr/share/zoneinfo/Asia/Kathmandu",
+        "sha256": "fd1b1f79259b0abf24338611262ed7bfa8401221d6d7820586c5ec7e16cf8e83"
+      },
+      "Europe/Dublin": {
+        "path": "/usr/share/zoneinfo/Europe/Dublin",
+        "sha256": "75b0b9a6bad4fb50a098ebfffb8afdf1f0ffe6a9908fdd3d108f7148b647c889"
+      },
+      "Europe/Paris": {
+        "path": "/usr/share/zoneinfo/Europe/Paris",
+        "sha256": "ab77a1488a2dd4667a4f23072236e0d2845fe208405eec1b4834985629ba7af8"
+      },
+      "Europe/Rome": {
+        "path": "/usr/share/zoneinfo/Europe/Rome",
+        "sha256": "d5ade82cc4a232949b87d43157c84b2c355b66a6ac87cf6250ed6ead80b5018f"
+      },
+      "UTC": {
+        "path": "/usr/share/zoneinfo/UTC",
+        "sha256": "8b85846791ab2c8a5463c83a5be3c043e2570d7448434d41398969ed47e3e6f2"
+      }
+    }
+  },
+  "counts": {
+    "moments": 23,
+    "ancient": 86,
+    "bce": 15,
+    "grids": 30
+  },
+  "comparison": "Exact ISO and integer seconds; Gregorian JD operation sequence unchanged"
+}

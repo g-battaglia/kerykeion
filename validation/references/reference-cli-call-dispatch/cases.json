@@ -1,0 +1,837 @@
+{
+ "cases": [
+  {
+   "name": "list_wins_without_target",
+   "input": {
+    "target_arg": null,
+    "list_flag": true,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'kind': 'class', 'members': [{'kind': 'instance', 'name': 'run'}], 'owner': 'InstanceFactory'}]",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [],
+   "resolved": [],
+   "subjects_resolved": []
+  },
+  {
+   "name": "list_wins_with_target",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": true,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'kind': 'class', 'members': [{'kind': 'instance', 'name': 'run'}], 'owner': 'InstanceFactory'}]",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [],
+   "resolved": [],
+   "subjects_resolved": []
+  },
+  {
+   "name": "missing_target",
+   "input": {
+    "target_arg": null,
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "call needs a target (Factory.method) or --list.",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [],
+   "subjects_resolved": []
+  },
+  {
+   "name": "unknown_target",
+   "input": {
+    "target_arg": "Nope.missing",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "'Nope.missing' is not in the kerykeion public API; `kerykeion call` only dispatches to names in kerykeion.__all__.",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "Nope.missing"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "explain_instance",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": true,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": "json",
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'annotation': 'str', 'cli': 'cli', 'default': \"'x'\", 'name': 'label'}, {'annotation': 'int', 'cli': 'cli', 'default': '3', 'name': 'count'}, {'annotation': 'AstrologicalSubjectModel', 'cli': 'subject', 'default': '<required>', 'name': 'subject'}, {'annotation': 'int', 'cli': 'cli', 'default': '5', 'name': 'limit'}]",
+     "fmt": "json",
+     "output": null
+    }
+   ],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "explain_static_no_subjects",
+   "input": {
+    "target_arg": "StaticFactory.check",
+    "list_flag": null,
+    "explain_flag": true,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": "out.json"
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'annotation': 'bool', 'cli': 'cli', 'default': 'False', 'name': 'verbose'}, {'annotation': 'datetime.date | None', 'cli': 'cli', 'default': 'None', 'name': 'when'}]",
+     "fmt": null,
+     "output": "out.json"
+    }
+   ],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "StaticFactory.check"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "explain_dual_subjects",
+   "input": {
+    "target_arg": "DualSubjectFactory.pair",
+    "list_flag": null,
+    "explain_flag": true,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'annotation': 'AstrologicalSubjectModel', 'cli': 'subject', 'default': '<required>', 'name': 'first'}, {'annotation': '__main__.AstrologicalSubjectModel | None', 'cli': 'subject', 'default': 'None', 'name': 'second'}, {'annotation': 'str', 'cli': 'cli', 'default': \"'t'\", 'name': 'tag'}]",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "DualSubjectFactory.pair"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "explain_dup_name_merge",
+   "input": {
+    "target_arg": "DupNameFactory.run",
+    "list_flag": null,
+    "explain_flag": true,
+    "profile": null,
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "[{'annotation': 'int', 'cli': 'cli', 'default': '2', 'name': 'count'}, {'annotation': 'str', 'cli': 'cli', 'default': \"'e'\", 'name': 'extra'}]",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "DupNameFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_missing_equals",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "bare"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "--param expects key=value, got 'bare'",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_unknown_key_sorts_known",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "zzz=1"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "--param 'zzz' is not a parameter of InstanceFactory.run (known: count, label, limit, subject)",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_empty_key_unknown",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "=1"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "--param '' is not a parameter of InstanceFactory.run (known: count, label, limit, subject)",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_coercion_error_passthrough",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": "ada",
+    "subject2": null,
+    "param": [
+     "count=abc"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "invalid literal for int() with base 10: 'abc'",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_bool_miss_text",
+   "input": {
+    "target_arg": "StaticFactory.check",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "verbose=maybe"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "'maybe' is not a boolean; use true/false.",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "StaticFactory.check"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_literal_miss_with_hint",
+   "input": {
+    "target_arg": "bare_function",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "text=hi",
+     "tone=c"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "'c' is not a valid choice; choose from ['a', 'b']",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "bare_function"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "success_instance_with_subject_and_padding",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": "ada",
+    "subject2": null,
+    "param": [
+     " label = hi ",
+     "count= 4 ",
+     "limit=6"
+    ],
+    "fmt": "json",
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "'ran'",
+     "fmt": "json",
+     "output": null
+    }
+   ],
+   "invocations": [
+    {
+     "event": "init",
+     "owner": "InstanceFactory",
+     "kwargs": {
+      "label": "' hi '",
+      "count": "4"
+     }
+    },
+    {
+     "event": "method",
+     "owner": "InstanceFactory",
+     "member": "run",
+     "kwargs": {
+      "subject": "'<subject ada>'",
+      "limit": "6"
+     }
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": [
+    "ada"
+   ]
+  },
+  {
+   "name": "success_static_no_profile",
+   "input": {
+    "target_arg": "StaticFactory.check",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "verbose=yes",
+     "when=2025-06-01"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "'checked'",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [
+    {
+     "event": "static",
+     "owner": "StaticFactory",
+     "member": "check",
+     "kwargs": {
+      "verbose": "True",
+      "when": "datetime.date(2025, 6, 1)"
+     }
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "StaticFactory.check"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "success_bare_function_defaults",
+   "input": {
+    "target_arg": "bare_function",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "text=hi"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "'bare'",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [
+    {
+     "event": "function",
+     "owner": "bare_function",
+     "kwargs": {
+      "text": "'hi'",
+      "tone": "'a'"
+     }
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "bare_function"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "success_dual_second_alone_binds_index_one",
+   "input": {
+    "target_arg": "DualSubjectFactory.pair",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": "bob",
+    "param": [
+     "tag=t2"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "invocation_error_kind": "TypeError",
+   "invocation_error": "DualSubjectFactory.pair() missing 1 required positional argument: 'first'",
+   "emitted": [],
+   "invocations": [
+    {
+     "event": "init",
+     "owner": "DualSubjectFactory",
+     "kwargs": {}
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "DualSubjectFactory.pair"
+    }
+   ],
+   "subjects_resolved": [
+    "bob"
+   ]
+  },
+  {
+   "name": "bind_first_without_slot",
+   "input": {
+    "target_arg": "StaticFactory.check",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": "ada",
+    "subject2": null,
+    "param": null,
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "StaticFactory.check has no subject parameter; -s is not used here.",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "StaticFactory.check"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "bind_second_without_second_slot",
+   "input": {
+    "target_arg": "InstanceFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": "ada",
+    "subject2": "bob",
+    "param": [
+     "count=1",
+     "limit=1"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "InstanceFactory.run has fewer than two subject parameters; -S is not used here.",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "InstanceFactory.run"
+    }
+   ],
+   "subjects_resolved": [
+    "ada"
+   ]
+  },
+  {
+   "name": "success_dup_name_goes_to_both",
+   "input": {
+    "target_arg": "DupNameFactory.run",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "count=9",
+     "extra=z"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "'dup'",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [
+    {
+     "event": "init",
+     "owner": "DupNameFactory",
+     "kwargs": {
+      "count": "9"
+     }
+    },
+    {
+     "event": "method",
+     "owner": "DupNameFactory",
+     "member": "run",
+     "kwargs": {
+      "count": "9",
+      "extra": "'z'"
+     }
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "DupNameFactory.run"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "param_value_may_hold_equals",
+   "input": {
+    "target_arg": "bare_function",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "text=a=b"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": true,
+   "emitted": [
+    {
+     "repr": "'bare'",
+     "fmt": null,
+     "output": null
+    }
+   ],
+   "invocations": [
+    {
+     "event": "function",
+     "owner": "bare_function",
+     "kwargs": {
+      "text": "'a=b'",
+      "tone": "'a'"
+     }
+    }
+   ],
+   "resolved": [
+    {
+     "spec": "bare_function"
+    }
+   ],
+   "subjects_resolved": []
+  },
+  {
+   "name": "unknown_key_before_coercion",
+   "input": {
+    "target_arg": "StaticFactory.check",
+    "list_flag": null,
+    "explain_flag": null,
+    "profile": null,
+    "subject2": null,
+    "param": [
+     "verbose=yes",
+     "zzz=1"
+    ],
+    "fmt": null,
+    "output": null
+   },
+   "ok": false,
+   "error_kind": "ValueError",
+   "error": "--param 'zzz' is not a parameter of StaticFactory.check (known: verbose, when)",
+   "emitted": [],
+   "invocations": [],
+   "resolved": [
+    {
+     "spec": "StaticFactory.check"
+    }
+   ],
+   "subjects_resolved": []
+  }
+ ],
+ "explain_payloads": {
+  "InstanceFactory.run": [
+   {
+    "name": "label",
+    "annotation": "str",
+    "cli": "cli",
+    "default": "'x'"
+   },
+   {
+    "name": "count",
+    "annotation": "int",
+    "cli": "cli",
+    "default": "3"
+   },
+   {
+    "name": "subject",
+    "annotation": "AstrologicalSubjectModel",
+    "cli": "subject",
+    "default": "<required>"
+   },
+   {
+    "name": "limit",
+    "annotation": "int",
+    "cli": "cli",
+    "default": "5"
+   }
+  ],
+  "DualSubjectFactory.pair": [
+   {
+    "name": "first",
+    "annotation": "AstrologicalSubjectModel",
+    "cli": "subject",
+    "default": "<required>"
+   },
+   {
+    "name": "second",
+    "annotation": "__main__.AstrologicalSubjectModel | None",
+    "cli": "subject",
+    "default": "None"
+   },
+   {
+    "name": "tag",
+    "annotation": "str",
+    "cli": "cli",
+    "default": "'t'"
+   }
+  ],
+  "DupNameFactory.run": [
+   {
+    "name": "count",
+    "annotation": "int",
+    "cli": "cli",
+    "default": "2"
+   },
+   {
+    "name": "extra",
+    "annotation": "str",
+    "cli": "cli",
+    "default": "'e'"
+   }
+  ],
+  "bare_function": [
+   {
+    "name": "text",
+    "annotation": "str",
+    "cli": "cli",
+    "default": "<required>"
+   },
+   {
+    "name": "tone",
+    "annotation": "Literal['a', 'b']",
+    "cli": "cli",
+    "default": "'a'"
+   }
+  ]
+ },
+ "targets": {
+  "InstanceFactory.run": {
+   "owner": "InstanceFactory",
+   "member": "run",
+   "kind": "instance",
+   "needs_instance": true,
+   "init": [
+    "label",
+    "count"
+   ],
+   "method": [
+    "subject",
+    "limit"
+   ]
+  },
+  "StaticFactory.check": {
+   "owner": "StaticFactory",
+   "member": "check",
+   "kind": "static",
+   "needs_instance": false,
+   "init": [],
+   "method": [
+    "verbose",
+    "when"
+   ]
+  },
+  "bare_function": {
+   "owner": "bare_function",
+   "member": null,
+   "kind": "function",
+   "needs_instance": false,
+   "init": [],
+   "method": [
+    "text",
+    "tone"
+   ]
+  },
+  "DualSubjectFactory.pair": {
+   "owner": "DualSubjectFactory",
+   "member": "pair",
+   "kind": "instance",
+   "needs_instance": true,
+   "init": [],
+   "method": [
+    "first",
+    "second",
+    "tag"
+   ]
+  },
+  "DupNameFactory.run": {
+   "owner": "DupNameFactory",
+   "member": "run",
+   "kind": "instance",
+   "needs_instance": true,
+   "init": [
+    "count"
+   ],
+   "method": [
+    "count",
+    "extra"
+   ]
+  }
+ }
+}

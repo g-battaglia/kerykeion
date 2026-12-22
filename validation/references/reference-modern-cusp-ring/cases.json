@@ -1,0 +1,380 @@
+{
+ "cases": {
+  "typical": {
+   "inputs": {
+    "houses": [
+     {
+      "name": "First_House",
+      "abs_pos": 12.5,
+      "position": 12.5,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Second_House",
+      "abs_pos": 38.2,
+      "position": 8.200000000000003,
+      "sign": "Tau",
+      "sign_num": 1
+     },
+     {
+      "name": "Third_House",
+      "abs_pos": 64.9,
+      "position": 4.900000000000006,
+      "sign": "Gem",
+      "sign_num": 2
+     },
+     {
+      "name": "Fourth_House",
+      "abs_pos": 92.1,
+      "position": 2.0999999999999943,
+      "sign": "Can",
+      "sign_num": 3
+     },
+     {
+      "name": "Fifth_House",
+      "abs_pos": 121.7,
+      "position": 1.7000000000000028,
+      "sign": "Leo",
+      "sign_num": 4
+     },
+     {
+      "name": "Sixth_House",
+      "abs_pos": 152.3,
+      "position": 2.3000000000000114,
+      "sign": "Vir",
+      "sign_num": 5
+     },
+     {
+      "name": "Seventh_House",
+      "abs_pos": 192.5,
+      "position": 12.5,
+      "sign": "Lib",
+      "sign_num": 6
+     },
+     {
+      "name": "Eighth_House",
+      "abs_pos": 218.2,
+      "position": 8.199999999999989,
+      "sign": "Sco",
+      "sign_num": 7
+     },
+     {
+      "name": "Ninth_House",
+      "abs_pos": 244.9,
+      "position": 4.900000000000006,
+      "sign": "Sag",
+      "sign_num": 8
+     },
+     {
+      "name": "Tenth_House",
+      "abs_pos": 272.1,
+      "position": 2.1000000000000227,
+      "sign": "Cap",
+      "sign_num": 9
+     },
+     {
+      "name": "Eleventh_House",
+      "abs_pos": 301.7,
+      "position": 1.6999999999999886,
+      "sign": "Aqu",
+      "sign_num": 10
+     },
+     {
+      "name": "Twelfth_House",
+      "abs_pos": 332.3,
+      "position": 2.3000000000000114,
+      "sign": "Pis",
+      "sign_num": 11
+     }
+    ],
+    "seventh": 192.5,
+    "show_zodiac_background_ring": true,
+    "horoscope_id": "0"
+   },
+   "svg": "<g kr:node=\"CuspRing\">\n<path d=\"M 0.0,50.0 A 50.0,50.0 0 1,1 100.0,50.0 A 50.0,50.0 0 1,1 0.0,50.0 M 4.347999999999999,50.0 A 45.652,45.652 0 1,1 95.652,50.0 A 45.652,45.652 0 1,1 4.347999999999999,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"12.5\" kr:signposition=\"12.5\" kr:sign=\"Ari\" kr:slug=\"First_House\" kr:horoscope=\"0\" transform=\"rotate(-0.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(94.000000 50.0 2.1739999999999995)\">30'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(90.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(86.000000 50.0 2.1739999999999995)\">12\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"38.2\" kr:signposition=\"8.200000000000003\" kr:sign=\"Tau\" kr:slug=\"Second_House\" kr:horoscope=\"0\" transform=\"rotate(-25.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(119.700000 50.0 2.1739999999999995)\">12'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(115.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Tau\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(111.700000 50.0 2.1739999999999995)\">8\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"64.9\" kr:signposition=\"4.900000000000006\" kr:sign=\"Gem\" kr:slug=\"Third_House\" kr:horoscope=\"0\" transform=\"rotate(-52.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(146.400000 50.0 2.1739999999999995)\">54'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(142.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Gem\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(138.400000 50.0 2.1739999999999995)\">4\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"92.1\" kr:signposition=\"2.0999999999999943\" kr:sign=\"Can\" kr:slug=\"Fourth_House\" kr:horoscope=\"0\" transform=\"rotate(-79.600000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(173.600000 50.0 2.1739999999999995)\">5'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(169.600000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(165.600000 50.0 2.1739999999999995)\">2\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"121.7\" kr:signposition=\"1.7000000000000028\" kr:sign=\"Leo\" kr:slug=\"Fifth_House\" kr:horoscope=\"0\" transform=\"rotate(-109.200000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(203.200000 50.0 2.1739999999999995)\">42'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(199.200000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Leo\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(195.200000 50.0 2.1739999999999995)\">1\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"152.3\" kr:signposition=\"2.3000000000000114\" kr:sign=\"Vir\" kr:slug=\"Sixth_House\" kr:horoscope=\"0\" transform=\"rotate(-139.800000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(233.800000 50.0 2.1739999999999995)\">18'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(229.800000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Vir\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(225.800000 50.0 2.1739999999999995)\">2\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"192.5\" kr:signposition=\"12.5\" kr:sign=\"Lib\" kr:slug=\"Seventh_House\" kr:horoscope=\"0\" transform=\"rotate(-180.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(266.000000 50.0 2.1739999999999995)\">30'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(270.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(274.000000 50.0 2.1739999999999995)\">12\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"218.2\" kr:signposition=\"8.199999999999989\" kr:sign=\"Sco\" kr:slug=\"Eighth_House\" kr:horoscope=\"0\" transform=\"rotate(-205.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(291.700000 50.0 2.1739999999999995)\">11'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(295.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(299.700000 50.0 2.1739999999999995)\">8\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"244.9\" kr:signposition=\"4.900000000000006\" kr:sign=\"Sag\" kr:slug=\"Ninth_House\" kr:horoscope=\"0\" transform=\"rotate(-232.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(318.400000 50.0 2.1739999999999995)\">54'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(322.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Sag\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(326.400000 50.0 2.1739999999999995)\">4\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"272.1\" kr:signposition=\"2.1000000000000227\" kr:sign=\"Cap\" kr:slug=\"Tenth_House\" kr:horoscope=\"0\" transform=\"rotate(-259.600000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(345.600000 50.0 2.1739999999999995)\">6'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(349.600000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Cap\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(353.600000 50.0 2.1739999999999995)\">2\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"301.7\" kr:signposition=\"1.6999999999999886\" kr:sign=\"Aqu\" kr:slug=\"Eleventh_House\" kr:horoscope=\"0\" transform=\"rotate(-289.200000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(375.200000 50.0 2.1739999999999995)\">41'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(379.200000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Aqu\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(383.200000 50.0 2.1739999999999995)\">1\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"332.3\" kr:signposition=\"2.3000000000000114\" kr:sign=\"Pis\" kr:slug=\"Twelfth_House\" kr:horoscope=\"0\" transform=\"rotate(-319.800000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(405.800000 50.0 2.1739999999999995)\">18'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(409.800000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Pis\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(413.800000 50.0 2.1739999999999995)\">2\u00ba</text>\n  </g>\n</g>\n"
+  },
+  "crowded": {
+   "inputs": {
+    "houses": [
+     {
+      "name": "First_House",
+      "abs_pos": 3.1,
+      "position": 3.1,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Second_House",
+      "abs_pos": 10.2,
+      "position": 10.2,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Third_House",
+      "abs_pos": 17.4,
+      "position": 17.4,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Fourth_House",
+      "abs_pos": 48.6,
+      "position": 18.6,
+      "sign": "Tau",
+      "sign_num": 1
+     },
+     {
+      "name": "Fifth_House",
+      "abs_pos": 79.3,
+      "position": 19.299999999999997,
+      "sign": "Gem",
+      "sign_num": 2
+     },
+     {
+      "name": "Sixth_House",
+      "abs_pos": 110.8,
+      "position": 20.799999999999997,
+      "sign": "Can",
+      "sign_num": 3
+     },
+     {
+      "name": "Seventh_House",
+      "abs_pos": 141.2,
+      "position": 21.19999999999999,
+      "sign": "Leo",
+      "sign_num": 4
+     },
+     {
+      "name": "Eighth_House",
+      "abs_pos": 172.6,
+      "position": 22.599999999999994,
+      "sign": "Vir",
+      "sign_num": 5
+     },
+     {
+      "name": "Ninth_House",
+      "abs_pos": 203.9,
+      "position": 23.900000000000006,
+      "sign": "Lib",
+      "sign_num": 6
+     },
+     {
+      "name": "Tenth_House",
+      "abs_pos": 235.4,
+      "position": 25.400000000000006,
+      "sign": "Sco",
+      "sign_num": 7
+     },
+     {
+      "name": "Eleventh_House",
+      "abs_pos": 266.1,
+      "position": 26.100000000000023,
+      "sign": "Sag",
+      "sign_num": 8
+     },
+     {
+      "name": "Twelfth_House",
+      "abs_pos": 297.8,
+      "position": 27.80000000000001,
+      "sign": "Cap",
+      "sign_num": 9
+     }
+    ],
+    "seventh": 141.2,
+    "show_zodiac_background_ring": true,
+    "horoscope_id": "0"
+   },
+   "svg": "<g kr:node=\"CuspRing\">\n<path d=\"M 0.0,50.0 A 50.0,50.0 0 1,1 100.0,50.0 A 50.0,50.0 0 1,1 0.0,50.0 M 4.347999999999999,50.0 A 45.652,45.652 0 1,1 95.652,50.0 A 45.652,45.652 0 1,1 4.347999999999999,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"3.1\" kr:signposition=\"3.1\" kr:sign=\"Ari\" kr:slug=\"First_House\" kr:horoscope=\"0\" transform=\"rotate(-41.900000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(135.323026 50.0 1.1283)\">6'</text>\n    <g transform=\"translate(50.0 1.1283) rotate(131.900000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(128.476974 50.0 1.1283)\">3\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"10.2\" kr:signposition=\"10.2\" kr:sign=\"Ari\" kr:slug=\"Second_House\" kr:horoscope=\"0\" transform=\"rotate(-49.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(142.423026 50.0 3.2197)\">11'</text>\n    <g transform=\"translate(50.0 3.2197) rotate(139.000000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(135.576974 50.0 3.2197)\">10\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"17.4\" kr:signposition=\"17.4\" kr:sign=\"Ari\" kr:slug=\"Third_House\" kr:horoscope=\"0\" transform=\"rotate(-56.200000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(149.623026 50.0 1.1283)\">23'</text>\n    <g transform=\"translate(50.0 1.1283) rotate(146.200000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(142.776974 50.0 1.1283)\">17\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"48.6\" kr:signposition=\"18.6\" kr:sign=\"Tau\" kr:slug=\"Fourth_House\" kr:horoscope=\"0\" transform=\"rotate(-87.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(180.823026 50.0 2.1739999999999995)\">36'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(177.400000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Tau\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(173.976974 50.0 2.1739999999999995)\">18\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"79.3\" kr:signposition=\"19.299999999999997\" kr:sign=\"Gem\" kr:slug=\"Fifth_House\" kr:horoscope=\"0\" transform=\"rotate(-118.100000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(211.523026 50.0 2.1739999999999995)\">17'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(208.100000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Gem\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(204.676974 50.0 2.1739999999999995)\">19\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"110.8\" kr:signposition=\"20.799999999999997\" kr:sign=\"Can\" kr:slug=\"Sixth_House\" kr:horoscope=\"0\" transform=\"rotate(-149.600000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(243.023026 50.0 2.1739999999999995)\">47'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(239.600000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(236.176974 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"141.2\" kr:signposition=\"21.19999999999999\" kr:sign=\"Leo\" kr:slug=\"Seventh_House\" kr:horoscope=\"0\" transform=\"rotate(-180.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(266.576974 50.0 2.1739999999999995)\">11'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(270.000000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Leo\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(273.423026 50.0 2.1739999999999995)\">21\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"172.6\" kr:signposition=\"22.599999999999994\" kr:sign=\"Vir\" kr:slug=\"Eighth_House\" kr:horoscope=\"0\" transform=\"rotate(-211.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(297.976974 50.0 2.1739999999999995)\">35'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(301.400000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Vir\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(304.823026 50.0 2.1739999999999995)\">22\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"203.9\" kr:signposition=\"23.900000000000006\" kr:sign=\"Lib\" kr:slug=\"Ninth_House\" kr:horoscope=\"0\" transform=\"rotate(-242.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(329.276974 50.0 2.1739999999999995)\">54'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(332.700000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(336.123026 50.0 2.1739999999999995)\">23\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"235.4\" kr:signposition=\"25.400000000000006\" kr:sign=\"Sco\" kr:slug=\"Tenth_House\" kr:horoscope=\"0\" transform=\"rotate(-274.200000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(360.776974 50.0 2.1739999999999995)\">24'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(364.200000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(367.623026 50.0 2.1739999999999995)\">25\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"266.1\" kr:signposition=\"26.100000000000023\" kr:sign=\"Sag\" kr:slug=\"Eleventh_House\" kr:horoscope=\"0\" transform=\"rotate(-304.900000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(391.476974 50.0 2.1739999999999995)\">6'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(394.900000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Sag\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(398.323026 50.0 2.1739999999999995)\">26\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"297.8\" kr:signposition=\"27.80000000000001\" kr:sign=\"Cap\" kr:slug=\"Twelfth_House\" kr:horoscope=\"0\" transform=\"rotate(-336.600000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(423.176974 50.0 2.1739999999999995)\">48'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(426.600000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Cap\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(430.023026 50.0 2.1739999999999995)\">27\u00ba</text>\n  </g>\n</g>\n"
+  },
+  "reversed": {
+   "inputs": {
+    "houses": [
+     {
+      "name": "First_House",
+      "abs_pos": 350.0,
+      "position": 20.0,
+      "sign": "Pis",
+      "sign_num": 11
+     },
+     {
+      "name": "Second_House",
+      "abs_pos": 320.7,
+      "position": 20.69999999999999,
+      "sign": "Aqu",
+      "sign_num": 10
+     },
+     {
+      "name": "Third_House",
+      "abs_pos": 291.4,
+      "position": 21.399999999999977,
+      "sign": "Cap",
+      "sign_num": 9
+     },
+     {
+      "name": "Fourth_House",
+      "abs_pos": 260.0,
+      "position": 20.0,
+      "sign": "Sag",
+      "sign_num": 8
+     },
+     {
+      "name": "Fifth_House",
+      "abs_pos": 230.7,
+      "position": 20.69999999999999,
+      "sign": "Sco",
+      "sign_num": 7
+     },
+     {
+      "name": "Sixth_House",
+      "abs_pos": 201.4,
+      "position": 21.400000000000006,
+      "sign": "Lib",
+      "sign_num": 6
+     },
+     {
+      "name": "Seventh_House",
+      "abs_pos": 170.0,
+      "position": 20.0,
+      "sign": "Vir",
+      "sign_num": 5
+     },
+     {
+      "name": "Eighth_House",
+      "abs_pos": 140.7,
+      "position": 20.69999999999999,
+      "sign": "Leo",
+      "sign_num": 4
+     },
+     {
+      "name": "Ninth_House",
+      "abs_pos": 111.4,
+      "position": 21.400000000000006,
+      "sign": "Can",
+      "sign_num": 3
+     },
+     {
+      "name": "Tenth_House",
+      "abs_pos": 80.0,
+      "position": 20.0,
+      "sign": "Gem",
+      "sign_num": 2
+     },
+     {
+      "name": "Eleventh_House",
+      "abs_pos": 50.7,
+      "position": 20.700000000000003,
+      "sign": "Tau",
+      "sign_num": 1
+     },
+     {
+      "name": "Twelfth_House",
+      "abs_pos": 21.4,
+      "position": 21.4,
+      "sign": "Ari",
+      "sign_num": 0
+     }
+    ],
+    "seventh": 170.0,
+    "show_zodiac_background_ring": true,
+    "horoscope_id": "0"
+   },
+   "svg": "<g kr:node=\"CuspRing\">\n<path d=\"M 0.0,50.0 A 50.0,50.0 0 1,1 100.0,50.0 A 50.0,50.0 0 1,1 0.0,50.0 M 4.347999999999999,50.0 A 45.652,45.652 0 1,1 95.652,50.0 A 45.652,45.652 0 1,1 4.347999999999999,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"350.0\" kr:signposition=\"20.0\" kr:sign=\"Pis\" kr:slug=\"First_House\" kr:horoscope=\"0\" transform=\"rotate(-0.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(94.000000 50.0 2.1739999999999995)\">0'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(90.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Pis\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(86.000000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"320.7\" kr:signposition=\"20.69999999999999\" kr:sign=\"Aqu\" kr:slug=\"Second_House\" kr:horoscope=\"0\" transform=\"rotate(-330.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(416.700000 50.0 2.1739999999999995)\">41'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(420.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Aqu\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(424.700000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"291.4\" kr:signposition=\"21.399999999999977\" kr:sign=\"Cap\" kr:slug=\"Third_House\" kr:horoscope=\"0\" transform=\"rotate(-301.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(387.400000 50.0 2.1739999999999995)\">23'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(391.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Cap\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(395.400000 50.0 2.1739999999999995)\">21\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"260.0\" kr:signposition=\"20.0\" kr:sign=\"Sag\" kr:slug=\"Fourth_House\" kr:horoscope=\"0\" transform=\"rotate(-270.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(356.000000 50.0 2.1739999999999995)\">0'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(360.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Sag\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(364.000000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"230.7\" kr:signposition=\"20.69999999999999\" kr:sign=\"Sco\" kr:slug=\"Fifth_House\" kr:horoscope=\"0\" transform=\"rotate(-240.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(326.700000 50.0 2.1739999999999995)\">41'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(330.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(334.700000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"201.4\" kr:signposition=\"21.400000000000006\" kr:sign=\"Lib\" kr:slug=\"Sixth_House\" kr:horoscope=\"0\" transform=\"rotate(-211.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(297.400000 50.0 2.1739999999999995)\">24'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(301.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(305.400000 50.0 2.1739999999999995)\">21\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"170.0\" kr:signposition=\"20.0\" kr:sign=\"Vir\" kr:slug=\"Seventh_House\" kr:horoscope=\"0\" transform=\"rotate(-180.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(266.000000 50.0 2.1739999999999995)\">0'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(270.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Vir\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(274.000000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"140.7\" kr:signposition=\"20.69999999999999\" kr:sign=\"Leo\" kr:slug=\"Eighth_House\" kr:horoscope=\"0\" transform=\"rotate(-150.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(244.700000 50.0 2.1739999999999995)\">41'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(240.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Leo\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(236.700000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"111.4\" kr:signposition=\"21.400000000000006\" kr:sign=\"Can\" kr:slug=\"Ninth_House\" kr:horoscope=\"0\" transform=\"rotate(-121.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(215.400000 50.0 2.1739999999999995)\">24'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(211.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(207.400000 50.0 2.1739999999999995)\">21\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"80.0\" kr:signposition=\"20.0\" kr:sign=\"Gem\" kr:slug=\"Tenth_House\" kr:horoscope=\"0\" transform=\"rotate(-90.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(184.000000 50.0 2.1739999999999995)\">0'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(180.000000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Gem\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(176.000000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"50.7\" kr:signposition=\"20.700000000000003\" kr:sign=\"Tau\" kr:slug=\"Eleventh_House\" kr:horoscope=\"0\" transform=\"rotate(-60.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(154.700000 50.0 2.1739999999999995)\">42'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(150.700000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Tau\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(146.700000 50.0 2.1739999999999995)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"21.4\" kr:signposition=\"21.4\" kr:sign=\"Ari\" kr:slug=\"Twelfth_House\" kr:horoscope=\"0\" transform=\"rotate(-31.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-4.000000 50.0 50.0) rotate(125.400000 50.0 2.1739999999999995)\">23'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(121.400000) scale(0.0765) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.9\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(4.000000 50.0 50.0) rotate(117.400000 50.0 2.1739999999999995)\">21\u00ba</text>\n  </g>\n</g>\n"
+  },
+  "no_background": {
+   "inputs": {
+    "houses": [
+     {
+      "name": "First_House",
+      "abs_pos": 5.0,
+      "position": 5.0,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Second_House",
+      "abs_pos": 15.5,
+      "position": 15.5,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Third_House",
+      "abs_pos": 25.2,
+      "position": 25.2,
+      "sign": "Ari",
+      "sign_num": 0
+     },
+     {
+      "name": "Fourth_House",
+      "abs_pos": 40.7,
+      "position": 10.700000000000003,
+      "sign": "Tau",
+      "sign_num": 1
+     },
+     {
+      "name": "Fifth_House",
+      "abs_pos": 55.1,
+      "position": 25.1,
+      "sign": "Tau",
+      "sign_num": 1
+     },
+     {
+      "name": "Sixth_House",
+      "abs_pos": 70.9,
+      "position": 10.900000000000006,
+      "sign": "Gem",
+      "sign_num": 2
+     },
+     {
+      "name": "Seventh_House",
+      "abs_pos": 85.3,
+      "position": 25.299999999999997,
+      "sign": "Gem",
+      "sign_num": 2
+     },
+     {
+      "name": "Eighth_House",
+      "abs_pos": 100.6,
+      "position": 10.599999999999994,
+      "sign": "Can",
+      "sign_num": 3
+     },
+     {
+      "name": "Ninth_House",
+      "abs_pos": 115.2,
+      "position": 25.200000000000003,
+      "sign": "Can",
+      "sign_num": 3
+     },
+     {
+      "name": "Tenth_House",
+      "abs_pos": 130.8,
+      "position": 10.800000000000011,
+      "sign": "Leo",
+      "sign_num": 4
+     },
+     {
+      "name": "Eleventh_House",
+      "abs_pos": 140.4,
+      "position": 20.400000000000006,
+      "sign": "Leo",
+      "sign_num": 4
+     },
+     {
+      "name": "Twelfth_House",
+      "abs_pos": 150.1,
+      "position": 0.09999999999999432,
+      "sign": "Vir",
+      "sign_num": 5
+     }
+    ],
+    "seventh": 85.3,
+    "show_zodiac_background_ring": false,
+    "horoscope_id": null
+   },
+   "svg": "<g kr:node=\"CuspRing\">\n<path d=\"M 0.0,50.0 A 50.0,50.0 0 1,1 100.0,50.0 A 50.0,50.0 0 1,1 0.0,50.0 M 4.347999999999999,50.0 A 45.652,45.652 0 1,1 95.652,50.0 A 45.652,45.652 0 1,1 4.347999999999999,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"5.0\" kr:signposition=\"5.0\" kr:sign=\"Ari\" kr:slug=\"First_House\" transform=\"rotate(-99.700000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(193.123026 50.0 2.1739999999999995)\">0'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(189.700000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(186.276974 50.0 2.1739999999999995)\">5\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"15.5\" kr:signposition=\"15.5\" kr:sign=\"Ari\" kr:slug=\"Second_House\" transform=\"rotate(-110.200000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(203.623026 50.0 1.1283)\">30'</text>\n    <g transform=\"translate(50.0 1.1283) rotate(200.200000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(196.776974 50.0 1.1283)\">15\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"25.2\" kr:signposition=\"25.2\" kr:sign=\"Ari\" kr:slug=\"Third_House\" transform=\"rotate(-119.900000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(213.323026 50.0 3.2197)\">11'</text>\n    <g transform=\"translate(50.0 3.2197) rotate(209.900000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Ari\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(206.476974 50.0 3.2197)\">25\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"40.7\" kr:signposition=\"10.700000000000003\" kr:sign=\"Tau\" kr:slug=\"Fourth_House\" transform=\"rotate(-135.400000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(228.823026 50.0 2.1739999999999995)\">42'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(225.400000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Tau\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(221.976974 50.0 2.1739999999999995)\">10\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"55.1\" kr:signposition=\"25.1\" kr:sign=\"Tau\" kr:slug=\"Fifth_House\" transform=\"rotate(-149.800000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(243.223026 50.0 2.1739999999999995)\">6'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(239.800000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Tau\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(236.376974 50.0 2.1739999999999995)\">25\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"70.9\" kr:signposition=\"10.900000000000006\" kr:sign=\"Gem\" kr:slug=\"Sixth_House\" transform=\"rotate(-165.600000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(259.023026 50.0 2.1739999999999995)\">54'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(255.600000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Gem\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(252.176974 50.0 2.1739999999999995)\">10\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"85.3\" kr:signposition=\"25.299999999999997\" kr:sign=\"Gem\" kr:slug=\"Seventh_House\" transform=\"rotate(-180.000000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(266.576974 50.0 2.1739999999999995)\">17'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(270.000000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Gem\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(273.423026 50.0 2.1739999999999995)\">25\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"100.6\" kr:signposition=\"10.599999999999994\" kr:sign=\"Can\" kr:slug=\"Eighth_House\" transform=\"rotate(-195.300000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(281.876974 50.0 2.1739999999999995)\">35'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(285.300000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(288.723026 50.0 2.1739999999999995)\">10\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"115.2\" kr:signposition=\"25.200000000000003\" kr:sign=\"Can\" kr:slug=\"Ninth_House\" transform=\"rotate(-209.900000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(296.476974 50.0 2.1739999999999995)\">12'</text>\n    <g transform=\"translate(50.0 2.1739999999999995) rotate(299.900000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Can\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"2.1739999999999995\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(303.323026 50.0 2.1739999999999995)\">25\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"130.8\" kr:signposition=\"10.800000000000011\" kr:sign=\"Leo\" kr:slug=\"Tenth_House\" transform=\"rotate(-225.500000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(312.076974 50.0 1.1283)\">48'</text>\n    <g transform=\"translate(50.0 1.1283) rotate(315.500000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Leo\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(318.923026 50.0 1.1283)\">10\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"140.4\" kr:signposition=\"20.400000000000006\" kr:sign=\"Leo\" kr:slug=\"Eleventh_House\" transform=\"rotate(-235.100000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(321.676974 50.0 3.2197)\">24'</text>\n    <g transform=\"translate(50.0 3.2197) rotate(325.100000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Leo\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"3.2197\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(328.523026 50.0 3.2197)\">20\u00ba</text>\n  </g>\n  <g kr:node=\"Cusp\" kr:absoluteposition=\"150.1\" kr:signposition=\"0.09999999999999432\" kr:sign=\"Vir\" kr:slug=\"Twelfth_House\" transform=\"rotate(-244.800000 50.0 50.0)\">\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(3.423026 50.0 50.0) rotate(331.376974 50.0 1.1283)\">5'</text>\n    <g transform=\"translate(50.0 1.1283) rotate(334.800000) scale(0.0654) translate(-16 -16)\">\n      <use xlink:href=\"#Vir\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" />\n    </g>\n    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"1.1283\" font-size=\"1.6259\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\" font-weight=\"500\" transform=\"rotate(-3.423026 50.0 50.0) rotate(338.223026 50.0 1.1283)\">0\u00ba</text>\n  </g>\n<g transform=\"rotate(-289.700000 50.0 50.0) translate(50.0 2.75) rotate(379.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Lib\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n<g transform=\"rotate(-319.700000 50.0 50.0) translate(50.0 2.75) rotate(409.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Sco\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n<g transform=\"rotate(-349.700000 50.0 50.0) translate(50.0 2.75) rotate(439.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Sag\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n<g transform=\"rotate(-19.700000 50.0 50.0) translate(50.0 2.75) rotate(109.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Cap\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n<g transform=\"rotate(-49.700000 50.0 50.0) translate(50.0 2.75) rotate(139.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Aqu\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n<g transform=\"rotate(-79.700000 50.0 50.0) translate(50.0 2.75) rotate(169.700000) scale(0.0654) translate(-16 -16)\">\n  <use xlink:href=\"#Pis\" fill=\"var(--kerykeion-chart-color-paper-0, #333333)\"/>\n</g>\n</g>\n"
+  }
+ }
+}

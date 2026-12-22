@@ -1,0 +1,11 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned analysis handlers exec-ed from `git show <pin>` (commands._shared exec-ed for real and wired in; subject_resolver.resolve_subject script-stubbed with queued subjects; kerykeion factories raise if touched except a DominantsFactory stub reporting the AST-extracted _BUILTIN_STRATEGIES keys)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/analysis.py": "64f9b9b2dbd91c8a5d48aa7cdc9206d67ea1eaee681e8a7c2c9407506728fd60",
+    "kerykeion/dominants/factory.py": "4aaa75c0ff4106cf1cf5171819495cb565b0f23187510075deb84baf2de01e0b"
+  },
+  "scope": "analysis aspects declination/ecliptic/axis guards, dominants method/custom-weights, relationship-score use_only_major_aspects mapping"
+}

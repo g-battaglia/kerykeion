@@ -1,0 +1,10 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned call dispatcher exec-ed from `git show <pin>` (commands._shared exec-ed for real and wired in; registry/introspect/subject_resolver script-stubbed with known parameter sets and subject slots; coerce_value records (name, raw) pairs; factories raise if touched)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/call.py": "7041a13a6b5daca7e6b5b9cd43f257fda070583f4cfcad3293d810baeb9e047f"
+  },
+  "scope": "call missing-target guard, --param item shape and unknown-key refusal, -s/-S subject-slot assignment"
+}

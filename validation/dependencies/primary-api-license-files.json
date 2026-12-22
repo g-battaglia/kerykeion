@@ -1,0 +1,224 @@
+{
+  "purpose": "Current primary API SDK and support package grants. Original inventories and grants remain retained separately.",
+  "packages": [
+    {
+      "name": "chrono",
+      "version": "0.4.42",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE.txt",
+          "file": "assets/licenses/rust/chrono-0.4.42/LICENSE.txt",
+          "sha256": "a3d4e565d73d108b07074757733e1dcd3ee20617350a135e1122935881311d50"
+        }
+      ]
+    },
+    {
+      "name": "libephemeris-core",
+      "version": "2.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "AGPL-3.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "COPYING",
+          "file": "assets/licenses/rust/libephemeris-core-2.0.0/COPYING",
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        },
+        {
+          "upstream_file": "THIRD_PARTY_NOTICES.md",
+          "file": "assets/licenses/rust/libephemeris-core-2.0.0/THIRD_PARTY_NOTICES.md",
+          "sha256": "0ddaaaed68ce5e0feb60d56fbf412f0b9e3c084b96f796c44f6eea59e9989957"
+        }
+      ]
+    },
+    {
+      "name": "libephemeris-core-data",
+      "version": "1.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "AGPL-3.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "COPYING",
+          "file": "assets/licenses/rust/libephemeris-core-data-1.0.0/COPYING",
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        },
+        {
+          "upstream_file": "THIRD_PARTY_NOTICES.md",
+          "file": "assets/licenses/rust/libephemeris-core-data-1.0.0/THIRD_PARTY_NOTICES.md",
+          "sha256": "ca6c0de733c352c77fd3da71c8a8d64f93be763fa939f83435c857d1e0e85bca"
+        }
+      ]
+    },
+    {
+      "name": "md-5",
+      "version": "0.10.6",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/md-5-0.10.6/LICENSE-APACHE",
+          "sha256": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/md-5-0.10.6/LICENSE-MIT",
+          "sha256": "b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1"
+        }
+      ]
+    },
+    {
+      "name": "bytemuck",
+      "version": "1.25.2",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/bytemuck-1.25.2/LICENSE-APACHE",
+          "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/bytemuck-1.25.2/LICENSE-MIT",
+          "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2"
+        },
+        {
+          "upstream_file": "LICENSE-ZLIB",
+          "file": "assets/licenses/rust/bytemuck-1.25.2/LICENSE-ZLIB",
+          "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+        }
+      ]
+    },
+    {
+      "name": "safe_arch",
+      "version": "0.7.4",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE.md",
+          "file": "assets/licenses/rust/safe_arch-0.7.4/LICENSE-APACHE.md",
+          "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+        },
+        {
+          "upstream_file": "LICENSE-MIT.md",
+          "file": "assets/licenses/rust/safe_arch-0.7.4/LICENSE-MIT.md",
+          "sha256": "e57011537d230b14e790f6666dc00816f7b371ebbd7da8a12491e51086fec278"
+        },
+        {
+          "upstream_file": "LICENSE-ZLIB.md",
+          "file": "assets/licenses/rust/safe_arch-0.7.4/LICENSE-ZLIB.md",
+          "sha256": "c43b9a9b1387ed53d2c49263838261129a010e280e3a174a792242c3e2c98db9"
+        }
+      ]
+    },
+    {
+      "name": "wide",
+      "version": "0.7.33",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "Zlib OR Apache-2.0 OR MIT",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-ZLIB.md",
+          "file": "assets/licenses/rust/wide-0.7.33/LICENSE-ZLIB.md",
+          "sha256": "c43b9a9b1387ed53d2c49263838261129a010e280e3a174a792242c3e2c98db9"
+        }
+      ]
+    },
+    {
+      "name": "rust-swisseph-bindings",
+      "version": "2.0.1",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "AGPL-3.0-only",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE",
+          "file": "assets/licenses/rust/rust-swisseph-bindings-2.0.1/LICENSE",
+          "sha256": "5132c7f0475b02c8107a2e0f0363e70423c62d2664ab927e76193226e5e05905"
+        },
+        {
+          "upstream_file": "swisseph/LICENSE",
+          "file": "assets/licenses/rust/rust-swisseph-bindings-2.0.1/swisseph/LICENSE",
+          "sha256": "b6345743292c516d07799dfad46f1a641e5270da2160cc4d6bd54594d6faa991"
+        },
+        {
+          "upstream_file": "swisseph/LICENSE.TXT",
+          "file": "assets/licenses/rust/rust-swisseph-bindings-2.0.1/swisseph/LICENSE.TXT",
+          "sha256": "b6345743292c516d07799dfad46f1a641e5270da2160cc4d6bd54594d6faa991"
+        },
+        {
+          "upstream_file": "swisseph/agpl-3.0.txt",
+          "file": "assets/licenses/rust/rust-swisseph-bindings-2.0.1/swisseph/agpl-3.0.txt",
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        }
+      ]
+    },
+    {
+      "name": "pyo3-log",
+      "version": "0.13.4",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "Apache-2.0 OR MIT",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/pyo3-log-0.13.4/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/pyo3-log-0.13.4/LICENSE-MIT",
+          "sha256": "ff3f1cd12af8866d9bde961d6cc40df774cd131d484de31d3170c4b02b21a7b5"
+        }
+      ]
+    },
+    {
+      "name": "arc-swap",
+      "version": "1.9.3",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/arc-swap-1.9.3/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/arc-swap-1.9.3/LICENSE-MIT",
+          "sha256": "ff3f1cd12af8866d9bde961d6cc40df774cd131d484de31d3170c4b02b21a7b5"
+        }
+      ]
+    },
+    {
+      "name": "pin-project-lite",
+      "version": "0.2.19",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "Apache-2.0 OR MIT",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/pin-project-lite-0.2.19/LICENSE-APACHE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/pin-project-lite-0.2.19/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ]
+    }
+  ]
+}

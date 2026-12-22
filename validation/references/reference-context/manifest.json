@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "engine": "kerykeion",
+    "version": "6.0.3",
+    "backend": "none (synthetic fixed inputs, no ephemeris)",
+    "source_pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd"
+  },
+  "cases": [
+    "aspect_natal",
+    "aspect_synastry",
+    "aspect_transit",
+    "dual_synastry",
+    "dual_transit",
+    "element_dist",
+    "hc_synastry",
+    "hc_transit",
+    "lunar_phase",
+    "midpoints",
+    "overview_full",
+    "overview_min",
+    "pih_bare",
+    "pih_full",
+    "point_full",
+    "point_min",
+    "point_nasty",
+    "point_star",
+    "quality_dist",
+    "single",
+    "solar_arc",
+    "subject_composite",
+    "subject_polar",
+    "subject_return",
+    "subject_sidereal",
+    "subject_tropical",
+    "transit_moment",
+    "transit_moment_empty",
+    "transits_range",
+    "transits_range_bare"
+  ],
+  "note": "Deterministic formatting of authored synthetic inputs."
+}

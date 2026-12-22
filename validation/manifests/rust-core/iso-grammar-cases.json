@@ -1,0 +1,1306 @@
+{
+  "source": {
+    "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+    "path": "kerykeion/astrological_subject/factory.py",
+    "sha256": "3108007155894833621462fe181111584f2cd4e07eb6635df36a437119687ada"
+  },
+  "source_region": [
+    2016,
+    2029
+  ],
+  "native_entry": "time::parse_iso_utc_moment",
+  "native_parser": "time::parse_iso_native",
+  "actual_consumer": "subject::create_subject_from_iso_utc_with_transport",
+  "retained14": "iso-preparation-cases.json:standard_inputs; None/False/0 and unpaired surrogate remain outside Rust &str domain",
+  "scope": [
+    "lowercase-z rejection",
+    "extended/basic ISO week dates with optional weekday",
+    "basic civil dates and times",
+    "comma fractions",
+    "source microsecond truncation"
+  ],
+  "required": [
+    "full parser diagnostic details",
+    "remaining datetime.fromisoformat domains",
+    "D35 source clock",
+    "full factory/public/default IO",
+    "OD-1 resolver/cache linkage"
+  ],
+  "cases": [
+    {
+      "input": "",
+      "input_repr": "''",
+      "error": "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: ''",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "bad",
+      "input_repr": "'bad'",
+      "error": "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: 'bad'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-06-15",
+      "utc": [
+        2023,
+        6,
+        15,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00Z",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00+02:00",
+      "utc": [
+        2023,
+        6,
+        15,
+        12,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "20230615T143000",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023-W24-4T14:30:00",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00z",
+      "input_repr": "'2023-06-15T14:30:00z'",
+      "error": "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023-06-15T14:30:00z'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00,25",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        250000
+      ]
+    },
+    {
+      "input": "2023-13-01",
+      "input_repr": "'2023-13-01'",
+      "error": "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12, not 13. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12, not 13. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "month must be in 1..12, not 13",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "20230615",
+      "utc": [
+        2023,
+        6,
+        15,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "20230615T14",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "20230615T1430",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "20230615T143000.123456789",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        123456
+      ]
+    },
+    {
+      "input": "20230615T143000,25+0230",
+      "utc": [
+        2023,
+        6,
+        15,
+        12,
+        0,
+        0,
+        250000
+      ]
+    },
+    {
+      "input": "2023-W24",
+      "utc": [
+        2023,
+        6,
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023W24",
+      "utc": [
+        2023,
+        6,
+        12,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023W244",
+      "utc": [
+        2023,
+        6,
+        15,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023W244T143000Z",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2023-W24-4T14:30:00+02:00",
+      "utc": [
+        2023,
+        6,
+        15,
+        12,
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2020-W53-7",
+      "utc": [
+        2021,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "2021-W53-1",
+      "input_repr": "'2021-W53-1'",
+      "error": "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2021-W53-1'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-W00-1",
+      "input_repr": "'2023-W00-1'",
+      "error": "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023-W00-1'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-W54-1",
+      "input_repr": "'2023-W54-1'",
+      "error": "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023-W54-1'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-W24-0",
+      "input_repr": "'2023-W24-0'",
+      "error": "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023-W24-0'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023W248",
+      "input_repr": "'2023W248'",
+      "error": "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023W248'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00.123456789Z",
+      "utc": [
+        2023,
+        6,
+        15,
+        14,
+        30,
+        0,
+        123456
+      ]
+    },
+    {
+      "input": "2023-06-15T14:30:00,000000999-02:30",
+      "utc": [
+        2023,
+        6,
+        15,
+        17,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "input": "20230615T143000z",
+      "input_repr": "'20230615T143000z'",
+      "error": "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '20230615T143000z'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "2023-W24-4T14:30:00z",
+      "input_repr": "'2023-W24-4T14:30:00z'",
+      "error": "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+      "exception": [
+        "KerykeionException",
+        "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        null,
+        [
+          "ValueError",
+          "Invalid isoformat string: '2023-W24-4T14:30:00z'",
+          null,
+          null,
+          null,
+          false
+        ],
+        [
+          "cycle",
+          "ValueError"
+        ],
+        true
+      ]
+    },
+    {
+      "input": "1969-12-31T23:59:59.999999999Z",
+      "utc": [
+        1969,
+        12,
+        31,
+        23,
+        59,
+        59,
+        999999
+      ]
+    }
+  ],
+  "runtime_errors": {
+    "3.12": {
+      "": {
+        "input": "",
+        "input_repr": "''",
+        "error": "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: ''",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "bad": {
+        "input": "bad",
+        "input_repr": "'bad'",
+        "error": "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: 'bad'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-06-15T14:30:00z": {
+        "input": "2023-06-15T14:30:00z",
+        "input_repr": "'2023-06-15T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-06-15T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-13-01": {
+        "input": "2023-13-01",
+        "input_repr": "'2023-13-01'",
+        "error": "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "month must be in 1..12",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2021-W53-1": {
+        "input": "2021-W53-1",
+        "input_repr": "'2021-W53-1'",
+        "error": "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2021-W53-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W00-1": {
+        "input": "2023-W00-1",
+        "input_repr": "'2023-W00-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W00-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W54-1": {
+        "input": "2023-W54-1",
+        "input_repr": "'2023-W54-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W54-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-0": {
+        "input": "2023-W24-0",
+        "input_repr": "'2023-W24-0'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-0'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023W248": {
+        "input": "2023W248",
+        "input_repr": "'2023W248'",
+        "error": "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023W248'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "20230615T143000z": {
+        "input": "20230615T143000z",
+        "input_repr": "'20230615T143000z'",
+        "error": "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '20230615T143000z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-4T14:30:00z": {
+        "input": "2023-W24-4T14:30:00z",
+        "input_repr": "'2023-W24-4T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-4T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      }
+    },
+    "3.13": {
+      "": {
+        "input": "",
+        "input_repr": "''",
+        "error": "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: ''",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "bad": {
+        "input": "bad",
+        "input_repr": "'bad'",
+        "error": "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: 'bad'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-06-15T14:30:00z": {
+        "input": "2023-06-15T14:30:00z",
+        "input_repr": "'2023-06-15T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-06-15T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-13-01": {
+        "input": "2023-13-01",
+        "input_repr": "'2023-13-01'",
+        "error": "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "month must be in 1..12",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2021-W53-1": {
+        "input": "2021-W53-1",
+        "input_repr": "'2021-W53-1'",
+        "error": "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2021-W53-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W00-1": {
+        "input": "2023-W00-1",
+        "input_repr": "'2023-W00-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W00-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W54-1": {
+        "input": "2023-W54-1",
+        "input_repr": "'2023-W54-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W54-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-0": {
+        "input": "2023-W24-0",
+        "input_repr": "'2023-W24-0'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-0'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023W248": {
+        "input": "2023W248",
+        "input_repr": "'2023W248'",
+        "error": "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023W248'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "20230615T143000z": {
+        "input": "20230615T143000z",
+        "input_repr": "'20230615T143000z'",
+        "error": "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '20230615T143000z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-4T14:30:00z": {
+        "input": "2023-W24-4T14:30:00z",
+        "input_repr": "'2023-W24-4T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-4T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      }
+    },
+    "3.14": {
+      "": {
+        "input": "",
+        "input_repr": "''",
+        "error": "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '': Invalid isoformat string: ''. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: ''",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "bad": {
+        "input": "bad",
+        "input_repr": "'bad'",
+        "error": "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp 'bad': Invalid isoformat string: 'bad'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: 'bad'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-06-15T14:30:00z": {
+        "input": "2023-06-15T14:30:00z",
+        "input_repr": "'2023-06-15T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-06-15T14:30:00z': Invalid isoformat string: '2023-06-15T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-06-15T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-13-01": {
+        "input": "2023-13-01",
+        "input_repr": "'2023-13-01'",
+        "error": "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12, not 13. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-13-01': month must be in 1..12, not 13. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "month must be in 1..12, not 13",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2021-W53-1": {
+        "input": "2021-W53-1",
+        "input_repr": "'2021-W53-1'",
+        "error": "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2021-W53-1': Invalid isoformat string: '2021-W53-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2021-W53-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W00-1": {
+        "input": "2023-W00-1",
+        "input_repr": "'2023-W00-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W00-1': Invalid isoformat string: '2023-W00-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W00-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W54-1": {
+        "input": "2023-W54-1",
+        "input_repr": "'2023-W54-1'",
+        "error": "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W54-1': Invalid isoformat string: '2023-W54-1'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W54-1'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-0": {
+        "input": "2023-W24-0",
+        "input_repr": "'2023-W24-0'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-0': Invalid isoformat string: '2023-W24-0'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-0'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023W248": {
+        "input": "2023W248",
+        "input_repr": "'2023W248'",
+        "error": "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023W248': Invalid isoformat string: '2023W248'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023W248'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "20230615T143000z": {
+        "input": "20230615T143000z",
+        "input_repr": "'20230615T143000z'",
+        "error": "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '20230615T143000z': Invalid isoformat string: '20230615T143000z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '20230615T143000z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      },
+      "2023-W24-4T14:30:00z": {
+        "input": "2023-W24-4T14:30:00z",
+        "input_repr": "'2023-W24-4T14:30:00z'",
+        "error": "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+        "exception": [
+          "KerykeionException",
+          "Invalid ISO UTC timestamp '2023-W24-4T14:30:00z': Invalid isoformat string: '2023-W24-4T14:30:00z'. Expected an ISO 8601 datetime such as '2023-06-15T14:30:00Z'.",
+          null,
+          [
+            "ValueError",
+            "Invalid isoformat string: '2023-W24-4T14:30:00z'",
+            null,
+            null,
+            null,
+            false
+          ],
+          [
+            "cycle",
+            "ValueError"
+          ],
+          true
+        ]
+      }
+    }
+  },
+  "reference_runtimes": {
+    "3.12": "3.12.13",
+    "3.13": "3.13.15",
+    "3.14": "3.14.7"
+  },
+  "baseline_files": {
+    "src/foundation/time.rs": "f15bc3cdbbbc53210133b294f2a3ca441572e7832f4a77d48db034936b4fd1fc",
+    "src/foundation/iso_preparation.rs": "80ee9cbfa22c40315309e16e03cfc89530fa5fba1d76aafaa79359252a605654"
+  },
+  "source_region_sha256": "3e58c548a858c9d9bcfff9a2e2ac641704d7174f353931ceb28c1f1610ad7bf7",
+  "error_contract": "UTC admission/components match bounded source cases. Native InvalidConfiguration retains original input repr/prefix/tail; generic parser detail is still required to match source. Full CPython runtime envelopes are recorded independently, not normalized into the Rust error.",
+  "cli_required": [
+    "crates/cli/src/commands/call/techniques.rs::call_iso_utc remains a separate parser",
+    "profiles::iso_utc_to_wall_clock and call::techniques::run_call_iso_subject consume call_iso_utc, not this parser; no CLI admission claim"
+  ]
+}

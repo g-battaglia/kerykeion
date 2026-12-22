@@ -1,0 +1,513 @@
+[
+  {
+    "name": "natal_tropical",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": [
+          122.5,
+          "Waxing Gibbous"
+        ]
+      },
+      "rows": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 5.3730 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 438,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_nocturnal",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "day_of_week": "Monday",
+        "lunar": [
+          250.0,
+          "Waning Gibbous"
+        ],
+        "is_diurnal": false
+      },
+      "rows": [
+        "",
+        "Lunar phase: Waning Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Nocturnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "New York, US",
+        "Latitude: 40\u00b042'46\" North",
+        "Longitude: 74\u00b00'22\" West",
+        "2020-06-15 08:30 [-04:00]",
+        "Day of Week: Monday"
+      ],
+      "bottom": [
+        "",
+        "Lunar phase: Waning Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Nocturnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 0 20.0000 20.0000 A 3.4202 10.0000 0 0 0 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 438,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_sidereal",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": [
+          122.5,
+          "Waxing Gibbous"
+        ],
+        "zodiac": "Sidereal",
+        "sidereal": "LAHIRI",
+        "ayanamsa": 23.5
+      },
+      "rows": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Ayanamsa: Lahiri (23\u00b030')"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": true
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Ayanamsa: Lahiri (23\u00b030')"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 5.3730 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 438,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_helio",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": [
+          122.5,
+          "Waxing Gibbous"
+        ],
+        "perspective": "Heliocentric"
+      },
+      "rows": [
+        "",
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 5.3730 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 452,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_moonless",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": null
+      },
+      "rows": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "lunar": "",
+      "lunar_phase_translate_y": 452,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_helio_moonless",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": null,
+        "perspective": "Heliocentric"
+      },
+      "rows": [
+        "",
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric"
+      ],
+      "lunar": "",
+      "lunar_phase_translate_y": 466,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_no_sect",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": [
+          122.5,
+          "Waxing Gibbous"
+        ]
+      },
+      "rows": [
+        "",
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "options": {
+        "show_diurnality": false,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 41\u00b054'0\" North",
+        "Longitude: 12\u00b030'0\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 5.3730 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 452,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "natal_polar",
+    "kind": "info",
+    "payload": {
+      "renderer": "NatalChartRenderer",
+      "chart_type": "Natal",
+      "subject": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 78.22,
+        "lng": 15.63,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "day_of_week": "Saturday",
+        "lunar": [
+          122.5,
+          "Waxing Gibbous"
+        ],
+        "fallback": {
+          "used_house_system_identifier": "P",
+          "used_house_system_name": "Placidus"
+        }
+      },
+      "rows": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus* (polar fallback)",
+        "Perspective: Apparent Geocentric"
+      ],
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": true,
+        "show_ayanamsa_value": false
+      }
+    },
+    "expected": {
+      "top": [
+        "Location:",
+        "Rome, IT",
+        "Latitude: 78\u00b013'12\" North",
+        "Longitude: 15\u00b037'48\" East",
+        "2000-01-01 12:00 [+01:00]",
+        "Day of Week: Saturday"
+      ],
+      "bottom": [
+        "",
+        "Lunar phase: Waxing Gibbous",
+        "Zodiac: Tropical",
+        "Diurnality: Diurnal",
+        "Domification: Placidus* (polar fallback)",
+        "Perspective: Apparent Geocentric"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 5.3730 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>",
+      "lunar_phase_translate_y": 438,
+      "bottom_left_translate_y": 7
+    }
+  },
+  {
+    "name": "pack_composite_midpoint",
+    "kind": "packing",
+    "payload": {
+      "renderer": "CompositeChartRenderer",
+      "chart_type": "Composite",
+      "is_diurnal": null,
+      "disc_present": false,
+      "rows": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "Composite Chart - Midpoints"
+      ]
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "Composite Chart - Midpoints"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 30
+    }
+  },
+  {
+    "name": "pack_single_return_solar",
+    "kind": "packing",
+    "payload": {
+      "renderer": "SingleReturnChartRenderer",
+      "chart_type": "SingleReturnChart",
+      "disc_present": true,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Diurnality: Diurnal",
+        "Perspective: Apparent Geocentric",
+        "Lunar phase: Waxing Gibbous"
+      ]
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Diurnality: Diurnal",
+        "Perspective: Apparent Geocentric",
+        "Lunar phase: Waxing Gibbous"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 0
+    }
+  }
+]

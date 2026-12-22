@@ -1,0 +1,18 @@
+<moon_phase_overview timestamp="1750000000" datestamp="Sun, 15 Jun 2026 12:26:40 GMT">
+  <moon>
+    <phase>0.684</phase>
+    <phase_name>Waning Gibbous</phase_name>
+    <illumination>73%</illumination>
+    <next_lunar_eclipse timestamp="1755000000" datestamp="Tue, 12 Aug 2026 00:00:00 GMT" type="Total Lunar Eclipse" />
+    <events moonrise_visible="true" moonset_visible="false" />
+  </moon>
+  <sun>
+    <sunrise>2026-06-15T05:30:00+02:00</sunrise>
+    <sunset>2026-06-15T21:00:00+02:00</sunset>
+    <solar_noon>2026-06-15T13:15:00+02:00</solar_noon>
+    <day_length>15:30</day_length>
+    <position altitude="45.12" azimuth="180.50" distance="152000000.00" />
+    <next_solar_eclipse timestamp="1754000000" datestamp="Fri, 31 Jul 2026 00:00:00 GMT" type="Total Solar Eclipse" visibility_regions="Arctic" />
+  </sun>
+  <location latitude="41.9028" longitude="12.4964" precision="1" using_default_location="false" note="exact" />
+</moon_phase_overview>

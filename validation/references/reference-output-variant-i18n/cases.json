@@ -1,0 +1,935 @@
+{
+  "methods": {
+    "generate_svg_string": {
+      "calls_create_template_dictionary": 1,
+      "translate_call_count": 0,
+      "substitutes_full_model_dump": true,
+      "first_line": "def generate_svg_string(",
+      "span_contains_viewbox_override": false
+    },
+    "generate_wheel_only_svg_string": {
+      "calls_create_template_dictionary": 2,
+      "translate_call_count": 0,
+      "substitutes_full_model_dump": true,
+      "first_line": "def generate_wheel_only_svg_string(",
+      "span_contains_viewbox_override": true
+    },
+    "generate_aspect_grid_only_svg_string": {
+      "calls_create_template_dictionary": 1,
+      "translate_call_count": 0,
+      "substitutes_full_model_dump": true,
+      "first_line": "def generate_aspect_grid_only_svg_string(self, minify: bool = False, remove_css_variables=False):",
+      "span_contains_viewbox_override": true
+    }
+  },
+  "method_templates": {
+    "generate_svg_string": "chart.xml",
+    "generate_wheel_only_svg_string": [
+      "wheel_only.xml",
+      "modern_wheel.xml"
+    ],
+    "generate_aspect_grid_only_svg_string": "aspect_grid_only.xml"
+  },
+  "templates": {
+    "chart.xml": [
+      "air_string",
+      "aspect_grid_translate_y",
+      "aspect_list_translate_y",
+      "background_circle",
+      "background_color",
+      "bottom_left_0",
+      "bottom_left_1",
+      "bottom_left_2",
+      "bottom_left_3",
+      "bottom_left_4",
+      "bottom_left_5",
+      "bottom_left_translate_y",
+      "cardinal_string",
+      "chart_font_family",
+      "color_style_tag",
+      "degreeRing",
+      "earth_string",
+      "elements_string",
+      "elements_translate_y",
+      "fire_string",
+      "first_circle",
+      "fixed_string",
+      "full_wheel_transform",
+      "houses_and_planets_translate_y",
+      "lunar_phase_translate_y",
+      "makeAspectGrid",
+      "makeAspects",
+      "makeDoubleChartAspectList",
+      "makeGauquelinSectors",
+      "makeHouseComparisonGrid",
+      "makeHouseSectors",
+      "makeHouses",
+      "makeLunarPhase",
+      "makeMainHousesGrid",
+      "makeMainPlanetGrid",
+      "makePlanets",
+      "makeSecondaryHousesGrid",
+      "makeSecondaryPlanetGrid",
+      "makeZodiac",
+      "mutable_string",
+      "paper_color_0",
+      "qualities_string",
+      "qualities_translate_y",
+      "second_circle",
+      "stringDescription",
+      "stringTitle",
+      "third_circle",
+      "title_translate_y",
+      "top_left_0",
+      "top_left_1",
+      "top_left_2",
+      "top_left_3",
+      "top_left_4",
+      "top_left_5",
+      "transitRing",
+      "viewbox",
+      "water_string"
+    ],
+    "wheel_only.xml": [
+      "background_circle",
+      "background_color",
+      "chart_font_family",
+      "color_style_tag",
+      "degreeRing",
+      "first_circle",
+      "makeAspects",
+      "makeGauquelinSectors",
+      "makeHouseSectors",
+      "makeHouses",
+      "makePlanets",
+      "makeZodiac",
+      "second_circle",
+      "stringDescription",
+      "stringTitle",
+      "third_circle",
+      "transitRing",
+      "viewbox"
+    ],
+    "modern_wheel.xml": [
+      "background_color",
+      "chart_font_family",
+      "color_style_tag",
+      "makeModernHoroscope",
+      "stringDescription",
+      "stringTitle"
+    ],
+    "aspect_grid_only.xml": [
+      "background_color",
+      "chart_font_family",
+      "color_style_tag",
+      "makeAspectGrid",
+      "stringDescription",
+      "stringTitle",
+      "viewbox"
+    ]
+  },
+  "translate_callsites": [
+    {
+      "key": "polar_fallback",
+      "default": "polar fallback",
+      "line": 750,
+      "enclosing": "_translated_house_system"
+    },
+    {
+      "key": "domification",
+      "default": "Domification",
+      "line": 808,
+      "enclosing": "build_domification_info"
+    },
+    {
+      "key": "houses",
+      "default": "Houses",
+      "line": 864,
+      "enclosing": "build_houses_system_info"
+    },
+    {
+      "key": "lunar_phase",
+      "default": "Lunar Phase",
+      "line": 900,
+      "enclosing": "build_lunar_phase_info"
+    },
+    {
+      "key": "diurnal",
+      "default": "Diurnal",
+      "line": 957,
+      "enclosing": "_diurnality_value"
+    },
+    {
+      "key": "nocturnal",
+      "default": "Nocturnal",
+      "line": 957,
+      "enclosing": "_diurnality_value"
+    },
+    {
+      "key": "diurnality",
+      "default": "Diurnality",
+      "line": 977,
+      "enclosing": "build_diurnality_info"
+    },
+    {
+      "key": "relationship_score",
+      "default": "Relationship Score",
+      "line": 1001,
+      "enclosing": "build_relationship_score_info"
+    },
+    {
+      "key": "location",
+      "default": "Location",
+      "line": 1195,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "latitude",
+      "default": "Latitude",
+      "line": 1197,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "longitude",
+      "default": "Longitude",
+      "line": 1198,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "day_of_week",
+      "default": "Day of Week",
+      "line": 1202,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "planets_and_house",
+      "default": "Points for",
+      "line": 1282,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "composite_chart",
+      "default": "Composite Chart",
+      "line": 1353,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "midpoints",
+      "default": "Midpoints",
+      "line": 1353,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "and_word",
+      "default": "&",
+      "line": 1383,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "planets_and_house",
+      "default": "Points for",
+      "line": 1388,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "transit_point",
+      "default": "Transit Point",
+      "line": 1412,
+      "enclosing": "get_comparison_point_label"
+    },
+    {
+      "key": "transit_aspects",
+      "default": "Transit Aspects",
+      "line": 1423,
+      "enclosing": "_aspect_list_title"
+    },
+    {
+      "key": "transit",
+      "default": "Transit",
+      "line": 1427,
+      "enclosing": "_outer_wheel_label"
+    },
+    {
+      "key": "transit_point",
+      "default": "Transit Point",
+      "line": 1431,
+      "enclosing": "_comparison_return_point_label"
+    },
+    {
+      "key": "transit_cusp",
+      "default": "Transit Cusp",
+      "line": 1435,
+      "enclosing": "_comparison_cusp_label"
+    },
+    {
+      "key": "chart_info_natal_label",
+      "default": "Natal",
+      "line": 1534,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "chart_info_transit_label",
+      "default": "Transit",
+      "line": 1537,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "chart_info_natal_label",
+      "default": "Natal",
+      "line": 1559,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "chart_info_transit_label",
+      "default": "Transit",
+      "line": 1560,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "Transit",
+      "default": "Transit",
+      "line": 1567,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "inner_wheel",
+      "default": "Inner Wheel",
+      "line": 1606,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "outer_wheel",
+      "default": "Outer Wheel",
+      "line": 1607,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "house_position_comparison",
+      "default": "House Position Comparison",
+      "line": 1651,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house_position",
+      "default": "House Position",
+      "line": 1655,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house_position",
+      "default": "House Position",
+      "line": 1664,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp_position_comparison",
+      "default": "Cusp Position Comparison",
+      "line": 1675,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "natal_house",
+      "default": "Natal House",
+      "line": 1677,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "progressed_point",
+      "default": "Progressed Point",
+      "line": 1701,
+      "enclosing": "get_comparison_point_label"
+    },
+    {
+      "key": "progression_aspects",
+      "default": "Progression Aspects",
+      "line": 1704,
+      "enclosing": "_aspect_list_title"
+    },
+    {
+      "key": "progression",
+      "default": "Progression",
+      "line": 1707,
+      "enclosing": "_outer_wheel_label"
+    },
+    {
+      "key": "progressed_point",
+      "default": "Progressed Point",
+      "line": 1710,
+      "enclosing": "_comparison_return_point_label"
+    },
+    {
+      "key": "progressed_cusp",
+      "default": "Progressed Cusp",
+      "line": 1713,
+      "enclosing": "_comparison_cusp_label"
+    },
+    {
+      "key": "chart_info_progression_label",
+      "default": "Progression",
+      "line": 1723,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "chart_info_natal_label",
+      "default": "Natal",
+      "line": 1729,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "chart_info_progression_label",
+      "default": "Progression",
+      "line": 1730,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "progression",
+      "default": "Progression",
+      "line": 1741,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "synastry_aspects",
+      "default": "Synastry Aspects",
+      "line": 1789,
+      "enclosing": "setup_aspects"
+    },
+    {
+      "key": "synastry_aspects",
+      "default": "Synastry Aspects",
+      "line": 1802,
+      "enclosing": "setup_aspects"
+    },
+    {
+      "key": "inner_wheel",
+      "default": "Inner Wheel",
+      "line": 1905,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "outer_wheel",
+      "default": "Outer Wheel",
+      "line": 1914,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 1939,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house_position_comparison",
+      "default": "House Position Comparison",
+      "line": 1940,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp_position_comparison",
+      "default": "Cusp Position Comparison",
+      "line": 1997,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 1998,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house",
+      "default": "House",
+      "line": 1999,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 2009,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house",
+      "default": "House",
+      "line": 2010,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "info",
+      "default": "Info",
+      "line": 2041,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "latitude",
+      "default": "Latitude",
+      "line": 2044,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "longitude",
+      "default": "Longitude",
+      "line": 2045,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "type",
+      "default": "Type",
+      "line": 2047,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "planets_and_house",
+      "default": "Points for",
+      "line": 2082,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "return_aspects",
+      "default": "Natal to Return Aspects",
+      "line": 2120,
+      "enclosing": "setup_aspects"
+    },
+    {
+      "key": "chart_info_natal_label",
+      "default": "Natal",
+      "line": 2205,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "lunar_phase",
+      "default": "Lunar Phase",
+      "line": 2220,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "key": "inner_wheel",
+      "default": "Inner Wheel",
+      "line": 2254,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "outer_wheel",
+      "default": "Outer Wheel",
+      "line": 2255,
+      "enclosing": "setup_grids"
+    },
+    {
+      "key": "Natal",
+      "default": "Natal",
+      "line": 2291,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "Return",
+      "default": "Return",
+      "line": 2292,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 2293,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house_position_comparison",
+      "default": "House Position Comparison",
+      "line": 2303,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp_position_comparison",
+      "default": "Cusp Position Comparison",
+      "line": 2344,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 2345,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "Return",
+      "default": "Return",
+      "line": 2346,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house",
+      "default": "House",
+      "line": 2346,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "return_cusp",
+      "default": "Return Cusp",
+      "line": 2356,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "house",
+      "default": "House",
+      "line": 2357,
+      "enclosing": "setup_house_comparison"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 3449,
+      "enclosing": "_estimate_left_content_right_edge"
+    },
+    {
+      "key": "house_position",
+      "default": "House Position",
+      "line": 3495,
+      "enclosing": "_estimate_left_content_right_edge"
+    },
+    {
+      "key": "Natal",
+      "default": "Natal",
+      "line": 3516,
+      "enclosing": "_estimate_left_content_right_edge"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 3519,
+      "enclosing": "_estimate_left_content_right_edge"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 4169,
+      "enclosing": "_estimate_required_width_full"
+    },
+    {
+      "key": "house_position",
+      "default": "House Position",
+      "line": 4223,
+      "enclosing": "_estimate_required_width_full"
+    },
+    {
+      "key": "Natal",
+      "default": "Natal",
+      "line": 4256,
+      "enclosing": "_estimate_required_width_full"
+    },
+    {
+      "key": "point",
+      "default": "Point",
+      "line": 4259,
+      "enclosing": "_estimate_required_width_full"
+    },
+    {
+      "key": "house_position_comparison",
+      "default": "House Position Comparison",
+      "line": 4514,
+      "enclosing": "_estimate_house_comparison_grid_width"
+    },
+    {
+      "key": "tropical",
+      "default": "Tropical",
+      "line": 4635,
+      "enclosing": "_get_zodiac_info"
+    },
+    {
+      "key": "zodiac",
+      "default": "Zodiac",
+      "line": 4635,
+      "enclosing": "_get_zodiac_info"
+    },
+    {
+      "key": "ayanamsa",
+      "default": "Ayanamsa",
+      "line": 4642,
+      "enclosing": "_get_zodiac_info"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 5076,
+      "enclosing": "_house_grid_left_extent"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 5128,
+      "enclosing": "_setup_main_houses_grid"
+    },
+    {
+      "key": "cusp",
+      "default": "Cusp",
+      "line": 5215,
+      "enclosing": "_setup_secondary_houses_grid"
+    },
+    {
+      "key": "perspective_type",
+      "default": "Perspective",
+      "line": 5250,
+      "enclosing": "_get_perspective_string"
+    },
+    {
+      "key": "domification",
+      "default": "Domification",
+      "line": 5265,
+      "enclosing": "_get_domification_string"
+    },
+    {
+      "key": "north_letter",
+      "default": "N",
+      "line": 5293,
+      "enclosing": "_format_latitude_string"
+    },
+    {
+      "key": "south_letter",
+      "default": "S",
+      "line": 5294,
+      "enclosing": "_format_latitude_string"
+    },
+    {
+      "key": "north",
+      "default": "North",
+      "line": 5296,
+      "enclosing": "_format_latitude_string"
+    },
+    {
+      "key": "south",
+      "default": "South",
+      "line": 5297,
+      "enclosing": "_format_latitude_string"
+    },
+    {
+      "key": "east_letter",
+      "default": "E",
+      "line": 5316,
+      "enclosing": "_format_longitude_string"
+    },
+    {
+      "key": "west_letter",
+      "default": "W",
+      "line": 5317,
+      "enclosing": "_format_longitude_string"
+    },
+    {
+      "key": "east",
+      "default": "East",
+      "line": 5319,
+      "enclosing": "_format_longitude_string"
+    },
+    {
+      "key": "west",
+      "default": "West",
+      "line": 5320,
+      "enclosing": "_format_longitude_string"
+    },
+    {
+      "key": "lunation_day",
+      "default": "Lunation Day",
+      "line": 5335,
+      "enclosing": "_format_lunation_day_string"
+    },
+    {
+      "key": "lunar_phase",
+      "default": "Lunar Phase",
+      "line": 5351,
+      "enclosing": "_format_lunar_phase_name_string"
+    },
+    {
+      "key": "houses",
+      "default": "Houses",
+      "line": 5368,
+      "enclosing": "_format_houses_system_string"
+    },
+    {
+      "key": "birth_chart",
+      "default": "Natal",
+      "line": 5513,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "composite_chart",
+      "default": "Composite",
+      "line": 5518,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "and_word",
+      "default": "&",
+      "line": 5519,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "transits",
+      "default": "Transits",
+      "line": 5525,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "synastry_chart",
+      "default": "Synastry",
+      "line": 5531,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "and_word",
+      "default": "&",
+      "line": 5532,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "progression",
+      "default": "Progression",
+      "line": 5558,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "key": "chart_contents",
+      "default": "{points} points, {aspects} aspects",
+      "line": 5599,
+      "enclosing": "_get_chart_description"
+    },
+    {
+      "key": "elements",
+      "default": "Elements",
+      "line": 5751,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "fire",
+      "default": "Fire",
+      "line": 5752,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "earth",
+      "default": "Earth",
+      "line": 5753,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "air",
+      "default": "Air",
+      "line": 5754,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "water",
+      "default": "Water",
+      "line": 5755,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "qualities",
+      "default": "Qualities",
+      "line": 5769,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "cardinal",
+      "default": "Cardinal",
+      "line": 5770,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "fixed",
+      "default": "Fixed",
+      "line": 5771,
+      "enclosing": "_create_template_dictionary"
+    },
+    {
+      "key": "mutable",
+      "default": "Mutable",
+      "line": 5772,
+      "enclosing": "_create_template_dictionary"
+    }
+  ],
+  "dynamic_translate_callsites": [
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 625,
+      "enclosing": "_return_label"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 675,
+      "enclosing": "_translate"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 715,
+      "enclosing": "_translate"
+    },
+    {
+      "shape": "Name(id='house_key', ctx=Load())",
+      "line": 748,
+      "enclosing": "_translated_house_system"
+    },
+    {
+      "shape": "Name(id='phase_key', ctx=Load())",
+      "line": 904,
+      "enclosing": "build_lunar_phase_info"
+    },
+    {
+      "shape": "Name(id='description_key', ctx=Load())",
+      "line": 1003,
+      "enclosing": "build_relationship_score_info"
+    },
+    {
+      "shape": "JoinedStr(values=[Constant(value='weekdays.'), FormattedValue(value=Attribute(value=Attribute(value=Name(id='d', ctx=Load()), attr='first_obj', ctx=Load()), att",
+      "line": 1201,
+      "enclosing": "setup_info_sections"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 3518,
+      "enclosing": "_estimate_left_content_right_edge"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 4258,
+      "enclosing": "_estimate_required_width_full"
+    },
+    {
+      "shape": "Name(id='perspective_key', ctx=Load())",
+      "line": 5251,
+      "enclosing": "_get_perspective_string"
+    },
+    {
+      "shape": "Name(id='house_key', ctx=Load())",
+      "line": 5266,
+      "enclosing": "_get_domification_string"
+    },
+    {
+      "shape": "Name(id='phase_key', ctx=Load())",
+      "line": 5351,
+      "enclosing": "_format_lunar_phase_name_string"
+    },
+    {
+      "shape": "Name(id='house_key', ctx=Load())",
+      "line": 5368,
+      "enclosing": "_format_houses_system_string"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 5542,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "shape": "Name(id='key', ctx=Load())",
+      "line": 5553,
+      "enclosing": "_get_chart_title"
+    },
+    {
+      "shape": "JoinedStr(values=[Constant(value='houses_system_'), FormattedValue(value=Name(id='system_id', ctx=Load()), conversion=-1)])",
+      "line": 5592,
+      "enclosing": "_get_chart_description"
+    }
+  ],
+  "dead_enclosing_methods": [
+    "_format_houses_system_string",
+    "_format_lunar_phase_name_string",
+    "_format_lunation_day_string",
+    "_get_domification_string"
+  ]
+}

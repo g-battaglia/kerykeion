@@ -1,0 +1,110 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "SignIngressFactory.from_iso_range/from_julian_day/sign_periods_* direct calls",
+ "ranges": {
+  "year2026": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {},
+   "ingress_count": 49
+  },
+  "h1_mercury_venus": {
+   "start": "2026-01-01",
+   "end": "2026-06-30",
+   "kwargs": {
+    "planets": [
+     "Mercury",
+     "Venus"
+    ]
+   },
+   "ingress_count": 14
+  },
+  "empty_planets": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "planets": []
+   },
+   "ingress_count": 0
+  },
+  "moon_january": {
+   "start": "2026-01-01",
+   "end": "2026-01-31",
+   "kwargs": {
+    "planets": [
+     "Moon"
+    ]
+   },
+   "ingress_count": 13
+  },
+  "sidereal_march": {
+   "start": "2026-03-01T00:00:00",
+   "end": "2026-03-31T00:00:00",
+   "kwargs": {
+    "zodiac_type": "Sidereal",
+    "sidereal_mode": "LAHIRI"
+   },
+   "ingress_count": 3
+  },
+  "offset_bounds": {
+   "start": "2026-04-01T00:00:00+02:00",
+   "end": "2026-04-30T00:00:00Z",
+   "kwargs": {},
+   "ingress_count": 5
+  },
+  "inverted": {
+   "start": "2026-02-01",
+   "end": "2026-01-01",
+   "kwargs": {},
+   "ingress_count": 0
+  },
+  "periods_year2026": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {},
+   "period_count": 58
+  },
+  "periods_start_clipped": {
+   "start_jd": 2461065.5728720613,
+   "end_jd": 2461120.5728720613,
+   "kwargs": {
+    "planets": [
+     "Sun"
+    ]
+   },
+   "period_count": 3
+  },
+  "periods_end_clipped": {
+   "start_jd": 2461000.5728720613,
+   "end_jd": 2461065.5728720613,
+   "kwargs": {
+    "planets": [
+     "Sun"
+    ]
+   },
+   "period_count": 4
+  },
+  "periods_midrange_open": {
+   "start_jd": 2461058.5728720613,
+   "end_jd": 2461120.5728720613,
+   "kwargs": {
+    "planets": [
+     "Sun"
+    ]
+   },
+   "period_count": 4
+  },
+  "periods_empty_planets": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "planets": []
+   },
+   "period_count": 0
+  }
+ }
+}

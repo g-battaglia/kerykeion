@@ -1,0 +1,3 @@
+{
+ "error": "KerykeionException: Unknown timezone: 'Mars/Olympus'. Use a valid IANA timezone name (e.g. 'Europe/Rome', 'America/New_York')."
+}

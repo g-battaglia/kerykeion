@@ -1,0 +1,14 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "PlanetaryReturnFactory.next_return_from_date(2025, 1, 1, Solar/Lunar at natal location) + ChartDataFactory.create_single_wheel_return_chart_data / create_return_chart_data, all defaults",
+ "counts": {
+  "single_solar_aspects": 16,
+  "dual_solar_aspects": 14,
+  "single_lunar_aspects": 11,
+  "dual_lunar_aspects": 28
+ }
+}

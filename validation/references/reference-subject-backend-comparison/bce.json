@@ -1,0 +1,3 @@
+{
+ "error": "KerykeionException: Cannot calculate Sun for JD 1538512.9652777778: calc_ut: Cannot calculate Sun (ID 0) for JD 1538512.965278 (-500-03-16): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp. The date is likely outside the range covered by the loaded ephemeris data."
+}

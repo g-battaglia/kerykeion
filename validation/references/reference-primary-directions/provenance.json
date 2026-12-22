@@ -1,0 +1,21 @@
+{
+ "source": "kerykeion",
+ "commit": "6ed3438f9ac9bb5b3bef1d3e1386923b3caef292",
+ "horizon_rule_commits": [
+  "6a6b39631f4416351bd6468755d1ca2c7d812925",
+  "3dcc3a991f3841b0eb896d9a05af8d28a76d109a"
+ ],
+ "python_backend": "libephemeris",
+ "libephemeris_version": "4.1.0",
+ "libephemeris_calc_mode": "leb",
+ "libephemeris_core": "1.1.0",
+ "libephemeris_core_source_tag": "python-v4.1.0",
+ "libephemeris_core_source_commit": "9d9a13aef5aaa45173f00ba87806025ef954d3d4",
+ "factory": "PrimaryDirectionsFactory.compute/compute_speculum direct calls",
+ "cases": {
+  "rome": "1990-01-01 12:00 Europe/Rome, tropical Placidus",
+  "sydney": "1990-06-15 08:30 Australia/Sydney, southern hemisphere",
+  "sidereal": "1985-03-10 06:15 Europe/Rome, sidereal Lahiri",
+  "topo": "1990-01-01 12:00 Europe/Rome, topocentric"
+ }
+}

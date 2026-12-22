@@ -1,0 +1,7750 @@
+[
+  {
+    "path": "cli/kerykeion_cli/__init__.py",
+    "blob": "49004675b88e7f7e85a825bf471875cfa3dc71cc",
+    "symbols": [
+      {
+        "name": "main",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/__main__.py",
+    "blob": "b6167312763bd49650dff70ee7621bc57deccaf5",
+    "symbols": []
+  },
+  {
+    "path": "cli/kerykeion_cli/app.py",
+    "blob": "76e5fdb69a30fbf290c6c9a6ed1e92b585bcf9fd",
+    "symbols": [
+      {
+        "name": "build_parser",
+        "line": 34,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run",
+        "line": 71,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/__init__.py",
+    "blob": "2e545b94da675f1d4d6197525b43a427c68f8fab",
+    "symbols": []
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/_shared.py",
+    "blob": "07bb2c44afe2edff8f307ac6f874f061533777ec",
+    "symbols": [
+      {
+        "name": "_emit",
+        "line": 19,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_given",
+        "line": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_stored_subject",
+        "line": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_split_csv",
+        "line": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_parse_dt",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_choose",
+        "line": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_parse_aspects",
+        "line": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_aspect_names",
+        "line": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_active_aspects",
+        "line": 104,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_subject_from",
+        "line": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_render_options",
+        "line": 175,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "with_render_flags",
+        "line": 184,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/analysis.py",
+    "blob": "3fc678909115a5b8b683aed5ba07a5db9646552a",
+    "symbols": [
+      {
+        "name": "aspects",
+        "line": 36,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "dominants",
+        "line": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "moon",
+        "line": 128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "relationship_score",
+        "line": 143,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/call.py",
+    "blob": "86b00224d3836639d2c60096e3f3cc03336bcc2d",
+    "symbols": [
+      {
+        "name": "_bind_subjects",
+        "line": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "call",
+        "line": 47,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/charts.py",
+    "blob": "581833f655d9e56468c600135388771bb27661f3",
+    "symbols": [
+      {
+        "name": "_emit_subject_or_chart",
+        "line": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_relocation",
+        "line": 78,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "natal",
+        "line": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "now",
+        "line": 148,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "synastry",
+        "line": 178,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "transit",
+        "line": 195,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "composite",
+        "line": 251,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "return_chart",
+        "line": 269,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "progression",
+        "line": 317,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/info.py",
+    "blob": "bb769a0e9912ef119e391510d6642f6c4a4ed2f6",
+    "symbols": [
+      {
+        "name": "_literal_tables",
+        "line": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "literals",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "points",
+        "line": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stars",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "houses",
+        "line": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "methods",
+        "line": 73,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/series.py",
+    "blob": "94e1bf36c1e092eff6dca950a4ed0c0ecce39f9f",
+    "symbols": [
+      {
+        "name": "_series",
+        "line": 45,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sampling_kwargs",
+        "line": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sampled",
+        "line": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ephemeris",
+        "line": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "transits",
+        "line": 127,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/sky.py",
+    "blob": "8755018db09be07628b61f8d396c57ba5616a589",
+    "symbols": [
+      {
+        "name": "_zodiac_kwargs",
+        "line": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_location",
+        "line": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_location",
+        "line": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_location",
+        "line": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_profile_tz",
+        "line": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_attach_tz_offset",
+        "line": 106,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_moment",
+        "line": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_range_query",
+        "line": 147,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "sun_times",
+        "line": 161,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hours",
+        "line": 178,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "voc",
+        "line": 198,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "eclipses",
+        "line": 233,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lunations",
+        "line": 257,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ingresses",
+        "line": 273,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stations",
+        "line": 291,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "mundane",
+        "line": 313,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "phenomena",
+        "line": 338,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "occultations",
+        "line": 353,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/status.py",
+    "blob": "ad8a7e3df32efe087b9e45f25c954ae7f567ded4",
+    "symbols": [
+      {
+        "name": "status",
+        "line": 13,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/subject.py",
+    "blob": "5789b58873ec24c04a568835137f8257bcbeff0d",
+    "symbols": [
+      {
+        "name": "save",
+        "line": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "show",
+        "line": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "list_cmd",
+        "line": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "path_cmd",
+        "line": 102,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "verify",
+        "line": 107,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/commands/technique.py",
+    "blob": "48011723479ccdef0a2e579053b5c804c3af20ac",
+    "symbols": [
+      {
+        "name": "profections",
+        "line": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "firdaria",
+        "line": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "zr",
+        "line": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "receptions",
+        "line": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "horary",
+        "line": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "midpoints",
+        "line": 135,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "directions",
+        "line": 150,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acg",
+        "line": 174,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "heliacal",
+        "line": 197,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "relocate",
+        "line": 223,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "nodes",
+        "line": 252,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "house_comparison",
+        "line": 267,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "solar_arc",
+        "line": 283,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fixed_stars",
+        "line": 311,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/diagnostics.py",
+    "blob": "418ba26899b7f9bed0aacb2eaeee0f2a9ca6c559",
+    "symbols": [
+      {
+        "name": "_safe",
+        "line": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_error",
+        "line": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fmt",
+        "line": 42,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_yesno",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_libephemeris_data_dir",
+        "line": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_libephemeris_detail",
+        "line": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_swisseph_detail",
+        "line": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "gather_status",
+        "line": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_checks",
+        "line": 123,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_status_text",
+        "line": 185,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_checks_text",
+        "line": 237,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render",
+        "line": 245,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/errors.py",
+    "blob": "91247b52c6c07a26bdbfe0e93b718368b2eb6bc7",
+    "symbols": [
+      {
+        "name": "ExitCode",
+        "line": 24,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SamplingLimitError",
+        "line": 36,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "set_traceback_enabled",
+        "line": 45,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "set_warnings_as_errors",
+        "line": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "warnings_as_errors",
+        "line": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_backend_error_types",
+        "line": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_network_error_types",
+        "line": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "classify",
+        "line": 102,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_clean_message",
+        "line": 127,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "handle_uncaught",
+        "line": 139,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/introspect.py",
+    "blob": "4e3854aa8835a223505d9a5a8eb7a2bcc15fee24",
+    "symbols": [
+      {
+        "name": "ParamInfo",
+        "line": 40,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ParamInfo.as_dict",
+        "line": 46,
+        "kind": "method"
+      },
+      {
+        "name": "_is_union",
+        "line": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_union_args",
+        "line": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_strip_optional",
+        "line": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_subject",
+        "line": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_pydantic_model",
+        "line": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_annotation_name",
+        "line": 78,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coerce_scalar",
+        "line": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_coerce_bool",
+        "line": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_coerce_literal",
+        "line": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coerce_value",
+        "line": 128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_csv_scalar",
+        "line": 214,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_classify",
+        "line": 222,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "explain",
+        "line": 241,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/options.py",
+    "blob": "f5b0137cdaaf5f1fb00000001bd5f5991dd441e2",
+    "symbols": [
+      {
+        "name": "_panel",
+        "line": 24,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/parser.py",
+    "blob": "19f0ae0efd2b91d64e2a17903a5cbc55dab72f35",
+    "symbols": [
+      {
+        "name": "Opt",
+        "line": 22,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "Arg",
+        "line": 31,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_unwrap",
+        "line": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_add_argument",
+        "line": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summary",
+        "line": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_command",
+        "line": 85,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_group",
+        "line": 109,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/profiles.py",
+    "blob": "2cf449591204dd216e9940c3a5fd00a69e1bb33d",
+    "symbols": [
+      {
+        "name": "app_dir",
+        "line": 27,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "profiles_dir",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ensure_profile_store",
+        "line": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "profile_path",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ProfileInput",
+        "line": 60,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "Profile",
+        "line": 98,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProfileNotFound",
+        "line": 109,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProfileNotFound.__init__",
+        "line": 110,
+        "kind": "method"
+      },
+      {
+        "name": "make_meta",
+        "line": 117,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "save",
+        "line": 128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load",
+        "line": 157,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "list_profiles",
+        "line": 161,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_path",
+        "line": 167,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/registry.py",
+    "blob": "57f18ff0b8b5e2006586560771d23854229fff9e",
+    "symbols": [
+      {
+        "name": "ResolvedTarget",
+        "line": 26,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_is_pydantic_model",
+        "line": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "public_names",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_params_of",
+        "line": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_classify_member",
+        "line": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_target",
+        "line": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "list_targets",
+        "line": 139,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/render_options.py",
+    "blob": "ff9dd981434c6703b658476c5f321830e08fcd4a",
+    "symbols": [
+      {
+        "name": "RenderOptions",
+        "line": 30,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RenderOptions.chart_kwargs",
+        "line": 56,
+        "kind": "method"
+      },
+      {
+        "name": "RenderOptions.report_kwargs",
+        "line": 67,
+        "kind": "method"
+      },
+      {
+        "name": "chart_choices",
+        "line": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_choice",
+        "line": 106,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_chart_settings",
+        "line": 117,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build",
+        "line": 153,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/rendering.py",
+    "blob": "d247a4a40b8d4242e4a875f3126514a702032d39",
+    "symbols": [
+      {
+        "name": "stdout_is_tty",
+        "line": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "suffix_format",
+        "line": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_format",
+        "line": 35,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_json",
+        "line": 45,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_report",
+        "line": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_text",
+        "line": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_xml",
+        "line": 81,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_svg",
+        "line": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render",
+        "line": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_output",
+        "line": 116,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/subject_resolver.py",
+    "blob": "b0647a5e0e13f1c38b0a769f648b926042a367e1",
+    "symbols": [
+      {
+        "name": "parse_date",
+        "line": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_time",
+        "line": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "literal_values",
+        "line": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_sidereal_mode",
+        "line": 93,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_perspective",
+        "line": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_house_system",
+        "line": 120,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_point_sets",
+        "line": 147,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fixed_star_sets",
+        "line": 162,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_preset_or_list",
+        "line": 172,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_points",
+        "line": 185,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_fixed_stars",
+        "line": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_coerce_set_value",
+        "line": 193,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SubjectFlags",
+        "line": 208,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_profile_input_dict",
+        "line": 241,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calc_param",
+        "line": 252,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_apply_set_flags",
+        "line": 261,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "merge_inputs",
+        "line": 279,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_factory_params",
+        "line": 370,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_kwargs_for",
+        "line": 383,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "materialize",
+        "line": 389,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_subject",
+        "line": 431,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "cli/kerykeion_cli/warnings.py",
+    "blob": "30a572295bdb48a83556b100fd917495d291c5dc",
+    "symbols": [
+      {
+        "name": "set_envelope",
+        "line": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_field",
+        "line": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_as_iter",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_collect",
+        "line": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_dedup",
+        "line": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect_warnings",
+        "line": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fmt_ephemeris",
+        "line": 73,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fmt_polar",
+        "line": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "emit_warnings",
+        "line": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_wrap_envelope",
+        "line": 95,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "output_with_warnings",
+        "line": 114,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/__init__.py",
+    "blob": "4866a06a505fec3e5490a4182b54b64786d25210",
+    "symbols": [
+      {
+        "name": "__getattr__",
+        "line": 395,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/aspects/__init__.py",
+    "blob": "e98b8f71b134459a011dfd6130c79d47e6b15c80",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/aspects/factory.py",
+    "blob": "6ca7d074d00a2b2d7ecc00a9a17997af48551826",
+    "symbols": [
+      {
+        "name": "AspectsFactory",
+        "line": 95,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AspectsFactory.single_chart_aspects",
+        "line": 125,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory.dual_chart_aspects",
+        "line": 240,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._create_single_chart_aspects_model",
+        "line": 388,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._create_dual_chart_aspects_model",
+        "line": 428,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._computed_active_aspects",
+        "line": 485,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._calculate_single_chart_aspects",
+        "line": 500,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._calculate_dual_chart_aspects",
+        "line": 649,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._update_aspect_settings",
+        "line": 802,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._filter_relevant_aspects",
+        "line": 851,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory.natal_aspects",
+        "line": 892,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory.synastry_aspects",
+        "line": 922,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory.single_chart_declination_aspects",
+        "line": 958,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory.dual_chart_declination_aspects",
+        "line": 1033,
+        "kind": "method"
+      },
+      {
+        "name": "AspectsFactory._compute_declination_aspects",
+        "line": 1103,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/aspects/orb_utils.py",
+    "blob": "6059892d627dd0dd75904abbc92a209f4ac8061c",
+    "symbols": [
+      {
+        "name": "_is_finite_real",
+        "line": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_point_orb_adjustments",
+        "line": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lookup_point_adjustment",
+        "line": 132,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "has_aspect_keyed_adjustments",
+        "line": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_strategy",
+        "line": 178,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_pair_orb_adjustments_for_aspects",
+        "line": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_pair_orb_adjustment",
+        "line": 224,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/aspects/utils.py",
+    "blob": "fcd41d636d584a60525f9506fb2117e6addda972",
+    "symbols": [
+      {
+        "name": "get_aspect_from_two_points",
+        "line": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_prepare_aspect_settings",
+        "line": 95,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_aspect_from_prepared_settings",
+        "line": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_aspect_movement",
+        "line": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "planet_id_decoder",
+        "line": 288,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_active_points_list",
+        "line": 302,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/astro_cartography/__init__.py",
+    "blob": "52f5d38d1ec0a19756b630cdf73a52664929d002",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/astro_cartography/factory.py",
+    "blob": "ff2ce16cc1378f0c81a94a3c14164903dee5ba85",
+    "symbols": [
+      {
+        "name": "ACGLinePointModel",
+        "line": 36,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ACGLineModel",
+        "line": 42,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_finite_float",
+        "line": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "AstroCartographyFactory",
+        "line": 71,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AstroCartographyFactory.compute",
+        "line": 94,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/astrological_subject/__init__.py",
+    "blob": "7bd1f5b695e0ef983d59662fe396846225b5192f",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/astrological_subject/factory.py",
+    "blob": "f0fbf11d37c1feb9060a8da16dff90909509fdef",
+    "symbols": [
+      {
+        "name": "_precision_class_for_source",
+        "line": 250,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_degenerate_center_body_id",
+        "line": 308,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_center_body_names",
+        "line": 325,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_gauquelin_sector_from_cusps",
+        "line": 341,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_geonames_username",
+        "line": 410,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ephemeris_trace",
+        "line": 424,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ayanamsa_at",
+        "line": 465,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ephemeris_context",
+        "line": 525,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ChartConfiguration",
+        "line": 580,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ChartConfiguration.__post_init__",
+        "line": 639,
+        "kind": "method"
+      },
+      {
+        "name": "ChartConfiguration.validate",
+        "line": 642,
+        "kind": "method"
+      },
+      {
+        "name": "LocationData",
+        "line": 730,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LocationData.fetch_from_geonames",
+        "line": 775,
+        "kind": "method"
+      },
+      {
+        "name": "LocationData.prepare_for_calculation",
+        "line": 834,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory",
+        "line": 868,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AstrologicalSubjectFactory.from_birth_data",
+        "line": 934,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory.from_iso_utc_time",
+        "line": 1872,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory.from_current_time",
+        "line": 2163,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_time_conversions",
+        "line": 2397,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._pre_1ce_utc_exception",
+        "line": 2537,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_time_conversions_bce",
+        "line": 2553,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._should_calculate",
+        "line": 2646,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_houses",
+        "line": 2651,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._append_ephemeris_warning",
+        "line": 2830,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_single_planet",
+        "line": 2902,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_opposite_points",
+        "line": 3038,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._ensure_point_calculated",
+        "line": 3133,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._compute_is_diurnal",
+        "line": 3229,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_arabic_part",
+        "line": 3274,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_planets",
+        "line": 3350,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectFactory._calculate_day_of_week",
+        "line": 3919,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/chart_data/__init__.py",
+    "blob": "93aa8490a36c26063f7337f1533bff885055c441",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/chart_data/factory.py",
+    "blob": "067a77d86e98174bf1f056c53cbe60aefc0bf396",
+    "symbols": [
+      {
+        "name": "_angular_distance",
+        "line": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_subject_point_filter",
+        "line": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_angularities",
+        "line": 115,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_stelliums",
+        "line": 153,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ChartDataFactory",
+        "line": 187,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ChartDataFactory.create_chart_data",
+        "line": 222,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_natal_chart_data",
+        "line": 620,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_synastry_chart_data",
+        "line": 663,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_transit_chart_data",
+        "line": 715,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_composite_chart_data",
+        "line": 763,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_return_chart_data",
+        "line": 805,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_single_wheel_return_chart_data",
+        "line": 854,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDataFactory.create_progression_chart_data",
+        "line": 897,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/__init__.py",
+    "blob": "bbb3cd0c5e0d91a305af72590cac7d2b9be5f7c9",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/charts/draw_modern.py",
+    "blob": "baae41d0d114f23e1e6ea0574e811f844af53d17",
+    "symbols": [
+      {
+        "name": "_cusp_lanes",
+        "line": 218,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_cusp_cluster_span",
+        "line": 270,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "motion_marker",
+        "line": 440,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ClusterProfile",
+        "line": 652,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ClusterProfile.scale_config",
+        "line": 683,
+        "kind": "method"
+      },
+      {
+        "name": "ClusterProfile.planet_y_config",
+        "line": 693,
+        "kind": "method"
+      },
+      {
+        "name": "ClusterProfile.indicator_config",
+        "line": 703,
+        "kind": "method"
+      },
+      {
+        "name": "_deg_to_rad",
+        "line": 957,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_point_on_circle",
+        "line": 962,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_zodiac_to_wheel_angle",
+        "line": 986,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_annulus_path",
+        "line": 1012,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_zodiac_background_ring",
+        "line": 1040,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_cusp_ring",
+        "line": 1156,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_ruler_ring",
+        "line": 1369,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_format_degrees_text",
+        "line": 1452,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_format_minutes_text",
+        "line": 1457,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_text_ink_reach",
+        "line": 1463,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_cluster_row_profile",
+        "line": 1474,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_isotonic_non_decreasing",
+        "line": 1543,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_pair_required_separation",
+        "line": 1564,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_planet_collisions",
+        "line": 1615,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_indicator_line",
+        "line": 1897,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_gauquelin_division_lines",
+        "line": 1995,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_planet_ring",
+        "line": 2024,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_text_ink_offset",
+        "line": 2202,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_single_planet_in_ring",
+        "line": 2224,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_reading_span_on_line",
+        "line": 2383,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_cusp_line_svg",
+        "line": 2436,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_house_division_lines",
+        "line": 2476,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_gauquelin_sector_mid_angle",
+        "line": 2513,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_gauquelin_cusp_ring",
+        "line": 2524,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_gauquelin_house_ring",
+        "line": 2580,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_house_sectors_modern",
+        "line": 2618,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_gauquelin_sectors_modern",
+        "line": 2733,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_house_ring",
+        "line": 2803,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_aspect_core",
+        "line": 2921,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_modern_horoscope",
+        "line": 3063,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_modern_dual_horoscope",
+        "line": 3182,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/draw_planets.py",
+    "blob": "7fe394e9d2f365019f9bbf74015068f19a3e085e",
+    "symbols": [
+      {
+        "name": "draw_planets",
+        "line": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_dual_chart_inputs",
+        "line": 282,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_planet_adjustments",
+        "line": 296,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_adjacent_positions",
+        "line": 390,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_handle_two_point_group",
+        "line": 411,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_handle_multi_point_group",
+        "line": 460,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_point_offset",
+        "line": 517,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_determine_point_radius",
+        "line": 526,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_indicator_adjustments",
+        "line": 580,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_group_close_indicators",
+        "line": 632,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_apply_group_adjustments",
+        "line": 675,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_apply_secondary_group_adjustments",
+        "line": 706,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_secondary_indicator_adjustments",
+        "line": 748,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_text_rotation",
+        "line": 801,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_generate_point_svg",
+        "line": 840,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_external_natal_lines",
+        "line": 920,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_primary_point_indicators",
+        "line": 979,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_inner_point_indicators",
+        "line": 1058,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_draw_secondary_points",
+        "line": 1133,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/drawer.py",
+    "blob": "db6a9172dbc94799582e0fd8d731084f7ca1bd4a",
+    "symbols": [
+      {
+        "name": "_load_cached_file",
+        "line": 136,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ChartDimensionsConfig",
+        "line": 216,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CircleRadiiConfig",
+        "line": 242,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "info_row_clear_width",
+        "line": 336,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "truncate_to_width",
+        "line": 365,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "VerticalOffsetsConfig",
+        "line": 402,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VerticalOffsetsConfig.shift_bottom_anchored_elements",
+        "line": 438,
+        "kind": "method"
+      },
+      {
+        "name": "VerticalOffsetsConfig.shift_top_elements",
+        "line": 455,
+        "kind": "method"
+      },
+      {
+        "name": "VerticalOffsetsConfig.to_dict",
+        "line": 472,
+        "kind": "method"
+      },
+      {
+        "name": "GridPositionsConfig",
+        "line": 493,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ChartRendererProtocol",
+        "line": 547,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_wheel",
+        "line": 555,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_circles",
+        "line": 559,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_aspects",
+        "line": 563,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_info_sections",
+        "line": 567,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_grids",
+        "line": 571,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.setup_house_comparison",
+        "line": 575,
+        "kind": "method"
+      },
+      {
+        "name": "ChartRendererProtocol.render",
+        "line": 579,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer",
+        "line": 584,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "BaseChartRenderer.__init__",
+        "line": 594,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.render",
+        "line": 602,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_wheel",
+        "line": 618,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_circles",
+        "line": 639,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_aspects",
+        "line": 643,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer._return_label",
+        "line": 647,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_info_sections",
+        "line": 655,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_grids",
+        "line": 659,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.setup_house_comparison",
+        "line": 663,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.get_initial_width",
+        "line": 671,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.get_minimum_width",
+        "line": 675,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.is_dual_wheel",
+        "line": 679,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.get_comparison_point_label",
+        "line": 683,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.get_comparison_cusp_label",
+        "line": 687,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer.get_width_without_comparison",
+        "line": 691,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer._translate",
+        "line": 701,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer._format_latitude",
+        "line": 705,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer._format_longitude",
+        "line": 709,
+        "kind": "method"
+      },
+      {
+        "name": "BaseChartRenderer._get_houses_list",
+        "line": 713,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder",
+        "line": 726,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "InfoSectionBuilder.__init__",
+        "line": 733,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._translate",
+        "line": 741,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_zodiac_info",
+        "line": 745,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.zodiac_row_carries_an_ayanamsa",
+        "line": 749,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_lunar_phase_info_line",
+        "line": 758,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._translated_house_system",
+        "line": 766,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._translated_house_systems",
+        "line": 781,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._marks_a_polar_fallback",
+        "line": 799,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._fit_house_row",
+        "line": 806,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_domification_info",
+        "line": 834,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_perspective_info",
+        "line": 845,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.refit_perspective_to_landing",
+        "line": 866,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_houses_system_info",
+        "line": 887,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_lunar_phase_info",
+        "line": 900,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._diurnality_value",
+        "line": 957,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_diurnality_info",
+        "line": 988,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_relationship_score_info",
+        "line": 1007,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder._is_symbolic_direction",
+        "line": 1038,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_dual_diurnality_info",
+        "line": 1063,
+        "kind": "method"
+      },
+      {
+        "name": "InfoSectionBuilder.build_location_coordinates",
+        "line": 1172,
+        "kind": "method"
+      },
+      {
+        "name": "NatalChartRenderer",
+        "line": 1201,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "NatalChartRenderer.setup_circles",
+        "line": 1207,
+        "kind": "method"
+      },
+      {
+        "name": "NatalChartRenderer.setup_aspects",
+        "line": 1211,
+        "kind": "method"
+      },
+      {
+        "name": "NatalChartRenderer.setup_info_sections",
+        "line": 1215,
+        "kind": "method"
+      },
+      {
+        "name": "NatalChartRenderer.setup_grids",
+        "line": 1296,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeChartRenderer",
+        "line": 1311,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CompositeChartRenderer.setup_circles",
+        "line": 1317,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeChartRenderer.setup_aspects",
+        "line": 1321,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeChartRenderer.setup_info_sections",
+        "line": 1325,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeChartRenderer.setup_grids",
+        "line": 1393,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer",
+        "line": 1413,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitChartRenderer.get_initial_width",
+        "line": 1419,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.get_minimum_width",
+        "line": 1425,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.is_dual_wheel",
+        "line": 1428,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.get_comparison_point_label",
+        "line": 1431,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.get_comparison_cusp_label",
+        "line": 1434,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.setup_circles",
+        "line": 1437,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer._aspect_list_title",
+        "line": 1441,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer._outer_wheel_label",
+        "line": 1445,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer._comparison_return_point_label",
+        "line": 1449,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer._comparison_cusp_label",
+        "line": 1453,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.setup_aspects",
+        "line": 1457,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.setup_info_sections",
+        "line": 1517,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.setup_grids",
+        "line": 1609,
+        "kind": "method"
+      },
+      {
+        "name": "TransitChartRenderer.setup_house_comparison",
+        "line": 1641,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer",
+        "line": 1699,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProgressionChartRenderer.__init__",
+        "line": 1706,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer.get_comparison_point_label",
+        "line": 1713,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer._aspect_list_title",
+        "line": 1716,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer._outer_wheel_label",
+        "line": 1719,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer._comparison_return_point_label",
+        "line": 1722,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer._comparison_cusp_label",
+        "line": 1725,
+        "kind": "method"
+      },
+      {
+        "name": "ProgressionChartRenderer.setup_info_sections",
+        "line": 1728,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer",
+        "line": 1767,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SynastryChartRenderer.get_initial_width",
+        "line": 1773,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.get_minimum_width",
+        "line": 1776,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.is_dual_wheel",
+        "line": 1779,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.get_comparison_point_label",
+        "line": 1782,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.get_width_without_comparison",
+        "line": 1785,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.setup_circles",
+        "line": 1788,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.setup_aspects",
+        "line": 1792,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.setup_info_sections",
+        "line": 1855,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.setup_grids",
+        "line": 1897,
+        "kind": "method"
+      },
+      {
+        "name": "SynastryChartRenderer.setup_house_comparison",
+        "line": 1929,
+        "kind": "method"
+      },
+      {
+        "name": "SingleReturnChartRenderer",
+        "line": 2027,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SingleReturnChartRenderer.setup_circles",
+        "line": 2033,
+        "kind": "method"
+      },
+      {
+        "name": "SingleReturnChartRenderer.setup_aspects",
+        "line": 2037,
+        "kind": "method"
+      },
+      {
+        "name": "SingleReturnChartRenderer.setup_info_sections",
+        "line": 2041,
+        "kind": "method"
+      },
+      {
+        "name": "SingleReturnChartRenderer.setup_grids",
+        "line": 2075,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer",
+        "line": 2090,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DualReturnChartRenderer.get_initial_width",
+        "line": 2096,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.get_minimum_width",
+        "line": 2099,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.is_dual_wheel",
+        "line": 2102,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.get_comparison_point_label",
+        "line": 2105,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.get_width_without_comparison",
+        "line": 2108,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.setup_circles",
+        "line": 2114,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.setup_aspects",
+        "line": 2118,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.setup_info_sections",
+        "line": 2180,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.setup_grids",
+        "line": 2240,
+        "kind": "method"
+      },
+      {
+        "name": "DualReturnChartRenderer.setup_house_comparison",
+        "line": 2273,
+        "kind": "method"
+      },
+      {
+        "name": "get_chart_renderer",
+        "line": 2381,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ChartDrawer",
+        "line": 2400,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ChartDrawer.__init__",
+        "line": 2687,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._store_basic_configuration",
+        "line": 2956,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._extract_chart_data",
+        "line": 3047,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._configure_active_celestial_points",
+        "line": 3092,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._configure_dimensions_and_geometry",
+        "line": 3252,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._calculate_grid_x_shift",
+        "line": 3291,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._extract_element_quality_distributions",
+        "line": 3373,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._count_active_planets",
+        "line": 3395,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_aspect_grid_planets_setting",
+        "line": 3403,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._count_aspect_grid_planets",
+        "line": 3409,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._is_right_panel_mode",
+        "line": 3413,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._estimate_left_content_right_edge",
+        "line": 3429,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_right_panel_aspect_params",
+        "line": 3567,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_chart_width",
+        "line": 3638,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_circle_radii",
+        "line": 3646,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._wheel_growth_scale",
+        "line": 3693,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._apply_dynamic_height_adjustment",
+        "line": 3716,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._adjust_height_for_extended_aspect_columns",
+        "line": 3801,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._apply_synastry_height_adjustment",
+        "line": 3879,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._collect_subject_points",
+        "line": 3980,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._apply_house_comparison_width_override",
+        "line": 4025,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._dynamic_viewbox",
+        "line": 4033,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._wheel_only_viewbox",
+        "line": 4039,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._grid_only_viewbox",
+        "line": 4051,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._estimate_required_width_full",
+        "line": 4099,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._calculate_double_chart_aspect_columns",
+        "line": 4317,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._calculate_full_height_column_capacity",
+        "line": 4344,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._estimate_text_width",
+        "line": 4369,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_active_point_display_names",
+        "line": 4390,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._cusp_comparison_grid_origins",
+        "line": 4417,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._single_cusp_comparison_grid_origin",
+        "line": 4454,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._estimate_house_comparison_grid_width",
+        "line": 4474,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._minimum_width_for_chart_type",
+        "line": 4529,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._update_width_to_content",
+        "line": 4534,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_location_info",
+        "line": 4545,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.set_up_theme",
+        "line": 4576,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._load_language_settings",
+        "line": 4591,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._translate",
+        "line": 4623,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_zodiac_info",
+        "line": 4635,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_radix_circles",
+        "line": 4685,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_transit_circles",
+        "line": 4733,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_single_chart_aspects",
+        "line": 4780,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_dual_chart_aspects",
+        "line": 4802,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._axis_cusp_colors",
+        "line": 4835,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_single_wheel_houses",
+        "line": 4857,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_house_sectors",
+        "line": 4887,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_gauquelin_sectors",
+        "line": 4925,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_dual_wheel_houses",
+        "line": 4972,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_single_wheel_planets",
+        "line": 5004,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_dual_wheel_planets",
+        "line": 5027,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_lunar_phase",
+        "line": 5052,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._planet_grid_right_edge",
+        "line": 5068,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._house_grid_left_extent",
+        "line": 5078,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._main_house_grid_x",
+        "line": 5084,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._secondary_house_grid_x",
+        "line": 5096,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_main_houses_grid",
+        "line": 5107,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_main_planet_grid",
+        "line": 5136,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_secondary_planet_grid",
+        "line": 5182,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._setup_secondary_houses_grid",
+        "line": 5205,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._clear_element_quality_strings",
+        "line": 5223,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_perspective_string",
+        "line": 5242,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_domification_string",
+        "line": 5258,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._format_latitude_string",
+        "line": 5281,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._format_longitude_string",
+        "line": 5304,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._format_lunation_day_string",
+        "line": 5327,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._format_lunar_phase_name_string",
+        "line": 5341,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._format_houses_system_string",
+        "line": 5357,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._apply_svg_post_processing",
+        "line": 5375,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._draw_zodiac_circle_slices",
+        "line": 5418,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._draw_all_aspects_lines",
+        "line": 5442,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._truncate_name",
+        "line": 5474,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_chart_title",
+        "line": 5501,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_chart_description",
+        "line": 5577,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._create_template_dictionary",
+        "line": 5629,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._create_export_template_dictionary",
+        "line": 5907,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._generate_modern_content",
+        "line": 5918,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._rebase_glyph_centers",
+        "line": 5979,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._inject_projected_house_metadata",
+        "line": 6002,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._inject_analysis_metadata",
+        "line": 6043,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._gauquelin_grid_carries_oob_badges",
+        "line": 6121,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._validate_chart_style",
+        "line": 6133,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._validate_glyph_size",
+        "line": 6146,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._warn_classic_only_options",
+        "line": 6161,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.generate_svg_string",
+        "line": 6196,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._get_default_filename_suffix",
+        "line": 6299,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._sanitize_output_basename",
+        "line": 6335,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer._write_svg_to_disk",
+        "line": 6357,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.save_svg",
+        "line": 6429,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.generate_wheel_only_svg_string",
+        "line": 6480,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.save_wheel_only_svg_file",
+        "line": 6558,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.generate_aspect_grid_only_svg_string",
+        "line": 6607,
+        "kind": "method"
+      },
+      {
+        "name": "ChartDrawer.save_aspect_grid_only_svg_file",
+        "line": 6652,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/ephemeris_notes.py",
+    "blob": "e78a49121052a2fe9fd74a126665871b3f34ae88",
+    "symbols": [
+      {
+        "name": "note_label_overrides",
+        "line": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect_ephemeris_notes",
+        "line": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_wrap_note",
+        "line": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_ephemeris_notes",
+        "line": 118,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/glyph_ink_metrics.py",
+    "blob": "0585985c890540623f00845d43bfd5650fcab35e",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/charts/glyph_metrics.py",
+    "blob": "8a9b4cba2c437b616ff40bfe96849606f449ad04",
+    "symbols": [
+      {
+        "name": "_block_ceiling",
+        "line": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "estimate_text_width",
+        "line": 171,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/spreading.py",
+    "blob": "7d2629d752d67b319741956ffdef4502ae91a98a",
+    "symbols": [
+      {
+        "name": "isotonic_non_decreasing",
+        "line": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "spread_around_wheel",
+        "line": 62,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/svg_metadata.py",
+    "blob": "17338d657c748e679f0f24683bbb32a00596b006",
+    "symbols": [
+      {
+        "name": "_attribute",
+        "line": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_parse_angularities",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "point_state_attributes",
+        "line": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ChartPointTag",
+        "line": 132,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "IndicatorTag",
+        "line": 155,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "parse_chart_points",
+        "line": 163,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_indicators",
+        "line": 198,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/charts/utils.py",
+    "blob": "bef7e965dc0bd5ed20abcd397e34f1cd641f0eb8",
+    "symbols": [
+      {
+        "name": "out_of_bounds_badge_svg",
+        "line": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "escape_svg_text",
+        "line": 129,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_point_glyph_id",
+        "line": 155,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_prepare_weight_lookup",
+        "line": 324,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_calculate_distribution_for_subject",
+        "line": 364,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "label_separation_degrees",
+        "line": 444,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "planet_grid_column_width",
+        "line": 458,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "abbreviate_point_name",
+        "line": 515,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "gauquelin_column_width",
+        "line": 560,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_select_planet_grid_thresholds",
+        "line": 576,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_planet_grid_layout_position",
+        "line": 617,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_decoded_kerykeion_celestial_point_name",
+        "line": 661,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hms_to_decimal_hours",
+        "line": 692,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "degree_difference",
+        "line": 706,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "degree_sum",
+        "line": 725,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "timedelta_to_decimal_hours",
+        "line": 742,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "wheel_x",
+        "line": 767,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "wheel_y",
+        "line": 787,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_zodiac_slice",
+        "line": 812,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "separate_collapsed_wedges",
+        "line": 872,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_wedges_overlap",
+        "line": 941,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_house_sectors",
+        "line": 951,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_convert_coordinate_to_string",
+        "line": 1180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "convert_latitude_coordinate_to_string",
+        "line": 1202,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "convert_longitude_coordinate_to_string",
+        "line": 1217,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_aspect_line",
+        "line": 1237,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "convert_decimal_to_degree_string",
+        "line": 1340,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_transit_ring_degree_steps",
+        "line": 1386,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_degree_ring",
+        "line": 1416,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_transit_ring",
+        "line": 1456,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_first_circle",
+        "line": 1476,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_background_circle",
+        "line": 1505,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_second_circle",
+        "line": 1522,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_third_circle",
+        "line": 1549,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_aspect_grid",
+        "line": 1573,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_house_number_half_extents",
+        "line": 1690,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_houses_cusps_and_text_number",
+        "line": 1723,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_transit_aspect_list",
+        "line": 1923,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_moon_phase_chart_params",
+        "line": 2066,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_main_house_grid",
+        "line": 2112,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_secondary_house_grid",
+        "line": 2150,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_gauquelin_grid_thresholds",
+        "line": 2188,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_gauquelin_grid_layout_position",
+        "line": 2207,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_gauquelin_unified_grid",
+        "line": 2230,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_grid_point_label",
+        "line": 2406,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_main_planet_grid",
+        "line": 2418,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_secondary_planet_grid",
+        "line": 2507,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_transit_aspect_grid",
+        "line": 2609,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_location_string",
+        "line": 2717,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_datetime_with_timezone",
+        "line": 2744,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_element_points",
+        "line": 2807,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_synastry_element_points",
+        "line": 2847,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_house_comparison_columns",
+        "line": 2940,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_house_comparison_grid",
+        "line": 2970,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_single_house_comparison_grid",
+        "line": 3060,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_cusp_comparison_grid",
+        "line": 3148,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_single_cusp_comparison_grid",
+        "line": 3223,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_lunar_phase",
+        "line": 3271,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_quality_points",
+        "line": 3374,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_synastry_quality_points",
+        "line": 3414,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_classic_gauquelin_mid_offset",
+        "line": 3487,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_gauquelin_sectors",
+        "line": 3503,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_gauquelin_sector_hit_areas",
+        "line": 3579,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/composite_subject/__init__.py",
+    "blob": "9e832ce0777b415f45c6f4e32a8f1cce1f1b6df1",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/composite_subject/factory.py",
+    "blob": "9a61e65e40b0b391d87cade0a67efcd449f43c53",
+    "symbols": [
+      {
+        "name": "_house_of",
+        "line": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_rings_admit_a_common_frame",
+        "line": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_opposite",
+        "line": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_angle_is_its_cusp",
+        "line": 149,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "composite_frame",
+        "line": 179,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "place_on_composite_frame",
+        "line": 492,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "composite_house_cusps",
+        "line": 509,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_davison_midpoint_components",
+        "line": 531,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "CompositeSubjectFactory",
+        "line": 577,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CompositeSubjectFactory.__init__",
+        "line": 638,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__str__",
+        "line": 757,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__repr__",
+        "line": 766,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__eq__",
+        "line": 769,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__hash__",
+        "line": 792,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__copy__",
+        "line": 816,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__setitem__",
+        "line": 835,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.__getitem__",
+        "line": 845,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory._calculate_midpoint_composite_points_and_houses",
+        "line": 860,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory._calculate_composite_lunar_phase",
+        "line": 1152,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory._require_parents_to_share_a_house_division",
+        "line": 1182,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory._inherited_house_fallbacks",
+        "line": 1211,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.get_midpoint_composite_subject_model",
+        "line": 1234,
+        "kind": "method"
+      },
+      {
+        "name": "CompositeSubjectFactory.get_davison_composite_subject_model",
+        "line": 1277,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/context/__init__.py",
+    "blob": "bdd094bacfce54c84667f1d391f5ad57cebcd153",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/context/serializer.py",
+    "blob": "79bcfaa19333b1b0cf77e75b507823110dd1ccbd",
+    "symbols": [
+      {
+        "name": "_xe",
+        "line": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_attrs",
+        "line": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sc",
+        "line": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_o",
+        "line": 102,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_c",
+        "line": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_el",
+        "line": 112,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_serialize_active_config",
+        "line": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "kerykeion_point_to_context",
+        "line": 141,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lunar_phase_to_context",
+        "line": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "aspect_to_context",
+        "line": 212,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "point_in_house_to_context",
+        "line": 261,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "house_comparison_to_context",
+        "line": 316,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "element_distribution_to_context",
+        "line": 383,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "quality_distribution_to_context",
+        "line": 406,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "astrological_subject_to_context",
+        "line": 428,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "single_chart_data_to_context",
+        "line": 671,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "dual_chart_data_to_context",
+        "line": 706,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "transit_moment_to_context",
+        "line": 769,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "transits_time_range_to_context",
+        "line": 791,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "moon_phase_overview_to_context",
+        "line": 821,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "solar_arc_to_context",
+        "line": 1092,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "midpoints_to_context",
+        "line": 1128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "to_context",
+        "line": 1162,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dignities/__init__.py",
+    "blob": "ef1af986d5533e3bfd96ad76a9cbc09e799906bb",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/dignities/data.py",
+    "blob": "4e29282dcca5713d20213ce2e86469740bf1f9b4",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/dignities/factory.py",
+    "blob": "df0970267d37b862db28024975b237fd6f34ce3f",
+    "symbols": [
+      {
+        "name": "_get_decan",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_decan_ruler",
+        "line": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_term_ruler",
+        "line": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_dignity",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_essential_dignity",
+        "line": 145,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dignities/rulers.py",
+    "blob": "8363893be83fb772fcd0c82d1fb7b80142b39bf7",
+    "symbols": [
+      {
+        "name": "get_domicile_ruler",
+        "line": 20,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_exaltation_ruler",
+        "line": 34,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dignities/triplicity_lords.py",
+    "blob": "5096ec14d0c1bdf140b8f18b47a927e1b2c92de6",
+    "symbols": [
+      {
+        "name": "get_triplicity_lords",
+        "line": 22,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/__init__.py",
+    "blob": "540e3470ca7370cf85c4312f72cb3fc158cf3659",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/dominants/base.py",
+    "blob": "d3b6d265dfe1f5b0c0a8791c521e7a93a416f372",
+    "symbols": [
+      {
+        "name": "DominantsConfig",
+        "line": 67,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "Category",
+        "line": 102,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "BreakdownItem",
+        "line": 123,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantStrategy",
+        "line": 139,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantStrategy.compute",
+        "line": 153,
+        "kind": "method"
+      },
+      {
+        "name": "BaseDominantStrategy",
+        "line": 171,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "BaseDominantStrategy.compute",
+        "line": 188,
+        "kind": "method"
+      },
+      {
+        "name": "BaseDominantStrategy._rank_category",
+        "line": 195,
+        "kind": "method"
+      },
+      {
+        "name": "BaseDominantStrategy._winner",
+        "line": 236,
+        "kind": "method"
+      },
+      {
+        "name": "BaseDominantStrategy.build_model",
+        "line": 247,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/data.py",
+    "blob": "4e5bfaeb683da9a9bff7232a904e0470d1ab64bd",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/dominants/factory.py",
+    "blob": "5b5109bf1d8616c0ed12ae463e3f994aa9dd3819",
+    "symbols": [
+      {
+        "name": "DominantsFactory",
+        "line": 47,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantsFactory.from_subject",
+        "line": 61,
+        "kind": "method"
+      },
+      {
+        "name": "DominantsFactory.from_birth_data",
+        "line": 109,
+        "kind": "method"
+      },
+      {
+        "name": "DominantsFactory.available_methods",
+        "line": 162,
+        "kind": "method"
+      },
+      {
+        "name": "DominantsFactory._resolve_strategy",
+        "line": 167,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/strategies/__init__.py",
+    "blob": "4f9a8ce35823272a4322341a1fb57671f02e010b",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/dominants/strategies/almuten_figuris.py",
+    "blob": "5520e07d017eda1567a26e30904dbf16466702cd",
+    "symbols": [
+      {
+        "name": "AlmutenFigurisStrategy",
+        "line": 48,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AlmutenFigurisStrategy.compute",
+        "line": 77,
+        "kind": "method"
+      },
+      {
+        "name": "AlmutenFigurisStrategy._collect_places",
+        "line": 142,
+        "kind": "method"
+      },
+      {
+        "name": "AlmutenFigurisStrategy._dignity_holders",
+        "line": 166,
+        "kind": "method"
+      },
+      {
+        "name": "AlmutenFigurisStrategy._add_accidental_dignities",
+        "line": 187,
+        "kind": "method"
+      },
+      {
+        "name": "AlmutenFigurisStrategy._resolve_ranking",
+        "line": 250,
+        "kind": "method"
+      },
+      {
+        "name": "AlmutenFigurisStrategy._fill_winner_placement",
+        "line": 275,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/strategies/elemental.py",
+    "blob": "58ac25a51b568a59c17f5f53a7d991ba5ec42298",
+    "symbols": [
+      {
+        "name": "ElementalBalanceStrategy",
+        "line": 36,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ElementalBalanceStrategy.compute",
+        "line": 57,
+        "kind": "method"
+      },
+      {
+        "name": "_top_keys",
+        "line": 134,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/strategies/modern.py",
+    "blob": "ef05b30034eb7b77cd1a539036c6fe84602d53db",
+    "symbols": [
+      {
+        "name": "_angular_separation",
+        "line": 93,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ModernDominantStrategy",
+        "line": 99,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ModernDominantStrategy.compute",
+        "line": 115,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._angularity_scores",
+        "line": 164,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._aspect_scores",
+        "line": 201,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._dignity_scores",
+        "line": 275,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._rulership_scores",
+        "line": 319,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._sign_category",
+        "line": 352,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._house_category",
+        "line": 381,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._element_category",
+        "line": 412,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._quality_category",
+        "line": 420,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._polarity_category",
+        "line": 428,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._hemisphere_category",
+        "line": 436,
+        "kind": "method"
+      },
+      {
+        "name": "ModernDominantStrategy._quadrant_category",
+        "line": 460,
+        "kind": "method"
+      },
+      {
+        "name": "_top_keys",
+        "line": 471,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/dominants/utils.py",
+    "blob": "b8f00eb43d0fb75c2743ea15b658ae38ac9b90da",
+    "symbols": [
+      {
+        "name": "ZodiacPosition",
+        "line": 80,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SyzygyInfo",
+        "line": 99,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "zodiac_breakdown",
+        "line": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "angle_degrees",
+        "line": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "house_cusps",
+        "line": 163,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "scoring_planets",
+        "line": 176,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "part_of_fortune_degree",
+        "line": 196,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "sign_ruler",
+        "line": 232,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "rulers_inverse",
+        "line": 245,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "to_subject_zodiac",
+        "line": 266,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sun_moon_longitudes",
+        "line": 302,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prenatal_syzygy",
+        "line": 313,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/eclipses/__init__.py",
+    "blob": "e0f5171745b61eb9f320313ab349a51ebe33629d",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/eclipses/factory.py",
+    "blob": "5a241bdeabfef4f2f3362602b771e2fd90e49309",
+    "symbols": [
+      {
+        "name": "_ensure_scannable",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_search_failure",
+        "line": 78,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_classify_solar_eclipse",
+        "line": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_classify_lunar_eclipse",
+        "line": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_zodiac_fields",
+        "line": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_saros_inex",
+        "line": 143,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_solar_gamma_duration",
+        "line": 172,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_lunar_magnitudes",
+        "line": 201,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SolarEclipseModel",
+        "line": 231,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LunarEclipseModel",
+        "line": 251,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EclipseSearchResultModel",
+        "line": 268,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EclipseFactory",
+        "line": 281,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EclipseFactory.search_from_location",
+        "line": 294,
+        "kind": "method"
+      },
+      {
+        "name": "EclipseFactory.search_global",
+        "line": 357,
+        "kind": "method"
+      },
+      {
+        "name": "EclipseFactory._find_solar_local",
+        "line": 405,
+        "kind": "method"
+      },
+      {
+        "name": "EclipseFactory._find_solar_global",
+        "line": 439,
+        "kind": "method"
+      },
+      {
+        "name": "EclipseFactory._find_lunar_local",
+        "line": 471,
+        "kind": "method"
+      },
+      {
+        "name": "EclipseFactory._find_lunar_global",
+        "line": 501,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/ephemeris_backend/__init__.py",
+    "blob": "dc10bf75fd77decba834073d4b588b18b3d4fe3b",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/ephemeris_backend/backend.py",
+    "blob": "8c8b128e15f5d776836414e9b883756e948e1de8",
+    "symbols": [
+      {
+        "name": "_resolve_polar_houses_error_types",
+        "line": 192,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_house_system_name",
+        "line": 239,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_clamp_inside_polar_limit",
+        "line": 254,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "houses_ex2_with_polar_fallback_ex",
+        "line": 270,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "HouseRing",
+        "line": 437,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "houses_ring_with_polar_fallback",
+        "line": 462,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "houses_ex2_with_polar_fallback",
+        "line": 500,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_dir_has_sweph_data",
+        "line": 545,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "reset_ephemeris_session",
+        "line": 644,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_select_session_path",
+        "line": 671,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_configure_default_ephemeris_path",
+        "line": 687,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ephemeris_session",
+        "line": 702,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/ephemeris_backend/coverage.py",
+    "blob": "e2b2810961df9db6435da5f2f7bc826d00a5964e",
+    "symbols": [
+      {
+        "name": "clear_coverage_cache",
+        "line": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_body_coverage",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/ephemeris_data/__init__.py",
+    "blob": "56edf6756cd5299058cf91827020bea9b4ccebf4",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/ephemeris_data/factory.py",
+    "blob": "45bfa28a22ad2ca9c0fbf4876bed766b5a4d3322",
+    "symbols": [
+      {
+        "name": "EphemerisDataFactory",
+        "line": 84,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EphemerisDataFactory.__init__",
+        "line": 197,
+        "kind": "method"
+      },
+      {
+        "name": "EphemerisDataFactory._create_subject_for_date",
+        "line": 344,
+        "kind": "method"
+      },
+      {
+        "name": "EphemerisDataFactory.get_ephemeris_data",
+        "line": 382,
+        "kind": "method"
+      },
+      {
+        "name": "EphemerisDataFactory.iter_ephemeris_data",
+        "line": 455,
+        "kind": "method"
+      },
+      {
+        "name": "EphemerisDataFactory.get_ephemeris_data_as_astrological_subjects",
+        "line": 494,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/firdaria/__init__.py",
+    "blob": "f7d8bbc3fd87ddccc0ce06700f1904196a3151ea",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/firdaria/factory.py",
+    "blob": "9c6538aecb71f4ec8a6483b0dfff4e99f3de32dd",
+    "symbols": [
+      {
+        "name": "_jd_second_grid",
+        "line": 61,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "FirdariaFactory",
+        "line": 77,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FirdariaFactory.from_subject",
+        "line": 94,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/fixed_stars/__init__.py",
+    "blob": "6f31dc9c84459fb0b0679bfa7869d6eafe7e0376",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/fixed_stars/catalog.py",
+    "blob": "b58082645b57d6c0ec8707b35490e5a076dcb3a7",
+    "symbols": [
+      {
+        "name": "FixedStarMetadataModel",
+        "line": 24,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_constellation_from_nomenclature",
+        "line": 80,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_to_slug",
+        "line": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "star_slug",
+        "line": 104,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_load_catalog",
+        "line": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "FixedStarCatalog",
+        "line": 132,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FixedStarCatalog.list_all",
+        "line": 136,
+        "kind": "method"
+      },
+      {
+        "name": "FixedStarCatalog.count",
+        "line": 141,
+        "kind": "method"
+      },
+      {
+        "name": "FixedStarCatalog.find",
+        "line": 146,
+        "kind": "method"
+      },
+      {
+        "name": "FixedStarCatalog._lookup_sets",
+        "line": 156,
+        "kind": "method"
+      },
+      {
+        "name": "FixedStarCatalog.is_known_name",
+        "line": 165,
+        "kind": "method"
+      },
+      {
+        "name": "FixedStarCatalog.known_slugs",
+        "line": 171,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/fixed_stars/factory.py",
+    "blob": "c4d0a8757bd17080da4cc9f942b2764a3f2a7b69",
+    "symbols": [
+      {
+        "name": "_collect_planet_positions",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_collect_house_cusps",
+        "line": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_nearest_conjunction",
+        "line": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_star_source_trace",
+        "line": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_build_discovery_point",
+        "line": 128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "FixedStarDiscoveryFactory",
+        "line": 174,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FixedStarDiscoveryFactory.find_prominent_stars",
+        "line": 181,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/geonames/__init__.py",
+    "blob": "f8e21145b0acd7433e97c35c65683a88a57d3e66",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/geonames/fetcher.py",
+    "blob": "3cf45ecf055b4b4e0dfbfbe4228fdb9650d466ee",
+    "symbols": [
+      {
+        "name": "_should_cache_geonames_response",
+        "line": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "FetchGeonames",
+        "line": 98,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FetchGeonames.__init__",
+        "line": 122,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.close",
+        "line": 158,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.__enter__",
+        "line": 170,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.__exit__",
+        "line": 173,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.set_default_cache_name",
+        "line": 177,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames._resolve_cache_name",
+        "line": 183,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.__get_timezone",
+        "line": 195,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.get_timezone_for_coordinates",
+        "line": 258,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.__get_country_data",
+        "line": 280,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.__get_contry_data",
+        "line": 355,
+        "kind": "method"
+      },
+      {
+        "name": "FetchGeonames.get_serialized_data",
+        "line": 359,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/heliacal/__init__.py",
+    "blob": "94aa5d597314a8e95961a82d0e948981ac784891",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/heliacal/factory.py",
+    "blob": "716db26f12cc976bf32bb5aa9422691a1a961fc4",
+    "symbols": [
+      {
+        "name": "_resolve_skyfield_range_error",
+        "line": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_geopos",
+        "line": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_finite_real",
+        "line": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_numeric_tuple",
+        "line": 180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_normalize_event_types",
+        "line": 190,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "HeliacalEventModel",
+        "line": 211,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HeliacalFactory",
+        "line": 228,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HeliacalFactory.__init__",
+        "line": 250,
+        "kind": "method"
+      },
+      {
+        "name": "HeliacalFactory.next_heliacal_rising",
+        "line": 257,
+        "kind": "method"
+      },
+      {
+        "name": "HeliacalFactory.search_events",
+        "line": 346,
+        "kind": "method"
+      },
+      {
+        "name": "HeliacalFactory._find_event",
+        "line": 513,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/horary/__init__.py",
+    "blob": "b6d0c714f7be46d7cfa6f48085bb1ac901ac4e8d",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/horary/factory.py",
+    "blob": "66f17b23f91eaa6beb59bdd29dfea3d4ac9c8835",
+    "symbols": [
+      {
+        "name": "_house_number",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_significator",
+        "line": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "HoraryIndicatorsFactory",
+        "line": 84,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HoraryIndicatorsFactory.from_subject",
+        "line": 97,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/house_comparison/__init__.py",
+    "blob": "58b326c29bbe25dedef332b227b62ad45c159c75",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/house_comparison/factory.py",
+    "blob": "bffc6787c477d248dd0a687048b9dc799055b401",
+    "symbols": [
+      {
+        "name": "HouseComparisonFactory",
+        "line": 26,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HouseComparisonFactory.__init__",
+        "line": 51,
+        "kind": "method"
+      },
+      {
+        "name": "HouseComparisonFactory.get_house_comparison",
+        "line": 86,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/house_comparison/utils.py",
+    "blob": "4b012223b31a8d23fc5a63b089209e4103f7c3e6",
+    "symbols": [
+      {
+        "name": "calculate_points_in_reciprocal_houses",
+        "line": 20,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_cusps_in_reciprocal_houses",
+        "line": 103,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/lunations/__init__.py",
+    "blob": "97b6842496c2d998bb04734dc8b7ba0150532dfe",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/lunations/factory.py",
+    "blob": "ff59fceeaaadb51837711fe07b44715339f86cfb",
+    "symbols": [
+      {
+        "name": "_to_utc_naive",
+        "line": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 74,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_phase_angle_error",
+        "line": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ensure_scannable",
+        "line": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "LunationModel",
+        "line": 120,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LunationsCollectionModel",
+        "line": 130,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LunationFinderFactory",
+        "line": 143,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LunationFinderFactory.from_iso_range",
+        "line": 153,
+        "kind": "method"
+      },
+      {
+        "name": "LunationFinderFactory.from_julian_day",
+        "line": 192,
+        "kind": "method"
+      },
+      {
+        "name": "LunationFinderFactory._build",
+        "line": 294,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/midpoints/__init__.py",
+    "blob": "801887a627e08fdbdb4917f795c823f02142e3ff",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/midpoints/factory.py",
+    "blob": "d00745618c77e81960b2c63a55535ce48eebb770",
+    "symbols": [
+      {
+        "name": "MidpointAspectModel",
+        "line": 37,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MidpointModel",
+        "line": 47,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MidpointFactory",
+        "line": 66,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MidpointFactory._shorter_arc_midpoint",
+        "line": 86,
+        "kind": "method"
+      },
+      {
+        "name": "MidpointFactory._sign_and_position",
+        "line": 97,
+        "kind": "method"
+      },
+      {
+        "name": "MidpointFactory.compute",
+        "line": 108,
+        "kind": "method"
+      },
+      {
+        "name": "MidpointFactory.compute_active_midpoint_points",
+        "line": 186,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/moon_phase_details/__init__.py",
+    "blob": "421b195252feb7ec64d7896770f2198e79c6d45e",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/moon_phase_details/factory.py",
+    "blob": "6e94e384d470915603d4c32e58863b5582c04858",
+    "symbols": [
+      {
+        "name": "_get_utc_datetime",
+        "line": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_major_phase_name",
+        "line": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_create_event_moment",
+        "line": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_build_major_phase_window",
+        "line": 169,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_build_upcoming_phases",
+        "line": 209,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_civil_midnight",
+        "line": 229,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_local_civil_day_window",
+        "line": 264,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_next_local_midnight",
+        "line": 325,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_moon_times",
+        "line": 358,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_sun_times",
+        "line": 414,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_sun_position",
+        "line": 479,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_next_solar_eclipse",
+        "line": 498,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_next_lunar_eclipse",
+        "line": 523,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_compute_lunar_phase_metrics",
+        "line": 548,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_build_moon_zodiac_info",
+        "line": 635,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory",
+        "line": 657,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory.from_subject",
+        "line": 671,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory._build_timestamp_fields",
+        "line": 711,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory._build_moon_summary",
+        "line": 721,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory._build_sun_info",
+        "line": 816,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseDetailsFactory._build_location",
+        "line": 880,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/moon_phase_details/utils.py",
+    "blob": "b56691723a71f58c6cf26988e5d79c0b7c485c0d",
+    "symbols": [
+      {
+        "name": "safe_parse_iso_datetime",
+        "line": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "describe_solar_eclipse_type",
+        "line": 106,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "describe_lunar_eclipse_type",
+        "line": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "configure_ephemeris_path",
+        "line": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_extract_eclipse_result",
+        "line": 153,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_next_solar_eclipse_jd",
+        "line": 178,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_next_lunar_eclipse_jd",
+        "line": 216,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_extract_event_time",
+        "line": 254,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_sun_transit_ephe",
+        "line": 291,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_rise_set_ephe",
+        "line": 347,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_sun_rise_set_ephe",
+        "line": 444,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_lunar_phase_jd",
+        "line": 470,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "greenwich_mean_sidereal_time",
+        "line": 592,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "equatorial_to_horizontal",
+        "line": 602,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_sun_position",
+        "line": 660,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/motion/__init__.py",
+    "blob": "9799554e6b6d5cd3fdf924cabc5554cfb2bcff18",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/motion/state.py",
+    "blob": "a99671089397d6827871480b1237f919d74baff0",
+    "symbols": [
+      {
+        "name": "classify_motion_state",
+        "line": 62,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/mundane_aspects/__init__.py",
+    "blob": "d789ffdd6d0ef648ea54f2b6f528df2ed137c3e1",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/mundane_aspects/factory.py",
+    "blob": "70c1fb3da9d5960a0e28e28fba2302ba93aad4f7",
+    "symbols": [
+      {
+        "name": "_to_utc_naive",
+        "line": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "MundaneAspectModel",
+        "line": 104,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MundaneAspectsCollectionModel",
+        "line": 121,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MundaneAspectFactory",
+        "line": 134,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MundaneAspectFactory.from_iso_range",
+        "line": 145,
+        "kind": "method"
+      },
+      {
+        "name": "MundaneAspectFactory.from_julian_day",
+        "line": 188,
+        "kind": "method"
+      },
+      {
+        "name": "MundaneAspectFactory._build",
+        "line": 252,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/mundane_aspects/utils.py",
+    "blob": "d19c55667d916030eef0c77a4090b100afd5e134",
+    "symbols": [
+      {
+        "name": "MundaneAspectEvent",
+        "line": 51,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_lon_speed",
+        "line": 61,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_signed_targets",
+        "line": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_bisect_aspect",
+        "line": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_emit_targets_in_segment",
+        "line": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "scan_mundane_aspects",
+        "line": 175,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/occultations/__init__.py",
+    "blob": "d7ae3d5a1ab7b9c5ee3afb564ac6df497160a4f4",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/occultations/factory.py",
+    "blob": "2f207c46ae4e53a3052dc6ee17dba832528c9384",
+    "symbols": [
+      {
+        "name": "_classify_occultation",
+        "line": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ensure_scannable",
+        "line": 73,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_planet_id",
+        "line": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_search_failure",
+        "line": 140,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "OccultationModel",
+        "line": 161,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "OccultationFactory",
+        "line": 182,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "OccultationFactory.search_global",
+        "line": 198,
+        "kind": "method"
+      },
+      {
+        "name": "OccultationFactory.search_local",
+        "line": 268,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/planetary_hours/__init__.py",
+    "blob": "bc4c33eefe6c17102e4e4fa6dc73c21f9077ba0b",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/planetary_hours/factory.py",
+    "blob": "7ee41ae35b24d51ac9406395544b5e18ee6b5d98",
+    "symbols": [
+      {
+        "name": "_civil_day_beside",
+        "line": 20,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "PlanetaryHoursFactory",
+        "line": 39,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryHoursFactory.from_datetime",
+        "line": 71,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/planetary_hours/utils.py",
+    "blob": "01dd13365126f6a38303f4c8576ee71ccc9d8920",
+    "symbols": [
+      {
+        "name": "weekday_ruler",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_hours",
+        "line": 51,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/planetary_nodes/__init__.py",
+    "blob": "e81cb23da2f26a61dc7decbd7a1d8e5fd243f338",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/planetary_nodes/factory.py",
+    "blob": "f8ab757e9a9bb169d61de4250b8ce6e9c42afcb7",
+    "symbols": [
+      {
+        "name": "PlanetaryNodeModel",
+        "line": 76,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryNodeModel._derive_generic_apsides",
+        "line": 114,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryNodesCollectionModel",
+        "line": 135,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryNodesFactory",
+        "line": 143,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryNodesFactory.from_subject",
+        "line": 155,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryNodesFactory.from_julian_day",
+        "line": 196,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryNodesFactory._calculate",
+        "line": 210,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/planetary_phenomena/__init__.py",
+    "blob": "46673db5d62a9eff648a27b75957fd597d3b8d27",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/planetary_phenomena/factory.py",
+    "blob": "c2cea07526f285a9adbe8aace2a151aff3a3bd11",
+    "symbols": [
+      {
+        "name": "classify_solar_phase",
+        "line": 49,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "PlanetaryPhenomenaFactory",
+        "line": 78,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryPhenomenaFactory.from_subject",
+        "line": 91,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryPhenomenaFactory.from_julian_day",
+        "line": 126,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryPhenomenaFactory._calculate",
+        "line": 151,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/planetary_returns/__init__.py",
+    "blob": "b70eca299a4c400bc79f75417969cfa39e69dc1f",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/planetary_returns/factory.py",
+    "blob": "71d321cc959466a62ddc7bc421c71c7d6b37ba35",
+    "symbols": [
+      {
+        "name": "PlanetaryReturnFactory",
+        "line": 117,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryReturnFactory._require_valid_year",
+        "line": 236,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._parse_iso",
+        "line": 247,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._search_start_jd",
+        "line": 263,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._seed_whole_second",
+        "line": 317,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._signed_arc",
+        "line": 344,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._crossing_between",
+        "line": 360,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._settled",
+        "line": 410,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.__init__",
+        "line": 440,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_return_from_iso_formatted_time",
+        "line": 764,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._next_return_from_jd",
+        "line": 871,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_return_from_year",
+        "line": 1077,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_return_from_date",
+        "line": 1174,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_return_from_month_and_year",
+        "line": 1249,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_heliocentric_return",
+        "line": 1274,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_lunar_node_crossing",
+        "line": 1395,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_heliocentric_return_from_iso_formatted_time",
+        "line": 1455,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_heliocentric_return_from_year",
+        "line": 1484,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_heliocentric_return_from_date",
+        "line": 1507,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_lunar_node_crossing_from_iso_formatted_time",
+        "line": 1542,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_lunar_node_crossing_from_year",
+        "line": 1567,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory.next_lunar_node_crossing_from_date",
+        "line": 1585,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryReturnFactory._build_return_chart",
+        "line": 1619,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/predictive/__init__.py",
+    "blob": "02048ecdc4548958b63bed0cc0b575f536e624b8",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/predictive/utils.py",
+    "blob": "78e6be632ca358eefbde0048747b193d20419b72",
+    "symbols": [
+      {
+        "name": "is_iso_date_only",
+        "line": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_julian_bounds",
+        "line": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_julian_day",
+        "line": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jd_to_ymd_hms",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jd_to_iso_utc",
+        "line": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "gather_active_points",
+        "line": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_aspect_settings",
+        "line": 141,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/primary_directions/__init__.py",
+    "blob": "e3499fe00ce7482ebcefdc05f3feb181260f2812",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/primary_directions/factory.py",
+    "blob": "38356aa0dbaaec1c07b93eb67b38e77950043ecd",
+    "symbols": [
+      {
+        "name": "_require_geometry",
+        "line": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_session_kwargs",
+        "line": 81,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SpeculumEntryModel",
+        "line": 114,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PrimaryDirectionModel",
+        "line": 129,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PrimaryDirectionsFactory",
+        "line": 143,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PrimaryDirectionsFactory.compute",
+        "line": 169,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory.compute_speculum",
+        "line": 336,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._build_speculum",
+        "line": 349,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._placidian_pole",
+        "line": 493,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._ecliptic_to_equatorial",
+        "line": 538,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._ascensional_difference",
+        "line": 572,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._oblique_ascension",
+        "line": 585,
+        "kind": "method"
+      },
+      {
+        "name": "PrimaryDirectionsFactory._oblique_descension",
+        "line": 590,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/profections/__init__.py",
+    "blob": "90284317a87ed8abf41da72efdf13d88dc76ca85",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/profections/factory.py",
+    "blob": "7697a09d33f75083946cb395279d932231f6209d",
+    "symbols": [
+      {
+        "name": "_anniversary",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ProfectionsFactory",
+        "line": 62,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProfectionsFactory.from_subject",
+        "line": 80,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/receptions/__init__.py",
+    "blob": "82ff22b3d4f470d3a9197295e73205feec8d287c",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/receptions/factory.py",
+    "blob": "f3e82dad0425a1406ce72313ad5abb2bb656aa57",
+    "symbols": [
+      {
+        "name": "MutualReceptionsFactory",
+        "line": 33,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MutualReceptionsFactory.from_subject",
+        "line": 46,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relationship_score/__init__.py",
+    "blob": "2c09b4cad867e51464bda24722ce58a1e1d74074",
+    "symbols": [
+      {
+        "name": "__getattr__",
+        "line": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__dir__",
+        "line": 32,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relationship_score/factory.py",
+    "blob": "a2f0310a835465881e36c24d76d80e6d3a68a93c",
+    "symbols": [
+      {
+        "name": "RelationshipScoreFactory",
+        "line": 70,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelationshipScoreFactory.__init__",
+        "line": 112,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_destiny_sign",
+        "line": 150,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_aspect",
+        "line": 173,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_sun_sun_main_aspect",
+        "line": 214,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_sun_moon_conjunction",
+        "line": 235,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_sun_sun_other_aspects",
+        "line": 252,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_sun_moon_other_aspects",
+        "line": 270,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_sun_ascendant_aspect",
+        "line": 284,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_moon_ascendant_aspect",
+        "line": 301,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_venus_mars_aspect",
+        "line": 318,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory._evaluate_relationship_score_description",
+        "line": 332,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactory.get_relationship_score",
+        "line": 343,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relationship_score/v2/__init__.py",
+    "blob": "e34d98f2357fc4fec54253e61edec3063fb87513",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/relationship_score/v2/calculator.py",
+    "blob": "a111f746474730711c463b381b1db4a91774f79d",
+    "symbols": [
+      {
+        "name": "AspectDefinition",
+        "line": 31,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AngularSeparation",
+        "line": 63,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RecognizedAspect",
+        "line": 71,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RecognizedAspect.scoring_orbit",
+        "line": 78,
+        "kind": "method"
+      },
+      {
+        "name": "RecognizedAspect.physical_orbit",
+        "line": 83,
+        "kind": "method"
+      },
+      {
+        "name": "PointAward",
+        "line": 89,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "validate_positions",
+        "line": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_measure_separation",
+        "line": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_recognize_aspect",
+        "line": 136,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_luminary_award",
+        "line": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_make_contact",
+        "line": 161,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_luminary_contacts",
+        "line": 179,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_venus_mars_contacts",
+        "line": 192,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_solar_sign_index",
+        "line": 204,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_breakdown",
+        "line": 209,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_score_description",
+        "line": 227,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "score_positions",
+        "line": 235,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relationship_score/v2/factory.py",
+    "blob": "6a970dcedd560343206fac167a322be4ea259657",
+    "symbols": [
+      {
+        "name": "_validate_subjects",
+        "line": 11,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_subject_positions",
+        "line": 20,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "RelationshipScoreFactoryV2",
+        "line": 31,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelationshipScoreFactoryV2.__init__",
+        "line": 40,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactoryV2.first_subject",
+        "line": 49,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactoryV2.second_subject",
+        "line": 54,
+        "kind": "method"
+      },
+      {
+        "name": "RelationshipScoreFactoryV2.get_relationship_score",
+        "line": 58,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relationship_score/v2/models.py",
+    "blob": "ea5f90145be3b5bb3d1fb588383252c4b27fff3e",
+    "symbols": [
+      {
+        "name": "ScoreContactV2Model",
+        "line": 8,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ScoreMetadataV2Model",
+        "line": 28,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelationshipScoreV2Model",
+        "line": 50,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/relocated_chart/__init__.py",
+    "blob": "97f25f2d8e65e3334b485d937b38ad70884fb668",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/relocated_chart/factory.py",
+    "blob": "11da5bd60276ae13b2dc499b41d1da02f1451ae0",
+    "symbols": [
+      {
+        "name": "RelocatedChartFactory",
+        "line": 53,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelocatedChartFactory._recompute_local_datetime_fields",
+        "line": 57,
+        "kind": "method"
+      },
+      {
+        "name": "RelocatedChartFactory.relocate",
+        "line": 136,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/report/__init__.py",
+    "blob": "3475fa4a790ce154cb4587ec62c3dc4d4064387e",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/report/generator.py",
+    "blob": "a3438355b6662407f7ef5dbaa6a1e4a25f76039b",
+    "symbols": [
+      {
+        "name": "_humanize",
+        "line": 120,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_san",
+        "line": 133,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sign_emoji",
+        "line": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_return_type_label",
+        "line": 155,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ReportGenerator",
+        "line": 174,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ReportGenerator.__init__",
+        "line": 184,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator.generate_report",
+        "line": 219,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator.print_report",
+        "line": 260,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._resolve_model",
+        "line": 275,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_subject_report",
+        "line": 343,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_moon_phase_overview_report",
+        "line": 359,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_profections_report",
+        "line": 475,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_firdaria_report",
+        "line": 510,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_horary_indicators_report",
+        "line": 561,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_mutual_receptions_report",
+        "line": 604,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_dominants_report",
+        "line": 612,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._dominant_category_table",
+        "line": 650,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_zodiacal_releasing_report",
+        "line": 668,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._zr_periods_table",
+        "line": 694,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._receptions_table",
+        "line": 716,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_single_chart_report",
+        "line": 732,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_dual_chart_report",
+        "line": 784,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._banner",
+        "line": 863,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._build_title",
+        "line": 867,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._primary_subject_label",
+        "line": 944,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._subject_role_labels",
+        "line": 951,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._subject_data_report",
+        "line": 962,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._celestial_points_report",
+        "line": 1077,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._lots_report",
+        "line": 1100,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._dignities_report",
+        "line": 1108,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._nakshatra_report",
+        "line": 1129,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._gauquelin_report",
+        "line": 1153,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._points_table",
+        "line": 1191,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._fixed_stars_report",
+        "line": 1250,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._midpoints_report",
+        "line": 1264,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._collect_celestial_points",
+        "line": 1271,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._houses_report",
+        "line": 1294,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._lunar_phase_report",
+        "line": 1320,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._elements_report",
+        "line": 1333,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._qualities_report",
+        "line": 1352,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._angularities_report",
+        "line": 1371,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._stelliums_report",
+        "line": 1388,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._active_configuration_report",
+        "line": 1404,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._aspects_report",
+        "line": 1427,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._house_comparison_report",
+        "line": 1480,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._render_point_in_house_table",
+        "line": 1523,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._render_cusp_in_house_table",
+        "line": 1547,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._relationship_score_report",
+        "line": 1565,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._extract_year",
+        "line": 1602,
+        "kind": "method"
+      },
+      {
+        "name": "ReportGenerator._format_date_iso",
+        "line": 1611,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/retrograde_stations/__init__.py",
+    "blob": "96cccf45eb5151edc7e4bf76f01ee41b9ac002db",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/retrograde_stations/factory.py",
+    "blob": "fc3b63841dafb5282ed15d9b39c30390c11b6afc",
+    "symbols": [
+      {
+        "name": "_to_utc_naive",
+        "line": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_speed",
+        "line": 112,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_bisect_station",
+        "line": 127,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ensure_scannable",
+        "line": 142,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "StationModel",
+        "line": 157,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RetrogradeStationsCollectionModel",
+        "line": 170,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RetrogradePeriodModel",
+        "line": 178,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RetrogradePeriodsCollectionModel",
+        "line": 195,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_scan_edges",
+        "line": 203,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fold_retrograde_periods",
+        "line": 226,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "RetrogradeStationFactory",
+        "line": 294,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RetrogradeStationFactory.from_iso_range",
+        "line": 304,
+        "kind": "method"
+      },
+      {
+        "name": "RetrogradeStationFactory.from_julian_day",
+        "line": 345,
+        "kind": "method"
+      },
+      {
+        "name": "RetrogradeStationFactory.retrograde_periods_from_iso_range",
+        "line": 411,
+        "kind": "method"
+      },
+      {
+        "name": "RetrogradeStationFactory.retrograde_periods_from_julian_day",
+        "line": 438,
+        "kind": "method"
+      },
+      {
+        "name": "RetrogradeStationFactory._scan_planet",
+        "line": 497,
+        "kind": "method"
+      },
+      {
+        "name": "RetrogradeStationFactory._build",
+        "line": 537,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/schemas/__init__.py",
+    "blob": "f448b83465aec58cafa8743edb9d756ecd027899",
+    "symbols": [
+      {
+        "name": "__getattr__",
+        "line": 241,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__dir__",
+        "line": 249,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/schemas/chart_template_model.py",
+    "blob": "66d629db214f794d7753c4e43a9066c8f2b4b58f",
+    "symbols": [
+      {
+        "name": "ChartTemplateModel",
+        "line": 6,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/schemas/exceptions.py",
+    "blob": "62ee795e14b6575bcaf56335bbd9fccd41eaba93",
+    "symbols": [
+      {
+        "name": "KerykeionException",
+        "line": 7,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "KerykeionException.__init__",
+        "line": 12,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/schemas/literals.py",
+    "blob": "6e70b13d15f12ffa3b8c73bb735049fb4ff6a42d",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/schemas/models.py",
+    "blob": "a968a483763ef53757a37fa6ac3e6d78aa3c9cf6",
+    "symbols": [
+      {
+        "name": "SubscriptableBaseModel",
+        "line": 73,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SubscriptableBaseModel.__getitem__",
+        "line": 78,
+        "kind": "method"
+      },
+      {
+        "name": "SubscriptableBaseModel.__setitem__",
+        "line": 82,
+        "kind": "method"
+      },
+      {
+        "name": "SubscriptableBaseModel.__delitem__",
+        "line": 86,
+        "kind": "method"
+      },
+      {
+        "name": "SubscriptableBaseModel.get",
+        "line": 90,
+        "kind": "method"
+      },
+      {
+        "name": "LunarPhaseModel",
+        "line": 95,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LunarPhaseModel._derive_major_phase_and_stage",
+        "line": 128,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseSunPositionModel",
+        "line": 152,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseSolarEclipseModel",
+        "line": 167,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseSunInfoModel",
+        "line": 181,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseSunInfoModel._require_aware",
+        "line": 213,
+        "kind": "method"
+      },
+      {
+        "name": "MoonPhaseZodiacModel",
+        "line": 224,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseMoonPositionModel",
+        "line": 237,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseViewingEquipmentModel",
+        "line": 256,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseViewingConditionsModel",
+        "line": 266,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseVisibilityModel",
+        "line": 275,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseEventMomentModel",
+        "line": 287,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseMajorPhaseWindowModel",
+        "line": 300,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseUpcomingPhasesModel",
+        "line": 309,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseIlluminationDetailsModel",
+        "line": 320,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseMoonDetailedModel",
+        "line": 336,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseOptimalViewingPeriodModel",
+        "line": 347,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseEventsModel",
+        "line": 359,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseEclipseModel",
+        "line": 369,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseMoonSummaryModel",
+        "line": 380,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseLocationModel",
+        "line": 443,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MoonPhaseOverviewModel",
+        "line": 455,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SunTimesModel",
+        "line": 479,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryHourModel",
+        "line": 531,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryHoursModel",
+        "line": 551,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseAspectModel",
+        "line": 597,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseAspectModel._validate_voc_aspect_degrees",
+        "line": 614,
+        "kind": "method"
+      },
+      {
+        "name": "VoidOfCourseMoonModel",
+        "line": 621,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseWindowModel",
+        "line": 656,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseWindowsCollectionModel",
+        "line": 679,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "KerykeionPointModel",
+        "line": 691,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "NutationObliquityModel",
+        "line": 851,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EphemerisWarningModel",
+        "line": 867,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PolarHouseFallbackModel",
+        "line": 879,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AstrologicalBaseModel",
+        "line": 943,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AstrologicalBaseModel._validate_user_ayanamsa",
+        "line": 1067,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel._each_group_is_a_real_crowd",
+        "line": 1248,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel._read_coincident_cusps_off_a_pre_a88_payload",
+        "line": 1266,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel.find_fixed_star",
+        "line": 1291,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel._main_house_fallback",
+        "line": 1316,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel.effective_houses_system_identifier",
+        "line": 1333,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalBaseModel.effective_houses_system_name",
+        "line": 1341,
+        "kind": "method"
+      },
+      {
+        "name": "AstrologicalSubjectModel",
+        "line": 1349,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CompositeSubjectModel",
+        "line": 1397,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CompositeSubjectModel._davison_charts_carry_no_house_frame",
+        "line": 1429,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetReturnModel",
+        "line": 1470,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EphemerisDictModel",
+        "line": 1493,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AspectModel",
+        "line": 1535,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ZodiacSignModel",
+        "line": 1581,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelationshipScoreAspectModel",
+        "line": 1604,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ScoreBreakdownItemModel",
+        "line": 1624,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "RelationshipScoreModel",
+        "line": 1633,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ActiveAspect",
+        "line": 1646,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitMomentModel",
+        "line": 1653,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SingleChartAspectsModel",
+        "line": 1672,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DualChartAspectsModel",
+        "line": 1700,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitsTimeRangeModel",
+        "line": 1726,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitEventModel",
+        "line": 1739,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitEventsTimeRangeModel",
+        "line": 1770,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PointInHouseModel",
+        "line": 1777,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HouseComparisonModel",
+        "line": 1816,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ElementDistributionModel",
+        "line": 1844,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "QualityDistributionModel",
+        "line": 1869,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AngularityModel",
+        "line": 1890,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "StelliumModel",
+        "line": 1905,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SingleChartDataModel",
+        "line": 1917,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DualChartDataModel",
+        "line": 1965,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarPhaseThresholdsModel",
+        "line": 2045,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarPhaseThresholdsModel._thresholds_must_widen_outwards",
+        "line": 2081,
+        "kind": "method"
+      },
+      {
+        "name": "PlanetaryPhenomenaModel",
+        "line": 2098,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "PlanetaryPhenomenaCollectionModel",
+        "line": 2135,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantScoreModel",
+        "line": 2157,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantBreakdownItemModel",
+        "line": 2190,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DominantsModel",
+        "line": 2215,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TriplicityLordsModel",
+        "line": 2264,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ZRPeriodModel",
+        "line": 2291,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ZodiacalReleasingModel",
+        "line": 2327,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProfectionYearModel",
+        "line": 2346,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProfectionsModel",
+        "line": 2369,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FirdariaSubPeriodModel",
+        "line": 2383,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FirdariaPeriodModel",
+        "line": 2398,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FirdariaModel",
+        "line": 2425,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MutualReceptionModel",
+        "line": 2442,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MutualReceptionsModel",
+        "line": 2458,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HorarySignificatorModel",
+        "line": 2469,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HoraryConsiderationModel",
+        "line": 2494,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "HoraryIndicatorsModel",
+        "line": 2517,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/schemas/settings_models.py",
+    "blob": "3855d78c0c66d547c7ae70c4768929556dc4e0c2",
+    "symbols": [
+      {
+        "name": "KerykeionSettingsCelestialPointModel",
+        "line": 11,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "KerykeionLanguageCelestialPointModel",
+        "line": 34,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "KerykeionLanguageModel",
+        "line": 204,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "KerykeionSettingsModel",
+        "line": 595,
+        "kind": "ClassDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/secondary_progressions/__init__.py",
+    "blob": "a3e15274a84cfa1c050a90041b94fc1575e4f8fa",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/secondary_progressions/factory.py",
+    "blob": "f9076d3674b9f50062a2e6f6539bacd63c79005b",
+    "symbols": [
+      {
+        "name": "ProgressedToNatalAspectModel",
+        "line": 53,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ProgressedPointModel",
+        "line": 65,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SecondaryProgressionsResultModel",
+        "line": 81,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SecondaryProgressionFactory",
+        "line": 108,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SecondaryProgressionFactory._natal_jd",
+        "line": 147,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._parse_ancient_iso_to_jd",
+        "line": 154,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._target_to_jd",
+        "line": 197,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._progressed_jd",
+        "line": 244,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._jd_to_components",
+        "line": 258,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._jd_to_utc_datetime",
+        "line": 273,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._jd_to_utc_iso",
+        "line": 285,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory._jd_to_date_label",
+        "line": 307,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory.compute",
+        "line": 320,
+        "kind": "method"
+      },
+      {
+        "name": "SecondaryProgressionFactory.compute_full",
+        "line": 476,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/secondary_progressions/solar_arc.py",
+    "blob": "632418f516c00f12700d5ae6d3d0c19504f7cc4b",
+    "symbols": [
+      {
+        "name": "_normalise_long",
+        "line": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_forward_arc_diff",
+        "line": 67,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_near_zero_arc",
+        "line": 81,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_midpoint_name_to_pair_key",
+        "line": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SolarArcDirectedPointModel",
+        "line": 96,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarArcDirectedAspectModel",
+        "line": 108,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarArcSubjectModel",
+        "line": 120,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarArcFactory",
+        "line": 130,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SolarArcFactory.compute",
+        "line": 155,
+        "kind": "method"
+      },
+      {
+        "name": "SolarArcFactory._compute_arc",
+        "line": 318,
+        "kind": "method"
+      },
+      {
+        "name": "SolarArcFactory.compute_directed_subject",
+        "line": 368,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/settings/__init__.py",
+    "blob": "ed1af564e72ce3540965c70d144a0889464d92cd",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/settings/chart_defaults.py",
+    "blob": "3b27d8f3c972327d2d4ca625f31b90222be8afb0",
+    "symbols": [
+      {
+        "name": "_CelestialPointSettingRequired",
+        "line": 14,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_CelestialPointSetting",
+        "line": 24,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_ChartAspectSettingRequired",
+        "line": 35,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_ChartAspectSetting",
+        "line": 44,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "resolve_glyph_id",
+        "line": 595,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_dynamic_fixed_star_settings",
+        "line": 610,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_dynamic_midpoint_settings",
+        "line": 651,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/settings/config_constants.py",
+    "blob": "9c4754fd42ab268cf86e326a6eb2458bb5f74f09",
+    "symbols": [
+      {
+        "name": "has_visible_text",
+        "line": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "return_label_keys",
+        "line": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "subject_states_a_diurnality",
+        "line": 160,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/settings/loader.py",
+    "blob": "7dddf3261cb84b95720581d6763a96453ce13808",
+    "symbols": [
+      {
+        "name": "load_settings_mapping",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/settings/translation_strings.py",
+    "blob": "af8bf217aa9a89a78f86d8c850ce657151a89a33",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/settings/translations.py",
+    "blob": "7ac7ffec9d921506462aeb5dd4737d2dc724a14c",
+    "symbols": [
+      {
+        "name": "_copy_translation_data",
+        "line": 18,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_language_settings",
+        "line": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_language_pair",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_language_sources",
+        "line": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_translations",
+        "line": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_select_language",
+        "line": 147,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_deep_merge",
+        "line": 157,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_deep_get",
+        "line": 170,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/sign_ingresses/__init__.py",
+    "blob": "0fc4b02c40f146b3015d78afbbd202f531ee0761",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/sign_ingresses/factory.py",
+    "blob": "f2bdfb03bb2ebb39ea1cae4bd7d265181e2dd9bc",
+    "symbols": [
+      {
+        "name": "_to_utc_naive",
+        "line": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ang_diff",
+        "line": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_lon",
+        "line": 123,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_iso_range_to_jd",
+        "line": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_bodies",
+        "line": 168,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_sign_name",
+        "line": 184,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_bisect_ingress",
+        "line": 191,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_ensure_scannable",
+        "line": 206,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "IngressModel",
+        "line": 243,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SignIngressesCollectionModel",
+        "line": 264,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SignPeriodModel",
+        "line": 272,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SignPeriodsCollectionModel",
+        "line": 292,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_scan_edges",
+        "line": 310,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fold_sign_periods",
+        "line": 333,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SignIngressFactory",
+        "line": 387,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SignIngressFactory.from_iso_range",
+        "line": 397,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory.from_julian_day",
+        "line": 421,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory.sign_periods_from_iso_range",
+        "line": 475,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory.sign_periods_from_julian_day",
+        "line": 491,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory._scan_planet",
+        "line": 537,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory._emit_segment",
+        "line": 554,
+        "kind": "method"
+      },
+      {
+        "name": "SignIngressFactory._build",
+        "line": 601,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/sun_times/__init__.py",
+    "blob": "8a82f4b7f44d696dc4f3fde371fd4909cfe2fd1d",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/sun_times/factory.py",
+    "blob": "51fc8c2d45f7efc160694800ddf59273513c8d72",
+    "symbols": [
+      {
+        "name": "SunTimesFactory",
+        "line": 13,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SunTimesFactory.from_date",
+        "line": 43,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/sun_times/utils.py",
+    "blob": "eeb4d20609c9a479a07651e664a35b68825df38e",
+    "symbols": [
+      {
+        "name": "SunEvents",
+        "line": 65,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TwilightEvents",
+        "line": 82,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "resolve_timezone",
+        "line": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "localize_datetime",
+        "line": 123,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_unsupported_range_error",
+        "line": 182,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_localize_civil_midnight",
+        "line": 203,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "local_midnight_julian_day",
+        "line": 253,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "julian_day_to_utc",
+        "line": 269,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_civil_day_bounds",
+        "line": 287,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_polar_state",
+        "line": 305,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_sun_events",
+        "line": 347,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_next_event_jd",
+        "line": 449,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_twilight_events",
+        "line": 483,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/swisseph_setup/__init__.py",
+    "blob": "2d68638d5db8563230408d3132486364c0da8ac3",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/swisseph_setup/__main__.py",
+    "blob": "651dab57b89849dfa5ae007d02044b561662fee2",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/swisseph_setup/download.py",
+    "blob": "3f39a3422bafc80576c452a935dffa58dbabd831",
+    "symbols": [
+      {
+        "name": "_download_file",
+        "line": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "download_swisseph_data",
+        "line": 133,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "line": 186,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/transits/__init__.py",
+    "blob": "93b942c9684506be6784d5e3aff497849ee090a1",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/transits/factory.py",
+    "blob": "218f61f81daf5e99814bbc7bf9e3ab69c8a0afd8",
+    "symbols": [
+      {
+        "name": "_iso_signed_fields",
+        "line": 111,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_iso_chronological_key",
+        "line": 129,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_iso_to_day_number",
+        "line": 136,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "TransitsTimeRangeFactory",
+        "line": 156,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TransitsTimeRangeFactory.__init__",
+        "line": 229,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._warn_if_points_missing_from_ephemeris",
+        "line": 296,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._warn_if_unordered",
+        "line": 374,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._warn_if_frame_mismatch",
+        "line": 404,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._sampling_gaps_days",
+        "line": 450,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._representative_step_days",
+        "line": 476,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._warn_if_undersampled",
+        "line": 502,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory.get_transit_moments",
+        "line": 558,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory.get_transit_events",
+        "line": 656,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._local_orb_minima",
+        "line": 868,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._split_track_into_runs",
+        "line": 922,
+        "kind": "method"
+      },
+      {
+        "name": "TransitsTimeRangeFactory._refine_exact_moment",
+        "line": 959,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/utilities/__init__.py",
+    "blob": "7ccc33110bdf2491369520878a01af4dda2b2ce8",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/utilities/core.py",
+    "blob": "8ea2e4d39d2882392c11118a0513c97b78baefa9",
+    "symbols": [
+      {
+        "name": "strip_illegal_control_chars",
+        "line": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "setup_logging",
+        "line": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_zodiac_type",
+        "line": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_number_from_name",
+        "line": 201,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_kerykeion_point_from_degree",
+        "line": 220,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "is_point_between",
+        "line": 287,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_degree",
+        "line": 330,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "house_spans",
+        "line": 388,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "angular_separation",
+        "line": 450,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "angle_is_its_cusp",
+        "line": 455,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "angle_house_identities",
+        "line": 469,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "cusps_are_a_house_division",
+        "line": 515,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coincident_cusp_groups",
+        "line": 536,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_planet_house",
+        "line": 571,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_house_name",
+        "line": 664,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_house_number",
+        "line": 683,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_houses_list",
+        "line": 702,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_available_astrological_points_list",
+        "line": 721,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "find_common_active_points",
+        "line": 738,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lunar_phase_name_from_degrees",
+        "line": 820,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lunar_major_phase_from_degrees",
+        "line": 852,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lunar_stage_from_degrees",
+        "line": 875,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_get_lunar_phase_index",
+        "line": 889,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_moon_emoji_from_phase_int",
+        "line": 927,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_moon_phase_name_from_phase_int",
+        "line": 951,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_latitude",
+        "line": 973,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_longitude",
+        "line": 1006,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "check_and_adjust_polar_latitude",
+        "line": 1026,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_sect_is_diurnal",
+        "line": 1067,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_subject_birth_datetime",
+        "line": 1081,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_subject_local_now",
+        "line": 1118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_astronomical_iso_date",
+        "line": 1151,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "civil_leap_year",
+        "line": 1165,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jd_to_iso_date",
+        "line": 1177,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jd_to_iso_datetime",
+        "line": 1194,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "civil_jd",
+        "line": 1214,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_astronomical_iso_moment",
+        "line": 1233,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_subject_local_moment",
+        "line": 1282,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "has_terrestrial_frame",
+        "line": 1341,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "require_same_frame",
+        "line": 1351,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_longitude",
+        "line": 1436,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "safe_timezone",
+        "line": 1451,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_zone_label",
+        "line": 1487,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_fold_offsets",
+        "line": 1498,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "is_nonexistent",
+        "line": 1512,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "is_ambiguous",
+        "line": 1534,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "localize_naive",
+        "line": 1577,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "localize_naive_with_longitude_lmt",
+        "line": 1683,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "utc_to_local_with_longitude_lmt",
+        "line": 1706,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "wrap_180",
+        "line": 1725,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "circular_mean",
+        "line": 1735,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "circular_sort",
+        "line": 1774,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_iso_display",
+        "line": 1818,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_year_from_iso",
+        "line": 1865,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_absolute_degrees",
+        "line": 1886,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_degrees_below_bound",
+        "line": 1898,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_timedelta_hhmm",
+        "line": 1923,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_next_proleptic_julian_day",
+        "line": 1937,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_days_in_proleptic_julian_month",
+        "line": 1957,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_split_decimal_hour_with_carry",
+        "line": 1970,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_assemble_ancient_iso",
+        "line": 1992,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_ancient_iso",
+        "line": 2028,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "datetime_to_julian",
+        "line": 2050,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "julian_to_datetime",
+        "line": 2093,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "inline_css_variables_in_svg",
+        "line": 2164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "distribute_percentages_to_100",
+        "line": 2237,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_moon_phase",
+        "line": 2275,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/vedic/__init__.py",
+    "blob": "8579aeb84942c3f464e37e576b39a8e466407921",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/vedic/nakshatra_data.py",
+    "blob": "68337521296b54c1b646e6ee408433fff6f4d10d",
+    "symbols": [
+      {
+        "name": "get_dasha_lord",
+        "line": 62,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/vedic/nakshatra_utils.py",
+    "blob": "f9cbecc375dd293451d9410b56f2f6e8e0252da4",
+    "symbols": [
+      {
+        "name": "calculate_nakshatra",
+        "line": 23,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/void_of_course_moon/__init__.py",
+    "blob": "f6fdcf53674795343300f4a6333c1ca0d5d06fc8",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/void_of_course_moon/factory.py",
+    "blob": "783a77d51840f218bb771d13ba581cfeb3962354",
+    "symbols": [
+      {
+        "name": "_resolve_backend_error_types",
+        "line": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_zodiac",
+        "line": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_to_aspect_model",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "VoidOfCourseMoonFactory",
+        "line": 75,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseMoonFactory.from_datetime",
+        "line": 105,
+        "kind": "method"
+      },
+      {
+        "name": "VoidOfCourseMoonFactory.from_iso_range",
+        "line": 172,
+        "kind": "method"
+      },
+      {
+        "name": "VoidOfCourseMoonFactory._to_utc_naive",
+        "line": 264,
+        "kind": "method"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/void_of_course_moon/utils.py",
+    "blob": "416c78788c798afaa3d40f29ff468e5130244570",
+    "symbols": [
+      {
+        "name": "AspectEvent",
+        "line": 59,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "VoidOfCourseResult",
+        "line": 69,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_lon_speed",
+        "line": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_moon_crossing_jd",
+        "line": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_aspect_perfection_jd",
+        "line": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_aspects_in_window",
+        "line": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "VoidWindow",
+        "line": 180,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "compute_void_windows",
+        "line": 190,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compute_void_of_course",
+        "line": 271,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "kerykeion/zodiacal_releasing/__init__.py",
+    "blob": "a51c713ee787739c5eff60bcbdd07bdb8e08c266",
+    "symbols": []
+  },
+  {
+    "path": "kerykeion/zodiacal_releasing/factory.py",
+    "blob": "5c93db8170da54d6f38285f6873e228149b73f7d",
+    "symbols": [
+      {
+        "name": "_lot_degree",
+        "line": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_lob_sequence",
+        "line": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_build_level",
+        "line": 104,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ZodiacalReleasingFactory",
+        "line": 176,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ZodiacalReleasingFactory.from_subject",
+        "line": 193,
+        "kind": "method"
+      }
+    ]
+  }
+]

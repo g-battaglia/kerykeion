@@ -1,0 +1,7 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic subjects, pure drawer language/title formatting)",
+  "methods": "real ChartDrawer._load_language_settings/_translate/_get_chart_title/_get_chart_description, real renderer _aspect_list_title, verbatim Synastry/DualReturn aspect-title expressions, real load_language_pair + KerykeionLanguageModel"
+}

@@ -1,0 +1,110 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "RetrogradeStationFactory.from_iso_range/from_julian_day/retrograde_periods_* direct calls",
+ "ranges": {
+  "year2026": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {},
+   "station_count": 18
+  },
+  "h1_mercury_venus": {
+   "start": "2026-01-01",
+   "end": "2026-06-30",
+   "kwargs": {
+    "planets": [
+     "Mercury",
+     "Venus"
+    ]
+   },
+   "station_count": 3
+  },
+  "empty_planets": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "planets": []
+   },
+   "station_count": 0
+  },
+  "chiron_h2": {
+   "start": "2026-06-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "planets": [
+     "Chiron"
+    ]
+   },
+   "station_count": 1
+  },
+  "sidereal_march": {
+   "start": "2026-03-01T00:00:00",
+   "end": "2026-03-20T00:00:00",
+   "kwargs": {
+    "zodiac_type": "Sidereal",
+    "sidereal_mode": "LAHIRI"
+   },
+   "station_count": 1
+  },
+  "offset_bounds": {
+   "start": "2026-04-01T00:00:00+02:00",
+   "end": "2026-04-10T00:00:00Z",
+   "kwargs": {},
+   "station_count": 0
+  },
+  "inverted": {
+   "start": "2026-02-01",
+   "end": "2026-01-01",
+   "kwargs": {},
+   "station_count": 0
+  },
+  "periods_year2026": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {},
+   "period_count": 11
+  },
+  "periods_start_clipped": {
+   "start_jd": 2461109.04895905,
+   "end_jd": 2461180.3144696956,
+   "kwargs": {
+    "planets": [
+     "Mercury"
+    ]
+   },
+   "period_count": 1
+  },
+  "periods_end_clipped": {
+   "start_jd": 2461067.783448404,
+   "end_jd": 2461109.04895905,
+   "kwargs": {
+    "planets": [
+     "Mercury"
+    ]
+   },
+   "period_count": 1
+  },
+  "periods_midrange_open": {
+   "start_jd": 2461095.783448404,
+   "end_jd": 2461150.3144696956,
+   "kwargs": {
+    "planets": [
+     "Mercury"
+    ]
+   },
+   "period_count": 1
+  },
+  "periods_empty_planets": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "planets": []
+   },
+   "period_count": 0
+  }
+ }
+}

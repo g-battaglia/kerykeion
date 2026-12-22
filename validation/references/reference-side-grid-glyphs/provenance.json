@@ -1,0 +1,20 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic subjects, pure grid formatting)",
+  "call_sites": {
+    "bare_name_only": [
+      "kerykeion/charts/utils.py:2484 draw_main_planet_grid",
+      "kerykeion/charts/utils.py:2580 draw_secondary_planet_grid",
+      "kerykeion/charts/utils.py:3043 draw_house_comparison_grid",
+      "kerykeion/charts/utils.py:3132 draw_single_house_comparison_grid"
+    ],
+    "settings_aware_elsewhere": [
+      "kerykeion/charts/utils.py:1636 draw_aspect_grid",
+      "kerykeion/charts/utils.py:2665 draw_transit_aspect_grid",
+      "kerykeion/charts/utils.py:2675 draw_transit_aspect_grid",
+      "kerykeion/charts/draw_planets.py _generate_point_svg"
+    ]
+  }
+}

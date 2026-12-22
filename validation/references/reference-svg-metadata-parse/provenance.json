@@ -1,0 +1,9 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic owned inputs; real parser functions)",
+  "methods": [
+    "svg_metadata.parse_chart_points",
+    "svg_metadata.parse_indicators"
+  ]
+}

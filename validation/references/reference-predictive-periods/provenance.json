@@ -1,0 +1,13 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "ProfectionsFactory/FirdariaFactory/ZodiacalReleasingFactory direct calls",
+ "cases": {
+  "day": "1990-06-15 12:00 Rome (diurnal)",
+  "night": "1990-01-15 02:00 Rome (nocturnal)",
+  "feb29": "2000-02-29 12:00 Rome (leap-day birthday)"
+ }
+}

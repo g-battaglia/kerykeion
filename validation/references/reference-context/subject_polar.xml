@@ -1,0 +1,36 @@
+<chart name="Karl">
+  <birth_data date="1990-06-15 14:30" city="Rome" nation="IT" lat="41.90" lng="12.50" lng_dir="E" tz="Europe/Rome" />
+  <config zodiac="Tropical" house_system="Porphyry" perspective="Apparent Geocentric" />
+  <polar_house_fallback strategy="substitute_system" requested="Placidus" used="Porphyry" latitude="71.5000" affects="house_cusps" used_latitude="71.5000" />
+  <coincident_house_cusps houses="1,2" />
+  <coincident_house_cusps houses="7,8" />
+  <planets>
+    <point name="Sun" position="10.81" sign="Capricorn" abs_pos="280.81" quality="Cardinal" element="Earth" house="First House" motion="direct" speed="1.0195" declination="-23.00" />
+    <point name="Moon" position="25.12" sign="Virgo" abs_pos="175.12" quality="Mutable" element="Earth" house="Seventh House" motion="direct" speed="13.1760" declination="5.25" />
+  </planets>
+  <axes>
+    <point name="Ascendant" position="10.00" sign="Cancer" abs_pos="100.00" quality="Cardinal" element="Water" />
+    <point name="Medium_Coeli" position="10.00" sign="Capricorn" abs_pos="10.00" quality="Cardinal" element="Earth" />
+  </axes>
+  <fixed_stars>
+    <point name="Regulus" position="29.99" sign="Leo" abs_pos="149.99" quality="Fixed" element="Fire" house="Seventh House" motion="direct" speed="0.0000" declination="12.17" source="Swiss" precision_class="ephemeris" />
+  </fixed_stars>
+  <active_midpoints>
+    <point name="Sun_Moon_Midpoint" position="17.97" sign="Taurus" abs_pos="47.97" quality="Fixed" element="Earth" />
+  </active_midpoints>
+  <houses>
+    <house name="First_House" cusp="0.00" sign="Aries" />
+    <house name="Second_House" cusp="0.00" sign="Aries" />
+    <house name="Third_House" cusp="0.00" sign="Aries" />
+    <house name="Fourth_House" cusp="0.00" sign="Aries" />
+    <house name="Fifth_House" cusp="0.00" sign="Aries" />
+    <house name="Sixth_House" cusp="0.00" sign="Aries" />
+    <house name="Seventh_House" cusp="0.00" sign="Aries" />
+    <house name="Eighth_House" cusp="0.00" sign="Aries" />
+    <house name="Ninth_House" cusp="0.00" sign="Aries" />
+    <house name="Tenth_House" cusp="0.00" sign="Aries" />
+    <house name="Eleventh_House" cusp="0.00" sign="Aries" />
+    <house name="Twelfth_House" cusp="0.00" sign="Aries" />
+  </houses>
+  <lunar_phase name="Waning Gibbous" phase="20" degrees_between="254.32" emoji="🌖" />
+</chart>

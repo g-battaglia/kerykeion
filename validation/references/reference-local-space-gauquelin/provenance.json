@@ -1,0 +1,46 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "AstrologicalSubjectFactory.from_birth_data with calculate_gauquelin + calculate_local_space",
+ "sector_boundary_margins_deg": {
+  "tropical_rome": 0.2734,
+  "sidereal_lahiri": 0.2734,
+  "topocentric": 0.2735,
+  "polar_longyearbyen": 1.0948,
+  "southern_sydney": 0.0592,
+  "with_stars": 0.2734
+ },
+ "cases": [
+  {
+   "id": "tropical_rome",
+   "ok": true
+  },
+  {
+   "id": "sidereal_lahiri",
+   "ok": true
+  },
+  {
+   "id": "topocentric",
+   "ok": true
+  },
+  {
+   "id": "polar_longyearbyen",
+   "ok": true
+  },
+  {
+   "id": "southern_sydney",
+   "ok": true
+  },
+  {
+   "id": "with_stars",
+   "ok": true
+  },
+  {
+   "id": "heliocentric_skip",
+   "ok": true
+  }
+ ]
+}

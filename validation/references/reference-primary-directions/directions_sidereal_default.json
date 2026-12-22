@@ -1,0 +1,3206 @@
+[
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 0.2203,
+  "direction_years": 0.22,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 0.4067,
+  "direction_years": 0.41,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 1.4468,
+  "direction_years": 1.45,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 1.496,
+  "direction_years": 1.5,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 1.563,
+  "direction_years": 1.56,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 2.2683,
+  "direction_years": 2.27,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 2.551,
+  "direction_years": 2.55,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mars",
+  "aspect": "conjunction",
+  "arc": 3.0528,
+  "direction_years": 3.05,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 3.3441,
+  "direction_years": 3.34,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 3.4014,
+  "direction_years": 3.4,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 3.821,
+  "direction_years": 3.82,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 4.4207,
+  "direction_years": 4.42,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 4.5214,
+  "direction_years": 4.52,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 4.5531,
+  "direction_years": 4.55,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 4.9745,
+  "direction_years": 4.97,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 5.0617,
+  "direction_years": 5.06,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "opposition",
+  "arc": 5.1335,
+  "direction_years": 5.13,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 5.2299,
+  "direction_years": 5.23,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 5.2747,
+  "direction_years": 5.27,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 5.8567,
+  "direction_years": 5.86,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 6.0507,
+  "direction_years": 6.05,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 6.588,
+  "direction_years": 6.59,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 6.9595,
+  "direction_years": 6.96,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 7.3972,
+  "direction_years": 7.4,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 7.6653,
+  "direction_years": 7.67,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 7.7665,
+  "direction_years": 7.77,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 7.9618,
+  "direction_years": 7.96,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 8.0732,
+  "direction_years": 8.07,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 8.7795,
+  "direction_years": 8.78,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 8.8575,
+  "direction_years": 8.86,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 9.0907,
+  "direction_years": 9.09,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 9.2728,
+  "direction_years": 9.27,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 9.2925,
+  "direction_years": 9.29,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 9.5526,
+  "direction_years": 9.55,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 9.7656,
+  "direction_years": 9.77,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 9.7766,
+  "direction_years": 9.78,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 9.791,
+  "direction_years": 9.79,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 9.8719,
+  "direction_years": 9.87,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 9.8748,
+  "direction_years": 9.87,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 10.0555,
+  "direction_years": 10.06,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 10.1132,
+  "direction_years": 10.11,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 10.1247,
+  "direction_years": 10.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 10.7722,
+  "direction_years": 10.77,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 11.1097,
+  "direction_years": 11.11,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 11.3042,
+  "direction_years": 11.3,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 11.3624,
+  "direction_years": 11.36,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 11.5733,
+  "direction_years": 11.57,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 11.7153,
+  "direction_years": 11.72,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 11.8082,
+  "direction_years": 11.81,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 12.9626,
+  "direction_years": 12.96,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 13.1333,
+  "direction_years": 13.13,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 13.2385,
+  "direction_years": 13.24,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 13.4776,
+  "direction_years": 13.48,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 13.5134,
+  "direction_years": 13.51,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 13.5431,
+  "direction_years": 13.54,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 13.9235,
+  "direction_years": 13.92,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 14.0275,
+  "direction_years": 14.03,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 14.038,
+  "direction_years": 14.04,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 14.2799,
+  "direction_years": 14.28,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "conjunction",
+  "arc": 14.4244,
+  "direction_years": 14.42,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 14.5952,
+  "direction_years": 14.6,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 14.6227,
+  "direction_years": 14.62,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 14.7845,
+  "direction_years": 14.78,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Venus",
+  "aspect": "opposition",
+  "arc": 14.9324,
+  "direction_years": 14.93,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 14.9327,
+  "direction_years": 14.93,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 15.4598,
+  "direction_years": 15.46,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 15.8843,
+  "direction_years": 15.88,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 16.2226,
+  "direction_years": 16.22,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 16.9473,
+  "direction_years": 16.95,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 17.1519,
+  "direction_years": 17.15,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 17.2768,
+  "direction_years": 17.28,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 17.4199,
+  "direction_years": 17.42,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 17.8083,
+  "direction_years": 17.81,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 17.8149,
+  "direction_years": 17.81,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 18.5785,
+  "direction_years": 18.58,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mercury",
+  "aspect": "opposition",
+  "arc": 18.6372,
+  "direction_years": 18.64,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 19.0813,
+  "direction_years": 19.08,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 19.1473,
+  "direction_years": 19.15,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Moon",
+  "aspect": "conjunction",
+  "arc": 19.2593,
+  "direction_years": 19.26,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 19.4302,
+  "direction_years": 19.43,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 19.435,
+  "direction_years": 19.44,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 19.9987,
+  "direction_years": 20.0,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 20.2673,
+  "direction_years": 20.27,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 20.5102,
+  "direction_years": 20.51,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 20.6715,
+  "direction_years": 20.67,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 20.7303,
+  "direction_years": 20.73,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Saturn",
+  "aspect": "conjunction",
+  "arc": 20.9074,
+  "direction_years": 20.91,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 21.0733,
+  "direction_years": 21.07,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 21.6214,
+  "direction_years": 21.62,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 21.7494,
+  "direction_years": 21.75,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 22.274,
+  "direction_years": 22.27,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 22.2866,
+  "direction_years": 22.29,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 22.6559,
+  "direction_years": 22.66,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 22.9519,
+  "direction_years": 22.95,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 23.1285,
+  "direction_years": 23.13,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Medium_Coeli",
+  "aspect": "conjunction",
+  "arc": 23.2084,
+  "direction_years": 23.21,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 23.2989,
+  "direction_years": 23.3,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 23.5199,
+  "direction_years": 23.52,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Saturn",
+  "aspect": "conjunction",
+  "arc": 23.7765,
+  "direction_years": 23.78,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 23.8645,
+  "direction_years": 23.86,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 24.0739,
+  "direction_years": 24.07,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 24.1563,
+  "direction_years": 24.16,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 24.5871,
+  "direction_years": 24.59,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 24.963,
+  "direction_years": 24.96,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 24.9756,
+  "direction_years": 24.98,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mars",
+  "aspect": "opposition",
+  "arc": 25.084,
+  "direction_years": 25.08,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 25.1857,
+  "direction_years": 25.19,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mars",
+  "aspect": "conjunction",
+  "arc": 25.2189,
+  "direction_years": 25.22,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 26.0826,
+  "direction_years": 26.08,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 26.1066,
+  "direction_years": 26.11,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Sun",
+  "aspect": "opposition",
+  "arc": 26.2305,
+  "direction_years": 26.23,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 26.8421,
+  "direction_years": 26.84,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 26.9745,
+  "direction_years": 26.97,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 27.1676,
+  "direction_years": 27.17,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 27.358,
+  "direction_years": 27.36,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 27.67,
+  "direction_years": 27.67,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 27.7565,
+  "direction_years": 27.76,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 28.1091,
+  "direction_years": 28.11,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 28.553,
+  "direction_years": 28.55,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 28.6605,
+  "direction_years": 28.66,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 28.9005,
+  "direction_years": 28.9,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 29.1546,
+  "direction_years": 29.15,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 29.207,
+  "direction_years": 29.21,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 29.7483,
+  "direction_years": 29.75,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 30.0452,
+  "direction_years": 30.05,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 30.4525,
+  "direction_years": 30.45,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Ascendant",
+  "aspect": "opposition",
+  "arc": 30.4575,
+  "direction_years": 30.46,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 30.6788,
+  "direction_years": 30.68,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 30.8635,
+  "direction_years": 30.86,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 31.1362,
+  "direction_years": 31.14,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 31.1696,
+  "direction_years": 31.17,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 31.22,
+  "direction_years": 31.22,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mars",
+  "aspect": "conjunction",
+  "arc": 31.2808,
+  "direction_years": 31.28,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 31.4222,
+  "direction_years": 31.42,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 31.7748,
+  "direction_years": 31.77,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 31.943,
+  "direction_years": 31.94,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 32.1183,
+  "direction_years": 32.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 32.3409,
+  "direction_years": 32.34,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 32.6112,
+  "direction_years": 32.61,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 32.7161,
+  "direction_years": 32.72,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 32.8779,
+  "direction_years": 32.88,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 33.0292,
+  "direction_years": 33.03,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 33.3562,
+  "direction_years": 33.36,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 33.4977,
+  "direction_years": 33.5,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Venus",
+  "aspect": "opposition",
+  "arc": 33.9548,
+  "direction_years": 33.95,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 34.4031,
+  "direction_years": 34.4,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 34.7439,
+  "direction_years": 34.74,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 35.0896,
+  "direction_years": 35.09,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 35.1679,
+  "direction_years": 35.17,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 35.3897,
+  "direction_years": 35.39,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 36.5322,
+  "direction_years": 36.53,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 36.6096,
+  "direction_years": 36.61,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 36.6622,
+  "direction_years": 36.66,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 36.752,
+  "direction_years": 36.75,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 36.8818,
+  "direction_years": 36.88,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mercury",
+  "aspect": "opposition",
+  "arc": 37.3296,
+  "direction_years": 37.33,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 37.7662,
+  "direction_years": 37.77,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 38.5786,
+  "direction_years": 38.58,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 39.1916,
+  "direction_years": 39.19,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 39.3003,
+  "direction_years": 39.3,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 39.9805,
+  "direction_years": 39.98,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 39.9821,
+  "direction_years": 39.98,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 40.3529,
+  "direction_years": 40.35,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Moon",
+  "aspect": "conjunction",
+  "arc": 40.3685,
+  "direction_years": 40.37,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 40.4344,
+  "direction_years": 40.43,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 40.4371,
+  "direction_years": 40.44,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 40.7118,
+  "direction_years": 40.71,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 41.1456,
+  "direction_years": 41.15,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 41.4261,
+  "direction_years": 41.43,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 41.487,
+  "direction_years": 41.49,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 41.6552,
+  "direction_years": 41.66,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 41.8212,
+  "direction_years": 41.82,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 42.5448,
+  "direction_years": 42.54,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 43.5825,
+  "direction_years": 43.58,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 43.5902,
+  "direction_years": 43.59,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Sun",
+  "aspect": "opposition",
+  "arc": 44.19,
+  "direction_years": 44.19,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 44.5405,
+  "direction_years": 44.54,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 44.6884,
+  "direction_years": 44.69,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 44.82,
+  "direction_years": 44.82,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 44.9101,
+  "direction_years": 44.91,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 44.942,
+  "direction_years": 44.94,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 45.2891,
+  "direction_years": 45.29,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 45.5059,
+  "direction_years": 45.51,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 45.7691,
+  "direction_years": 45.77,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 45.8584,
+  "direction_years": 45.86,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mars",
+  "aspect": "opposition",
+  "arc": 45.8912,
+  "direction_years": 45.89,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 46.4794,
+  "direction_years": 46.48,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 46.5174,
+  "direction_years": 46.52,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 46.5969,
+  "direction_years": 46.6,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 46.8554,
+  "direction_years": 46.86,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 47.1128,
+  "direction_years": 47.11,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 47.198,
+  "direction_years": 47.2,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 47.3922,
+  "direction_years": 47.39,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 47.6271,
+  "direction_years": 47.63,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Medium_Coeli",
+  "aspect": "conjunction",
+  "arc": 47.9339,
+  "direction_years": 47.93,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Ascendant",
+  "aspect": "opposition",
+  "arc": 48.003,
+  "direction_years": 48.0,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 48.0541,
+  "direction_years": 48.05,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 48.5439,
+  "direction_years": 48.54,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 48.6152,
+  "direction_years": 48.62,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 48.8181,
+  "direction_years": 48.82,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 49.967,
+  "direction_years": 49.97,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Medium_Coeli",
+  "aspect": "conjunction",
+  "arc": 50.1933,
+  "direction_years": 50.19,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 50.2869,
+  "direction_years": 50.29,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 50.424,
+  "direction_years": 50.42,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 50.969,
+  "direction_years": 50.97,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 51.0785,
+  "direction_years": 51.08,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 51.2554,
+  "direction_years": 51.26,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 51.596,
+  "direction_years": 51.6,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 51.6055,
+  "direction_years": 51.61,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 52.5203,
+  "direction_years": 52.52,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 52.5552,
+  "direction_years": 52.56,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 53.0463,
+  "direction_years": 53.05,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 53.3331,
+  "direction_years": 53.33,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 53.3727,
+  "direction_years": 53.37,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 53.5324,
+  "direction_years": 53.53,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 53.898,
+  "direction_years": 53.9,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 54.14,
+  "direction_years": 54.14,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Venus",
+  "aspect": "opposition",
+  "arc": 54.2789,
+  "direction_years": 54.28,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Medium_Coeli",
+  "aspect": "opposition",
+  "arc": 54.626,
+  "direction_years": 54.63,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 54.9941,
+  "direction_years": 54.99,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 55.1354,
+  "direction_years": 55.14,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 55.3058,
+  "direction_years": 55.31,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 56.0771,
+  "direction_years": 56.08,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 56.1212,
+  "direction_years": 56.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 56.4391,
+  "direction_years": 56.44,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 57.1004,
+  "direction_years": 57.1,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mars",
+  "aspect": "conjunction",
+  "arc": 57.1001,
+  "direction_years": 57.1,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 57.1434,
+  "direction_years": 57.14,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mercury",
+  "aspect": "opposition",
+  "arc": 57.4798,
+  "direction_years": 57.48,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 57.8377,
+  "direction_years": 57.84,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 58.2439,
+  "direction_years": 58.24,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Medium_Coeli",
+  "aspect": "opposition",
+  "arc": 58.691,
+  "direction_years": 58.69,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 58.7127,
+  "direction_years": 58.71,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 58.7197,
+  "direction_years": 58.72,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 59.4255,
+  "direction_years": 59.43,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 59.6133,
+  "direction_years": 59.61,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 59.7302,
+  "direction_years": 59.73,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 60.1059,
+  "direction_years": 60.11,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 60.1992,
+  "direction_years": 60.2,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 60.2344,
+  "direction_years": 60.23,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 60.9226,
+  "direction_years": 60.92,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 60.9415,
+  "direction_years": 60.94,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Jupiter",
+  "aspect": "opposition",
+  "arc": 61.136,
+  "direction_years": 61.14,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 62.0623,
+  "direction_years": 62.06,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 62.641,
+  "direction_years": 62.64,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 63.0621,
+  "direction_years": 63.06,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Sun",
+  "aspect": "opposition",
+  "arc": 63.9496,
+  "direction_years": 63.95,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 64.0545,
+  "direction_years": 64.05,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 64.1242,
+  "direction_years": 64.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 64.755,
+  "direction_years": 64.75,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 65.1079,
+  "direction_years": 65.11,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 65.3395,
+  "direction_years": 65.34,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Moon",
+  "aspect": "opposition",
+  "arc": 65.8869,
+  "direction_years": 65.89,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 66.0655,
+  "direction_years": 66.07,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 66.3561,
+  "direction_years": 66.36,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 66.7146,
+  "direction_years": 66.71,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 66.924,
+  "direction_years": 66.92,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 67.0595,
+  "direction_years": 67.06,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 67.1651,
+  "direction_years": 67.17,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 67.3032,
+  "direction_years": 67.3,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 67.5387,
+  "direction_years": 67.54,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Ascendant",
+  "aspect": "opposition",
+  "arc": 67.5388,
+  "direction_years": 67.54,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 67.9785,
+  "direction_years": 67.98,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 68.5707,
+  "direction_years": 68.57,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 68.5902,
+  "direction_years": 68.59,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 68.6916,
+  "direction_years": 68.69,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 69.5228,
+  "direction_years": 69.52,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 69.6446,
+  "direction_years": 69.64,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mercury",
+  "aspect": "sextile",
+  "arc": 69.7458,
+  "direction_years": 69.75,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 70.3673,
+  "direction_years": 70.37,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 70.5528,
+  "direction_years": 70.55,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 70.9883,
+  "direction_years": 70.99,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 71.0752,
+  "direction_years": 71.08,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Medium_Coeli",
+  "aspect": "square",
+  "arc": 71.2157,
+  "direction_years": 71.22,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 71.2513,
+  "direction_years": 71.25,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 71.7529,
+  "direction_years": 71.75,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Saturn",
+  "aspect": "conjunction",
+  "arc": 72.5551,
+  "direction_years": 72.56,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 72.7218,
+  "direction_years": 72.72,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 72.7193,
+  "direction_years": 72.72,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 72.7646,
+  "direction_years": 72.76,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Jupiter",
+  "aspect": "conjunction",
+  "arc": 72.9023,
+  "direction_years": 72.9,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 73.1081,
+  "direction_years": 73.11,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 73.1628,
+  "direction_years": 73.16,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Sun",
+  "aspect": "conjunction",
+  "arc": 73.6719,
+  "direction_years": 73.67,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 73.6911,
+  "direction_years": 73.69,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 73.7154,
+  "direction_years": 73.72,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Medium_Coeli",
+  "aspect": "opposition",
+  "arc": 74.0003,
+  "direction_years": 74.0,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 74.1183,
+  "direction_years": 74.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Venus",
+  "aspect": "sextile",
+  "arc": 75.0085,
+  "direction_years": 75.01,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 75.3465,
+  "direction_years": 75.35,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 76.0275,
+  "direction_years": 76.03,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 76.2193,
+  "direction_years": 76.22,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 76.9867,
+  "direction_years": 76.99,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 77.3883,
+  "direction_years": 77.39,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 78.1806,
+  "direction_years": 78.18,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 78.7834,
+  "direction_years": 78.78,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 79.0857,
+  "direction_years": 79.09,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 79.4268,
+  "direction_years": 79.43,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 80.1908,
+  "direction_years": 80.19,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 80.6114,
+  "direction_years": 80.61,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Medium_Coeli",
+  "aspect": "sextile",
+  "arc": 80.7992,
+  "direction_years": 80.8,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Jupiter",
+  "aspect": "opposition",
+  "arc": 80.9033,
+  "direction_years": 80.9,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 81.0599,
+  "direction_years": 81.06,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 81.4511,
+  "direction_years": 81.45,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 81.6825,
+  "direction_years": 81.68,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 81.7455,
+  "direction_years": 81.75,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 81.8133,
+  "direction_years": 81.81,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 82.2598,
+  "direction_years": 82.26,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 82.6506,
+  "direction_years": 82.65,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 82.8442,
+  "direction_years": 82.84,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 83.1194,
+  "direction_years": 83.12,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 83.1593,
+  "direction_years": 83.16,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Medium_Coeli",
+  "aspect": "conjunction",
+  "arc": 83.194,
+  "direction_years": 83.19,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Ascendant",
+  "aspect": "sextile",
+  "arc": 83.3818,
+  "direction_years": 83.38,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "square",
+  "arc": 84.1816,
+  "direction_years": 84.18,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "square",
+  "arc": 84.6074,
+  "direction_years": 84.61,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Mercury",
+  "aspect": "conjunction",
+  "arc": 84.6629,
+  "direction_years": 84.66,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 84.6904,
+  "direction_years": 84.69,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Ascendant",
+  "aspect": "trine",
+  "arc": 85.0596,
+  "direction_years": 85.06,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 85.0971,
+  "direction_years": 85.1,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 86.6678,
+  "direction_years": 86.67,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 86.7982,
+  "direction_years": 86.8,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 86.9189,
+  "direction_years": 86.92,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 87.3282,
+  "direction_years": 87.33,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Jupiter",
+  "aspect": "sextile",
+  "arc": 87.5527,
+  "direction_years": 87.55,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Medium_Coeli",
+  "aspect": "opposition",
+  "arc": 88.6493,
+  "direction_years": 88.65,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 88.8736,
+  "direction_years": 88.87,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 89.0447,
+  "direction_years": 89.04,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "sextile",
+  "arc": 89.2167,
+  "direction_years": 89.22,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Sun",
+  "aspect": "sextile",
+  "arc": 89.4039,
+  "direction_years": 89.4,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Medium_Coeli",
+  "significator": "Venus",
+  "aspect": "conjunction",
+  "arc": 89.907,
+  "direction_years": 89.91,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 90.3396,
+  "direction_years": 90.34,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Mercury",
+  "aspect": "trine",
+  "arc": 90.5859,
+  "direction_years": 90.59,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Moon",
+  "aspect": "trine",
+  "arc": 90.6375,
+  "direction_years": 90.64,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Sun",
+  "aspect": "trine",
+  "arc": 91.066,
+  "direction_years": 91.07,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Sun",
+  "significator": "Medium_Coeli",
+  "aspect": "conjunction",
+  "arc": 91.3507,
+  "direction_years": 91.35,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "sextile",
+  "arc": 91.8085,
+  "direction_years": 91.81,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "square",
+  "arc": 92.5058,
+  "direction_years": 92.51,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Moon",
+  "aspect": "conjunction",
+  "arc": 93.3863,
+  "direction_years": 93.39,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Venus",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 93.5601,
+  "direction_years": 93.56,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Saturn",
+  "aspect": "sextile",
+  "arc": 93.6528,
+  "direction_years": 93.65,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Jupiter",
+  "aspect": "trine",
+  "arc": 93.7204,
+  "direction_years": 93.72,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Ascendant",
+  "aspect": "conjunction",
+  "arc": 94.4197,
+  "direction_years": 94.42,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Mars",
+  "aspect": "square",
+  "arc": 95.1271,
+  "direction_years": 95.13,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 95.4767,
+  "direction_years": 95.48,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Venus",
+  "aspect": "square",
+  "arc": 95.4927,
+  "direction_years": 95.49,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Moon",
+  "aspect": "square",
+  "arc": 96.1359,
+  "direction_years": 96.14,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Saturn",
+  "aspect": "opposition",
+  "arc": 96.6469,
+  "direction_years": 96.65,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Ascendant",
+  "significator": "Medium_Coeli",
+  "aspect": "opposition",
+  "arc": 96.806,
+  "direction_years": 96.81,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Venus",
+  "aspect": "trine",
+  "arc": 97.632,
+  "direction_years": 97.63,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Mars",
+  "aspect": "trine",
+  "arc": 97.7075,
+  "direction_years": 97.71,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Mercury",
+  "significator": "Saturn",
+  "aspect": "trine",
+  "arc": 97.9174,
+  "direction_years": 97.92,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ },
+ {
+  "promissor": "Mars",
+  "significator": "Mercury",
+  "aspect": "square",
+  "arc": 98.8096,
+  "direction_years": 98.81,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Saturn",
+  "significator": "Medium_Coeli",
+  "aspect": "trine",
+  "arc": 99.2008,
+  "direction_years": 99.2,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Jupiter",
+  "significator": "Mars",
+  "aspect": "opposition",
+  "arc": 99.314,
+  "direction_years": 99.31,
+  "rate_key": "ptolemy",
+  "is_converse": false
+ },
+ {
+  "promissor": "Moon",
+  "significator": "Saturn",
+  "aspect": "square",
+  "arc": 99.9762,
+  "direction_years": 99.98,
+  "rate_key": "ptolemy",
+  "is_converse": true
+ }
+]

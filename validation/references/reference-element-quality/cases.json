@@ -1,0 +1,1519 @@
+[
+  {
+    "id": "typical/EN",
+    "distribution": "typical",
+    "language": "EN",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 36%",
+      "earth_string": "Earth 20%",
+      "air_string": "Air 17%",
+      "water_string": "Water 27%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 27%",
+      "fixed_string": "Fixed 40%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "typical/IT",
+    "distribution": "typical",
+    "language": "IT",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 36%",
+      "earth_string": "Terra 20%",
+      "air_string": "Aria 17%",
+      "water_string": "Acqua 27%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 27%",
+      "fixed_string": "Fisso 40%",
+      "mutable_string": "Mutevole 33%"
+    }
+  },
+  {
+    "id": "typical/FR",
+    "distribution": "typical",
+    "language": "FR",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 36%",
+      "earth_string": "Terre 20%",
+      "air_string": "Air 17%",
+      "water_string": "Eau 27%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 27%",
+      "fixed_string": "Fixe 40%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "typical/ES",
+    "distribution": "typical",
+    "language": "ES",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 36%",
+      "earth_string": "Tierra 20%",
+      "air_string": "Aire 17%",
+      "water_string": "Agua 27%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 27%",
+      "fixed_string": "Fijo 40%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "typical/DE",
+    "distribution": "typical",
+    "language": "DE",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 36%",
+      "earth_string": "Erde 20%",
+      "air_string": "Luft 17%",
+      "water_string": "Wasser 27%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 27%",
+      "fixed_string": "Fix 40%",
+      "mutable_string": "Veränderlich 33%"
+    }
+  },
+  {
+    "id": "typical/PT",
+    "distribution": "typical",
+    "language": "PT",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 36%",
+      "earth_string": "Terra 20%",
+      "air_string": "Ar 17%",
+      "water_string": "Água 27%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 27%",
+      "fixed_string": "Fixo 40%",
+      "mutable_string": "Mutável 33%"
+    }
+  },
+  {
+    "id": "typical/RU",
+    "distribution": "typical",
+    "language": "RU",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 36%",
+      "earth_string": "Земля 20%",
+      "air_string": "Воздух 17%",
+      "water_string": "Вода 27%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 27%",
+      "fixed_string": "Фиксированный 40%",
+      "mutable_string": "Мутабельный 33%"
+    }
+  },
+  {
+    "id": "typical/CN",
+    "distribution": "typical",
+    "language": "CN",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 36%",
+      "earth_string": "土 20%",
+      "air_string": "風 17%",
+      "water_string": "水 27%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 27%",
+      "fixed_string": "固定 40%",
+      "mutable_string": "变动 33%"
+    }
+  },
+  {
+    "id": "typical/TR",
+    "distribution": "typical",
+    "language": "TR",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 36%",
+      "earth_string": "Toprak 20%",
+      "air_string": "Hava 17%",
+      "water_string": "Su 27%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 27%",
+      "fixed_string": "Sabit 40%",
+      "mutable_string": "Değişken 33%"
+    }
+  },
+  {
+    "id": "typical/HI",
+    "distribution": "typical",
+    "language": "HI",
+    "inputs": {
+      "fire": 5.5,
+      "earth": 3.0,
+      "air": 2.5,
+      "water": 4.0,
+      "cardinal": 4.0,
+      "fixed": 6.0,
+      "mutable": 5.0
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 36%",
+      "earth_string": "पृथ्वी 20%",
+      "air_string": "वायु 17%",
+      "water_string": "जल 27%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 27%",
+      "fixed_string": "स्थिर 40%",
+      "mutable_string": "द्विस्वभाव 33%"
+    }
+  },
+  {
+    "id": "zeros/EN",
+    "distribution": "zeros",
+    "language": "EN",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 0%",
+      "earth_string": "Earth 0%",
+      "air_string": "Air 0%",
+      "water_string": "Water 0%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixed 0%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "zeros/IT",
+    "distribution": "zeros",
+    "language": "IT",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 0%",
+      "earth_string": "Terra 0%",
+      "air_string": "Aria 0%",
+      "water_string": "Acqua 0%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 0%",
+      "fixed_string": "Fisso 0%",
+      "mutable_string": "Mutevole 0%"
+    }
+  },
+  {
+    "id": "zeros/FR",
+    "distribution": "zeros",
+    "language": "FR",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 0%",
+      "earth_string": "Terre 0%",
+      "air_string": "Air 0%",
+      "water_string": "Eau 0%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixe 0%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "zeros/ES",
+    "distribution": "zeros",
+    "language": "ES",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 0%",
+      "earth_string": "Tierra 0%",
+      "air_string": "Aire 0%",
+      "water_string": "Agua 0%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fijo 0%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "zeros/DE",
+    "distribution": "zeros",
+    "language": "DE",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 0%",
+      "earth_string": "Erde 0%",
+      "air_string": "Luft 0%",
+      "water_string": "Wasser 0%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 0%",
+      "fixed_string": "Fix 0%",
+      "mutable_string": "Veränderlich 0%"
+    }
+  },
+  {
+    "id": "zeros/PT",
+    "distribution": "zeros",
+    "language": "PT",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 0%",
+      "earth_string": "Terra 0%",
+      "air_string": "Ar 0%",
+      "water_string": "Água 0%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixo 0%",
+      "mutable_string": "Mutável 0%"
+    }
+  },
+  {
+    "id": "zeros/RU",
+    "distribution": "zeros",
+    "language": "RU",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 0%",
+      "earth_string": "Земля 0%",
+      "air_string": "Воздух 0%",
+      "water_string": "Вода 0%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 0%",
+      "fixed_string": "Фиксированный 0%",
+      "mutable_string": "Мутабельный 0%"
+    }
+  },
+  {
+    "id": "zeros/CN",
+    "distribution": "zeros",
+    "language": "CN",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 0%",
+      "earth_string": "土 0%",
+      "air_string": "風 0%",
+      "water_string": "水 0%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 0%",
+      "fixed_string": "固定 0%",
+      "mutable_string": "变动 0%"
+    }
+  },
+  {
+    "id": "zeros/TR",
+    "distribution": "zeros",
+    "language": "TR",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 0%",
+      "earth_string": "Toprak 0%",
+      "air_string": "Hava 0%",
+      "water_string": "Su 0%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 0%",
+      "fixed_string": "Sabit 0%",
+      "mutable_string": "Değişken 0%"
+    }
+  },
+  {
+    "id": "zeros/HI",
+    "distribution": "zeros",
+    "language": "HI",
+    "inputs": {
+      "fire": 0.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 0.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 0%",
+      "earth_string": "पृथ्वी 0%",
+      "air_string": "वायु 0%",
+      "water_string": "जल 0%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 0%",
+      "fixed_string": "स्थिर 0%",
+      "mutable_string": "द्विस्वभाव 0%"
+    }
+  },
+  {
+    "id": "ties/EN",
+    "distribution": "ties",
+    "language": "EN",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 25%",
+      "earth_string": "Earth 25%",
+      "air_string": "Air 25%",
+      "water_string": "Water 25%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixed 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "ties/IT",
+    "distribution": "ties",
+    "language": "IT",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 25%",
+      "earth_string": "Terra 25%",
+      "air_string": "Aria 25%",
+      "water_string": "Acqua 25%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 34%",
+      "fixed_string": "Fisso 33%",
+      "mutable_string": "Mutevole 33%"
+    }
+  },
+  {
+    "id": "ties/FR",
+    "distribution": "ties",
+    "language": "FR",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 25%",
+      "earth_string": "Terre 25%",
+      "air_string": "Air 25%",
+      "water_string": "Eau 25%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixe 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "ties/ES",
+    "distribution": "ties",
+    "language": "ES",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 25%",
+      "earth_string": "Tierra 25%",
+      "air_string": "Aire 25%",
+      "water_string": "Agua 25%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fijo 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "ties/DE",
+    "distribution": "ties",
+    "language": "DE",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 25%",
+      "earth_string": "Erde 25%",
+      "air_string": "Luft 25%",
+      "water_string": "Wasser 25%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 34%",
+      "fixed_string": "Fix 33%",
+      "mutable_string": "Veränderlich 33%"
+    }
+  },
+  {
+    "id": "ties/PT",
+    "distribution": "ties",
+    "language": "PT",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 25%",
+      "earth_string": "Terra 25%",
+      "air_string": "Ar 25%",
+      "water_string": "Água 25%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixo 33%",
+      "mutable_string": "Mutável 33%"
+    }
+  },
+  {
+    "id": "ties/RU",
+    "distribution": "ties",
+    "language": "RU",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 25%",
+      "earth_string": "Земля 25%",
+      "air_string": "Воздух 25%",
+      "water_string": "Вода 25%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 34%",
+      "fixed_string": "Фиксированный 33%",
+      "mutable_string": "Мутабельный 33%"
+    }
+  },
+  {
+    "id": "ties/CN",
+    "distribution": "ties",
+    "language": "CN",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 25%",
+      "earth_string": "土 25%",
+      "air_string": "風 25%",
+      "water_string": "水 25%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 34%",
+      "fixed_string": "固定 33%",
+      "mutable_string": "变动 33%"
+    }
+  },
+  {
+    "id": "ties/TR",
+    "distribution": "ties",
+    "language": "TR",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 25%",
+      "earth_string": "Toprak 25%",
+      "air_string": "Hava 25%",
+      "water_string": "Su 25%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 34%",
+      "fixed_string": "Sabit 33%",
+      "mutable_string": "Değişken 33%"
+    }
+  },
+  {
+    "id": "ties/HI",
+    "distribution": "ties",
+    "language": "HI",
+    "inputs": {
+      "fire": 1.0,
+      "earth": 1.0,
+      "air": 1.0,
+      "water": 1.0,
+      "cardinal": 2.0,
+      "fixed": 2.0,
+      "mutable": 2.0
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 25%",
+      "earth_string": "पृथ्वी 25%",
+      "air_string": "वायु 25%",
+      "water_string": "जल 25%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 34%",
+      "fixed_string": "स्थिर 33%",
+      "mutable_string": "द्विस्वभाव 33%"
+    }
+  },
+  {
+    "id": "single_dominant/EN",
+    "distribution": "single_dominant",
+    "language": "EN",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 100%",
+      "earth_string": "Earth 0%",
+      "air_string": "Air 0%",
+      "water_string": "Water 0%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixed 100%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "single_dominant/IT",
+    "distribution": "single_dominant",
+    "language": "IT",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 100%",
+      "earth_string": "Terra 0%",
+      "air_string": "Aria 0%",
+      "water_string": "Acqua 0%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 0%",
+      "fixed_string": "Fisso 100%",
+      "mutable_string": "Mutevole 0%"
+    }
+  },
+  {
+    "id": "single_dominant/FR",
+    "distribution": "single_dominant",
+    "language": "FR",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 100%",
+      "earth_string": "Terre 0%",
+      "air_string": "Air 0%",
+      "water_string": "Eau 0%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixe 100%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "single_dominant/ES",
+    "distribution": "single_dominant",
+    "language": "ES",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 100%",
+      "earth_string": "Tierra 0%",
+      "air_string": "Aire 0%",
+      "water_string": "Agua 0%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fijo 100%",
+      "mutable_string": "Mutable 0%"
+    }
+  },
+  {
+    "id": "single_dominant/DE",
+    "distribution": "single_dominant",
+    "language": "DE",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 100%",
+      "earth_string": "Erde 0%",
+      "air_string": "Luft 0%",
+      "water_string": "Wasser 0%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 0%",
+      "fixed_string": "Fix 100%",
+      "mutable_string": "Veränderlich 0%"
+    }
+  },
+  {
+    "id": "single_dominant/PT",
+    "distribution": "single_dominant",
+    "language": "PT",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 100%",
+      "earth_string": "Terra 0%",
+      "air_string": "Ar 0%",
+      "water_string": "Água 0%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 0%",
+      "fixed_string": "Fixo 100%",
+      "mutable_string": "Mutável 0%"
+    }
+  },
+  {
+    "id": "single_dominant/RU",
+    "distribution": "single_dominant",
+    "language": "RU",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 100%",
+      "earth_string": "Земля 0%",
+      "air_string": "Воздух 0%",
+      "water_string": "Вода 0%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 0%",
+      "fixed_string": "Фиксированный 100%",
+      "mutable_string": "Мутабельный 0%"
+    }
+  },
+  {
+    "id": "single_dominant/CN",
+    "distribution": "single_dominant",
+    "language": "CN",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 100%",
+      "earth_string": "土 0%",
+      "air_string": "風 0%",
+      "water_string": "水 0%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 0%",
+      "fixed_string": "固定 100%",
+      "mutable_string": "变动 0%"
+    }
+  },
+  {
+    "id": "single_dominant/TR",
+    "distribution": "single_dominant",
+    "language": "TR",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 100%",
+      "earth_string": "Toprak 0%",
+      "air_string": "Hava 0%",
+      "water_string": "Su 0%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 0%",
+      "fixed_string": "Sabit 100%",
+      "mutable_string": "Değişken 0%"
+    }
+  },
+  {
+    "id": "single_dominant/HI",
+    "distribution": "single_dominant",
+    "language": "HI",
+    "inputs": {
+      "fire": 10.0,
+      "earth": 0.0,
+      "air": 0.0,
+      "water": 0.0,
+      "cardinal": 0.0,
+      "fixed": 7.0,
+      "mutable": 0.0
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 100%",
+      "earth_string": "पृथ्वी 0%",
+      "air_string": "वायु 0%",
+      "water_string": "जल 0%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 0%",
+      "fixed_string": "स्थिर 100%",
+      "mutable_string": "द्विस्वभाव 0%"
+    }
+  },
+  {
+    "id": "fractional/EN",
+    "distribution": "fractional",
+    "language": "EN",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 10%",
+      "earth_string": "Earth 30%",
+      "air_string": "Air 50%",
+      "water_string": "Water 10%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixed 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "fractional/IT",
+    "distribution": "fractional",
+    "language": "IT",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 10%",
+      "earth_string": "Terra 30%",
+      "air_string": "Aria 50%",
+      "water_string": "Acqua 10%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 34%",
+      "fixed_string": "Fisso 33%",
+      "mutable_string": "Mutevole 33%"
+    }
+  },
+  {
+    "id": "fractional/FR",
+    "distribution": "fractional",
+    "language": "FR",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 10%",
+      "earth_string": "Terre 30%",
+      "air_string": "Air 50%",
+      "water_string": "Eau 10%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixe 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "fractional/ES",
+    "distribution": "fractional",
+    "language": "ES",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 10%",
+      "earth_string": "Tierra 30%",
+      "air_string": "Aire 50%",
+      "water_string": "Agua 10%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fijo 33%",
+      "mutable_string": "Mutable 33%"
+    }
+  },
+  {
+    "id": "fractional/DE",
+    "distribution": "fractional",
+    "language": "DE",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 10%",
+      "earth_string": "Erde 30%",
+      "air_string": "Luft 50%",
+      "water_string": "Wasser 10%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 34%",
+      "fixed_string": "Fix 33%",
+      "mutable_string": "Veränderlich 33%"
+    }
+  },
+  {
+    "id": "fractional/PT",
+    "distribution": "fractional",
+    "language": "PT",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 10%",
+      "earth_string": "Terra 30%",
+      "air_string": "Ar 50%",
+      "water_string": "Água 10%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 34%",
+      "fixed_string": "Fixo 33%",
+      "mutable_string": "Mutável 33%"
+    }
+  },
+  {
+    "id": "fractional/RU",
+    "distribution": "fractional",
+    "language": "RU",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 10%",
+      "earth_string": "Земля 30%",
+      "air_string": "Воздух 50%",
+      "water_string": "Вода 10%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 34%",
+      "fixed_string": "Фиксированный 33%",
+      "mutable_string": "Мутабельный 33%"
+    }
+  },
+  {
+    "id": "fractional/CN",
+    "distribution": "fractional",
+    "language": "CN",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 10%",
+      "earth_string": "土 30%",
+      "air_string": "風 50%",
+      "water_string": "水 10%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 34%",
+      "fixed_string": "固定 33%",
+      "mutable_string": "变动 33%"
+    }
+  },
+  {
+    "id": "fractional/TR",
+    "distribution": "fractional",
+    "language": "TR",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 10%",
+      "earth_string": "Toprak 30%",
+      "air_string": "Hava 50%",
+      "water_string": "Su 10%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 34%",
+      "fixed_string": "Sabit 33%",
+      "mutable_string": "Değişken 33%"
+    }
+  },
+  {
+    "id": "fractional/HI",
+    "distribution": "fractional",
+    "language": "HI",
+    "inputs": {
+      "fire": 0.5,
+      "earth": 1.5,
+      "air": 2.5,
+      "water": 0.5,
+      "cardinal": 1.5,
+      "fixed": 1.5,
+      "mutable": 1.5
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 10%",
+      "earth_string": "पृथ्वी 30%",
+      "air_string": "वायु 50%",
+      "water_string": "जल 10%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 34%",
+      "fixed_string": "स्थिर 33%",
+      "mutable_string": "द्विस्वभाव 33%"
+    }
+  },
+  {
+    "id": "large/EN",
+    "distribution": "large",
+    "language": "EN",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elements:",
+      "fire_string": "Fire 10%",
+      "earth_string": "Earth 20%",
+      "air_string": "Air 30%",
+      "water_string": "Water 40%",
+      "qualities_string": "Qualities:",
+      "cardinal_string": "Cardinal 15%",
+      "fixed_string": "Fixed 25%",
+      "mutable_string": "Mutable 60%"
+    }
+  },
+  {
+    "id": "large/IT",
+    "distribution": "large",
+    "language": "IT",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elementi:",
+      "fire_string": "Fuoco 10%",
+      "earth_string": "Terra 20%",
+      "air_string": "Aria 30%",
+      "water_string": "Acqua 40%",
+      "qualities_string": "Qualità:",
+      "cardinal_string": "Cardinale 15%",
+      "fixed_string": "Fisso 25%",
+      "mutable_string": "Mutevole 60%"
+    }
+  },
+  {
+    "id": "large/FR",
+    "distribution": "large",
+    "language": "FR",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Éléments:",
+      "fire_string": "Feu 10%",
+      "earth_string": "Terre 20%",
+      "air_string": "Air 30%",
+      "water_string": "Eau 40%",
+      "qualities_string": "Qualités:",
+      "cardinal_string": "Cardinal 15%",
+      "fixed_string": "Fixe 25%",
+      "mutable_string": "Mutable 60%"
+    }
+  },
+  {
+    "id": "large/ES",
+    "distribution": "large",
+    "language": "ES",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fuego 10%",
+      "earth_string": "Tierra 20%",
+      "air_string": "Aire 30%",
+      "water_string": "Agua 40%",
+      "qualities_string": "Cualidades:",
+      "cardinal_string": "Cardinal 15%",
+      "fixed_string": "Fijo 25%",
+      "mutable_string": "Mutable 60%"
+    }
+  },
+  {
+    "id": "large/DE",
+    "distribution": "large",
+    "language": "DE",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elemente:",
+      "fire_string": "Feuer 10%",
+      "earth_string": "Erde 20%",
+      "air_string": "Luft 30%",
+      "water_string": "Wasser 40%",
+      "qualities_string": "Qualitäten:",
+      "cardinal_string": "Kardinal 15%",
+      "fixed_string": "Fix 25%",
+      "mutable_string": "Veränderlich 60%"
+    }
+  },
+  {
+    "id": "large/PT",
+    "distribution": "large",
+    "language": "PT",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elementos:",
+      "fire_string": "Fogo 10%",
+      "earth_string": "Terra 20%",
+      "air_string": "Ar 30%",
+      "water_string": "Água 40%",
+      "qualities_string": "Qualidades:",
+      "cardinal_string": "Cardinal 15%",
+      "fixed_string": "Fixo 25%",
+      "mutable_string": "Mutável 60%"
+    }
+  },
+  {
+    "id": "large/RU",
+    "distribution": "large",
+    "language": "RU",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Стихии:",
+      "fire_string": "Огонь 10%",
+      "earth_string": "Земля 20%",
+      "air_string": "Воздух 30%",
+      "water_string": "Вода 40%",
+      "qualities_string": "Качества:",
+      "cardinal_string": "Кардинальный 15%",
+      "fixed_string": "Фиксированный 25%",
+      "mutable_string": "Мутабельный 60%"
+    }
+  },
+  {
+    "id": "large/CN",
+    "distribution": "large",
+    "language": "CN",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "元素:",
+      "fire_string": "火 10%",
+      "earth_string": "土 20%",
+      "air_string": "風 30%",
+      "water_string": "水 40%",
+      "qualities_string": "性质:",
+      "cardinal_string": "本位 15%",
+      "fixed_string": "固定 25%",
+      "mutable_string": "变动 60%"
+    }
+  },
+  {
+    "id": "large/TR",
+    "distribution": "large",
+    "language": "TR",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "Elementler:",
+      "fire_string": "Ateş 10%",
+      "earth_string": "Toprak 20%",
+      "air_string": "Hava 30%",
+      "water_string": "Su 40%",
+      "qualities_string": "Nitelikler:",
+      "cardinal_string": "Kardinal 15%",
+      "fixed_string": "Sabit 25%",
+      "mutable_string": "Değişken 60%"
+    }
+  },
+  {
+    "id": "large/HI",
+    "distribution": "large",
+    "language": "HI",
+    "inputs": {
+      "fire": 100.0,
+      "earth": 200.0,
+      "air": 300.0,
+      "water": 400.0,
+      "cardinal": 150.0,
+      "fixed": 250.0,
+      "mutable": 600.0
+    },
+    "expected": {
+      "elements_string": "तत्व:",
+      "fire_string": "अग्नि 10%",
+      "earth_string": "पृथ्वी 20%",
+      "air_string": "वायु 30%",
+      "water_string": "जल 40%",
+      "qualities_string": "गुण:",
+      "cardinal_string": "चल 15%",
+      "fixed_string": "स्थिर 25%",
+      "mutable_string": "द्विस्वभाव 60%"
+    }
+  },
+  {
+    "id": "blank/transit-clear",
+    "distribution": "blank",
+    "language": "EN",
+    "inputs": {},
+    "expected": {
+      "elements_string": "",
+      "fire_string": "",
+      "earth_string": "",
+      "air_string": "",
+      "water_string": "",
+      "qualities_string": "",
+      "cardinal_string": "",
+      "fixed_string": "",
+      "mutable_string": ""
+    }
+  }
+]

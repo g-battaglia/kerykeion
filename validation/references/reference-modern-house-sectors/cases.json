@@ -1,0 +1,119 @@
+{
+ "cases": {
+  "single_typical": {
+   "inputs": {
+    "cusps": [
+     100.0,
+     125.5,
+     150.3,
+     175.0,
+     200.7,
+     225.2,
+     280.0,
+     305.5,
+     330.3,
+     355.0,
+     20.7,
+     60.2
+    ],
+    "seventh": 280.0,
+    "inner_r": 19.5,
+    "outer_r": 50.0,
+    "horoscope_id": null
+   },
+   "svg": "<g kr:node=\"HouseSector\" kr:house=\"1\"><path d=\"M 50.000000,0.000000 A 50.0,50.0 0 0,0 28.474445,4.870736 L 41.605034,32.399587 A 19.5,19.5 0 0,1 50.000000,30.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"2\"><path d=\"M 28.474445,4.870736 A 50.0,50.0 0 0,0 11.530022,18.061609 L 34.996709,37.544028 A 19.5,19.5 0 0,1 41.605034,32.399587 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"3\"><path d=\"M 11.530022,18.061609 A 50.0,50.0 0 0,0 1.703709,37.059048 L 31.164446,44.953029 A 19.5,19.5 0 0,1 34.996709,37.544028 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"4\"><path d=\"M 1.703709,37.059048 A 50.0,50.0 0 0,0 0.869360,59.283331 L 30.839050,53.620499 A 19.5,19.5 0 0,1 31.164446,44.953029 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"5\"><path d=\"M 0.869360,59.283331 A 50.0,50.0 0 0,0 9.142755,78.821616 L 34.065674,61.240430 A 19.5,19.5 0 0,1 30.839050,53.620499 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"6\"><path d=\"M 9.142755,78.821616 A 50.0,50.0 0 0,0 50.000000,100.000000 L 50.000000,69.500000 A 19.5,19.5 0 0,1 34.065674,61.240430 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"7\"><path d=\"M 50.000000,100.000000 A 50.0,50.0 0 0,0 71.525555,95.129264 L 58.394966,67.600413 A 19.5,19.5 0 0,1 50.000000,69.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"8\"><path d=\"M 71.525555,95.129264 A 50.0,50.0 0 0,0 88.469978,81.938391 L 65.003291,62.455972 A 19.5,19.5 0 0,1 58.394966,67.600413 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"9\"><path d=\"M 88.469978,81.938391 A 50.0,50.0 0 0,0 98.296291,62.940952 L 68.835554,55.046971 A 19.5,19.5 0 0,1 65.003291,62.455972 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"10\"><path d=\"M 98.296291,62.940952 A 50.0,50.0 0 0,0 99.130640,40.716669 L 69.160950,46.379501 A 19.5,19.5 0 0,1 68.835554,55.046971 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"11\"><path d=\"M 99.130640,40.716669 A 50.0,50.0 0 0,0 82.005485,11.585824 L 62.482139,35.018471 A 19.5,19.5 0 0,1 69.160950,46.379501 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"12\"><path d=\"M 82.005485,11.585824 A 50.0,50.0 0 0,0 50.000000,0.000000 L 50.000000,30.500000 A 19.5,19.5 0 0,1 62.482139,35.018471 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n"
+  },
+  "single_narrow": {
+   "inputs": {
+    "cusps": [
+     0.0,
+     30.0,
+     60.0,
+     90.0,
+     120.0,
+     150.0,
+     180.0,
+     210.0,
+     240.0,
+     270.0,
+     300.0,
+     359.652
+    ],
+    "seventh": 180.0,
+    "inner_r": 19.5,
+    "outer_r": 50.0,
+    "horoscope_id": null
+   },
+   "svg": "<g kr:node=\"HouseSector\" kr:house=\"1\"><path d=\"M 50.000000,0.000000 A 50.0,50.0 0 0,0 25.040997,6.675086 L 40.265989,33.103284 A 19.5,19.5 0 0,1 50.000000,30.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"2\"><path d=\"M 25.040997,6.675086 A 50.0,50.0 0 0,0 6.746133,24.918074 L 33.130992,40.218049 A 19.5,19.5 0 0,1 40.265989,33.103284 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"3\"><path d=\"M 6.746133,24.918074 A 50.0,50.0 0 0,0 0.000202,49.858022 L 30.500079,49.944629 A 19.5,19.5 0 0,1 33.130992,40.218049 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"4\"><path d=\"M 0.000202,49.858022 A 50.0,50.0 0 0,0 6.604388,74.835879 L 33.075711,59.685993 A 19.5,19.5 0 0,1 30.500079,49.944629 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"5\"><path d=\"M 6.604388,74.835879 A 50.0,50.0 0 0,0 24.795353,93.182470 L 40.170188,66.841163 A 19.5,19.5 0 0,1 33.075711,59.685993 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"6\"><path d=\"M 24.795353,93.182470 A 50.0,50.0 0 0,0 49.716045,99.999194 L 49.889257,69.499686 A 19.5,19.5 0 0,1 40.170188,66.841163 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"7\"><path d=\"M 49.716045,99.999194 A 50.0,50.0 0 0,0 74.712554,93.465960 L 59.637896,66.951724 A 19.5,19.5 0 0,1 49.889257,69.499686 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"8\"><path d=\"M 74.712554,93.465960 A 50.0,50.0 0 0,0 93.110726,75.327165 L 66.813183,59.877594 A 19.5,19.5 0 0,1 59.637896,66.951724 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"9\"><path d=\"M 93.110726,75.327165 A 50.0,50.0 0 0,0 99.998186,50.425930 L 69.499292,50.166113 A 19.5,19.5 0 0,1 66.813183,59.877594 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"10\"><path d=\"M 99.998186,50.425930 A 50.0,50.0 0 0,0 93.535958,25.410970 L 66.979023,40.410278 A 19.5,19.5 0 0,1 69.499292,50.166113 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"11\"><path d=\"M 93.535958,25.410970 A 50.0,50.0 0 0,0 50.872620,0.007615 L 50.340322,30.502970 A 19.5,19.5 0 0,1 66.979023,40.410278 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"12\"><path d=\"M 50.872620,0.007615 A 50.0,50.0 0 0,0 50.000000,0.000000 L 50.000000,30.500000 A 19.5,19.5 0 0,1 50.340322,30.502970 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n"
+  },
+  "single_reversed": {
+   "inputs": {
+    "cusps": [
+     300.0,
+     270.0,
+     240.0,
+     210.0,
+     180.0,
+     150.0,
+     120.0,
+     90.0,
+     60.0,
+     30.0,
+     0.0,
+     330.0
+    ],
+    "seventh": 120.0,
+    "inner_r": 19.5,
+    "outer_r": 50.0,
+    "horoscope_id": null
+   },
+   "svg": "<g kr:node=\"HouseSector\" kr:house=\"1\"><path d=\"M 50.000000,0.000000 A 50.0,50.0 0 0,1 75.000000,6.698730 L 59.750000,33.112505 A 19.5,19.5 0 0,0 50.000000,30.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"2\"><path d=\"M 75.000000,6.698730 A 50.0,50.0 0 0,1 93.301270,25.000000 L 66.887495,40.250000 A 19.5,19.5 0 0,0 59.750000,33.112505 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"3\"><path d=\"M 93.301270,25.000000 A 50.0,50.0 0 0,1 100.000000,50.000000 L 69.500000,50.000000 A 19.5,19.5 0 0,0 66.887495,40.250000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"4\"><path d=\"M 100.000000,50.000000 A 50.0,50.0 0 0,1 93.301270,75.000000 L 66.887495,59.750000 A 19.5,19.5 0 0,0 69.500000,50.000000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"5\"><path d=\"M 93.301270,75.000000 A 50.0,50.0 0 0,1 75.000000,93.301270 L 59.750000,66.887495 A 19.5,19.5 0 0,0 66.887495,59.750000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"6\"><path d=\"M 75.000000,93.301270 A 50.0,50.0 0 0,1 50.000000,100.000000 L 50.000000,69.500000 A 19.5,19.5 0 0,0 59.750000,66.887495 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"7\"><path d=\"M 50.000000,100.000000 A 50.0,50.0 0 0,1 25.000000,93.301270 L 40.250000,66.887495 A 19.5,19.5 0 0,0 50.000000,69.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"8\"><path d=\"M 25.000000,93.301270 A 50.0,50.0 0 0,1 6.698730,75.000000 L 33.112505,59.750000 A 19.5,19.5 0 0,0 40.250000,66.887495 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"9\"><path d=\"M 6.698730,75.000000 A 50.0,50.0 0 0,1 0.000000,50.000000 L 30.500000,50.000000 A 19.5,19.5 0 0,0 33.112505,59.750000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"10\"><path d=\"M 0.000000,50.000000 A 50.0,50.0 0 0,1 6.698730,25.000000 L 33.112505,40.250000 A 19.5,19.5 0 0,0 30.500000,50.000000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"11\"><path d=\"M 6.698730,25.000000 A 50.0,50.0 0 0,1 25.000000,6.698730 L 40.250000,33.112505 A 19.5,19.5 0 0,0 33.112505,40.250000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"12\"><path d=\"M 25.000000,6.698730 A 50.0,50.0 0 0,1 50.000000,0.000000 L 50.000000,30.500000 A 19.5,19.5 0 0,0 40.250000,33.112505 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n"
+  },
+  "single_crossing": {
+   "inputs": {
+    "cusps": [
+     100.0,
+     125.5,
+     150.3,
+     150.3,
+     200.7,
+     225.2,
+     280.0,
+     330.3,
+     305.5,
+     355.0,
+     20.7,
+     60.2
+    ],
+    "seventh": 280.0,
+    "inner_r": 19.5,
+    "outer_r": 50.0,
+    "horoscope_id": null
+   },
+   "svg": "<g kr:node=\"HouseSector\" kr:house=\"6\"><path d=\"M 9.142755,78.821616 A 50.0,50.0 0 0,0 50.000000,100.000000 L 50.000000,69.500000 A 19.5,19.5 0 0,1 34.065674,61.240430 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"4\"><path d=\"M 11.530022,18.061609 A 50.0,50.0 0 0,0 0.869360,59.283331 L 30.839050,53.620499 A 19.5,19.5 0 0,1 34.996709,37.544028 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"7\"><path d=\"M 50.000000,100.000000 A 50.0,50.0 0 0,0 88.469978,81.938391 L 65.003291,62.455972 A 19.5,19.5 0 0,1 50.000000,69.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"9\"><path d=\"M 71.525555,95.129264 A 50.0,50.0 0 0,0 98.296291,62.940952 L 68.835554,55.046971 A 19.5,19.5 0 0,1 58.394966,67.600413 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"12\"><path d=\"M 82.005485,11.585824 A 50.0,50.0 0 0,0 50.000000,0.000000 L 50.000000,30.500000 A 19.5,19.5 0 0,1 62.482139,35.018471 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"11\"><path d=\"M 99.130640,40.716669 A 50.0,50.0 0 0,0 82.005485,11.585824 L 62.482139,35.018471 A 19.5,19.5 0 0,1 69.160950,46.379501 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"10\"><path d=\"M 98.296291,62.940952 A 50.0,50.0 0 0,0 99.130640,40.716669 L 69.160950,46.379501 A 19.5,19.5 0 0,1 68.835554,55.046971 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"1\"><path d=\"M 50.000000,0.000000 A 50.0,50.0 0 0,0 28.474445,4.870736 L 41.605034,32.399587 A 19.5,19.5 0 0,1 50.000000,30.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"8\"><path d=\"M 88.469978,81.938391 A 50.0,50.0 0 0,1 71.525555,95.129264 L 58.394966,67.600413 A 19.5,19.5 0 0,0 65.003291,62.455972 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"2\"><path d=\"M 28.474445,4.870736 A 50.0,50.0 0 0,0 11.530022,18.061609 L 34.996709,37.544028 A 19.5,19.5 0 0,1 41.605034,32.399587 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"5\"><path d=\"M 0.869360,59.283331 A 50.0,50.0 0 0,0 9.142755,78.821616 L 34.065674,61.240430 A 19.5,19.5 0 0,1 30.839050,53.620499 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"3\"><path d=\"M 11.530022,18.061609 A 50.0,50.0 0 0,0 10.978480,18.737867 L 34.781607,37.807768 A 19.5,19.5 0 0,1 34.996709,37.544028 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n"
+  },
+  "dual_like": {
+   "inputs": {
+    "cusps": [
+     100.0,
+     125.5,
+     150.3,
+     175.0,
+     200.7,
+     225.2,
+     280.0,
+     305.5,
+     330.3,
+     355.0,
+     20.7,
+     60.2
+    ],
+    "seventh": 280.0,
+    "inner_r": 12.5,
+    "outer_r": 50.0,
+    "horoscope_id": "0"
+   },
+   "svg": "<g kr:node=\"HouseSector\" kr:house=\"1\" kr:horoscope=\"0\"><path d=\"M 50.000000,0.000000 A 50.0,50.0 0 0,0 28.474445,4.870736 L 44.618611,38.717684 A 12.5,12.5 0 0,1 50.000000,37.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"2\" kr:horoscope=\"0\"><path d=\"M 28.474445,4.870736 A 50.0,50.0 0 0,0 11.530022,18.061609 L 40.382506,42.015402 A 12.5,12.5 0 0,1 44.618611,38.717684 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"3\" kr:horoscope=\"0\"><path d=\"M 11.530022,18.061609 A 50.0,50.0 0 0,0 1.703709,37.059048 L 37.925927,46.764762 A 12.5,12.5 0 0,1 40.382506,42.015402 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"4\" kr:horoscope=\"0\"><path d=\"M 1.703709,37.059048 A 50.0,50.0 0 0,0 0.869360,59.283331 L 37.717340,52.320833 A 12.5,12.5 0 0,1 37.925927,46.764762 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"5\" kr:horoscope=\"0\"><path d=\"M 0.869360,59.283331 A 50.0,50.0 0 0,0 9.142755,78.821616 L 39.785689,57.205404 A 12.5,12.5 0 0,1 37.717340,52.320833 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"6\" kr:horoscope=\"0\"><path d=\"M 9.142755,78.821616 A 50.0,50.0 0 0,0 50.000000,100.000000 L 50.000000,62.500000 A 12.5,12.5 0 0,1 39.785689,57.205404 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"7\" kr:horoscope=\"0\"><path d=\"M 50.000000,100.000000 A 50.0,50.0 0 0,0 71.525555,95.129264 L 55.381389,61.282316 A 12.5,12.5 0 0,1 50.000000,62.500000 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"8\" kr:horoscope=\"0\"><path d=\"M 71.525555,95.129264 A 50.0,50.0 0 0,0 88.469978,81.938391 L 59.617494,57.984598 A 12.5,12.5 0 0,1 55.381389,61.282316 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"9\" kr:horoscope=\"0\"><path d=\"M 88.469978,81.938391 A 50.0,50.0 0 0,0 98.296291,62.940952 L 62.074073,53.235238 A 12.5,12.5 0 0,1 59.617494,57.984598 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"10\" kr:horoscope=\"0\"><path d=\"M 98.296291,62.940952 A 50.0,50.0 0 0,0 99.130640,40.716669 L 62.282660,47.679167 A 12.5,12.5 0 0,1 62.074073,53.235238 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"11\" kr:horoscope=\"0\"><path d=\"M 99.130640,40.716669 A 50.0,50.0 0 0,0 82.005485,11.585824 L 58.001371,40.396456 A 12.5,12.5 0 0,1 62.282660,47.679167 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n<g kr:node=\"HouseSector\" kr:house=\"12\" kr:horoscope=\"0\"><path d=\"M 82.005485,11.585824 A 50.0,50.0 0 0,0 50.000000,0.000000 L 50.000000,37.500000 A 12.5,12.5 0 0,1 58.001371,40.396456 Z\" fill=\"transparent\" stroke=\"none\" pointer-events=\"all\"/></g>\n"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "project": "kerykeion",
+  "version": "6.1.1",
+  "commit": "6ed3438f9ac9bb5b3bef1d3e1386923b3caef292",
+  "local_read_only_repository": ".",
+  "python_default_backend": "libephemeris==4.1.0",
+  "temporary_rust_backend": "swisseph-rs==0.2.1",
+  "status": "source identity only; not parity certification",
+  "tag": "v6.1.1",
+  "cli_version": "6.1.1",
+  "python_default_calculation_mode": "leb",
+  "python_default_network_policy": "sealed",
+  "inventory_schema": 1
+}

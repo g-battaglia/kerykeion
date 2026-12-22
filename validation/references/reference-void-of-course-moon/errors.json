@@ -1,0 +1,4 @@
+{
+ "invalid_iso": "Invalid ISO date/datetime for void-of-course range (start_date='not-a-date', end_date='2026-02-01'): Invalid isoformat string: 'not-a-date'",
+ "year1_edge": "Void-of-course window scan failed for ['0001-01-01', '0001-02-01']: calc_ut: Cannot calculate Moon (ID 1) for JD 1721425.500000 (1-01-01): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp. This usually means the date falls outside the available ephemeris range; narrow the date range."
+}

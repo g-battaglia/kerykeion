@@ -1,0 +1,334 @@
+{
+  "rebase": [
+    {
+      "id": "classic-single",
+      "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>",
+      "scale": 1.0,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"340.0\" kr:cy=\"170.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"579.25\" kr:cy=\"50.75\" transform=\"translate(-6,-6)\"></g>"
+    },
+    {
+      "id": "modern-single",
+      "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>",
+      "scale": 4.8,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"1252.0\" kr:cy=\"626.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"2400.4\" kr:cy=\"53.6\" transform=\"translate(-6,-6)\"></g>"
+    },
+    {
+      "id": "classic-dual-grown",
+      "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>",
+      "scale": 1.0,
+      "tx": 100.0,
+      "ty": 532.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"340.0\" kr:cy=\"652.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"579.25\" kr:cy=\"532.75\" transform=\"translate(-6,-6)\"></g>"
+    },
+    {
+      "id": "modern-dual-grown",
+      "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>",
+      "scale": 4.8,
+      "tx": 100.0,
+      "ty": 532.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"1252.0\" kr:cy=\"1108.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"2400.4\" kr:cy=\"535.6\" transform=\"translate(-6,-6)\"></g>"
+    },
+    {
+      "id": "identity",
+      "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>",
+      "scale": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"translate(-9.6,-9.6) scale(0.8)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:house=\"None\" kr:sign=\"aries\" kr:absoluteposition=\"100.5\" kr:signposition=\"10.5\" kr:cx=\"479.25\" kr:cy=\"0.75\" transform=\"translate(-6,-6)\"></g>"
+    },
+    {
+      "id": "single-quotes-silent",
+      "svg": "<g kr:node=\"ChartPoint\" kr:cx='240.0' kr:cy='120.0'/>",
+      "scale": 2.0,
+      "tx": 1.0,
+      "ty": 1.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:cx='240.0' kr:cy='120.0'/>"
+    },
+    {
+      "id": "unparseable-left",
+      "svg": "<g kr:cx=\"n/a\" kr:cy=\"\"/>",
+      "scale": 4.8,
+      "tx": 100.0,
+      "ty": 50.0,
+      "python_error": "ValueError: could not convert string to float: 'n/a'"
+    },
+    {
+      "id": "unterminated-left",
+      "svg": "<g kr:cx=\"12",
+      "scale": 4.8,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<g kr:cx=\"12"
+    },
+    {
+      "id": "non-point-global",
+      "svg": "<circle kr:cx=\"10.0\" kr:cy=\"20.0\"/><g kr:node=\"HouseSector\" kr:cx=\"5.0\"/>",
+      "scale": 1.0,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<circle kr:cx=\"110.0\" kr:cy=\"70.0\"/><g kr:node=\"HouseSector\" kr:cx=\"105.0\"/>"
+    },
+    {
+      "id": "no-boundary-prefix",
+      "svg": "<g xkr:cx=\"5.0\" kr:cy=\"7.0\"/>",
+      "scale": 1.0,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<g xkr:cx=\"105.0\" kr:cy=\"57.0\"/>"
+    },
+    {
+      "id": "special-floats",
+      "svg": "<g kr:node=\"ChartPoint\" kr:cx=\"123.456789\" kr:cy=\"-0.75\"/><g kr:node=\"ChartPoint\" kr:cx=\"nan\" kr:cy=\"inf\"/>",
+      "scale": 4.8,
+      "tx": 100.0,
+      "ty": 50.0,
+      "expected": "<g kr:node=\"ChartPoint\" kr:cx=\"692.5925872\" kr:cy=\"46.4\"/><g kr:node=\"ChartPoint\" kr:cx=\"nan\" kr:cy=\"inf\"/>"
+    }
+  ],
+  "projected": [
+    {
+      "id": "dual-basic",
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Jupiter\" kr:horoscope=\"1\" kr:absoluteposition=\"350.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Saturn\" kr:horoscope=\"0\" kr:absoluteposition=\"123.456\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"280.0\"></g><g kr:node='ChartPoint' kr:slug='Venus' kr:horoscope='1' kr:absoluteposition='100.0' kr:cx='240.0' kr:cy='120.0'></g>",
+      "expected": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Ninth_House\" kr:projectedhoroscope=\"1\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Twelfth_House\" kr:projectedhoroscope=\"1\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Seventh_House\" kr:projectedhoroscope=\"1\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Fourth_House\" kr:projectedhoroscope=\"0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Jupiter\" kr:horoscope=\"1\" kr:absoluteposition=\"350.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Twelfth_House\" kr:projectedhoroscope=\"0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Saturn\" kr:horoscope=\"0\" kr:absoluteposition=\"123.456\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:projectedhouse=\"Twelfth_House\" kr:projectedhoroscope=\"1\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"280.0\"></g><g kr:node='ChartPoint' kr:slug='Venus' kr:horoscope='1' kr:absoluteposition='100.0' kr:cx='240.0' kr:cy='120.0' kr:projectedhouse=\"Fourth_House\" kr:projectedhoroscope=\"0\"></g>"
+    },
+    {
+      "id": "single-silent",
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Jupiter\" kr:horoscope=\"1\" kr:absoluteposition=\"350.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Saturn\" kr:horoscope=\"0\" kr:absoluteposition=\"123.456\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"280.0\"></g><g kr:node='ChartPoint' kr:slug='Venus' kr:horoscope='1' kr:absoluteposition='100.0' kr:cx='240.0' kr:cy='120.0'></g>",
+      "expected": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Jupiter\" kr:horoscope=\"1\" kr:absoluteposition=\"350.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Saturn\" kr:horoscope=\"0\" kr:absoluteposition=\"123.456\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:absoluteposition=\"280.0\"></g><g kr:node='ChartPoint' kr:slug='Venus' kr:horoscope='1' kr:absoluteposition='100.0' kr:cx='240.0' kr:cy='120.0'></g>"
+    },
+    {
+      "id": "no-points",
+      "svg": "<svg><circle cx=\"1\"/></svg>",
+      "expected": "<svg><circle cx=\"1\"/></svg>"
+    }
+  ],
+  "analysis": [
+    {
+      "id": "single-basic",
+      "is_dual": false,
+      "angularities": [
+        {
+          "point": "Sun",
+          "angle": "Ascendant",
+          "distance": 0.8991
+        },
+        {
+          "point": "Sun",
+          "angle": "Medium_Coeli",
+          "distance": 4.3156
+        },
+        {
+          "point": "Moon",
+          "angle": "Descendant",
+          "distance": 12.34565
+        },
+        {
+          "point": "Mars",
+          "angle": "Medium_Coeli",
+          "distance": 0.12345
+        },
+        {
+          "point": "Mars",
+          "angle": "MC & ASC",
+          "distance": 7.99995
+        }
+      ],
+      "stelliums": [
+        {
+          "house": 5,
+          "points": [
+            "Sun",
+            "Moon"
+          ]
+        },
+        {
+          "house": 8,
+          "points": [
+            "Mars"
+          ]
+        }
+      ],
+      "second_angularities": [],
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>",
+      "expected": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Ascendant:0.8991 Medium_Coeli:4.3156\" kr:stellium=\"5\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Descendant:12.3456\" kr:stellium=\"5\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Medium_Coeli:0.1235 MC &amp; ASC:8.0\" kr:stellium=\"8\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>"
+    },
+    {
+      "id": "dual-basic",
+      "is_dual": true,
+      "angularities": [
+        {
+          "point": "Sun",
+          "angle": "Ascendant",
+          "distance": 0.8991
+        },
+        {
+          "point": "Sun",
+          "angle": "Medium_Coeli",
+          "distance": 4.3156
+        },
+        {
+          "point": "Moon",
+          "angle": "Descendant",
+          "distance": 12.34565
+        },
+        {
+          "point": "Mars",
+          "angle": "Medium_Coeli",
+          "distance": 0.12345
+        },
+        {
+          "point": "Mars",
+          "angle": "MC & ASC",
+          "distance": 7.99995
+        }
+      ],
+      "stelliums": [
+        {
+          "house": 5,
+          "points": [
+            "Sun",
+            "Moon"
+          ]
+        },
+        {
+          "house": 8,
+          "points": [
+            "Mars"
+          ]
+        }
+      ],
+      "second_angularities": [
+        {
+          "point": "Mars",
+          "angle": "Ascendant",
+          "distance": 1.00005
+        }
+      ],
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>",
+      "expected": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Ascendant:0.8991 Medium_Coeli:4.3156\" kr:stellium=\"5\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Descendant:12.3456\" kr:stellium=\"5\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Medium_Coeli:0.1235 MC &amp; ASC:8.0\" kr:stellium=\"8\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\" kr:angularity=\"Ascendant:1.0001\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>"
+    },
+    {
+      "id": "empty-silent",
+      "is_dual": false,
+      "angularities": [],
+      "stelliums": [],
+      "second_angularities": [],
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>",
+      "expected": "<g kr:node=\"ChartPoint\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:absoluteposition=\"280.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Moon\" kr:horoscope=\"0\" kr:absoluteposition=\"10.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"0\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" kr:absoluteposition=\"200.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"1\" kr:absoluteposition=\"100.0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"NoSlug\" kr:horoscope=\"0\" kr:cx=\"240.0\" kr:cy=\"120.0\"></g><g kr:node=\"Aspect\" kr:slug=\"Sun\">x</g>"
+    },
+    {
+      "id": "no-points",
+      "is_dual": true,
+      "angularities": [
+        {
+          "point": "Sun",
+          "angle": "Ascendant",
+          "distance": 0.8991
+        },
+        {
+          "point": "Sun",
+          "angle": "Medium_Coeli",
+          "distance": 4.3156
+        },
+        {
+          "point": "Moon",
+          "angle": "Descendant",
+          "distance": 12.34565
+        },
+        {
+          "point": "Mars",
+          "angle": "Medium_Coeli",
+          "distance": 0.12345
+        },
+        {
+          "point": "Mars",
+          "angle": "MC & ASC",
+          "distance": 7.99995
+        }
+      ],
+      "stelliums": [
+        {
+          "house": 5,
+          "points": [
+            "Sun",
+            "Moon"
+          ]
+        },
+        {
+          "house": 8,
+          "points": [
+            "Mars"
+          ]
+        }
+      ],
+      "second_angularities": [
+        {
+          "point": "Mars",
+          "angle": "Ascendant",
+          "distance": 1.00005
+        }
+      ],
+      "svg": "<svg></svg>",
+      "expected": "<svg></svg>"
+    }
+  ],
+  "geometry": {
+    "first_cusps": [
+      0.0,
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      150.0,
+      180.0,
+      210.0,
+      240.0,
+      270.0,
+      300.0,
+      330.0
+    ],
+    "second_cusps": [
+      15.0,
+      45.0,
+      75.0,
+      105.0,
+      135.0,
+      165.0,
+      195.0,
+      225.0,
+      255.0,
+      285.0,
+      315.0,
+      345.0
+    ],
+    "first_points": [
+      {
+        "name": "Sun",
+        "abs_pos": 280.0
+      },
+      {
+        "name": "Moon",
+        "abs_pos": 10.0
+      },
+      {
+        "name": "Mars",
+        "abs_pos": 200.0
+      }
+    ],
+    "second_points": [
+      {
+        "name": "Venus",
+        "abs_pos": 100.0
+      },
+      {
+        "name": "Jupiter",
+        "abs_pos": 350.0
+      }
+    ],
+    "subject_file": "validation/reference-return-chartdata/natal_subject.json"
+  }
+}

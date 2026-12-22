@@ -1,0 +1,6 @@
+<midpoints_analysis count="2" activated="1">
+  <midpoint pair="Sun/Moon" abs_pos="47.97" sign="Taurus" position="17.97" modulus_90="47.97">
+    <activation point="Venus" aspect="trine" degrees="120" orb="0.47" />
+  </midpoint>
+  <midpoint pair="Sun/Mars" abs_pos="328.16" sign="Aquarius" position="28.16" modulus_90="58.16" />
+</midpoints_analysis>

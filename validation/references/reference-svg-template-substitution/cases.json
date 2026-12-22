@@ -1,0 +1,198 @@
+{
+  "success": [
+    {
+      "template": "Hi $name!",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "Hi Rome!"
+    },
+    {
+      "template": "Hi ${name}!",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "Hi Rome!"
+    },
+    {
+      "template": "$$name",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "$name"
+    },
+    {
+      "template": "$name/$city",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "Rome/Roma & Milano"
+    },
+    {
+      "template": "a — b $name c",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "a — b Rome c"
+    },
+    {
+      "template": "café $name",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "café Rome"
+    },
+    {
+      "template": "$ca over $caé!",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "CA-VALUE over CA-VALUEé!"
+    },
+    {
+      "template": "${name}x",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "Romex"
+    },
+    {
+      "template": "${city}",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "Roma & Milano"
+    },
+    {
+      "template": "no placeholders — éèù",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "no placeholders — éèù"
+    },
+    {
+      "template": "dollar at end costs nothing: 5$$",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "expected": "dollar at end costs nothing: 5$"
+    }
+  ],
+  "errors": [
+    {
+      "template": "Hi $other!",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "KeyError: 'other'"
+    },
+    {
+      "template": "Hi ${other}!",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "KeyError: 'other'"
+    },
+    {
+      "template": "$9lives",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "ValueError: Invalid placeholder in string: line 1, col 1"
+    },
+    {
+      "template": "trailing$",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "ValueError: Invalid placeholder in string: line 1, col 9"
+    },
+    {
+      "template": "${name",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "ValueError: Invalid placeholder in string: line 1, col 1"
+    },
+    {
+      "template": "${9}",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "ValueError: Invalid placeholder in string: line 1, col 1"
+    },
+    {
+      "template": "$",
+      "values": {
+        "name": "Rome",
+        "city": "Roma & Milano",
+        "ca": "CA-VALUE"
+      },
+      "python_error": "ValueError: Invalid placeholder in string: line 1, col 1"
+    }
+  ],
+  "escape": [
+    {
+      "input": "A&B <C>",
+      "expected": "A&amp;B &lt;C&gt;"
+    },
+    {
+      "input": "O'Brian \"Jr\"",
+      "expected": "O&apos;Brian &quot;Jr&quot;"
+    },
+    {
+      "input": "a\u0001b",
+      "expected": "ab"
+    },
+    {
+      "input": "var(--x)",
+      "expected": "var&#40;--x)"
+    },
+    {
+      "input": "<script>alert(1)</script>",
+      "expected": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "input": "Müller — Zürich",
+      "expected": "Müller — Zürich"
+    },
+    {
+      "input": "John Doe",
+      "expected": "John Doe"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<solar_arc_analysis natal="Karl" target="2026-06-15T12:00:00Z" arc="35.5000">
+  <directed_points count="1">
+    <point name="Sun" natal_sign="Capricorn" directed_sign="Aquarius" natal_pos="280.81" directed_pos="316.31" position="16.31" sign_changed="true" />
+  </directed_points>
+  <directed_natal_aspects count="1">
+    <aspect directed="Sun" natal="Moon" type="square" degrees="90" orb="1.18" />
+  </directed_natal_aspects>
+</solar_arc_analysis>

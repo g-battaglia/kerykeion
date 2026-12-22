@@ -1,0 +1,1 @@
+{"error": "KerykeionException: Cannot relocate a Topocentric chart: its planetary positions embed the parallax of the natal observer, so a coherent relocation would require recomputing the planets for the new observer. Re-create the subject with the new coordinates (perspective_type='Topocentric') instead."}

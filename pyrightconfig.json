@@ -1,7 +1,6 @@
 {
   "include": [
-    "kerykeion",
-    "cli/kerykeion_cli"
+    "python/kerykeion"
   ],
   "exclude": [
     "tests",

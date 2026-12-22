@@ -1,0 +1,177 @@
+{
+  "tables": {
+    "dominants_available": [
+      "almuten_figuris",
+      "elemental",
+      "modern"
+    ]
+  },
+  "cases": {
+    "declination_exclusions": [
+      {
+        "declinations": true,
+        "aspect_list": null,
+        "axis_orb_limit": null,
+        "orb": null,
+        "ok": "passed-guard"
+      },
+      {
+        "declinations": true,
+        "aspect_list": [
+          "trine"
+        ],
+        "axis_orb_limit": null,
+        "orb": null,
+        "err": "--aspects does not apply to declination aspects; they use a single --orb and have no per-aspect table."
+      },
+      {
+        "declinations": true,
+        "aspect_list": null,
+        "axis_orb_limit": 2.0,
+        "orb": null,
+        "err": "--axis-orb-limit does not apply to declination aspects; they use a single --orb and have no per-aspect table."
+      },
+      {
+        "declinations": true,
+        "aspect_list": [
+          "trine"
+        ],
+        "axis_orb_limit": 2.0,
+        "orb": null,
+        "err": "--aspects does not apply to declination aspects; they use a single --orb and have no per-aspect table."
+      },
+      {
+        "declinations": true,
+        "aspect_list": null,
+        "axis_orb_limit": null,
+        "orb": 1.0,
+        "ok": "passed-guard"
+      }
+    ],
+    "ecliptic_orb": [
+      {
+        "orb": 1.0,
+        "axis_orb_limit": null,
+        "err": "--orb applies to --declinations; for ecliptic aspects give the orb per aspect, e.g. --aspects trine:6."
+      },
+      {
+        "orb": null,
+        "axis_orb_limit": null,
+        "ok": "passed-guard"
+      },
+      {
+        "orb": null,
+        "axis_orb_limit": 2.0,
+        "ok": "passed-guard"
+      },
+      {
+        "orb": null,
+        "axis_orb_limit": 0.0,
+        "err": "--axis-orb-limit must be a positive number."
+      },
+      {
+        "orb": null,
+        "axis_orb_limit": -1.5,
+        "err": "--axis-orb-limit must be a positive number."
+      }
+    ],
+    "axis_orb_limit": [
+      {
+        "value": null,
+        "ok": "passed-guard"
+      },
+      {
+        "value": 2.0,
+        "ok": "passed-guard"
+      },
+      {
+        "value": 0.0,
+        "err": "--axis-orb-limit must be a positive number."
+      },
+      {
+        "value": -1.5,
+        "err": "--axis-orb-limit must be a positive number."
+      }
+    ],
+    "dominants_method": [
+      {
+        "method": null,
+        "ok": "passed-guard"
+      },
+      {
+        "method": "modern",
+        "ok": "passed-guard"
+      },
+      {
+        "method": "MODERN",
+        "ok": "passed-guard"
+      },
+      {
+        "method": " elemental ",
+        "ok": "passed-guard"
+      },
+      {
+        "method": "vedic",
+        "err": "--method must be one of almuten_figuris, elemental, modern, got 'vedic'"
+      },
+      {
+        "method": "",
+        "err": "--method must be one of almuten_figuris, elemental, modern, got ''"
+      }
+    ],
+    "custom_weights": [
+      {
+        "custom_weights": null,
+        "ok": "passed-guard"
+      },
+      {
+        "custom_weights": "{\"Sun\": 1.5}",
+        "ok": "passed-guard"
+      },
+      {
+        "custom_weights": "{\"Sun\": 1.5, \"Moon\": 2}",
+        "ok": "passed-guard"
+      },
+      {
+        "custom_weights": "[1, 2]",
+        "err": "--custom-weights must be a JSON object, e.g. '{\"Sun\": 1.5}'."
+      },
+      {
+        "custom_weights": "not-json",
+        "err": "--custom-weights is not valid JSON (Expecting value); expected an object like '{\"Sun\": 1.5}'.",
+        "decoder_msg": "Expecting value",
+        "suffix": "); expected an object like '{\"Sun\": 1.5}'."
+      },
+      {
+        "custom_weights": "{bad json}",
+        "err": "--custom-weights is not valid JSON (Expecting property name enclosed in double quotes); expected an object like '{\"Sun\": 1.5}'.",
+        "decoder_msg": "Expecting property name enclosed in double quotes",
+        "suffix": "); expected an object like '{\"Sun\": 1.5}'."
+      },
+      {
+        "custom_weights": "1.5",
+        "err": "--custom-weights must be a JSON object, e.g. '{\"Sun\": 1.5}'."
+      }
+    ],
+    "use_only_major": [
+      {
+        "all_aspects": null,
+        "ok": {
+          "use_only_major_aspects": null
+        }
+      },
+      {
+        "all_aspects": true,
+        "ok": {
+          "use_only_major_aspects": false
+        }
+      },
+      {
+        "all_aspects": false,
+        "ok": {
+          "use_only_major_aspects": true
+        }
+      }
+    ]
+  }
+}

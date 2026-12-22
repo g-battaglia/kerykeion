@@ -1,0 +1,379 @@
+{
+  "sanitize": [
+    {
+      "input": "John Lennon",
+      "expected": "John Lennon"
+    },
+    {
+      "input": "Test <Name> & Co",
+      "expected": "Test <Name> & Co"
+    },
+    {
+      "input": "a/b\\c",
+      "expected": "a_b_c"
+    },
+    {
+      "input": "a\u0000b",
+      "expected": "a_b"
+    },
+    {
+      "input": "../..",
+      "expected": "___"
+    },
+    {
+      "input": "...",
+      "expected": "_."
+    },
+    {
+      "input": ".hidden",
+      "expected": "_hidden"
+    },
+    {
+      "input": "..hidden",
+      "expected": "_hidden"
+    },
+    {
+      "input": "....",
+      "expected": "__"
+    },
+    {
+      "input": "....etc",
+      "expected": "__etc"
+    },
+    {
+      "input": "",
+      "expected": "_"
+    },
+    {
+      "input": "normal-name_2026",
+      "expected": "normal-name_2026"
+    },
+    {
+      "input": "C:\\Users\\x",
+      "expected": "C:_Users_x"
+    },
+    {
+      "input": "....//....",
+      "expected": "______"
+    },
+    {
+      "input": "…unicode…name…",
+      "expected": "…unicode…name…"
+    },
+    {
+      "input": "a..b..c",
+      "expected": "a_b_c"
+    },
+    {
+      "input": "trailing..",
+      "expected": "trailing_"
+    }
+  ],
+  "suffix": [
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": "",
+      "expected": "John Lennon - Natal Chart"
+    },
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "John Lennon - Natal Chart - Modern"
+    },
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": " - Classic",
+      "expected": "John Lennon - Natal Chart - Classic"
+    },
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": " - Classic Wheel Only",
+      "expected": "John Lennon - Natal Chart - Classic Wheel Only"
+    },
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": " - Modern Wheel Only",
+      "expected": "John Lennon - Natal Chart - Modern Wheel Only"
+    },
+    {
+      "id": "john-natal-plain",
+      "first_name": "John Lennon",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": false,
+      "suffix": " - Aspect Grid Only",
+      "expected": "John Lennon - Natal Chart - Aspect Grid Only"
+    },
+    {
+      "id": "obrian-natal-external",
+      "first_name": "O'Brian",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": true,
+      "suffix": "",
+      "expected": "O'Brian - Natal Chart"
+    },
+    {
+      "id": "obrian-natal-external",
+      "first_name": "O'Brian",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Classic Wheel Only",
+      "expected": "O'Brian - ExternalNatal Chart - Classic Wheel Only"
+    },
+    {
+      "id": "obrian-natal-external",
+      "first_name": "O'Brian",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Modern Wheel Only",
+      "expected": "O'Brian - Natal Chart - Modern Wheel Only"
+    },
+    {
+      "id": "obrian-natal-external",
+      "first_name": "O'Brian",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Aspect Grid Only",
+      "expected": "O'Brian - ExternalNatal Chart - Aspect Grid Only"
+    },
+    {
+      "id": "obrian-natal-external",
+      "first_name": "O'Brian",
+      "chart_type": "Natal",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Modern",
+      "expected": "O'Brian - Natal Chart - Modern"
+    },
+    {
+      "id": "transit-single-external",
+      "first_name": "Grid",
+      "chart_type": "Transit",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Classic Wheel Only",
+      "expected": "Grid - Transit Chart - Classic Wheel Only"
+    },
+    {
+      "id": "transit-single-external",
+      "first_name": "Grid",
+      "chart_type": "Transit",
+      "second": "none",
+      "external_view": true,
+      "suffix": " - Aspect Grid Only",
+      "expected": "Grid - Transit Chart - Aspect Grid Only"
+    },
+    {
+      "id": "synastry-dual",
+      "first_name": "A",
+      "chart_type": "Synastry",
+      "second": "plain-subject",
+      "external_view": false,
+      "suffix": "",
+      "expected": "A - Synastry Chart"
+    },
+    {
+      "id": "synastry-dual",
+      "first_name": "A",
+      "chart_type": "Synastry",
+      "second": "plain-subject",
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - Synastry Chart - Modern"
+    },
+    {
+      "id": "synastry-dual",
+      "first_name": "A",
+      "chart_type": "Synastry",
+      "second": "plain-subject",
+      "external_view": false,
+      "suffix": " - Aspect Grid Only",
+      "expected": "A - Synastry Chart - Aspect Grid Only"
+    },
+    {
+      "id": "dual-return-solar",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Solar"
+      },
+      "external_view": false,
+      "suffix": "",
+      "expected": "A - DualReturnChart Chart - Solar Return"
+    },
+    {
+      "id": "dual-return-solar",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Solar"
+      },
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - DualReturnChart Chart - Solar Return - Modern"
+    },
+    {
+      "id": "dual-return-solar",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Solar"
+      },
+      "external_view": false,
+      "suffix": " - Classic Wheel Only",
+      "expected": "A - DualReturnChart Chart - Solar Return - Classic Wheel Only"
+    },
+    {
+      "id": "dual-return-lunar",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Lunar"
+      },
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - DualReturnChart Chart - Lunar Return - Modern"
+    },
+    {
+      "id": "dual-return-helio",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Heliocentric"
+      },
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - DualReturnChart Chart - Heliocentric Return - Modern"
+    },
+    {
+      "id": "dual-return-node",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": {
+        "return_type": "Lunar_Node_Crossing"
+      },
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - DualReturnChart Chart - Node Return - Modern"
+    },
+    {
+      "id": "dual-return-plain-second",
+      "first_name": "A",
+      "chart_type": "DualReturnChart",
+      "second": "plain-subject",
+      "external_view": false,
+      "suffix": " - Modern",
+      "expected": "A - DualReturnChart Chart - Modern"
+    }
+  ],
+  "warn": [
+    {
+      "id": "modern-all-set",
+      "external_view": true,
+      "show_degree_indicators": false,
+      "show_aspect_icons": false,
+      "style": "modern",
+      "messages": [
+        "external_view is a classic-style option and the modern style ignores it; pass style=\"classic\" to keep the external layout.",
+        "show_degree_indicators is a classic-style option and the modern style ignores it; pass style=\"classic\" for it to take effect.",
+        "show_aspect_icons is a classic-style option and the modern style ignores it; pass style=\"classic\" for it to take effect."
+      ]
+    },
+    {
+      "id": "modern-defaults",
+      "external_view": false,
+      "show_degree_indicators": true,
+      "show_aspect_icons": true,
+      "style": "modern",
+      "messages": []
+    },
+    {
+      "id": "modern-external-only",
+      "external_view": true,
+      "show_degree_indicators": true,
+      "show_aspect_icons": true,
+      "style": "modern",
+      "messages": [
+        "external_view is a classic-style option and the modern style ignores it; pass style=\"classic\" to keep the external layout."
+      ]
+    },
+    {
+      "id": "modern-indicators-only",
+      "external_view": false,
+      "show_degree_indicators": false,
+      "show_aspect_icons": true,
+      "style": "modern",
+      "messages": [
+        "show_degree_indicators is a classic-style option and the modern style ignores it; pass style=\"classic\" for it to take effect."
+      ]
+    },
+    {
+      "id": "modern-icons-only",
+      "external_view": false,
+      "show_degree_indicators": true,
+      "show_aspect_icons": false,
+      "style": "modern",
+      "messages": [
+        "show_aspect_icons is a classic-style option and the modern style ignores it; pass style=\"classic\" for it to take effect."
+      ]
+    },
+    {
+      "id": "classic-all-set",
+      "external_view": true,
+      "show_degree_indicators": false,
+      "show_aspect_icons": false,
+      "style": "classic",
+      "messages": []
+    },
+    {
+      "id": "modern-repeat-silent",
+      "repeat_total": 3,
+      "warned": [
+        "external_view",
+        "show_aspect_icons",
+        "show_degree_indicators"
+      ]
+    }
+  ],
+  "save_suffix": {
+    "full": {
+      "modern": " - Modern",
+      "classic": " - Classic"
+    },
+    "wheel_only": {
+      "modern": " - Modern Wheel Only",
+      "classic": " - Classic Wheel Only"
+    },
+    "grid_only": " - Aspect Grid Only"
+  },
+  "write_messages": {
+    "refusal_template": "Refusing to write SVG outside the output directory: {resolved} is not inside {directory}.",
+    "write_failure_prefix": "Could not write the SVG to {chartname}: ",
+    "write_failure_suffix": ". Check the output directory exists and is writable.",
+    "printed_prefix": "SVG Generated Correctly in: "
+  }
+}

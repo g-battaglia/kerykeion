@@ -1,0 +1,11 @@
+<house_overlay>
+  <first_points_in_second subject="Karl" target="Transit">
+    <point_in_house point_name="Sun" point_owner="Karl" degree="10.81" sign="Cap" owner_house="First_House" owner_house_number="1" projected_house="Seventh_House" projected_house_number="7" projected_house_owner="Transit" />
+  </first_points_in_second>
+  <second_points_in_first subject="Transit" target="Karl">
+    <point_in_house point_name="Moon" point_owner="Transit" degree="25.13" sign="Vir" projected_house="Seventh_House" projected_house_number="7" projected_house_owner="Karl" />
+  </second_points_in_first>
+  <first_cusps_in_second subject="Karl" target="Transit">
+    <point_in_house point_name="First_House" point_owner="Karl" degree="0.00" sign="Ari" projected_house="First_House" projected_house_number="1" projected_house_owner="Transit" />
+  </first_cusps_in_second>
+</house_overlay>

@@ -1,0 +1,16 @@
+{
+ "count_negative_global": "count must be non-negative",
+ "count_negative_local": "count must be non-negative",
+ "count_huge_global": "count too large (> 1000 events per eclipse type). Request fewer events per search.",
+ "bad_lat_200.0": "Latitude 200.0 is out of range; it must be between -90 and 90 degrees.",
+ "bad_lat_-95.0": "Latitude -95.0 is out of range; it must be between -90 and 90 degrees.",
+ "bad_lat_139.69": "Latitude 139.69 is out of range; it must be between -90 and 90 degrees.",
+ "bad_lng_181.0": "Longitude 181.0 is out of range; it must be between -180 and 180 degrees.",
+ "bad_lng_-181.0": "Longitude -181.0 is out of range; it must be between -180 and 180 degrees.",
+ "bad_lng_nan": "Longitude nan is out of range; it must be between -180 and 180 degrees.",
+ "bad_lng_inf": "Longitude inf is out of range; it must be between -180 and 180 degrees.",
+ "sidereal_no_mode": "sidereal_mode is required when zodiac_type='Sidereal'.",
+ "user_mode": "sidereal_mode='USER' requires custom ayanamsha parameters, which EclipseFactory does not accept.",
+ "bogus_mode": "Unknown sidereal_mode: 'BOGUS'.",
+ "bogus_zodiac": "Unknown zodiac_type: 'Martian' (expected 'Tropical' or 'Sidereal')."
+}

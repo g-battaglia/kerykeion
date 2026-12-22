@@ -1,0 +1,76 @@
+Kerykeion 7.0.0-beta.1 native distribution
+
+The adjacent original NOTICE and docs/upstream-NOTICE.txt retain attribution
+from the pinned Python source. Their historical backend/dependency descriptions
+are not the runtime dependency inventory of this native distribution.
+
+LibEphemeris Rust 2.0.0 is the native default. Its original
+COPYING and third-party notices are in licenses/rust/libephemeris-core-2.0.0
+and licenses/rust/libephemeris-core-data-1.0.0.
+The upstream notices describe the Rust n-body implementation and its history.
+Base LEB coefficients are included by the SDK bundled-data feature. Wider LEB,
+SPK and ASSIST datasets remain external inputs.
+
+Swiss Ephemeris is optional. Swiss Ephemeris C is copyright
+Astrodienst AG; its full license conditions are in
+licenses/SwissEphemeris-LICENSE.txt. The immutable Rust native bindings declare
+AGPL-3.0-only. No Swiss ephemeris data or JPL archive is included.
+
+The reviewed native SDK also retains the separately attributed historical
+2.10.03 degree-splitting C utility as an explicit versioned operation. Its
+original copyright/license and source provenance remain with the SDK; the
+current C engine and its raw splitting operation are preserved separately.
+
+The legacy swisseph-rs comparison adapter declares AGPL-3.0-or-later.
+
+SVG optimization adapts svg_polish/Scour Apache-2.0 algorithms. Original grant
+and copyright attribution are retained in licenses/SvgPolish-LICENSE.txt and
+licenses/SvgPolish-NOTICE.txt and in the native source.
+
+The active Rust dependency versions and immutable source identities are in
+Cargo.lock. The original license catalog in validation/dependencies/ retains
+current and historical dependency grants; tools/checks/dependency_policy.py
+records the reviewed active subset and its declared license expressions.
+Font licenses remain in the adjacent OFL texts. The root AGPL license governs
+this distribution; third-party notices and grants retain their own terms.
+
+The linked Rust standard library retains its original full copyright/license
+bundle in licenses/RustStandardLibrary-COPYRIGHT.html from the exact local
+toolchain, separately from the Cargo dependency inventory.
+
+GeoNames HTTP uses the unmodified upstream ureq 2.12.1 crate (MIT OR
+Apache-2.0) with rustls and its public-root dependency. Complete original crate
+license texts remain in assets/licenses/rust/ureq-2.12.1. Its
+webpki-roots 1.0.9 public roots retain the original CDLA-Permissive-2.0 grant in
+assets/licenses/rust/webpki-roots-1.0.9/LICENSE.txt. Kerykeion's native
+JSON TTL cache is independent of requests, requests-cache and urllib3; their
+former emulation and the patched local HTTP engine are no longer consumed.
+Existing original license assets remain retained with the source distribution.
+
+Native report-table standard right-justification and centering follow the
+character-count behavior of CPython 3.12.13 Objects/unicodeobject.c
+(unicode_rjust_impl and unicode_center_impl, source SHA256
+dd21107aaed90e06b85cae80de86f43f09e6c0bcb35b00037344cf96960bd431).
+The original Unicode/string notice, credits and permission/disclaimer text are
+retained verbatim in licenses/CPython-3.12.13-unicode-string-NOTICE.txt. They
+credit CNRI, Secret Labs AB, Fredrik Lundh, Marc-Andre Lemburg and Andrew Dalke.
+The complete original PSF/historical bundle above remains unchanged. No Python
+executor or additional Unicode data table is included by these two primitives.
+
+Canonical Sun-time JSON ingress uses speedate 0.17.0 (Copyright 2022 Samuel
+Colvin, MIT), the same pure Rust parser version declared by the consumed
+pydantic-core 2.50.1. It is an internal parser dependency; public models retain
+their existing chrono representation. The original complete MIT grant is in
+licenses/rust/speedate-0.17.0/LICENSE.txt. Original notices for its exact locked
+lexical/strum dependencies accompany the Rust dependency-license inventory.
+
+Native checked integer float powers adapt the original CPython 3.12.13
+Objects/floatobject.c float_pow special cases and
+Include/internal/pycore_pymath.h range-error adjustment. The primitive calls the
+host C math library; no alternate numeric engine or mathematical data is
+vendored. The complete original PSF license and copyright bundle remains in
+licenses/CPython-3.12.13-LICENSE.txt.
+
+The former console-codec, HTTP-session, charset and interpreter-startup
+emulation is no longer consumed. Original license and attribution assets for
+historical adaptations remain retained; they are not a runtime dependency list.

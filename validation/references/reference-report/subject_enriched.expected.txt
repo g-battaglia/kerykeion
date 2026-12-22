@@ -1,0 +1,104 @@
+============================
+Marco Rossi — Subject Report
+============================
+
++Astrological Subject — Birth Data---------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi               |
+| Date               | 15/06/1990                |
+| Time               | 10:30                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Friday                    |
+| ISO Local Datetime | 1990-06-15T10:30:00+02:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++Astrological Subject — Settings------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448057.854167      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Celestial Points-------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Leo ♌ | 23.62°   | +279.3010°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Tau ♉ | 15.83°   | +361.4228°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9551°/d   | Average    | +23.31° | -   | -    | Eleventh House |
+| Moon                  | Pis ♓ | 13.41°   | +13.3102°/d  | Average    | -3.76°  | -   | -    | Seventh House  |
+| Mercury               | Gem ♊ | 5.44°    | +1.7093°/d   | Fast       | +19.55° | -   | -    | Tenth House    |
+| Venus                 | Tau ♉ | 18.61°   | +1.1759°/d   | Average    | +15.49° | -   | -    | Tenth House    |
+| Mars                  | Ari ♈ | 10.94°   | +0.7191°/d   | Fast       | +2.50°  | -   | -    | Eighth House   |
+| Jupiter               | Can ♋ | 15.86°   | +0.2166°/d   | Fast       | +22.68° | -   | -    | Eleventh House |
+| Saturn                | Cap ♑ | 24.04°   | -0.0585°/d   | Retrograde | -21.19° | -   | R    | Fifth House    |
+| Uranus                | Cap ♑ | 8.17°    | -0.0389°/d   | Retrograde | -23.51° | Y   | R    | Fifth House    |
+| Neptune               | Cap ♑ | 13.72°   | -0.0250°/d   | Retrograde | -21.86° | -   | R    | Fifth House    |
+| Pluto                 | Sco ♏ | 15.40°   | -0.0202°/d   | Retrograde | -1.25°  | -   | R    | Third House    |
+| True North Lunar Node | Aqu ♒ | 8.12°    | +0.0155°/d   | -          | -18.24° | -   | -    | Sixth House    |
+| Chiron                | Can ♋ | 16.05°   | +0.1012°/d   | -          | +16.25° | -   | -    | Eleventh House |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Houses (Placidus)--------+----------+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Leo ♌ | 23.62°   | 143.62°           |
+| Second House   | Vir ♍ | 15.63°   | 165.63°           |
+| Third House    | Lib ♎ | 12.87°   | 192.87°           |
+| Fourth House   | Sco ♏ | 15.83°   | 225.83°           |
+| Fifth House    | Sag ♐ | 21.64°   | 261.64°           |
+| Sixth House    | Cap ♑ | 24.96°   | 294.96°           |
+| Seventh House  | Aqu ♒ | 23.62°   | 323.62°           |
+| Eighth House   | Pis ♓ | 15.63°   | 345.63°           |
+| Ninth House    | Ari ♈ | 12.87°   | 12.87°            |
+| Tenth House    | Tau ♉ | 15.83°   | 45.83°            |
+| Eleventh House | Gem ♊ | 21.64°   | 81.64°            |
+| Twelfth House  | Can ♋ | 24.96°   | 114.96°           |
++----------------+--------+----------+-------------------+
+
++Essential Dignities------------+
+| Point   | Sign   | Dignity    |
++---------+--------+------------+
+| Sun     | Gem ♊ | Face       |
+| Moon    | Pis ♓ | Peregrine  |
+| Mercury | Gem ♊ | Domicile   |
+| Venus   | Tau ♉ | Domicile   |
+| Mars    | Ari ♈ | Domicile   |
+| Jupiter | Can ♋ | Exaltation |
+| Saturn  | Cap ♑ | Domicile   |
++---------+--------+------------+
+
++Nakshatras-------------+----------------+----+------+---------+
+| Point                 | Nakshatra      | #  | Pada | Lord    |
++-----------------------+----------------+----+------+---------+
+| Sun                   | Mrigashira     | 5  | 3    | Mars    |
+| Moon                  | Shatabhisha    | 24 | 4    | Rahu    |
+| Mercury               | Rohini         | 4  | 1    | Moon    |
+| Venus                 | Bharani        | 2  | 4    | Venus   |
+| Mars                  | Revati         | 27 | 1    | Mercury |
+| Jupiter               | Punarvasu      | 7  | 1    | Jupiter |
+| Saturn                | Uttara Ashadha | 21 | 2    | Sun     |
+| Uranus                | Purva Ashadha  | 20 | 1    | Venus   |
+| Neptune               | Purva Ashadha  | 20 | 2    | Venus   |
+| Pluto                 | Vishakha       | 16 | 1    | Jupiter |
+| True North Lunar Node | Shravana       | 22 | 2    | Moon    |
+| Chiron                | Punarvasu      | 7  | 1    | Jupiter |
+| Ascendant             | Ashlesha       | 9  | 4    | Mercury |
+| Medium Coeli          | Bharani        | 2  | 3    | Venus   |
++-----------------------+----------------+----+------+---------+
+
++Lunar Phase--------------+-----------------+
+| Lunar Phase Information | Value           |
++-------------------------+-----------------+
+| Phase Name              | Last Quarter 🌗 |
+| Sun-Moon Angle          | 259.42°         |
+| Lunation Day            | 21              |
++-------------------------+-----------------+

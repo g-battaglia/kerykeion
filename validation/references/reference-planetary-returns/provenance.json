@@ -1,0 +1,197 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "PlanetaryReturnFactory solar/lunar/helio/node direct calls",
+ "natal": {
+  "name": "ReturnNatal",
+  "year": 1990,
+  "month": 6,
+  "day": 15,
+  "hour": 12,
+  "minute": 30,
+  "lng": 12.4964,
+  "lat": 41.9028,
+  "tz_str": "Europe/Rome",
+  "online": false
+ },
+ "return_location": {
+  "lng": 12.4964,
+  "lat": 41.9028,
+  "tz_str": "Europe/Rome",
+  "online": false
+ },
+ "cases": {
+  "solar_from_date": {
+   "inputs": {
+    "entry": "from_date",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2460841.4015740743,
+   "iso_utc": "2025-06-14T21:38:16+00:00"
+  },
+  "solar_from_iso": {
+   "inputs": {
+    "entry": "from_iso",
+    "iso": "2025-01-01T00:00:00Z",
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2460841.4015740743,
+   "iso_utc": "2025-06-14T21:38:16+00:00"
+  },
+  "solar_backward": {
+   "inputs": {
+    "entry": "from_iso",
+    "iso": "2025-01-15T00:00:00Z",
+    "return_type": "Solar",
+    "backwards": true
+   },
+   "return_type": "Solar",
+   "julian_day": 2460476.156041667,
+   "iso_utc": "2024-06-14T15:44:42+00:00"
+  },
+  "solar_seed_reuse_next": {
+   "inputs": {
+    "entry": "from_iso",
+    "iso": "seed:solar_from_date",
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2461206.6414930555,
+   "iso_utc": "2026-06-15T03:23:45+00:00"
+  },
+  "lunar_from_date": {
+   "inputs": {
+    "entry": "from_date",
+    "year": 2025,
+    "month": 1,
+    "day": 15,
+    "return_type": "Lunar",
+    "backwards": false
+   },
+   "return_type": "Lunar",
+   "julian_day": 2460707.4696064815,
+   "iso_utc": "2025-01-31T23:16:14+00:00"
+  },
+  "lunar_backward": {
+   "inputs": {
+    "entry": "from_iso",
+    "iso": "2025-02-01T00:00:00Z",
+    "return_type": "Lunar",
+    "backwards": true
+   },
+   "return_type": "Lunar",
+   "julian_day": 2460707.4696064815,
+   "iso_utc": "2025-01-31T23:16:14+00:00"
+  },
+  "lunar_seed_reuse_next": {
+   "inputs": {
+    "entry": "from_iso",
+    "iso": "seed:lunar_from_date",
+    "return_type": "Lunar",
+    "backwards": false
+   },
+   "return_type": "Lunar",
+   "julian_day": 2460734.862048611,
+   "iso_utc": "2025-02-28T08:41:21+00:00"
+  },
+  "helio_mars_from_date": {
+   "inputs": {
+    "entry": "helio_from_date",
+    "planet": "Mars",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "backwards": false
+   },
+   "return_type": "Heliocentric",
+   "julian_day": 2461109.808159722,
+   "iso_utc": "2026-03-10T07:23:45+00:00"
+  },
+  "helio_mars_backward": {
+   "inputs": {
+    "entry": "helio_from_iso",
+    "planet": "Mars",
+    "iso": "2025-06-01T00:00:00Z",
+    "backwards": true
+   },
+   "return_type": "Heliocentric",
+   "julian_day": 2460422.8915046295,
+   "iso_utc": "2024-04-22T09:23:46+00:00"
+  },
+  "node_from_date": {
+   "inputs": {
+    "entry": "node_from_date",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "backwards": false
+   },
+   "return_type": "Lunar_Node_Crossing",
+   "julian_day": 2460681.3232523147,
+   "iso_utc": "2025-01-05T19:45:29+00:00"
+  },
+  "node_backward": {
+   "inputs": {
+    "entry": "node_from_iso",
+    "iso": "2025-02-01T00:00:00Z",
+    "backwards": true
+   },
+   "return_type": "Lunar_Node_Crossing",
+   "julian_day": 2460694.5750925927,
+   "iso_utc": "2025-01-19T01:48:08+00:00"
+  },
+  "solar_nyc_location": {
+   "inputs": {
+    "entry": "from_date",
+    "location": "nyc",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2460841.4015740743,
+   "iso_utc": "2025-06-14T21:38:16+00:00"
+  },
+  "solar_sidereal": {
+   "inputs": {
+    "entry": "from_date",
+    "natal": "sidereal",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2460841.910416667,
+   "iso_utc": "2025-06-15T09:51:00+00:00"
+  },
+  "solar_topocentric": {
+   "inputs": {
+    "entry": "from_date",
+    "natal": "topocentric",
+    "year": 2025,
+    "month": 1,
+    "day": 1,
+    "return_type": "Solar",
+    "backwards": false
+   },
+   "return_type": "Solar",
+   "julian_day": 2460841.4028125,
+   "iso_utc": "2025-06-14T21:40:03+00:00"
+  }
+ }
+}

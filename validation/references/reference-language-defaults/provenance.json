@@ -1,0 +1,16 @@
+{
+  "source_pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repository": "https://github.com/g-battaglia/kerykeion",
+  "source_paths": [
+    "kerykeion/schemas/models.py",
+    "kerykeion/schemas/settings_models.py",
+    "kerykeion/settings/translations.py",
+    "kerykeion/settings/translation_strings.py"
+  ],
+  "generator": "tools/dump_language_defaults_reference.py",
+  "engine": "NONE (pure model validation and label lookup)",
+  "data_identity": "NONE (no astronomical data)",
+  "pydantic_version": "2.13.1",
+  "case_count": 18,
+  "comparison": "Exact label bytes and success/failure; runtime-specific validation text excluded"
+}

@@ -1,0 +1,1072 @@
+{
+  "current_path": [
+    {
+      "end": "2043-06-15",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Moon",
+      "sign": "Can",
+      "start": "2018-06-15",
+      "subperiods": [
+        {
+          "end": "2020-07-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "2018-06-15",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "2022-02-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "2020-07-15",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "2023-10-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "2022-02-13",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2024-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2023-10-15",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2025-09-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2024-06-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2026-09-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2025-09-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2028-12-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2026-09-14",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2031-06-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2028-12-14",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2032-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2031-06-15",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2033-09-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2032-06-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2034-05-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2033-09-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2036-01-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "2034-05-15",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2038-04-15",
+          "is_angular": false,
+          "is_loosing_the_bond": true,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2036-01-14",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2040-10-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2038-04-15",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2041-10-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2040-10-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2043-01-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2041-10-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2043-06-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2043-01-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        }
+      ],
+      "years": 25.0
+    },
+    {
+      "end": "2026-09-14",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 2,
+      "ruler": "Jupiter",
+      "sign": "Sag",
+      "start": "2025-09-14",
+      "subperiods": [],
+      "years": 1.0
+    }
+  ],
+  "lot": "fortune",
+  "lot_degree": 43.04670734761305,
+  "lot_sign": "Tau",
+  "periods": [
+    {
+      "end": "1998-06-15",
+      "is_angular": true,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Venus",
+      "sign": "Tau",
+      "start": "1990-06-15",
+      "subperiods": [
+        {
+          "end": "1991-02-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "1990-06-15",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "1992-10-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "1991-02-13",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "1994-11-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "1992-10-14",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "1996-06-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "1994-11-14",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "1998-02-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "1996-06-14",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "1998-06-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "1998-02-13",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        }
+      ],
+      "years": 8.0
+    },
+    {
+      "end": "2018-06-15",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Mercury",
+      "sign": "Gem",
+      "start": "1998-06-15",
+      "subperiods": [
+        {
+          "end": "2000-02-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "1998-06-15",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2002-03-16",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "2000-02-14",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "2003-10-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "2002-03-16",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "2005-06-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "2003-10-15",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2006-02-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2005-06-15",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2007-05-16",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2006-02-13",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2008-05-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2007-05-16",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2010-08-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2008-05-15",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2013-02-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2010-08-15",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2014-02-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2013-02-13",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2015-05-16",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2014-02-13",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2016-01-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2015-05-16",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2017-01-13",
+          "is_angular": false,
+          "is_loosing_the_bond": true,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2016-01-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2018-06-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2017-01-13",
+          "subperiods": [],
+          "years": 2.25
+        }
+      ],
+      "years": 20.0
+    },
+    {
+      "end": "2043-06-15",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Moon",
+      "sign": "Can",
+      "start": "2018-06-15",
+      "subperiods": [
+        {
+          "end": "2020-07-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "2018-06-15",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "2022-02-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "2020-07-15",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "2023-10-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "2022-02-13",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2024-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2023-10-15",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2025-09-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2024-06-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2026-09-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2025-09-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2028-12-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2026-09-14",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2031-06-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2028-12-14",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2032-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2031-06-15",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2033-09-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2032-06-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2034-05-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2033-09-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2036-01-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "2034-05-15",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2038-04-15",
+          "is_angular": false,
+          "is_loosing_the_bond": true,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2036-01-14",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2040-10-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2038-04-15",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2041-10-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2040-10-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2043-01-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2041-10-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2043-06-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2043-01-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        }
+      ],
+      "years": 25.0
+    },
+    {
+      "end": "2062-06-14",
+      "is_angular": true,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Sun",
+      "sign": "Leo",
+      "start": "2043-06-15",
+      "subperiods": [
+        {
+          "end": "2045-01-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "2043-06-15",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "2046-09-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "2045-01-13",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2047-05-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2046-09-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2048-08-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2047-05-15",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2049-08-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2048-08-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2051-11-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2049-08-14",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2054-05-15",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2051-11-14",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2055-05-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2054-05-15",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2056-08-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2055-05-15",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2057-04-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2056-08-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2058-12-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "2057-04-14",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2061-01-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "2058-12-14",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "2062-06-14",
+          "is_angular": true,
+          "is_loosing_the_bond": true,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2061-01-13",
+          "subperiods": [],
+          "years": 2.5
+        }
+      ],
+      "years": 19.0
+    },
+    {
+      "end": "2082-06-14",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Mercury",
+      "sign": "Vir",
+      "start": "2062-06-14",
+      "subperiods": [
+        {
+          "end": "2064-02-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Vir",
+          "start": "2062-06-14",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2064-10-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2064-02-13",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2066-01-13",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2064-10-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2067-01-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2066-01-13",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2069-04-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2067-01-13",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2071-10-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2069-04-14",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2072-10-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2071-10-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2074-01-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2072-10-14",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2074-09-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2074-01-13",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2076-05-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mercury",
+          "sign": "Gem",
+          "start": "2074-09-14",
+          "subperiods": [],
+          "years": 1.6666666666666667
+        },
+        {
+          "end": "2078-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Moon",
+          "sign": "Can",
+          "start": "2076-05-14",
+          "subperiods": [],
+          "years": 2.0833333333333335
+        },
+        {
+          "end": "2080-01-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Sun",
+          "sign": "Leo",
+          "start": "2078-06-14",
+          "subperiods": [],
+          "years": 1.5833333333333333
+        },
+        {
+          "end": "2081-01-13",
+          "is_angular": false,
+          "is_loosing_the_bond": true,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2080-01-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2082-04-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Ari",
+          "start": "2081-01-13",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2082-06-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Tau",
+          "start": "2082-04-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        }
+      ],
+      "years": 20.0
+    },
+    {
+      "end": "2090-06-14",
+      "is_angular": false,
+      "is_loosing_the_bond": false,
+      "level": 1,
+      "ruler": "Venus",
+      "sign": "Lib",
+      "start": "2082-06-14",
+      "subperiods": [
+        {
+          "end": "2083-02-13",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Venus",
+          "sign": "Lib",
+          "start": "2082-06-14",
+          "subperiods": [],
+          "years": 0.6666666666666666
+        },
+        {
+          "end": "2084-05-14",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Mars",
+          "sign": "Sco",
+          "start": "2083-02-13",
+          "subperiods": [],
+          "years": 1.25
+        },
+        {
+          "end": "2085-05-15",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Sag",
+          "start": "2084-05-14",
+          "subperiods": [],
+          "years": 1.0
+        },
+        {
+          "end": "2087-08-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Cap",
+          "start": "2085-05-15",
+          "subperiods": [],
+          "years": 2.25
+        },
+        {
+          "end": "2090-02-12",
+          "is_angular": true,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Saturn",
+          "sign": "Aqu",
+          "start": "2087-08-14",
+          "subperiods": [],
+          "years": 2.5
+        },
+        {
+          "end": "2090-06-14",
+          "is_angular": false,
+          "is_loosing_the_bond": false,
+          "level": 2,
+          "ruler": "Jupiter",
+          "sign": "Pis",
+          "start": "2090-02-12",
+          "subperiods": [],
+          "years": 1.0
+        }
+      ],
+      "years": 8.0
+    }
+  ]
+}

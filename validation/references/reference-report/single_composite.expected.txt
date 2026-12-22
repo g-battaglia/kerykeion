@@ -1,0 +1,193 @@
+=============================================
+Marco Rossi & Anna Bianchi — Composite Report
+=============================================
+
++Composite Chart — Birth Data--------------------+
+| Field             | Value                      |
++-------------------+----------------------------+
+| Name              | Marco and Anna Composite   |
+| Composite Members | Marco Rossi & Anna Bianchi |
+| Composite Type    | Midpoint                   |
+| House Anchor      | auto                       |
++-------------------+----------------------------+
+
++Composite Chart — Settings-----------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Composite – First Subject — Birth Data----------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi               |
+| Date               | 15/06/1990                |
+| Time               | 10:30                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Friday                    |
+| ISO Local Datetime | 1990-06-15T10:30:00+02:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++Composite – First Subject — Settings-------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448057.854167      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Composite – Second Subject — Birth Data---------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Anna Bianchi              |
+| Date               | 03/11/1992                |
+| Time               | 18:15                     |
+| City               | Milan                     |
+| Nation             | IT                        |
+| Latitude           | 45.4642°                  |
+| Longitude          | 9.1900°                   |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Tuesday                   |
+| ISO Local Datetime | 1992-11-03T18:15:00+01:00 |
+| Diurnality         | Nocturnal                 |
++--------------------+---------------------------+
+
++Composite – Second Subject — Settings------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448930.218750      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Composite Chart Celestial Points+----------+-------+-------+------+----------------+
+| Point                 | Sign   | Position | Speed | Decl. | Ret. | House          |
++-----------------------+--------+----------+-------+-------+------+----------------+
+| Ascendant             | Can ♋ | 15.05°   | N/A   | N/A   | -    | First House    |
+| Medium Coeli          | Pis ♓ | 27.28°   | N/A   | N/A   | -    | Tenth House    |
+| Sun                   | Vir ♍ | 2.77°    | N/A   | N/A   | -    | Third House    |
+| Moon                  | Pis ♓ | 4.74°    | N/A   | N/A   | -    | Ninth House    |
+| Mercury               | Vir ♍ | 5.14°    | N/A   | N/A   | -    | Third House    |
+| Venus                 | Pis ♓ | 3.39°    | N/A   | N/A   | -    | Ninth House    |
+| Mars                  | Gem ♊ | 2.34°    | N/A   | N/A   | -    | Eleventh House |
+| Jupiter               | Leo ♌ | 25.39°   | N/A   | N/A   | -    | Second House   |
+| Saturn                | Aqu ♒ | 3.08°    | N/A   | N/A   | -    | Seventh House  |
+| Uranus                | Cap ♑ | 11.47°   | N/A   | N/A   | -    | Sixth House    |
+| Neptune               | Cap ♑ | 15.14°   | N/A   | N/A   | -    | Seventh House  |
+| Pluto                 | Sco ♏ | 18.91°   | N/A   | N/A   | -    | Fifth House    |
+| True North Lunar Node | Cap ♑ | 15.25°   | N/A   | N/A   | -    | Seventh House  |
+| Chiron                | Leo ♌ | 4.34°    | N/A   | N/A   | -    | First House    |
++-----------------------+--------+----------+-------+-------+------+----------------+
+
++Composite Chart Houses (Placidus)---+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Can ♋ | 15.05°   | 105.05°           |
+| Second House   | Leo ♌ | 7.16°    | 127.16°           |
+| Third House    | Vir ♍ | 0.36°    | 150.36°           |
+| Fourth House   | Vir ♍ | 27.28°   | 177.28°           |
+| Fifth House    | Lib ♎ | 28.93°   | 208.93°           |
+| Sixth House    | Sag ♐ | 6.01°    | 246.01°           |
+| Seventh House  | Cap ♑ | 15.05°   | 285.05°           |
+| Eighth House   | Aqu ♒ | 7.16°    | 307.16°           |
+| Ninth House    | Pis ♓ | 0.36°    | 330.36°           |
+| Tenth House    | Pis ♓ | 27.28°   | 357.28°           |
+| Eleventh House | Ari ♈ | 28.93°   | 28.93°            |
+| Twelfth House  | Gem ♊ | 6.01°    | 66.01°            |
++----------------+--------+----------+-------------------+
+
++Lunar Phase--------------+--------------+
+| Lunar Phase Information | Value        |
++-------------------------+--------------+
+| Phase Name              | Full Moon 🌕 |
+| Sun-Moon Angle          | 181.97°      |
+| Lunation Day            | 15           |
++-------------------------+--------------+
+
++Element Distribution-----------+
+| Element  | Count | Percentage |
++----------+-------+------------+
+| Fire 🔥  | 1.6   | 10%        |
+| Earth 🌍 | 5.0   | 30%        |
+| Air 💨   | 2.5   | 15%        |
+| Water 💧 | 7.5   | 45%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Quality Distribution-----------+
+| Quality  | Count | Percentage |
++----------+-------+------------+
+| Cardinal | 3.5   | 21%        |
+| Fixed    | 3.1   | 19%        |
+| Mutable  | 10.0  | 60%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Active Celestial Points-----+
+| #  | Active Point          |
++----+-----------------------+
+| 1  | Sun                   |
+| 2  | Moon                  |
+| 3  | Mercury               |
+| 4  | Venus                 |
+| 5  | Mars                  |
+| 6  | Jupiter               |
+| 7  | Saturn                |
+| 8  | Uranus                |
+| 9  | Neptune               |
+| 10 | Pluto                 |
+| 11 | True_North_Lunar_Node |
+| 12 | Chiron                |
+| 13 | Ascendant             |
+| 14 | Medium_Coeli          |
++----+-----------------------+
+
++-------------+---------+
+| Aspect      | Orb (°) |
++-------------+---------+
+| conjunction | 6.0     |
+| opposition  | 6.0     |
+| trine       | 6.0     |
+| sextile     | 5.0     |
+| square      | 6.0     |
++-------------+---------+
+
++Aspects----------------+---------------+-----------------------+-------+----------+
+| Point 1               | Aspect        | Point 2               | Orb   | Movement |
++-----------------------+---------------+-----------------------+-------+----------+
+| Sun                   | opposition ☍  | Moon                  | 1.97° | Static = |
+| Sun                   | conjunction ☌ | Mercury               | 2.37° | Static = |
+| Sun                   | opposition ☍  | Venus                 | 0.62° | Static = |
+| Sun                   | square □      | Mars                  | 0.43° | Static = |
+| Sun                   | conjunction ☌ | Jupiter               | 7.38° | Static = |
+| Moon                  | opposition ☍  | Mercury               | 0.40° | Static = |
+| Moon                  | conjunction ☌ | Venus                 | 1.35° | Static = |
+| Moon                  | square □      | Mars                  | 2.40° | Static = |
+| Mercury               | opposition ☍  | Venus                 | 1.75° | Static = |
+| Mercury               | square □      | Mars                  | 2.80° | Static = |
+| Venus                 | square □      | Mars                  | 1.05° | Static = |
+| Mars                  | trine △       | Saturn                | 0.74° | Static = |
+| Mars                  | sextile ⚹     | Chiron                | 2.00° | Static = |
+| Saturn                | opposition ☍  | Chiron                | 1.26° | Static = |
+| Uranus                | conjunction ☌ | Neptune               | 3.67° | Static = |
+| Uranus                | conjunction ☌ | True North Lunar Node | 3.78° | Static = |
+| Uranus                | opposition ☍  | Ascendant             | 3.57° | Static = |
+| Neptune               | sextile ⚹     | Pluto                 | 3.77° | Static = |
+| Neptune               | conjunction ☌ | True North Lunar Node | 0.11° | Static = |
+| Neptune               | opposition ☍  | Ascendant             | 0.09° | Static = |
+| Pluto                 | sextile ⚹     | True North Lunar Node | 3.66° | Static = |
+| Pluto                 | trine △       | Ascendant             | 3.86° | Static = |
+| True North Lunar Node | opposition ☍  | Ascendant             | 0.20° | Static = |
++-----------------------+---------------+-----------------------+-------+----------+

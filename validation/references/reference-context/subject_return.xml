@@ -1,0 +1,28 @@
+<chart name="Karl Return">
+  <birth_data date="1990-06-15 14:30" city="Rome" nation="IT" lat="41.90" lng="12.50" lng_dir="E" tz="Europe/Rome" />
+  <config zodiac="Tropical" house_system="Placidus" perspective="Apparent Geocentric" />
+  <return_info type="Solar" />
+  <planets>
+    <point name="Sun" position="10.81" sign="Capricorn" abs_pos="280.81" quality="Cardinal" element="Earth" house="First House" motion="direct" speed="1.0195" declination="-23.00" />
+    <point name="Moon" position="25.12" sign="Virgo" abs_pos="175.12" quality="Mutable" element="Earth" house="Seventh House" motion="direct" speed="13.1760" declination="5.25" />
+  </planets>
+  <axes>
+    <point name="Ascendant" position="10.00" sign="Cancer" abs_pos="100.00" quality="Cardinal" element="Water" />
+    <point name="Medium_Coeli" position="10.00" sign="Capricorn" abs_pos="10.00" quality="Cardinal" element="Earth" />
+  </axes>
+  <houses>
+    <house name="First_House" cusp="0.00" sign="Aries" />
+    <house name="Second_House" cusp="0.00" sign="Aries" />
+    <house name="Third_House" cusp="0.00" sign="Aries" />
+    <house name="Fourth_House" cusp="0.00" sign="Aries" />
+    <house name="Fifth_House" cusp="0.00" sign="Aries" />
+    <house name="Sixth_House" cusp="0.00" sign="Aries" />
+    <house name="Seventh_House" cusp="0.00" sign="Aries" />
+    <house name="Eighth_House" cusp="0.00" sign="Aries" />
+    <house name="Ninth_House" cusp="0.00" sign="Aries" />
+    <house name="Tenth_House" cusp="0.00" sign="Aries" />
+    <house name="Eleventh_House" cusp="0.00" sign="Aries" />
+    <house name="Twelfth_House" cusp="0.00" sign="Aries" />
+  </houses>
+  <lunar_phase name="Waning Gibbous" phase="20" degrees_between="254.32" emoji="🌖" />
+</chart>

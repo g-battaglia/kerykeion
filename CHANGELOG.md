@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.0.0b1 — Beta
+
+- Run the Python factories and standalone CLI on Kerykeion Core `7.0.0-beta.1`, using LibEphemeris Core 2.0.0. Python wheels include the native extension and Base data.
+- Use Discepolo V2 by default. Select `score_version="v1"` or `--score-version v1` to keep the previous scoring rules.
+- Use LibEphemeris as the only bundled engine. See the [migration guide](docs/migration.md) for provider selection, data coverage and changes from 6.x.
+
 ## 6.1.2
 
 - Pin LibEphemeris 4.2.0 and align the CLI with Kerykeion 6.1.2.

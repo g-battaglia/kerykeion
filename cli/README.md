@@ -1,54 +1,60 @@
 # kerykeion-cli
 
-The default backend is LibEphemeris, using NASA/JPL ephemerides. Optional Swiss backends have their own license terms.
-
-
 **Astrology command line for agents and humans.**
 
-Calculate astrology charts, inspect results and generate SVGs from the terminal, without writing Python integration code. `kerykeion-cli` runs the [Kerykeion](https://www.kerykeion.net) library locally, with readable reports and command help for people, plus structured output, command discovery and explicit error codes for AI agents and automation.
+LibEphemeris is the default and recommended engine. It uses NASA/JPL ephemerides.
 
-A dedicated **[CLI Agent Skill](https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli)** teaches agents which commands to use, how to supply birth data, how to interpret outputs and how to handle errors. Install the skill alongside the CLI for agent-driven use.
+Calculate astrology charts, inspect results and generate SVGs from the terminal, without writing Python integration code. `kerykeion-cli` is a Rust binary linked to [Kerykeion Core](https://www.kerykeion.net), with readable reports and command help for people, plus structured output, command discovery and explicit error codes for AI agents and automation.
 
 ## Install
 
-Requires **Python 3.12+**. Choose one installation method:
+Use Python 3.12 or later to install the beta in a virtual environment. The
+executable reports the equivalent Rust version, `7.0.0-beta.1`:
 
 ```bash
-# Isolated tool, available on PATH
-uv tool install "kerykeion-cli"
-
-# Or install the library and CLI in your Python environment
-pip install "kerykeion[cli]"
+python3.14 -m venv .venv
+.venv/bin/python -m pip install "kerykeion-cli==7.0.0b1"
+.venv/bin/kerykeion --version
 ```
 
-The CLI pins the matching `kerykeion` release exactly and adds no dependencies beyond the library itself. A plain `pip install kerykeion` installs no shell command. `python -m kerykeion_cli` is the alternative entry point when the package is installed in the active Python environment.
+The wheel contains the native `kerykeion` executable, manual, original notices
+and retained third-party/font license texts. It has
+no Python package or Python runtime dependencies, and it does not require the
+separate `kerykeion` Python distribution. Python is used by the installer; the
+command executes Rust directly. Installing the Python library alone adds no
+shell command. Use `kerykeion`, rather than a Python module launcher.
 
-## Install the AI Agent Skill
+For a development build from this repository, run `maturin build --bindings bin`
+from `cli/`; its `pyproject.toml` selects the binary crate. See the
+[local installation guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/install.md) for the coordinated build,
+source-distribution rehearsal and actual wheel/license checks. The wheel's
+platform tag identifies the target operating system and architecture.
+LibEphemeris includes Base data. Wider date coverage requires external files. The [release guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/release-7.0.0.md) identifies the current
+preparation and exact qualification scope. No upload occurs during preparation.
 
-The [CLI Agent Skill](https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli) is a separate folder in the repository, not part of the Python package. It follows the [Agent Skills](https://agentskills.io/) format and works with compatible coding agents.
+## Automation
 
-```bash
-git clone --depth 1 --branch main https://github.com/g-battaglia/kerykeion.git
-cd kerykeion
+Use `kerykeion --help` for commands and `kerykeion call --list` for supported factories. Specify an output format when writing scripts.
 
-# Claude Code: replace /path/to/project with your target project
-mkdir -p /path/to/project/.claude/skills
-cp -r skills/kerykeion-cli /path/to/project/.claude/skills/
-
-# Codex and agents using .agents/skills
-mkdir -p /path/to/project/.agents/skills
-cp -r skills/kerykeion-cli /path/to/project/.agents/skills/
-```
-
-For other tools, copy `skills/kerykeion-cli` into the tool's supported skills directory. The skill includes command routing, saved-profile rules, output and exit-code contracts, factory discovery, and executable recipes. For agents writing Python code instead, use the separate [library skill](https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion).
-
-An example task for an agent with the CLI skill loaded:
+An example task for an agent:
 
 > Use kerykeion-cli to calculate an offline natal chart for 15 July 1990 at 18:00 in London, using latitude 51.5074, longitude -0.1278 and Europe/London. Save a Modern SVG with the Dark theme and a JSON result including warnings. Report any coverage limitations instead of filling in missing data.
 
 ## First chart
 
-Save the birth data once, then reuse the profile:
+For a single offline calculation without a saved profile, run:
+
+```bash
+kerykeion natal --date 1990-06-15 --time 12:30 --name Ada \
+  --lat 51.5074 --lng 0 --tz Etc/UTC --offline -f json
+```
+
+In offline mode, the calculation uses the supplied coordinates and time zone.
+The JSON fields `city` and `nation` keep their default labels, `Greenwich` and
+`GB`. The `--city` option requires online lookup and cannot be combined with
+coordinates.
+
+For repeated calculations, save the birth data once, then reuse the profile:
 
 ```bash
 kerykeion status --check -f json
@@ -63,6 +69,27 @@ kerykeion natal -s example -f xml -o example.xml
 ```
 
 Modern is the default chart style. SVG output is suitable for display or embedding; JSON preserves the calculation data; XML supplies structured chart context for an LLM. Format support depends on the command and result type. Unsupported formats are rejected rather than silently substituted.
+
+Add `--show-ephemeris-notes` when a chart SVG should list unavailable points
+and positions with approximate provenance. The footer uses information already
+present in the chart data.
+
+## Synastry scoring
+
+With two saved profiles, `synastry` includes house comparisons and a relationship
+score. The default scoring profile is V2; select `v1` explicitly for legacy
+scoring. The selector changes the score, not the subjects' astronomical positions.
+It is available on `synastry` and `relationship-score`, not on other chart commands.
+
+```bash
+# Replace first/second with two existing profile names or profile file paths.
+kerykeion synastry -s first -S second -f json
+kerykeion synastry -s first -S second --score-version v1 -f json
+kerykeion relationship-score -s first -S second --score-version v2 -f json
+```
+
+Invalid scoring profiles are rejected. Transit, return and progression charts
+include house comparisons but do not request a relationship score.
 
 ## An agent workflow: discover, calculate, inspect
 
@@ -83,17 +110,18 @@ Prefer the curated commands for common tasks. Use `call` when a public factory o
 | Area | Capabilities |
 | --- | --- |
 | Charts | Natal, synastry, transit, returns, midpoint composite and progressions |
-
-> **Davison note:** the library's `CompositeSubjectFactory.get_davison_composite_subject_model`
-> has no dedicated `composite --davison` command. The `composite` command is the midpoint
-> composite; reach Davison from the terminal with
-> `kerykeion call CompositeSubjectFactory.get_davison_composite_subject_model -s ada -S bob`.
 | Analysis | Aspects, dominants, relationship scores, Moon context and midpoints |
 | Predictive and locational | Primary directions, solar arc, secondary progressions and astrocartography |
 | Traditional | Profections, firdaria, zodiacal releasing, receptions and horary indicators |
 | Sky events | Eclipses, lunations, ingresses, stations, occultations and heliacal events |
 | Time series | Ephemeris samples and transit timelines, with optional subjects and dignities |
 | Daily calculations | Sun times, planetary hours and void-of-course Moon |
+
+> **Davison note:** the library's `CompositeSubjectFactory.get_davison_composite_subject_model`
+> has no dedicated `composite --davison` command. The `composite` command is the midpoint
+> composite; reach Davison from the terminal with
+> `kerykeion call CompositeSubjectFactory.get_davison_composite_subject_model -s ada -S bob`.
+
 
 For example, reuse the profile above to build a transit timeline, or query sky events independently:
 
@@ -146,22 +174,44 @@ Always supply explicit coordinates, an IANA timezone and `--offline` when locati
 
 Saved profiles contain personal birth data. Profile files are written with `0600` permissions. Keep real profiles, exported charts and JSON results out of public repositories and logs.
 
-Calculations use local ephemeris data. The default libephemeris tier covers **1850 to 2150, upper bound exclusive**. Wider dates require additional data tiers, and optional bodies may have narrower coverage. Inspect warnings and provenance before using a result. See [backend configuration](https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend).
+LibEphemeris is the native default. With no backend request, Core resolves its
+configured local resources; an absent or unusable resource produces an explicit
+error. Existing
+`KERYKEION_LEB_FILE` and native configuration select the LEB resource. To select a
+particular file through root options, place them before the command:
+
+```bash
+kerykeion status --check
+kerykeion --backend libephemeris --leb-file /path/to/base_core.leb2 status
+```
+
+Check warnings and provenance for the coverage of the requested operation.
+The executable uses only LibEphemeris and reports unsupported engine selections.
+
+Online city/timezone lookup is available through Core's native GeoNames client
+(upstream `ureq` with rustls) and JSON TTL cache. Set
+`KERYKEION_GEONAMES_USERNAME` to your own account; the shared default retains its
+warning and service limits. Use complete coordinates/timezone with `--offline`
+when lookup is unnecessary. The CLI is not permanently network-sealed, and HTTP
+session/cache internals from the old Python dependencies are not reproduced.
 
 ## Commercial projects
 
-For commercial projects, use the hosted **[Astrologer API](https://www.kerykeion.net/content/astrologer-api/)**. CLI access through Astrologer API is coming soon. The package documented here is the local Kerykeion CLI, not a client for that hosted service.
+For commercial projects, use the hosted **[Astrologer API](https://www.kerykeion.net/content/astrologer-api/)**. The package documented here is the local Kerykeion CLI, not a client for that hosted service.
 
-The local library and CLI are distributed under **AGPL-3.0**. The API recommendation does not change the rights and obligations of that license. See [licensing](https://github.com/g-battaglia/kerykeion/blob/main/LICENSING.md).
+The local library and CLI are distributed under **AGPL-3.0**. The API recommendation does not change the rights and obligations of that license. See the complete [license](LICENSE) and the retained [notices and grants](licenses).
 
 ## Documentation and man page
 
-- [CLI reference](https://www.kerykeion.net/python-library/docs/v6/cli/)
-- [CLI Agent Skill and tested recipes](https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli)
-- [Python library README](https://github.com/g-battaglia/kerykeion/blob/main/README.md)
+- [CLI reference](https://github.com/g-battaglia/kerykeion/blob/v7/cli/man/man1/kerykeion.1)
+- [Python library README](https://github.com/g-battaglia/kerykeion/blob/v7/README.md)
 
-The wheel includes a generated `kerykeion(1)` man page. In a prefix whose `share/man` directory is indexed, use `man kerykeion`. For an isolated `uv tool` installation:
+The wheel includes `man/man1/kerykeion.1` as package data. To read it from the
+active installation:
 
 ```bash
-man -M "$(uv tool dir)/kerykeion-cli/share/man" kerykeion
+man -M "$(python3.14 -I -c "from importlib.metadata import distribution; print(distribution('kerykeion-cli').locate_file('man'))")" kerykeion
 ```
+
+A direct Cargo installation installs the executable only; use
+`man -M cli/man kerykeion` from this repository for its manual.

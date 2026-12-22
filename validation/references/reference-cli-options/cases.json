@@ -1,0 +1,991 @@
+{
+  "options": [
+    {
+      "alias": "SubjectProfile",
+      "kind": "str",
+      "names": [
+        "-s",
+        "--subject"
+      ],
+      "help": "Profile name (e.g. -s ada) or file path.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectName",
+      "kind": "str",
+      "names": [
+        "--name"
+      ],
+      "help": "Subject display name.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectDate",
+      "kind": "str",
+      "names": [
+        "--date"
+      ],
+      "help": "Calendar date YYYY-MM-DD (negative year = BCE).",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectTime",
+      "kind": "str",
+      "names": [
+        "--time"
+      ],
+      "help": "Clock time HH:MM or HH:MM:SS.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectSeconds",
+      "kind": "int",
+      "names": [
+        "--seconds"
+      ],
+      "help": "Seconds component of the birth time.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectIsoUtc",
+      "kind": "str",
+      "names": [
+        "--iso-utc"
+      ],
+      "help": "ISO-8601 UTC timestamp instead of --date/--time.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectLat",
+      "kind": "float",
+      "names": [
+        "--lat"
+      ],
+      "help": "Birth latitude in decimal degrees.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectLng",
+      "kind": "float",
+      "names": [
+        "--lng"
+      ],
+      "help": "Birth longitude in decimal degrees.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectTz",
+      "kind": "str",
+      "names": [
+        "--tz",
+        "--tz-str"
+      ],
+      "help": "IANA timezone, e.g. Europe/Rome.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectCity",
+      "kind": "str",
+      "names": [
+        "--city"
+      ],
+      "help": "City name (display, and GeoNames when online).",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectNation",
+      "kind": "str",
+      "names": [
+        "--nation"
+      ],
+      "help": "ISO country code or name.",
+      "group": "Subject"
+    },
+    {
+      "alias": "SubjectAltitude",
+      "kind": "float",
+      "names": [
+        "--altitude"
+      ],
+      "help": "Birth altitude in metres.",
+      "group": "Subject"
+    },
+    {
+      "alias": "OnlineFlag",
+      "kind": "bool",
+      "names": [
+        "--online/--no-online"
+      ],
+      "help": "Resolve city/timezone through GeoNames. Default: off when lat+lng+tz are all known. --no-online overrides a profile saved online.",
+      "group": "Subject"
+    },
+    {
+      "alias": "OfflineFlag",
+      "kind": "bool",
+      "names": [
+        "--offline"
+      ],
+      "help": "Never call GeoNames (the safer default for pipelines).",
+      "group": "Subject"
+    },
+    {
+      "alias": "ZodiacTypeOpt",
+      "kind": "str",
+      "names": [
+        "--zodiac"
+      ],
+      "help": "Tropical | Sidereal.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "SiderealModeOpt",
+      "kind": "str",
+      "names": [
+        "--sidereal-mode"
+      ],
+      "help": "Ayanamsa for sidereal charts (FAGAN_BRADLEY, LAHIRI…).",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "HousesSystemOpt",
+      "kind": "str",
+      "names": [
+        "--houses"
+      ],
+      "help": "House system: a letter (P, K, W, C, R, A, M…) or a name (placidus, koch, whole-sign…).",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "PerspectiveOpt",
+      "kind": "str",
+      "names": [
+        "--perspective"
+      ],
+      "help": "Apparent Geocentric | True Geocentric | Heliocentric | Topocentric.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "PointsFlag",
+      "kind": "str",
+      "names": [
+        "--points"
+      ],
+      "help": "Point set: default | all | traditional | v5 | uranian | main | nodes | axes, or a comma list of names.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "FixedStarsFlag",
+      "kind": "str",
+      "names": [
+        "--fixed-stars"
+      ],
+      "help": "Fixed-star preset: royal | behenian | default-stars, or a comma list.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "WithFlags",
+      "kind": "list[str]",
+      "names": [
+        "--with"
+      ],
+      "help": "Enable a calculate_* feature (repeatable): lunar_phase, dignities, nakshatra, gauquelin, nutation, local_space.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "WithoutFlags",
+      "kind": "list[str]",
+      "names": [
+        "--without"
+      ],
+      "help": "Disable a calculate_* feature (repeatable); same names as --with.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "SetFlags",
+      "kind": "list[str]",
+      "names": [
+        "--set"
+      ],
+      "help": "Advanced profile field as key=value (repeatable); checked against the profile recipe, no private keys.",
+      "group": "Subject (advanced)"
+    },
+    {
+      "alias": "FormatOpt",
+      "kind": "str",
+      "names": [
+        "-f",
+        "--format"
+      ],
+      "help": "Output format: text | json | xml | svg. Default: text on a TTY, JSON when piped.",
+      "group": null
+    },
+    {
+      "alias": "OutputOpt",
+      "kind": "str",
+      "names": [
+        "-o",
+        "--output"
+      ],
+      "help": "Write to a file. Format is inferred from the suffix unless -f is also given.",
+      "group": null
+    },
+    {
+      "alias": "EnvelopeFlag",
+      "kind": "bool",
+      "names": [
+        "--envelope"
+      ],
+      "help": "Wrap the payload with provenance and the warnings, in-band (JSON only).",
+      "group": null
+    },
+    {
+      "alias": "Subject2Profile",
+      "kind": "str",
+      "names": [
+        "-S",
+        "--subject2"
+      ],
+      "help": "Second subject (synastry, composite): profile name or file path.",
+      "group": "Second subject"
+    },
+    {
+      "alias": "ReturnTypeOpt",
+      "kind": "str",
+      "names": [
+        "--type"
+      ],
+      "help": "Return type: Solar | Lunar. Default Solar.",
+      "group": "Return"
+    },
+    {
+      "alias": "YearOpt",
+      "kind": "int",
+      "names": [
+        "--year"
+      ],
+      "help": "Year for the return.",
+      "group": "Return"
+    },
+    {
+      "alias": "MonthOpt",
+      "kind": "int",
+      "names": [
+        "--month"
+      ],
+      "help": "Month to search from (default 1).",
+      "group": "Return"
+    },
+    {
+      "alias": "DayOpt",
+      "kind": "int",
+      "names": [
+        "--day"
+      ],
+      "help": "Day to search from (default 1).",
+      "group": "Return"
+    },
+    {
+      "alias": "TargetYearOpt",
+      "kind": "int",
+      "names": [
+        "--target-year"
+      ],
+      "help": "Target year for the secondary progression.",
+      "group": "Progression"
+    },
+    {
+      "alias": "ToDateOpt",
+      "kind": "str",
+      "names": [
+        "--to-date"
+      ],
+      "help": "Transit date YYYY-MM-DD. Give with --to-time; omit both for now.",
+      "group": "Transit"
+    },
+    {
+      "alias": "ToTimeOpt",
+      "kind": "str",
+      "names": [
+        "--to-time"
+      ],
+      "help": "Transit time HH:MM[:SS]. Used with --to-date.",
+      "group": "Transit"
+    },
+    {
+      "alias": "TargetDateOpt",
+      "kind": "str",
+      "names": [
+        "--target-date"
+      ],
+      "help": "ISO date YYYY-MM-DD the technique is evaluated for (profections, firdaria, zodiacal releasing). Defaults to the subject's local now.",
+      "group": "Technique"
+    },
+    {
+      "alias": "LotOpt",
+      "kind": "str",
+      "names": [
+        "--lot"
+      ],
+      "help": "Lot for zodiacal releasing: fortune | spirit (default fortune).",
+      "group": "Technique"
+    },
+    {
+      "alias": "LotLevelsOpt",
+      "kind": "int",
+      "names": [
+        "--levels"
+      ],
+      "help": "Releasing levels to compute (1–4, default 2).",
+      "group": "Technique"
+    },
+    {
+      "alias": "LifeCapOpt",
+      "kind": "int",
+      "names": [
+        "--life-cap-years"
+      ],
+      "help": "Upper age bound for the technique (firdaria 120, zodiacal releasing 100).",
+      "group": "Technique"
+    },
+    {
+      "alias": "YearsBeforeOpt",
+      "kind": "int",
+      "names": [
+        "--years-before"
+      ],
+      "help": "Past profected years to show (default 3).",
+      "group": "Technique"
+    },
+    {
+      "alias": "YearsAfterOpt",
+      "kind": "int",
+      "names": [
+        "--years-after"
+      ],
+      "help": "Future profected years to show (default 4).",
+      "group": "Technique"
+    },
+    {
+      "alias": "RateKeyOpt",
+      "kind": "str",
+      "names": [
+        "--rate"
+      ],
+      "help": "Primary-direction rate: ptolemy | naibod (default ptolemy).",
+      "group": "Technique"
+    },
+    {
+      "alias": "MaxYearsOpt",
+      "kind": "float",
+      "names": [
+        "--max-years"
+      ],
+      "help": "Hard ceiling on direction arcs, in years of life (primary directions, default 100).",
+      "group": "Technique"
+    },
+    {
+      "alias": "IsMoonVoidOpt",
+      "kind": "bool",
+      "names": [
+        "--moon-void/--no-moon-void"
+      ],
+      "help": "Horary: force the Moon's void state rather than compute it.",
+      "group": "Technique"
+    },
+    {
+      "alias": "MethodOpt",
+      "kind": "str",
+      "names": [
+        "--method"
+      ],
+      "help": "Node method: mean | osculating (default mean).",
+      "group": "Technique"
+    },
+    {
+      "alias": "PlanetsOpt",
+      "kind": "list[str]",
+      "names": [
+        "--planets"
+      ],
+      "help": "Planet names to restrict to (repeatable or CSV). Default is technique-specific.",
+      "group": "Technique"
+    },
+    {
+      "alias": "MidpointOrbOpt",
+      "kind": "float",
+      "names": [
+        "--orb"
+      ],
+      "help": "Orb for midpoint aspects, in degrees (default 1.0).",
+      "group": "Technique"
+    },
+    {
+      "alias": "StarOrbOpt",
+      "kind": "float",
+      "names": [
+        "--orb"
+      ],
+      "help": "Orb, in degrees, for a star to count as prominent.",
+      "group": "Technique"
+    },
+    {
+      "alias": "AcgStepOpt",
+      "kind": "float",
+      "names": [
+        "--step"
+      ],
+      "help": "Latitude scanning step in degrees for astro-cartography (default 1.0).",
+      "group": "Technique"
+    },
+    {
+      "alias": "AcgLatRangeOpt",
+      "kind": "str",
+      "names": [
+        "--lat-range"
+      ],
+      "help": "Latitude band 'min,max' for astro-cartography (default -66,66).",
+      "group": "Technique"
+    },
+    {
+      "alias": "RelocateCityOpt",
+      "kind": "str",
+      "names": [
+        "--new-city"
+      ],
+      "help": "City label for the relocated chart (default 'Relocated').",
+      "group": "Technique"
+    },
+    {
+      "alias": "RelocateNationOpt",
+      "kind": "str",
+      "names": [
+        "--new-nation"
+      ],
+      "help": "Nation for the relocated chart.",
+      "group": "Technique"
+    },
+    {
+      "alias": "RelocateTzOpt",
+      "kind": "str",
+      "names": [
+        "--new-tz"
+      ],
+      "help": "Timezone for the relocated chart (default: original).",
+      "group": "Technique"
+    },
+    {
+      "alias": "RelocateLatOpt",
+      "kind": "float",
+      "names": [
+        "--new-lat"
+      ],
+      "help": "Latitude of the relocation (required).",
+      "group": "Technique"
+    },
+    {
+      "alias": "RelocateLngOpt",
+      "kind": "float",
+      "names": [
+        "--new-lng"
+      ],
+      "help": "Longitude of the relocation (required).",
+      "group": "Technique"
+    },
+    {
+      "alias": "TargetIsoOpt",
+      "kind": "str",
+      "names": [
+        "--target-iso"
+      ],
+      "help": "Target moment as an ISO UTC datetime (alternative to --target-year).",
+      "group": "Technique"
+    },
+    {
+      "alias": "ComputeAspectsFlag",
+      "kind": "bool",
+      "names": [
+        "--compute-aspects/--no-compute-aspects"
+      ],
+      "help": "Compute the directed aspects (default: on).",
+      "group": "Technique"
+    },
+    {
+      "alias": "AspectOrbOpt",
+      "kind": "float",
+      "names": [
+        "--aspect-orb"
+      ],
+      "help": "Orb for the directed aspects.",
+      "group": "Technique"
+    },
+    {
+      "alias": "AspectsOpt",
+      "kind": "list[str]",
+      "names": [
+        "--aspects"
+      ],
+      "help": "Aspects to use, repeatable or CSV: a name (`trine`) or name:orb (`trine:6`) where the command supports per-aspect orbs. `kerykeion info literals AspectName` lists the names.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "DeclinationsFlag",
+      "kind": "bool",
+      "names": [
+        "--declinations"
+      ],
+      "help": "Use the declination aspects (parallel / contra-parallel) instead of the ecliptic ones.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "DeclinationOrbOpt",
+      "kind": "float",
+      "names": [
+        "--orb"
+      ],
+      "help": "Orb for declination aspects (used with --declinations).",
+      "group": "Analysis"
+    },
+    {
+      "alias": "AxisOrbLimitOpt",
+      "kind": "float",
+      "names": [
+        "--axis-orb-limit"
+      ],
+      "help": "Cap the orb used for the axes (Asc/MC and their opposites).",
+      "group": "Analysis"
+    },
+    {
+      "alias": "DominantMethodOpt",
+      "kind": "str",
+      "names": [
+        "--method"
+      ],
+      "help": "Dominants strategy. `kerykeion info methods` lists what is available.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "DistributionMethodOpt",
+      "kind": "str",
+      "names": [
+        "--distribution-method"
+      ],
+      "help": "How element/quality distributions are weighted.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "CustomWeightsOpt",
+      "kind": "str",
+      "names": [
+        "--custom-weights"
+      ],
+      "help": "JSON object of per-point weights, e.g. '{\"Sun\": 1.5}'.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "AccidentalDignitiesFlag",
+      "kind": "bool",
+      "names": [
+        "--accidental-dignities"
+      ],
+      "help": "Include accidental dignities in the dominants scoring.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "ScoreBreakdownFlag",
+      "kind": "bool",
+      "names": [
+        "--score-breakdown"
+      ],
+      "help": "Include the per-point score breakdown.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "AllAspectsFlag",
+      "kind": "bool",
+      "names": [
+        "--all-aspects"
+      ],
+      "help": "Score every aspect, not only the major ones.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "UsingDefaultLocationFlag",
+      "kind": "bool",
+      "names": [
+        "--using-default-location"
+      ],
+      "help": "Use the library's default location rather than the subject's.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "LocationPrecisionOpt",
+      "kind": "int",
+      "names": [
+        "--location-precision"
+      ],
+      "help": "Rounding applied to the location before the lookup.",
+      "group": "Analysis"
+    },
+    {
+      "alias": "FromOpt",
+      "kind": "str",
+      "names": [
+        "--from"
+      ],
+      "help": "Range start (YYYY-MM-DD or YYYY-MM-DDThh:mm). For sun-times/hours/eclipses: a single moment or start year.",
+      "group": "Range"
+    },
+    {
+      "alias": "ToOpt",
+      "kind": "str",
+      "names": [
+        "--to"
+      ],
+      "help": "Range end (ISO date or datetime).",
+      "group": "Range"
+    },
+    {
+      "alias": "StartYearOpt",
+      "kind": "int",
+      "names": [
+        "--start-year"
+      ],
+      "help": "First year to search (eclipses). Default: current UTC year.",
+      "group": "Sky"
+    },
+    {
+      "alias": "CountOpt",
+      "kind": "int",
+      "names": [
+        "--count"
+      ],
+      "help": "How many events to return (eclipses default 5/10, heliacal default 5).",
+      "group": "Sky"
+    },
+    {
+      "alias": "PhaseOpt",
+      "kind": "list[str]",
+      "names": [
+        "--phase"
+      ],
+      "help": "Lunation phase to include (repeatable): new | first_quarter | full | last_quarter. Default: all.",
+      "group": "Sky"
+    },
+    {
+      "alias": "PeriodsFlag",
+      "kind": "bool",
+      "names": [
+        "--periods"
+      ],
+      "help": "Report the spans instead of the events: sign stays (ingresses) or retrograde spans (stations), clipped to the range.",
+      "group": "Sky"
+    },
+    {
+      "alias": "ZodiacSkyOpt",
+      "kind": "str",
+      "names": [
+        "--zodiac"
+      ],
+      "help": "Tropical | Sidereal (sky searches).",
+      "group": "Sky"
+    },
+    {
+      "alias": "SiderealSkyOpt",
+      "kind": "str",
+      "names": [
+        "--sidereal-mode"
+      ],
+      "help": "Ayanamsa for sidereal sky searches.",
+      "group": "Sky"
+    },
+    {
+      "alias": "PlanetIdOpt",
+      "kind": "str",
+      "names": [
+        "--planet"
+      ],
+      "help": "The body occulted by the Moon, by name or Swiss Ephemeris id (required; calculated points cannot be occulted).",
+      "group": "Sky"
+    },
+    {
+      "alias": "StepTypeOpt",
+      "kind": "str",
+      "names": [
+        "--step-type"
+      ],
+      "help": "Sampling granularity: days | hours | minutes (default days).",
+      "group": "Series"
+    },
+    {
+      "alias": "SeriesStepOpt",
+      "kind": "int",
+      "names": [
+        "--step"
+      ],
+      "help": "Sample every N units (default 1). Must be positive.",
+      "group": "Series"
+    },
+    {
+      "alias": "NoLimitFlag",
+      "kind": "bool",
+      "names": [
+        "--no-limit"
+      ],
+      "help": "Lift the sampling ceiling (730 days / 8760 hours / 525600 minutes). Use carefully.",
+      "group": "Series"
+    },
+    {
+      "alias": "CalculateDignitiesFlag",
+      "kind": "bool",
+      "names": [
+        "--calculate-dignities"
+      ],
+      "help": "Compute essential dignities for every sampled subject.",
+      "group": "Series"
+    },
+    {
+      "alias": "IncludeSubjectsFlag",
+      "kind": "bool",
+      "names": [
+        "--include-subjects"
+      ],
+      "help": "For `transits`: attach the full transiting subject to every moment.",
+      "group": "Series"
+    },
+    {
+      "alias": "EventsFlag",
+      "kind": "bool",
+      "names": [
+        "--events"
+      ],
+      "help": "For `transits`: discrete events (applying→exact→separating) instead of per-sample aspects.",
+      "group": "Series"
+    },
+    {
+      "alias": "RefineFlag",
+      "kind": "bool",
+      "names": [
+        "--refine"
+      ],
+      "help": "For `transits --events`: refine exact moments to sub-step precision (geocentric only).",
+      "group": "Series"
+    },
+    {
+      "alias": "ListFlag",
+      "kind": "bool",
+      "names": [
+        "--list"
+      ],
+      "help": "List the call targets available (Factory.method / function).",
+      "group": null
+    },
+    {
+      "alias": "ExplainFlag",
+      "kind": "bool",
+      "names": [
+        "--explain"
+      ],
+      "help": "Describe every parameter of the target (cli | subject | json-only | unsupported) and exit.",
+      "group": null
+    },
+    {
+      "alias": "ParamOpt",
+      "kind": "list[str]",
+      "names": [
+        "--param"
+      ],
+      "help": "A method parameter as key=value (repeatable), coerced to the parameter's type; JSON for structural types.",
+      "group": "Call"
+    },
+    {
+      "alias": "CallSubject2Opt",
+      "kind": "str",
+      "names": [
+        "-S",
+        "--subject2"
+      ],
+      "help": "Second subject (profile): bound to the target's second subject parameter.",
+      "group": "Call"
+    },
+    {
+      "alias": "NoAspectsFlag",
+      "kind": "bool",
+      "names": [
+        "--no-aspects"
+      ],
+      "help": "Omit the aspects section from the text report.",
+      "group": "Report"
+    },
+    {
+      "alias": "MaxAspectsOpt",
+      "kind": "int",
+      "names": [
+        "--max-aspects"
+      ],
+      "help": "Keep at most N aspects in the text report (the tightest first).",
+      "group": "Report"
+    },
+    {
+      "alias": "ThemeOpt",
+      "kind": "str",
+      "names": [
+        "--theme"
+      ],
+      "help": "Chart theme: classic, dark, black-and-white (`kerykeion info methods` lists the current set).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "ChartLanguageOpt",
+      "kind": "str",
+      "names": [
+        "--chart-language"
+      ],
+      "help": "Language of the chart labels: EN, FR, PT, IT, CN, ES, RU, TR, DE, HI.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "ChartStyleOpt",
+      "kind": "str",
+      "names": [
+        "--style"
+      ],
+      "help": "Chart style: classic or modern.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "CustomTitleOpt",
+      "kind": "str",
+      "names": [
+        "--custom-title"
+      ],
+      "help": "Replace the chart's title line.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "PaddingOpt",
+      "kind": "int",
+      "names": [
+        "--padding"
+      ],
+      "help": "Outer padding in SVG units.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "ExternalViewFlag",
+      "kind": "bool",
+      "names": [
+        "--external-view"
+      ],
+      "help": "Draw the external (outer-ring) layout. Classic style only; modern ignores it and says so.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "TransparentBackgroundFlag",
+      "kind": "bool",
+      "names": [
+        "--transparent-background"
+      ],
+      "help": "Omit the background rectangle (for compositing).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "CuspComparisonFlag",
+      "kind": "bool",
+      "names": [
+        "--cusp-position-comparison"
+      ],
+      "help": "Show the cusp-position comparison (dual wheels).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "AutoSizeFlag",
+      "kind": "bool",
+      "names": [
+        "--auto-size/--no-auto-size"
+      ],
+      "help": "Size the viewBox to the content (default: on).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "DegreeIndicatorsFlag",
+      "kind": "bool",
+      "names": [
+        "--degree-indicators/--no-degree-indicators"
+      ],
+      "help": "Draw the degree ticks (default: on). Classic style only; modern ignores it and says so.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "AspectIconsFlag",
+      "kind": "bool",
+      "names": [
+        "--aspect-icons/--no-aspect-icons"
+      ],
+      "help": "Draw aspect glyphs in the grid (default: on). Classic style only; modern ignores it and says so.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "ZodiacRingFlag",
+      "kind": "bool",
+      "names": [
+        "--zodiac-ring/--no-zodiac-ring"
+      ],
+      "help": "Draw the zodiac background ring (default: on).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "DiurnalityFlag",
+      "kind": "bool",
+      "names": [
+        "--diurnality/--no-diurnality"
+      ],
+      "help": "Mark day/night sect (default: on).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "EphemerisNotesFlag",
+      "kind": "bool",
+      "names": [
+        "--show-ephemeris-notes"
+      ],
+      "help": "Append SVG notes for unavailable points and approximate positions.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "HousePositionComparisonFlag",
+      "kind": "bool",
+      "names": [
+        "--house-position-comparison/--no-house-position-comparison"
+      ],
+      "help": "Show the house-position comparison (default: on). Dual wheels only.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "AspectGridTypeOpt",
+      "kind": "str",
+      "names": [
+        "--aspect-grid-type"
+      ],
+      "help": "Dual-chart aspect grid: list or table.",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "SvgVariantOpt",
+      "kind": "str",
+      "names": [
+        "--svg-variant"
+      ],
+      "help": "Which SVG to render: full (default), wheel (wheel only), aspect-grid (grid only).",
+      "group": "Chart (SVG)"
+    },
+    {
+      "alias": "ChartSettingsOpt",
+      "kind": "str",
+      "names": [
+        "--chart-settings"
+      ],
+      "help": "JSON file with any of: colors_settings, celestial_points_settings, aspects_settings, language_pack.",
+      "group": "Chart (SVG)"
+    }
+  ]
+}

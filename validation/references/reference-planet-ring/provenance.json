@@ -1,0 +1,13 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "source_modules": [
+    "kerykeion/charts/draw_modern.py",
+    "kerykeion/utilities/core.py",
+    "kerykeion/charts/utils.py",
+    "kerykeion/charts/glyph_ink_metrics.py",
+    "kerykeion/settings/chart_defaults.py",
+    "kerykeion/charts/svg_metadata.py"
+  ],
+  "backend": "none (AST-scoped eval of the pinned data/function segments, no package import)"
+}

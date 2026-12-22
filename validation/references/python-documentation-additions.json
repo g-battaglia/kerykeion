@@ -1,0 +1,49 @@
+{
+  "source_pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "added_documentation_sha256": "928deebac02ca2147c01be66ab8b0d72e583d084fa9b006f2e0ad9c41242a853",
+  "reason": "Owner-approved documentation of previously undocumented constructors, extension methods and namespace/model hooks; signatures, delegates and existing canonical prose remain unchanged.",
+  "existing_doc_insertions": {
+    "python/kerykeion/astrological_subject/factory.py": {
+      "AstrologicalSubjectFactory.from_birth_data": {
+        "after": "            seconds (int, optional): Seconds of birth/event (0-59). Defaults to 0.\n",
+        "text": "                Pass None to use the current second in the resolved subject timezone.\n"
+      }
+    }
+  },
+  "files": {
+    "python/kerykeion/__init__.py": ["__getattr__"],
+    "python/kerykeion/astrological_subject/factory.py": ["ChartConfiguration.__post_init__"],
+    "python/kerykeion/composite_subject/factory.py": ["CompositeSubjectFactory.__repr__"],
+    "python/kerykeion/ephemeris_data/factory.py": ["EphemerisDataFactory.__init__"],
+    "python/kerykeion/geonames/fetcher.py": ["FetchGeonames.__init__", "FetchGeonames.__enter__", "FetchGeonames.__exit__"],
+    "python/kerykeion/heliacal/factory.py": ["HeliacalFactory.__init__"],
+    "python/kerykeion/relationship_score/factory.py": ["RelationshipScoreFactoryV1.__init__", "RelationshipScoreFactory.__init__"],
+    "python/kerykeion/relationship_score/v2/factory.py": ["RelationshipScoreFactoryV2.__init__"],
+    "python/kerykeion/report/generator.py": ["ReportGenerator.__init__"],
+    "python/kerykeion/schemas/__init__.py": ["__getattr__", "__dir__"],
+    "python/kerykeion/schemas/models.py": ["VoidOfCourseAspectModel._validate_voc_aspect_degrees", "AstrologicalBaseModel._validate_user_ayanamsa"],
+    "python/kerykeion/charts/drawer.py": [
+      "BaseChartRenderer.__init__",
+      "BaseChartRenderer.get_initial_width",
+      "BaseChartRenderer.is_dual_wheel",
+      "BaseChartRenderer.get_width_without_comparison",
+      "TransitChartRenderer.get_initial_width",
+      "TransitChartRenderer.is_dual_wheel",
+      "TransitChartRenderer.get_minimum_width",
+      "TransitChartRenderer.get_comparison_point_label",
+      "TransitChartRenderer.get_comparison_cusp_label",
+      "ProgressionChartRenderer.__init__",
+      "ProgressionChartRenderer.get_comparison_point_label",
+      "SynastryChartRenderer.get_initial_width",
+      "SynastryChartRenderer.is_dual_wheel",
+      "SynastryChartRenderer.get_width_without_comparison",
+      "SynastryChartRenderer.get_minimum_width",
+      "SynastryChartRenderer.get_comparison_point_label",
+      "DualReturnChartRenderer.get_initial_width",
+      "DualReturnChartRenderer.is_dual_wheel",
+      "DualReturnChartRenderer.get_width_without_comparison",
+      "DualReturnChartRenderer.get_minimum_width",
+      "DualReturnChartRenderer.get_comparison_point_label"
+    ]
+  }
+}

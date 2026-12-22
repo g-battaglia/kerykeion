@@ -1,0 +1,13 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (pinned source-text parse via git show, no import)",
+  "drawer": "kerykeion/charts/drawer.py",
+  "templates": {
+    "chart.xml": "kerykeion/charts/templates/chart.xml",
+    "wheel_only.xml": "kerykeion/charts/templates/wheel_only.xml",
+    "modern_wheel.xml": "kerykeion/charts/templates/modern_wheel.xml",
+    "aspect_grid_only.xml": "kerykeion/charts/templates/aspect_grid_only.xml"
+  }
+}

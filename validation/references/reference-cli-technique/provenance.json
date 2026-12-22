@@ -1,0 +1,11 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned technique handlers exec-ed from `git show <pin>` (commands._shared exec-ed for real and wired in; charts._emit_subject_or_chart stubbed; subject_resolver.resolve_subject script-stubbed with queued subjects carrying julian_day/lat/lng/altitude; kerykeion factories raise if touched; PrimaryDirectionsFactory.ASPECT_ANGLES AST-extracted from the pin)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/technique.py": "b94aa3ec9cd7d9129037ea8ca10fdaed5cf26a3b2465d02504d9dbae43d197e0",
+    "kerykeion/primary_directions/factory.py": "7ee2e872cf4f08103eb02a56da39544248338b21aa17541e80cb797d8b632e17"
+  },
+  "scope": "technique zr levels, directions aspect angles, acg lat-range, heliacal moment/place, relocate place, solar-arc targets"
+}

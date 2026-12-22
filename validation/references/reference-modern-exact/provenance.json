@@ -1,0 +1,16 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_sha256": {
+    "kerykeion/charts/draw_modern.py": "9d0e641caa15b00cb0d66a8d1fc50efb6c3086288da2ce9f6223488c139e9688",
+    "kerykeion/utilities/core.py": "8b459574cf90710cd9d65056ed32c6a87171dbd0f37d312f2b5ff7142f7bcc28"
+  },
+  "producer": "AST-scoped pinned draw_modern._resolve_planet_collisions",
+  "python": "3.12.13 (main, Jun 23 2026, 15:44:24) [Clang 22.1.3 ]",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "backend": "none",
+  "astronomical_data": "none",
+  "input_provenance": "synthetic deterministic degree patterns and abstract row rectangles",
+  "comparison": "exact binary64 angles; no tolerance",
+  "cases": 5,
+  "cases_sha256": "3bc59efb5edf663f0876c301a9811ac1fabe189b6c1d10e39d1b39021841f245"
+}

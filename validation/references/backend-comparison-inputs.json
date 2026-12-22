@@ -1,0 +1,53 @@
+{
+  "suite": "MIG-03-a same-input conformance: native bindings vs temporary port",
+  "provenance": {
+    "source": "kerykeion",
+    "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+    "tag": "v6.0.3",
+    "native_backend": "rust-swisseph-bindings 1.0.0 (crates.io, exact =1.0.0; identity in validation/source/native-swiss-registry.json), Moshier, no data files",
+    "temp_backend": "swisseph-rs 0.2.1 (temporary adapter), Moshier, no data files",
+    "note": "Shared INPUTS only, derived from Kerykeion factory needs at the pinned source. No reference vectors are stored: the runner asserts same-input agreement between the two Swiss-family backends and only pass/fail counts persist. Same-engine-family agreement only; this is not default-product (LibEphemeris) parity, which stays with the LibEphemeris adapter (MIG-02 scope) and REL-02 adjudication."
+  },
+  "budgets": {
+    "angle_deg": 1e-6,
+    "speed_deg_per_day": 1e-6,
+    "true_node_speed_deg_per_day": 5e-5,
+    "true_node_angle_deg": 5e-6,
+    "osculating_apogee_lon_deg": 1e-4,
+    "osculating_apogee_dec_deg": 5e-5,
+    "osculating_apogee_speed_deg_per_day": 1e-3,
+    "distance_au": 1e-9,
+    "ayanamsa_deg": 1e-9,
+    "sidtime_hours": 1e-9,
+    "rise_transit_twilight_s": 60.0,
+    "eclipse_occultation_s": 120.0,
+    "heliacal_s": 3600.0,
+    "magnitude": 1e-6,
+    "solar_altitude_deg": 1e-4,
+    "rationale": "Inherited from the MIG-02-a/b/c suites, including the osculating-apogee arm. Two true-node arms re-measured in the MIG-03-a run (slice 284, MIG-03-b evidence) over three dates: longitude 1.6e-6 max (JD 2460310.5; <=1e-6 at J2000/JD_1990) and speed 1.74e-5 max (JD 2460310.5; <=3.2e-6 at J2000/JD_1990, the old 1e-5 arm). Identical adapter plumbing both sides and longitude agreement at 1.6e-6 rule out a mapping defect: the residue is port-vs-C engine divergence in the true-node fit, amplified in the engine-returned speed. Arms set at ~3x measured maxima per the MIG-02-a convention, owned by REL-02/MIG-03-b adjudication. Anything wider is a mapping defect, never a tolerance adjustment."
+  },
+  "instants_jd": [2451545.0, 2447893.5, 2460310.5],
+  "bodies": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 40, 47],
+  "house_cases": [
+    {"lat": 51.5, "lon": -0.12, "system": "Placidus"},
+    {"lat": 41.9, "lon": 12.5, "system": "Koch"},
+    {"lat": 40.7128, "lon": -74.006, "system": "WholeSign"},
+    {"lat": 89.0, "lon": 15.0, "system": "Placidus"}
+  ],
+  "events": {
+    "rise_jd": 2460310.5,
+    "rise_lat": 51.5,
+    "rise_lon": 0.0,
+    "rise_bodies": [0, 1, 2, 3, 4, 5],
+    "eclipse_from_jd": 2460310.5,
+    "local_lat": 51.5,
+    "local_lon": 0.0,
+    "occult_bodies": [3, 4, 5],
+    "occult_local_body": 3,
+    "occult_local_lat": 41.9,
+    "occult_local_lon": 12.5,
+    "heliacal_body": "Venus",
+    "heliacal_lat": 41.9,
+    "heliacal_lon": 12.5
+  }
+}

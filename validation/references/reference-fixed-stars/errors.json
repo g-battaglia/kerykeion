@@ -1,0 +1,6 @@
+{
+ "orb_nan": "orb must be a finite number >= 0, got nan",
+ "orb_inf": "orb must be a finite number >= 0, got inf",
+ "orb_neg_inf": "orb must be a finite number >= 0, got -inf",
+ "orb_negative": "orb must be a finite number >= 0, got -1.0"
+}

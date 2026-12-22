@@ -1,0 +1,7 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (stub drawers, pure sizing methods)",
+  "methods": "real _apply_dynamic_height_adjustment / _adjust_height_for_extended_aspect_columns / _wheel_growth_scale / _calculate_grid_x_shift / _estimate_required_width_full / _minimum_width_for_chart_type / _dynamic_viewbox plus an exec of the verbatim full_wheel_transform template block from the pinned kerykeion/charts/drawer.py"
+}

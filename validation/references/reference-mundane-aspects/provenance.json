@@ -1,0 +1,101 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "MundaneAspectFactory.from_iso_range/from_julian_day direct calls",
+ "ranges": {
+  "year2026": {
+   "start": "2026-01-02",
+   "end": "2026-12-28T12:00:00",
+   "kwargs": {},
+   "aspect_count": 183
+  },
+  "h1_mercury_venus": {
+   "start": "2026-01-01",
+   "end": "2026-06-30",
+   "kwargs": {
+    "points": [
+     "Mercury",
+     "Venus"
+    ]
+   },
+   "aspect_count": 2
+  },
+  "moon_january": {
+   "start": "2026-01-01",
+   "end": "2026-01-31",
+   "kwargs": {
+    "points": [
+     "Moon",
+     "Sun"
+    ]
+   },
+   "aspect_count": 8
+  },
+  "full_vocab_march": {
+   "start": "2026-03-01T00:00:00",
+   "end": "2026-03-31T00:00:00",
+   "kwargs": {
+    "aspects": [
+     "conjunction",
+     "semi-sextile",
+     "semi-square",
+     "sextile",
+     "quintile",
+     "square",
+     "trine",
+     "sesquiquadrate",
+     "biquintile",
+     "quincunx",
+     "opposition"
+    ]
+   },
+   "aspect_count": 31
+  },
+  "sidereal_march": {
+   "start": "2026-03-01T00:00:00",
+   "end": "2026-03-31T00:00:00",
+   "kwargs": {
+    "zodiac_type": "Sidereal",
+    "sidereal_mode": "LAHIRI"
+   },
+   "aspect_count": 15
+  },
+  "great_conjunction_2020": {
+   "start": "2020-12-01",
+   "end": "2020-12-31",
+   "kwargs": {},
+   "aspect_count": 14
+  },
+  "offset_bounds": {
+   "start": "2026-04-01T00:00:00+02:00",
+   "end": "2026-04-30T00:00:00Z",
+   "kwargs": {},
+   "aspect_count": 18
+  },
+  "inverted": {
+   "start": "2026-02-01",
+   "end": "2026-01-01",
+   "kwargs": {},
+   "aspect_count": 0
+  },
+  "empty_points": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "points": []
+   },
+   "aspect_count": 0
+  },
+  "empty_aspects": {
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "kwargs": {
+    "aspects": []
+   },
+   "aspect_count": 0
+  }
+ }
+}

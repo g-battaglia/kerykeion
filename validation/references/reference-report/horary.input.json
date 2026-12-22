@@ -1,0 +1,41 @@
+{
+  "ascendant_degree": 23.623748696555452,
+  "considerations": [
+    {
+      "key": "asc_judgeable",
+      "status": "favorable"
+    }
+  ],
+  "mutual_receptions": [
+    {
+      "first_planet": "Moon",
+      "reception_type": "exaltation",
+      "second_planet": "Venus"
+    },
+    {
+      "first_planet": "Moon",
+      "reception_type": "domicile",
+      "second_planet": "Jupiter"
+    }
+  ],
+  "querent": {
+    "essential_dignity": null,
+    "house": 1,
+    "ruler": "Sun",
+    "ruler_house": "Eleventh_House",
+    "ruler_house_number": 11,
+    "ruler_retrograde": false,
+    "ruler_sign": "Gem",
+    "sign": "Leo"
+  },
+  "quesited": {
+    "essential_dignity": null,
+    "house": 7,
+    "ruler": "Saturn",
+    "ruler_house": "Fifth_House",
+    "ruler_house_number": 5,
+    "ruler_retrograde": true,
+    "ruler_sign": "Cap",
+    "sign": "Aqu"
+  }
+}

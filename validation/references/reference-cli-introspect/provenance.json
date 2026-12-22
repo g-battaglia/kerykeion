@@ -1,0 +1,9 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned introspect.py and parser.py exec-ed from git show (stdlib + pydantic only, no backend/kerykeion import); synthetic typing annotations",
+  "files": {
+    "cli/kerykeion_cli/introspect.py": "ad6c5fcdc634f0a15b583fafd88f0258d58d0524511a00ecf84a2e44f7e2c60d",
+    "cli/kerykeion_cli/parser.py": "9fa227f214fd0b8b9b359ea87fd38cb4a08461921e00b2222ed33e3ad90b8a50"
+  }
+}

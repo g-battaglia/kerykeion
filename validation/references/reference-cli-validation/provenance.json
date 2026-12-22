@@ -1,0 +1,12 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned subject_resolver functions exec-ed from `git show <pin>` with stubbed kerykeion/kerykeion_cli imports carrying AST-extracted pinned data; no backend import, factory/profile/coercion entry points raise if touched",
+  "files": {
+    "cli/kerykeion_cli/subject_resolver.py": "3a5b7c959698eb81d08ef0adde937def4ec9f799fc1604606a0a67ae5bca2763",
+    "kerykeion/schemas/literals.py": "986fbe8aa7c33e3b185ceb968ebadd2f8e81cd0a286a8c511f98a360656525ee",
+    "kerykeion/settings/config_constants.py": "c925edeadb34703c6cda18e87d8d390a9696a01178794657ac0c2dc14865bfd9",
+    "cli/kerykeion_cli/profiles.py": "b8e41cd23b965a518adb37a969454dae62241ffc1572bd5f2cd7dbf0ca1a9ced"
+  },
+  "scope": "parse_date/parse_time, resolve_sidereal_mode (no-hint errors only; hint arm deferred), resolve_perspective, resolve_house_system, resolve_points/stars, _calc_param, _apply_set_flags shape/private arms, merge_inputs exclusions/mode/online with profile_spec=None, materialize moment-requirement errors"
+}

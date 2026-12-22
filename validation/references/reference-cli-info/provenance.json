@@ -1,0 +1,16 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned info handlers exec-ed from `git show <pin>` (commands._shared, subject_resolver, render_options and schemas.literals exec-ed for real and wired in; settings constants, ChartDrawer choice annotations and dominant strategies AST-extracted from the pin; _emit captured; no backend import)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/info.py": "8905f7e75ed8501caeab5ce9d77db2ec4d5cc5e0794e4a84d8753afba5ee5b21",
+    "cli/kerykeion_cli/subject_resolver.py": "3a5b7c959698eb81d08ef0adde937def4ec9f799fc1604606a0a67ae5bca2763",
+    "cli/kerykeion_cli/render_options.py": "d6b0570bef3d59a1a5fd88edd197fdee46cb1fc584d3577c864af961aab4e7c3",
+    "kerykeion/schemas/literals.py": "986fbe8aa7c33e3b185ceb968ebadd2f8e81cd0a286a8c511f98a360656525ee",
+    "kerykeion/settings/config_constants.py": "c925edeadb34703c6cda18e87d8d390a9696a01178794657ac0c2dc14865bfd9",
+    "kerykeion/charts/drawer.py": "31faed2e1fcd8bfc004ac910e7b16012415d6700c67f2a1251723ae9706c9e7b",
+    "kerykeion/dominants/factory.py": "4aaa75c0ff4106cf1cf5171819495cb565b0f23187510075deb84baf2de01e0b"
+  },
+  "scope": "info literals name match, points/stars/houses/methods payloads; difflib-hint misses recorded separately for the later hint slice"
+}

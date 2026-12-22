@@ -1,0 +1,73 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "cases": [
+  {
+   "id": "natal-rome",
+   "ok": true
+  },
+  {
+   "id": "sidereal-lahiri",
+   "ok": true
+  },
+  {
+   "id": "heliocentric",
+   "ok": true
+  },
+  {
+   "id": "topocentric",
+   "ok": true
+  },
+  {
+   "id": "whole-sign",
+   "ok": true
+  },
+  {
+   "id": "polar-placidus",
+   "ok": true
+  },
+  {
+   "id": "extended-points",
+   "ok": true
+  },
+  {
+   "id": "bce",
+   "ok": false
+  },
+  {
+   "id": "fixed-stars",
+   "ok": true
+  },
+  {
+   "id": "dst-fold-first",
+   "ok": true
+  },
+  {
+   "id": "dst-fold-second",
+   "ok": true
+  },
+  {
+   "id": "dst-fold-ambiguous",
+   "ok": false
+  },
+  {
+   "id": "dst-gap",
+   "ok": false
+  },
+  {
+   "id": "invalid-month",
+   "ok": false
+  },
+  {
+   "id": "invalid-tz",
+   "ok": false
+  },
+  {
+   "id": "invalid-empty-points",
+   "ok": false
+  }
+ ]
+}

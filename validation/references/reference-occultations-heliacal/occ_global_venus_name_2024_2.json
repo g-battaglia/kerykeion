@@ -1,0 +1,14 @@
+[
+ {
+  "planet_name": "Venus",
+  "type": "Total",
+  "maximum_jd": 2460408.1792877167,
+  "datestamp": "2024-04-07T16:18:10Z"
+ },
+ {
+  "planet_name": "Venus",
+  "type": "Total",
+  "maximum_jd": 2460558.8739339532,
+  "datestamp": "2024-09-05T08:58:28Z"
+ }
+]

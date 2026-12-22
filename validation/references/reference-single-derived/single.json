@@ -1,0 +1,445 @@
+[
+  {
+    "name": "title_composite",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Composite",
+      "first_name": "John Doe",
+      "second_name": "Jane Doe"
+    },
+    "expected": "Composite Chart: John Doe and Jane Doe"
+  },
+  {
+    "name": "title_composite_long",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Composite",
+      "first_name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "second_name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+    },
+    "expected": "Composite Chart: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\u2026 and BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\u2026"
+  },
+  {
+    "name": "title_single_return_solar",
+    "kind": "title",
+    "payload": {
+      "chart_type": "SingleReturnChart",
+      "name": "John Doe",
+      "iso": "2021-03-20T10:00:00+01:00",
+      "return_type": "Solar"
+    },
+    "expected": "John Doe - Solar Return 2021"
+  },
+  {
+    "name": "title_single_return_lunar",
+    "kind": "title",
+    "payload": {
+      "chart_type": "SingleReturnChart",
+      "name": "John Doe",
+      "iso": "2021-06-15T08:30:00-04:00",
+      "return_type": "Lunar"
+    },
+    "expected": "John Doe - Lunar Return 2021-06"
+  },
+  {
+    "name": "title_single_return_node",
+    "kind": "title",
+    "payload": {
+      "chart_type": "SingleReturnChart",
+      "name": "John Doe",
+      "iso": "2021-06-15T08:30:00-04:00",
+      "return_type": "Lunar_Node_Crossing"
+    },
+    "expected": "John Doe - Node Return 2021-06"
+  },
+  {
+    "name": "title_single_return_neutral",
+    "kind": "title",
+    "payload": {
+      "chart_type": "SingleReturnChart",
+      "name": "John Doe",
+      "iso": "2021-06-15T08:30:00-04:00",
+      "return_type": null
+    },
+    "expected": "John Doe - Return 2021-06"
+  },
+  {
+    "name": "title_natal",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Natal",
+      "name": "John Doe"
+    },
+    "expected": "John Doe - Birth Chart"
+  },
+  {
+    "name": "title_natal_long",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Natal",
+      "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "expected": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\u2026 - Birth Chart"
+  },
+  {
+    "name": "title_transit",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Transit",
+      "first_name": "John Doe",
+      "second_iso": "2020-06-15T08:30:00-04:00"
+    },
+    "expected": "John Doe - Transits for 2020-06-15"
+  },
+  {
+    "name": "title_synastry",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Synastry",
+      "first_name": "John Doe",
+      "second_name": "Jane Doe"
+    },
+    "expected": "Synastry: John Doe and Jane Doe"
+  },
+  {
+    "name": "title_progression",
+    "kind": "title",
+    "payload": {
+      "chart_type": "Progression",
+      "first_name": "John Doe",
+      "second_name": "Jane Doe"
+    },
+    "expected": "Progression: John Doe \u2014 Jane Doe"
+  },
+  {
+    "name": "aspect_title_transit",
+    "kind": "aspect_title",
+    "payload": {
+      "chart_type": "Transit",
+      "first_name": "John Doe"
+    },
+    "expected": "John Doe - Transit aspects"
+  },
+  {
+    "name": "aspect_title_synastry",
+    "kind": "aspect_title",
+    "payload": {
+      "chart_type": "Synastry",
+      "first_name": "John Doe",
+      "second_name": "Jane Doe"
+    },
+    "expected": "John Doe - Jane Doe Synastry aspects"
+  },
+  {
+    "name": "aspect_title_return",
+    "kind": "aspect_title",
+    "payload": {
+      "chart_type": "DualReturnChart"
+    },
+    "expected": "Natal-Return Aspects"
+  },
+  {
+    "name": "aspect_title_progression",
+    "kind": "aspect_title",
+    "payload": {
+      "chart_type": "Progression",
+      "first_name": "John Doe"
+    },
+    "expected": "John Doe - Progression Aspects"
+  },
+  {
+    "name": "info_composite_midpoint",
+    "kind": "info",
+    "payload": {
+      "renderer": "CompositeChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "wheel": {
+        "zodiac": "Tropical"
+      },
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00"
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00"
+      },
+      "is_diurnal": null
+    },
+    "expected": {
+      "top": [
+        "John Doe",
+        "2000-01-01 12:00",
+        "41\u00b054'0\" N 12\u00b030'0\" E",
+        "Jane Doe",
+        "2020-06-15 08:30",
+        "40\u00b042'46\" N / 74\u00b00'22\" W"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "Composite Chart - Midpoints",
+        "",
+        ""
+      ],
+      "lunar": ""
+    }
+  },
+  {
+    "name": "info_composite_davison",
+    "kind": "info",
+    "payload": {
+      "renderer": "CompositeChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "wheel": {
+        "zodiac": "Tropical"
+      },
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00"
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00"
+      },
+      "is_diurnal": true
+    },
+    "expected": {
+      "top": [
+        "John Doe",
+        "2000-01-01 12:00",
+        "41\u00b054'0\" N 12\u00b030'0\" E",
+        "Jane Doe",
+        "2020-06-15 08:30",
+        "40\u00b042'46\" N / 74\u00b00'22\" W"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "Composite Chart - Midpoints",
+        "Diurnality: Diurnal",
+        ""
+      ],
+      "lunar": ""
+    }
+  },
+  {
+    "name": "info_composite_davison_helio",
+    "kind": "info",
+    "payload": {
+      "renderer": "CompositeChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "wheel": {
+        "zodiac": "Tropical",
+        "perspective": "Heliocentric"
+      },
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "perspective": "Heliocentric"
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "perspective": "Heliocentric"
+      },
+      "is_diurnal": true
+    },
+    "expected": {
+      "top": [
+        "John Doe",
+        "2000-01-01 12:00",
+        "41\u00b054'0\" N 12\u00b030'0\" E",
+        "Jane Doe",
+        "2020-06-15 08:30",
+        "40\u00b042'46\" N / 74\u00b00'22\" W"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Heliocentric",
+        "Composite Chart - Midpoints",
+        "",
+        ""
+      ],
+      "lunar": ""
+    }
+  },
+  {
+    "name": "info_single_return_solar",
+    "kind": "info",
+    "payload": {
+      "renderer": "SingleReturnChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "subject": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ],
+        "is_diurnal": false
+      },
+      "return_type": "Solar"
+    },
+    "expected": {
+      "top": [
+        "Info:",
+        "2020-06-15 08:30 [-04:00]",
+        "New York, US",
+        "Latitude: 40\u00b042'46\" North",
+        "Longitude: 74\u00b00'22\" West",
+        "Type: Solar Return"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "",
+        "Diurnality: Nocturnal",
+        "Perspective: Apparent Geocentric",
+        "Lunar phase: Waxing Crescent"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 1 20.0000 20.0000 A 1.7365 10.0000 0 0 1 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>"
+    }
+  },
+  {
+    "name": "info_single_return_moonless",
+    "kind": "info",
+    "payload": {
+      "renderer": "SingleReturnChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "subject": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "lunar": null
+      },
+      "return_type": "Lunar"
+    },
+    "expected": {
+      "top": [
+        "Info:",
+        "2020-06-15 08:30 [-04:00]",
+        "New York, US",
+        "Latitude: 40\u00b042'46\" North",
+        "Longitude: 74\u00b00'22\" West",
+        "Type: Lunar Return"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "",
+        "Diurnality: Diurnal",
+        "Perspective: Apparent Geocentric",
+        ""
+      ],
+      "lunar": ""
+    }
+  },
+  {
+    "name": "info_single_return_node",
+    "kind": "info",
+    "payload": {
+      "renderer": "SingleReturnChartRenderer",
+      "options": {
+        "show_diurnality": true,
+        "show_polar_fallback_note": false,
+        "show_ayanamsa_value": false
+      },
+      "subject": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "lunar": [
+          200.0,
+          "Waning Gibbous"
+        ]
+      },
+      "return_type": "Lunar_Node_Crossing"
+    },
+    "expected": {
+      "top": [
+        "Info:",
+        "2020-06-15 08:30 [-04:00]",
+        "New York, US",
+        "Latitude: 40\u00b042'46\" North",
+        "Longitude: 74\u00b00'22\" West",
+        "Type: Node Return"
+      ],
+      "bottom": [
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "",
+        "Diurnality: Diurnal",
+        "Perspective: Apparent Geocentric",
+        "Lunar phase: Waning Gibbous"
+      ],
+      "lunar": "<g transform=\"rotate(0 20 10)\">\n    <defs>\n        <clipPath id=\"moonPhaseCutOffCircle\">\n            <circle cx=\"20\" cy=\"10\" r=\"10\" />\n        </clipPath>\n    </defs>\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-0)\" />\n    <path d=\"M 20.0000 0.0000 A 10.0000 10.0000 0 0 0 20.0000 20.0000 A 9.3969 10.0000 0 0 0 20.0000 0.0000 Z\" style=\"fill: var(--kerykeion-chart-color-lunar-phase-1)\" clip-path=\"url(#moonPhaseCutOffCircle)\" />\n    <circle cx=\"20\" cy=\"10\" r=\"10\" style=\"fill: none; stroke: var(--kerykeion-chart-color-lunar-phase-0); stroke-width: 0.5px; stroke-opacity: 0.5\" />\n</g>"
+    }
+  }
+]

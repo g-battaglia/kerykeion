@@ -1,0 +1,1 @@
+Kerykeion 6.0.3 at f7608a1dee404afc16a440e4bf565eeeec46bcbd (read-only https://github.com/g-battaglia/kerykeion); pure chart-grid emitters, synthetic fixed inputs, no backend, no network.

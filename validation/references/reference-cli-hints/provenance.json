@@ -1,0 +1,15 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "python": "3.14.6",
+  "method": "real stdlib difflib plus the real pinned helpers exec-ed from `git show <pin>` (subject_resolver over the real literals blob; info.literals with commands._shared exec-ed for real and wired in; introspect exec-ed for real; profiles exec-ed for real over real pydantic with list_profiles stubbed to a fixed store; no backend import)",
+  "files": {
+    "cli/kerykeion_cli/subject_resolver.py": "3a5b7c959698eb81d08ef0adde937def4ec9f799fc1604606a0a67ae5bca2763",
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/info.py": "8905f7e75ed8501caeab5ce9d77db2ec4d5cc5e0794e4a84d8753afba5ee5b21",
+    "cli/kerykeion_cli/introspect.py": "ad6c5fcdc634f0a15b583fafd88f0258d58d0524511a00ecf84a2e44f7e2c60d",
+    "cli/kerykeion_cli/profiles.py": "b8e41cd23b965a518adb37a969454dae62241ffc1572bd5f2cd7dbf0ca1a9ced",
+    "kerykeion/schemas/literals.py": "986fbe8aa7c33e3b185ceb968ebadd2f8e81cd0a286a8c511f98a360656525ee"
+  },
+  "scope": "difflib close-match hints for resolve_sidereal_mode, info literals, introspect._coerce_literal (string choices) and profile names, plus a raw matcher battery"
+}

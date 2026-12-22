@@ -1,0 +1,520 @@
+[
+  {
+    "name": "transit_basic_zero",
+    "kind": "packing",
+    "payload": {
+      "renderer": "TransitChartRenderer",
+      "chart_type": "Transit",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": true,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Natal Diurnal \u00b7 Transit Nocturnal",
+        "Transit Lunar phase: Waxing Crescent"
+      ],
+      "offsets": {
+        "lunar_phase": 0.0,
+        "bottom_left": 0.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Natal Diurnal \u00b7 Transit Nocturnal",
+        "Transit Lunar phase: Waxing Crescent"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 0
+    }
+  },
+  {
+    "name": "transit_basic_grown",
+    "kind": "packing",
+    "payload": {
+      "renderer": "TransitChartRenderer",
+      "chart_type": "Transit",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": true,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Natal Diurnal \u00b7 Transit Nocturnal",
+        "Transit Lunar phase: Waxing Crescent"
+      ],
+      "offsets": {
+        "lunar_phase": 250.0,
+        "bottom_left": 250.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Natal Diurnal \u00b7 Transit Nocturnal",
+        "Transit Lunar phase: Waxing Crescent"
+      ],
+      "lunar_phase_translate_y": 264,
+      "bottom_left_translate_y": 250
+    }
+  },
+  {
+    "name": "transit_helio_moonless_zero",
+    "kind": "packing",
+    "payload": {
+      "renderer": "TransitChartRenderer",
+      "chart_type": "Transit",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "perspective": "Heliocentric",
+        "is_diurnal": true,
+        "lunar": null
+      },
+      "disc_present": false,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric",
+        "Natal Diurnal",
+        ""
+      ],
+      "offsets": {
+        "lunar_phase": 0.0,
+        "bottom_left": 0.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric",
+        "Natal Diurnal"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 30
+    }
+  },
+  {
+    "name": "transit_helio_moonless_grown",
+    "kind": "packing",
+    "payload": {
+      "renderer": "TransitChartRenderer",
+      "chart_type": "Transit",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "perspective": "Heliocentric",
+        "is_diurnal": true,
+        "lunar": null
+      },
+      "disc_present": false,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric",
+        "Natal Diurnal",
+        ""
+      ],
+      "offsets": {
+        "lunar_phase": 250.0,
+        "bottom_left": 250.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Heliocentric",
+        "Natal Diurnal"
+      ],
+      "lunar_phase_translate_y": 264,
+      "bottom_left_translate_y": 280
+    }
+  },
+  {
+    "name": "synastry_basic_zero",
+    "kind": "packing",
+    "payload": {
+      "renderer": "SynastryChartRenderer",
+      "chart_type": "Synastry",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": false,
+      "rows": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "John Diurnal \u00b7 Jane Nocturnal"
+      ],
+      "offsets": {
+        "lunar_phase": 0.0,
+        "bottom_left": 0.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "John Diurnal \u00b7 Jane Nocturnal"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 30
+    }
+  },
+  {
+    "name": "synastry_basic_grown",
+    "kind": "packing",
+    "payload": {
+      "renderer": "SynastryChartRenderer",
+      "chart_type": "Synastry",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2020-06-15T08:30:00-04:00",
+        "iso_utc": "2020-06-15T12:30:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": false,
+      "rows": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "John Diurnal \u00b7 Jane Nocturnal"
+      ],
+      "offsets": {
+        "lunar_phase": 250.0,
+        "bottom_left": 250.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Placidus Houses",
+        "Perspective: Apparent Geocentric",
+        "John Diurnal \u00b7 Jane Nocturnal"
+      ],
+      "lunar_phase_translate_y": 264,
+      "bottom_left_translate_y": 280
+    }
+  },
+  {
+    "name": "progression_directed_zero",
+    "kind": "packing",
+    "payload": {
+      "renderer": "ProgressionChartRenderer",
+      "chart_type": "Progression",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": true,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "",
+        "Progression Lunar phase: Waxing Crescent"
+      ],
+      "offsets": {
+        "lunar_phase": 0.0,
+        "bottom_left": 0.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Progression Lunar phase: Waxing Crescent"
+      ],
+      "lunar_phase_translate_y": 14,
+      "bottom_left_translate_y": 0
+    }
+  },
+  {
+    "name": "progression_directed_grown",
+    "kind": "packing",
+    "payload": {
+      "renderer": "ProgressionChartRenderer",
+      "chart_type": "Progression",
+      "first": {
+        "name": "John Doe",
+        "city": "Rome",
+        "nation": "IT",
+        "lat": 41.9,
+        "lng": 12.5,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": true
+      },
+      "second": {
+        "name": "Jane Doe",
+        "city": "New York",
+        "nation": "US",
+        "lat": 40.7128,
+        "lng": -74.006,
+        "iso_local": "2000-01-01T12:00:00+01:00",
+        "iso_utc": "2000-01-01T11:00:00+00:00",
+        "is_diurnal": false,
+        "lunar": [
+          100.0,
+          "Waxing Crescent"
+        ]
+      },
+      "disc_present": true,
+      "rows": [
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "",
+        "Progression Lunar phase: Waxing Crescent"
+      ],
+      "offsets": {
+        "lunar_phase": 250.0,
+        "bottom_left": 250.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "Zodiac: Tropical",
+        "Domification: Placidus",
+        "Perspective: Apparent Geocentric",
+        "Progression Lunar phase: Waxing Crescent"
+      ],
+      "lunar_phase_translate_y": 264,
+      "bottom_left_translate_y": 250
+    }
+  },
+  {
+    "name": "empty_zero",
+    "kind": "packing",
+    "payload": {
+      "renderer": "synthetic",
+      "chart_type": "Synastry",
+      "disc_present": false,
+      "rows": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "offsets": {
+        "lunar_phase": 0.0,
+        "bottom_left": 0.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "lunar_phase_translate_y": 0,
+      "bottom_left_translate_y": 0
+    }
+  },
+  {
+    "name": "empty_grown",
+    "kind": "packing",
+    "payload": {
+      "renderer": "synthetic",
+      "chart_type": "Synastry",
+      "disc_present": false,
+      "rows": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "offsets": {
+        "lunar_phase": 250.0,
+        "bottom_left": 250.0
+      }
+    },
+    "expected": {
+      "bottom": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "lunar_phase_translate_y": 250,
+      "bottom_left_translate_y": 250
+    }
+  }
+]

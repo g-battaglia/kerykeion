@@ -1,0 +1,1 @@
+Cannot serialize an empty list: its element type is ambiguous. For an intentionally empty midpoints set call midpoints_to_context([]) directly.

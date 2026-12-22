@@ -1,0 +1,48 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "MoonPhaseDetailsFactory.from_subject direct calls",
+ "cases": {
+  "overview_rome": {
+   "subject": "Rome 1990-06-15 12:00 Europe/Rome"
+  },
+  "overview_sydney": {
+   "subject": "Sydney 2025-01-15 22:30 Australia/Sydney"
+  },
+  "overview_polar_day": {
+   "subject": "Longyearbyen 2026-06-21 12:00 Europe/Oslo"
+  },
+  "overview_polar_night": {
+   "subject": "Longyearbyen 2026-12-21 12:00 Europe/Oslo"
+  },
+  "overview_dst_fold": {
+   "subject": "Havana 2026-11-01 12:00 America/Havana"
+  },
+  "overview_dst_gap": {
+   "subject": "Santiago 2026-09-06 12:00 America/Santiago"
+  },
+  "overview_kathmandu": {
+   "subject": "Kathmandu 2025-04-14 08:15 Asia/Kathmandu"
+  },
+  "overview_sidereal": {
+   "subject": "Rome 1990-06-15 12:00 Europe/Rome, Sidereal LAHIRI",
+   "note": "instants identical to the tropical payload, signs shifted"
+  },
+  "overview_heliocentric": {
+   "subject": "Rome 1990-01-01 12:00 Europe/Rome, Heliocentric",
+   "lunar_phase_present": false
+  },
+  "overview_new_moon": {
+   "subject": "Rome 2025-04-27 22:31 Europe/Rome"
+  },
+  "overview_full_moon": {
+   "subject": "Rome 2025-04-13 02:22 Europe/Rome"
+  },
+  "bce_probe": {
+   "outcome": "KerykeionException: Cannot calculate Sun for JD 1538512.9652893518: calc_ut: Cannot calculate Sun (ID 0) for JD 1538512.965289 (-500-03-16): date is outside ephemeris range.\n  Supported range: JD 2287184.5 to 2688976.5 (1549-12-31 to 2650-01-25)\n  Ephemeris file: de440.bsp. The date is likely outside the range covered by the loaded ephemeris data."
+  }
+ }
+}

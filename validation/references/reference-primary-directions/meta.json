@@ -1,0 +1,77 @@
+{
+ "cases": {
+  "rome": {
+   "julian_day": 2447892.9583333335,
+   "lat": 41.9028,
+   "lng": 12.4964,
+   "ayanamsa_value": null,
+   "obliquity": 23.44236570564836,
+   "ramc": 278.33480069483153,
+   "variants": {
+    "default": {
+     "count": 339
+    },
+    "naibod": {
+     "count": 332,
+     "rate_key": "naibod"
+    },
+    "window": {
+     "count": 99,
+     "max_years": 30
+    },
+    "subset": {
+     "count": 84,
+     "aspects": [
+      "conjunction",
+      "opposition"
+     ]
+    }
+   }
+  },
+  "sydney": {
+   "julian_day": 2448057.4375,
+   "lat": -33.8688,
+   "lng": 151.2093,
+   "ayanamsa_value": null,
+   "obliquity": 23.442035802003744,
+   "ramc": 31.666415742557604,
+   "variants": {
+    "default": {
+     "count": 328
+    }
+   }
+  },
+  "sidereal": {
+   "julian_day": 2446134.71875,
+   "lat": 41.9028,
+   "lng": 12.4964,
+   "ayanamsa_value": 23.6466099652508,
+   "obliquity": 23.442971410208532,
+   "ramc": 259.0742984663784,
+   "variants": {
+    "default": {
+     "count": 356
+    }
+   }
+  },
+  "topo": {
+   "julian_day": 2447892.9583333335,
+   "lat": 41.9028,
+   "lng": 12.4964,
+   "ayanamsa_value": null,
+   "obliquity": 23.44236570564836,
+   "ramc": 278.33480069483153,
+   "variants": {
+    "default": {
+     "count": 340
+    }
+   }
+  }
+ },
+ "errors": {
+  "rate_key": "Unknown rate_key 'bogus': expected 'ptolemy' or 'naibod'.",
+  "max_years_negative": "max_years must be a finite non-negative number.",
+  "max_years_nan": "max_years must be a finite non-negative number.",
+  "aspects_unknown": "Unknown primary-direction aspects: ['quincunx']. Valid values: conjunction, sextile, square, trine, opposition."
+ }
+}

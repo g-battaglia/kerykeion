@@ -1,0 +1,11 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned sky helpers exec-ed from `git show <pin>` (_shared exec-ed for real and wired in; normalize_zodiac_type AST-extracted from kerykeion/utilities/core.py and exec-ed for real; subject_resolver.resolve_subject script-stubbed with queued subjects; kerykeion factories raise if touched, never touched)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/commands/sky.py": "fa100bc168ba8914a2cc2ca7f68e88d2471c340732537c13762def6cf8bcbbc5",
+    "kerykeion/utilities/core.py": "8b459574cf90710cd9d65056ed32c6a87171dbd0f37d312f2b5ff7142f7bcc28"
+  },
+  "scope": "sky _zodiac_kwargs/_location/_profile_tz/_attach_tz_offset/_moment/_range_query, voc guards, eclipses half-place guard, phenomena spec guard, occultations guards"
+}

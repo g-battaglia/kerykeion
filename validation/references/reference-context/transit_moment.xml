@@ -1,0 +1,5 @@
+<transit_moment date="2026-01-01T00:00:00Z">
+  <aspects count="1">
+    <aspect type="opposition" p1_name="Sun" p1_owner="Karl" p2_name="Mercury" p2_owner="Transit" orb="6.42" angle="180" />
+  </aspects>
+</transit_moment>

@@ -1,0 +1,14 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "cases": {
+  "subject_day": "tropical Rome chart, day sect",
+  "subject_night": "tropical Rome chart, night sect",
+  "subject_sidereal": "sidereal Lahiri Rome chart",
+  "subject_southern": "tropical Sydney chart, southern hemisphere",
+  "dominants": "3 schools x option matrix (see cases.json); almuten inputs include the dumped prenatal syzygy"
+ }
+}

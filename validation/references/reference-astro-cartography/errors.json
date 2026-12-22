@@ -1,0 +1,17 @@
+{
+ "planets_unknown": "Unknown astro-cartography planets: ['Vulcan']. Valid values: Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto.",
+ "planets_string": "planets must be a sequence of supported planet names, not a string.",
+ "step_zero": "step must be a finite positive number of degrees, got 0.",
+ "step_negative": "step must be a finite positive number of degrees, got -1.0.",
+ "step_nan": "step must be a finite positive number of degrees, got nan.",
+ "step_inf": "step must be a finite positive number of degrees, got inf.",
+ "step_string": "step must be a finite positive number of degrees, got '1.0'.",
+ "step_bool": "step must be a finite positive number of degrees, got True.",
+ "lat_range_short": "lat_range must contain exactly two numeric latitudes, got (-10.0,).",
+ "lat_range_wide": "lat_range must stay within -90..90 degrees, got (-100.0, 10.0).",
+ "lat_range_high": "lat_range must stay within -90..90 degrees, got (-10.0, 91.0).",
+ "lat_range_inverted": "lat_range must be (min, max) with min <= max, got (20.0, 10.0).",
+ "lat_range_nan": "lat_range bounds must be finite, got (nan, 10.0).",
+ "lat_range_string": "lat_range must contain exactly two numeric latitudes, got 'xx'.",
+ "grid_limit": "Requested ACG grid exceeds the 1,000,000-point safety limit. Increase step, narrow lat_range, or request fewer planets."
+}

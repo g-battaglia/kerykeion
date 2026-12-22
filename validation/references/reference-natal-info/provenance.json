@@ -1,0 +1,7 @@
+{
+  "engine": "kerykeion",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (synthetic subjects, pure renderer formatting)",
+  "packing": "exec of the verbatim post-renderer packing block extracted from the pinned kerykeion/charts/drawer.py"
+}

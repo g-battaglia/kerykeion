@@ -1,0 +1,6 @@
+{
+ "rate_key": "Unknown rate_key 'bogus': expected 'ptolemy' or 'naibod'.",
+ "max_years_negative": "max_years must be a finite non-negative number.",
+ "max_years_nan": "max_years must be a finite non-negative number.",
+ "aspects_unknown": "Unknown primary-direction aspects: ['quincunx']. Valid values: conjunction, sextile, square, trine, opposition."
+}

@@ -1,0 +1,11 @@
+{
+  "engine": "cpython-stdlib",
+  "python_version": "3.14.6",
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "backend": "none (string.Template formatting only)",
+  "call_sites": [
+    "kerykeion/charts/drawer.py generate_svg_string (chart.xml)",
+    "kerykeion/charts/drawer.py wheel-only / grid-only variants"
+  ]
+}

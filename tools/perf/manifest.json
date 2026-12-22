@@ -1,0 +1,1208 @@
+{
+  "schema_version": 1,
+  "source_pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "method": {
+    "min_repetitions": 30,
+    "min_seconds": 2.0,
+    "sample_target_ns": 100000000,
+    "warmup": 3,
+    "min_warmup_seconds": 2.0,
+    "max_spread_pct": 10.0,
+    "attempts": 2,
+    "cli_wait": "blocking; isolated worker owns timeout",
+    "spread": "100 * (p90 - p10) / median"
+  },
+  "defaults": {
+    "subject": {
+      "name": "Performance subject",
+      "year": 1990,
+      "month": 7,
+      "day": 15,
+      "hour": 18,
+      "minute": 0,
+      "lat": 51.5074,
+      "lng": -0.1278,
+      "tz_str": "Europe/London",
+      "online": false,
+      "active_points": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto"
+      ]
+    },
+    "second_subject": {
+      "name": "Second subject",
+      "year": 1985,
+      "month": 3,
+      "day": 20,
+      "hour": 9,
+      "minute": 30,
+      "lat": 41.9028,
+      "lng": 12.4964,
+      "tz_str": "Europe/Rome",
+      "online": false,
+      "active_points": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto"
+      ]
+    },
+    "return_year": 2026
+  },
+  "cases": [
+    {
+      "id": "subject.modern",
+      "family": "subject",
+      "operation": "subject",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "subject": {}
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "subject.bce",
+      "family": "subject",
+      "operation": "subject",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "subject": {
+          "year": -44,
+          "tz_str": "Etc/UTC"
+        }
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "subject.polar",
+      "family": "subject",
+      "operation": "subject",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "subject": {
+          "lat": 78.2232,
+          "lng": 15.6469,
+          "tz_str": "Arctic/Longyearbyen"
+        }
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "subject.sidereal",
+      "family": "subject",
+      "operation": "subject",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "subject": {
+          "zodiac_type": "Sidereal",
+          "sidereal_mode": "LAHIRI"
+        }
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "subject.composite",
+      "family": "subject",
+      "operation": "composite",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "subject.relocated",
+      "family": "subject",
+      "operation": "relocated",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "lat": 40.7128,
+        "lng": -74.006,
+        "city": "New York",
+        "nation": "US",
+        "tz_str": "America/New_York"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.natal",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Natal"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.natal",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Natal",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.synastry",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Synastry"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.synastry",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Synastry",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.transit",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Transit"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.transit",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Transit",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.composite",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Composite"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.composite",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Composite",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.return",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "DualReturnChart"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.return",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "DualReturnChart",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.singlereturn",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "SingleReturnChart"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.singlereturn",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "SingleReturnChart",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "chart_data.progression",
+      "family": "chart_data",
+      "operation": "chart_data",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Progression"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.progression",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Progression",
+        "style": "modern"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "svg.natal_classic",
+      "family": "charts",
+      "operation": "svg",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "chart_type": "Natal",
+        "style": "classic"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.5,
+        "core": 3.0
+      }
+    },
+    {
+      "id": "report.natal",
+      "family": "report",
+      "operation": "report",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "context.natal",
+      "family": "context",
+      "operation": "context",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "aspects.natal",
+      "family": "aspects",
+      "operation": "aspects",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "dominants.natal",
+      "family": "dominants",
+      "operation": "dominants",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.lunations",
+      "family": "lunations",
+      "operation": "lunations",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-02-01T00:00:00+00:00",
+        "phases": [
+          "new"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.ingresses",
+      "family": "sign_ingresses",
+      "operation": "ingresses",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-02-01T00:00:00+00:00",
+        "planets": [
+          "Sun"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.stations",
+      "family": "retrograde_stations",
+      "operation": "stations",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-04-01T00:00:00+00:00",
+        "planets": [
+          "Mercury"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.eclipses",
+      "family": "eclipses",
+      "operation": "eclipses",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start_year": 2026,
+        "count": 1
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.occultations",
+      "family": "occultations",
+      "operation": "occultations",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "jd": 2461041.5,
+        "planet_id": 4,
+        "count": 1
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.void_of_course",
+      "family": "void_of_course_moon",
+      "operation": "void_of_course",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-01-03T00:00:00+00:00"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.heliacal",
+      "family": "heliacal",
+      "operation": "heliacal",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "jd": 2461041.5,
+        "planet": "Venus",
+        "lat": 51.5074,
+        "lng": -0.1278
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.fixed_stars",
+      "family": "fixed_stars",
+      "operation": "fixed_stars",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.mundane_aspects",
+      "family": "mundane_aspects",
+      "operation": "mundane_aspects",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-02-01T00:00:00+00:00",
+        "points": [
+          "Sun",
+          "Moon"
+        ],
+        "aspects": [
+          "conjunction"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.planetary_hours",
+      "family": "planetary_hours",
+      "operation": "planetary_hours",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "year": 2026,
+        "month": 1,
+        "day": 15,
+        "hour": 12,
+        "minute": 0,
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "tz_str": "Europe/London"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.phenomena",
+      "family": "planetary_phenomena",
+      "operation": "phenomena",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "planets": [
+          "Mercury",
+          "Venus"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.nodes",
+      "family": "planetary_nodes",
+      "operation": "nodes",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "planets": [
+          "Mercury"
+        ],
+        "method": "mean"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.sun_times",
+      "family": "sun_times",
+      "operation": "sun_times",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "year": 2026,
+        "month": 6,
+        "day": 15,
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "tz_str": "Europe/London"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.moon_phase",
+      "family": "moon_phase_details",
+      "operation": "moon_phase",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.ephemeris",
+      "family": "ephemeris_data",
+      "operation": "ephemeris",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-01-03T00:00:00+00:00"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.transits",
+      "family": "transits",
+      "operation": "transits",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "start": "2026-01-01T00:00:00+00:00",
+        "end": "2026-01-03T00:00:00+00:00"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "events.astrocartography",
+      "family": "astro_cartography",
+      "operation": "astrocartography",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "step": 10.0,
+        "planets": [
+          "Sun"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "techniques.returns",
+      "family": "planetary_returns",
+      "operation": "returns",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "year": 2026,
+        "return_type": "Solar"
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "techniques.progressions",
+      "family": "secondary_progressions",
+      "operation": "progressions",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "target_year": 2026
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "techniques.directions",
+      "family": "primary_directions",
+      "operation": "directions",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "max_years": 20.0,
+        "aspects": [
+          "conjunction"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "ephe.calc_ut",
+      "family": "ephemeris_backend",
+      "operation": "ephe_calc_ut",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "jd": 2461041.5,
+        "body": 0,
+        "flags": 258
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "ephe.houses_ex2",
+      "family": "ephemeris_backend",
+      "operation": "ephe_houses_ex2",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "jd": 2461041.5,
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "house_system": "P",
+        "flags": 0
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "ephe.julday",
+      "family": "ephemeris_backend",
+      "operation": "ephe_julday",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "year": 2026,
+        "month": 1,
+        "day": 1,
+        "hour": 12.0,
+        "calendar": 1
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "cli.natal_json",
+      "family": "cli",
+      "operation": "cli",
+      "surfaces": [
+        "cli"
+      ],
+      "inputs": {
+        "argv": [
+          "natal",
+          "--name",
+          "Performance subject",
+          "--date",
+          "1990-07-15",
+          "--time",
+          "18:00",
+          "--lat",
+          "51.5074",
+          "--lng",
+          "-0.1278",
+          "--tz",
+          "Europe/London",
+          "--offline",
+          "-f",
+          "json"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "cli": 1.0
+      }
+    },
+    {
+      "id": "cli.natal_svg",
+      "family": "cli",
+      "operation": "cli",
+      "surfaces": [
+        "cli"
+      ],
+      "inputs": {
+        "argv": [
+          "natal",
+          "--name",
+          "Performance subject",
+          "--date",
+          "1990-07-15",
+          "--time",
+          "18:00",
+          "--lat",
+          "51.5074",
+          "--lng",
+          "-0.1278",
+          "--tz",
+          "Europe/London",
+          "--offline",
+          "-f",
+          "svg"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "cli": 1.0
+      }
+    },
+    {
+      "id": "cli.natal_report",
+      "family": "cli",
+      "operation": "cli",
+      "surfaces": [
+        "cli"
+      ],
+      "inputs": {
+        "argv": [
+          "natal",
+          "--name",
+          "Performance subject",
+          "--date",
+          "1990-07-15",
+          "--time",
+          "18:00",
+          "--lat",
+          "51.5074",
+          "--lng",
+          "-0.1278",
+          "--tz",
+          "Europe/London",
+          "--offline",
+          "-f",
+          "text"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "cli": 1.0
+      }
+    },
+    {
+      "id": "cli.info_houses",
+      "family": "cli",
+      "operation": "cli",
+      "surfaces": [
+        "cli"
+      ],
+      "inputs": {
+        "argv": [
+          "info",
+          "houses",
+          "-f",
+          "json"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "cli": 1.0
+      }
+    },
+    {
+      "id": "cli.public_names",
+      "family": "cli",
+      "operation": "cli",
+      "surfaces": [
+        "cli"
+      ],
+      "inputs": {
+        "argv": [
+          "call",
+          "--list",
+          "-f",
+          "json"
+        ]
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "cli": 1.0
+      }
+    },
+    {
+      "id": "motion.retrograde",
+      "family": "motion",
+      "operation": "motion",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "point_name": "Mercury",
+        "speed": -0.5
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "firdaria.timeline",
+      "family": "firdaria",
+      "operation": "firdaria",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "target_date": "2026-06-04",
+        "life_cap_years": 120
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "profections.window",
+      "family": "profections",
+      "operation": "profections",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {
+        "target_date": "2026-06-04",
+        "years_before": 3,
+        "years_after": 4
+      },
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "relationship_score.affinity",
+      "family": "relationship_score",
+      "operation": "relationship_score",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "house_comparison.bidirectional",
+      "family": "house_comparison",
+      "operation": "house_comparison",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "horary.indicators",
+      "family": "horary",
+      "operation": "horary",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    },
+    {
+      "id": "receptions.mutual",
+      "family": "receptions",
+      "operation": "receptions",
+      "surfaces": [
+        "python",
+        "core"
+      ],
+      "inputs": {},
+      "source_backend": "libephemeris",
+      "targets": {
+        "python": 1.0,
+        "core": 1.0
+      }
+    }
+  ],
+  "backend": "libephemeris"
+}

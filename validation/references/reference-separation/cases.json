@@ -1,0 +1,3044 @@
+{
+  "constants": {
+    "CENTER": 50.0,
+    "PLANET_MIN_SEPARATION": 7.75,
+    "SYN_OUTER_MIN_SEPARATION": 5.75,
+    "SYN_INNER_MIN_SEPARATION": 9.0,
+    "FEASIBLE_TOTAL_DEGREES": 320.0,
+    "DEFAULT_CLUSTER_CLEARANCE": 0.45,
+    "NATAL_PLANET_GLYPH_Y": 10.22,
+    "NATAL_DEGREES_Y": 14.21,
+    "NATAL_SIGN_Y": 17.89,
+    "NATAL_MINUTES_Y": 21.89,
+    "NATAL_RX_Y": 25.25,
+    "SYN_OUTER_PLANET_GLYPH_Y": 8.38,
+    "SYN_OUTER_DEGREES_Y": 11.82,
+    "SYN_OUTER_SIGN_Y": 14.76,
+    "SYN_OUTER_MINUTES_Y": 17.37,
+    "SYN_OUTER_RX_Y": 19.54,
+    "SYN_INNER_PLANET_GLYPH_Y": 22.68,
+    "SYN_INNER_DEGREES_Y": 26.12,
+    "SYN_INNER_SIGN_Y": 29.06,
+    "SYN_INNER_MINUTES_Y": 31.67,
+    "SYN_INNER_RX_Y": 33.84,
+    "_WRAP_SEARCH_ITERATIONS": 200,
+    "_CLEARANCE_SEARCH_ITERATIONS": 40,
+    "_ORIENTATION_REFINEMENT_ROUNDS": 32
+  },
+  "radii_sets": {
+    "natal": {
+      "glyph": 39.78,
+      "degrees": 35.79,
+      "sign": 32.11,
+      "minutes": 28.11,
+      "rx": 24.75
+    },
+    "dual_outer": {
+      "glyph": 41.62,
+      "degrees": 38.18,
+      "sign": 35.24,
+      "minutes": 32.629999999999995,
+      "rx": 30.46
+    },
+    "dual_inner": {
+      "glyph": 27.32,
+      "degrees": 23.88,
+      "sign": 20.94,
+      "minutes": 18.33,
+      "rx": 16.159999999999997
+    }
+  },
+  "ceilings": {
+    "natal": 7.75,
+    "dual_outer": 5.75,
+    "dual_inner": 9.0
+  },
+  "profiles": {
+    "narrow": {
+      "glyph": [
+        1.2,
+        1.5
+      ],
+      "degrees": [
+        0.9,
+        0.7
+      ],
+      "sign": [
+        0.6,
+        0.6
+      ],
+      "minutes": [
+        0.9,
+        0.7
+      ],
+      "rx": null
+    },
+    "wide": {
+      "glyph": [
+        2.4,
+        2.4
+      ],
+      "degrees": [
+        1.8,
+        1.0
+      ],
+      "sign": [
+        1.1,
+        1.0
+      ],
+      "minutes": [
+        1.8,
+        1.0
+      ],
+      "rx": null
+    },
+    "wide_rx": {
+      "glyph": [
+        2.4,
+        2.4
+      ],
+      "degrees": [
+        1.8,
+        1.0
+      ],
+      "sign": [
+        1.1,
+        1.0
+      ],
+      "minutes": [
+        1.8,
+        1.0
+      ],
+      "rx": [
+        1.2,
+        0.8
+      ]
+    },
+    "station": {
+      "glyph": [
+        2.4,
+        2.4
+      ],
+      "degrees": [
+        1.8,
+        1.0
+      ],
+      "sign": [
+        1.1,
+        1.0
+      ],
+      "minutes": [
+        1.8,
+        1.0
+      ],
+      "rx": [
+        1.3,
+        0.85
+      ]
+    },
+    "cusp_like": {
+      "glyph": [
+        2.66,
+        2.66
+      ],
+      "degrees": [
+        1.1,
+        0.8
+      ],
+      "sign": [
+        0.7,
+        0.7
+      ],
+      "minutes": [
+        1.1,
+        0.8
+      ],
+      "rx": null
+    }
+  },
+  "pair_cases": [
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 4.9690909834121175
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 4.749409882751899
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 7.235374792098609
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.1443815334170795
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 4.9169509226172865
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 7.490611178599247
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.737812033801456
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.484146148597356
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.354691167811929
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.805207015945141
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.548561631290191
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.452823392909874
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.295581706292561
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 4.5620227325738245
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.121047559404468
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 4.5861082854655
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 3.9508275790510345
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 7.033033491785883
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.29558170629256
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 4.562022732573824
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.121047559404467
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.8052070159451405
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.54856163129019
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.452823392909872
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 4.9690909834121175
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 4.749409882751899
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 7.235374792098609
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.805207015945141
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.548561631290191
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.452823392909874
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 4.5861082854655
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 3.9508275790510345
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 7.033033491785883
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 5.8052070159451405
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.548561631290188
+    },
+    {
+      "first": "narrow",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 8.45282339290987
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.5616601921488735
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.5616601921488735
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.265375587780495
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.486394107351969
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.234632564358356
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.413814388809585
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.420551599651701
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.575394210187011
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.413814388809584
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.265375587780495
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.420551599651701
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.575394210187011
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "narrow",
+      "second": "wide",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.265375587780495
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.486394107351969
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.234632564358356
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.413814388809585
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.420551599651701
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.575394210187011
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.413814388809584
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.265375587780495
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.420551599651701
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.575394210187011
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide_rx",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.5616601921488735
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.5616601921488735
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "station",
+      "second": "wide_rx",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.63985780682025
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 0.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.874086628710939
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 15.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.6670473842970175
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 30.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.168107207444719
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 60.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.207762938697457
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 90.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.168107207444717
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 120.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 135.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.63985780682025
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 180.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 225.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 6.207762938697457
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 270.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "required": 7.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "cusp_like",
+      "second": "narrow",
+      "mid_angle": 315.0,
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "required": 9.0
+    },
+    {
+      "first": "wide",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "natal",
+      "clearance": 0.0,
+      "ceiling": 7.75,
+      "required": 7.332893072772809
+    },
+    {
+      "first": "wide",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_outer",
+      "clearance": 0.0,
+      "ceiling": 5.75,
+      "required": 5.75
+    },
+    {
+      "first": "wide",
+      "second": "narrow",
+      "mid_angle": 45.0,
+      "radii": "dual_inner",
+      "clearance": 0.0,
+      "ceiling": 9.0,
+      "required": 9.0
+    }
+  ],
+  "resolve_cases": [
+    {
+      "name": "comfortable3",
+      "angles": [
+        0.0,
+        120.0,
+        240.0
+      ],
+      "profiles": [
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 0.0,
+          "display_angle": 0.0
+        },
+        {
+          "angle": 120.0,
+          "display_angle": 120.0
+        },
+        {
+          "angle": 240.0,
+          "display_angle": 240.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "tight_pair",
+      "angles": [
+        10.0,
+        12.0,
+        200.0
+      ],
+      "profiles": [
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 10.0,
+          "display_angle": 8.468952028223327
+        },
+        {
+          "angle": 12.0,
+          "display_angle": 13.531047971776673
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "stellium",
+      "angles": [
+        10.0,
+        10.8,
+        11.5,
+        12.3,
+        13.1,
+        90.0,
+        200.0,
+        300.0
+      ],
+      "profiles": [
+        "wide",
+        "narrow",
+        "wide_rx",
+        "narrow",
+        "wide",
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 10.0,
+          "display_angle": 358.67650933994116
+        },
+        {
+          "angle": 10.8,
+          "display_angle": 5.046535081536945
+        },
+        {
+          "angle": 11.5,
+          "display_angle": 11.432449378748629
+        },
+        {
+          "angle": 12.3,
+          "display_angle": 17.910562117306256
+        },
+        {
+          "angle": 13.1,
+          "display_angle": 24.633944082467053
+        },
+        {
+          "angle": 90.0,
+          "display_angle": 90.0
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        },
+        {
+          "angle": 300.0,
+          "display_angle": 300.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "seam_crowd",
+      "angles": [
+        350.0,
+        355.0,
+        2.0,
+        180.0
+      ],
+      "profiles": [
+        "narrow",
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 2.0,
+          "display_angle": 2.0
+        },
+        {
+          "angle": 180.0,
+          "display_angle": 180.0
+        },
+        {
+          "angle": 350.0,
+          "display_angle": 349.99401546318643
+        },
+        {
+          "angle": 355.0,
+          "display_angle": 355.0059845368136
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "exact_tie",
+      "angles": [
+        45.0,
+        45.0,
+        45.0,
+        45.0,
+        200.0
+      ],
+      "profiles": [
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 45.0,
+          "display_angle": 33.375
+        },
+        {
+          "angle": 45.0,
+          "display_angle": 41.125
+        },
+        {
+          "angle": 45.0,
+          "display_angle": 48.875
+        },
+        {
+          "angle": 45.0,
+          "display_angle": 56.625
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "natal14",
+      "angles": [
+        7.5,
+        23.0,
+        24.2,
+        61.0,
+        88.4,
+        102.1,
+        130.0,
+        131.9,
+        175.3,
+        210.0,
+        262.7,
+        289.0,
+        305.5,
+        340.0
+      ],
+      "profiles": [
+        "narrow",
+        "wide",
+        "wide_rx",
+        "narrow",
+        "wide",
+        "narrow",
+        "cusp_like",
+        "wide",
+        "narrow",
+        "station",
+        "wide",
+        "narrow",
+        "wide_rx",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 7.5,
+          "display_angle": 7.5
+        },
+        {
+          "angle": 23.0,
+          "display_angle": 19.725000000000023
+        },
+        {
+          "angle": 24.2,
+          "display_angle": 27.475000000000023
+        },
+        {
+          "angle": 61.0,
+          "display_angle": 61.0
+        },
+        {
+          "angle": 88.4,
+          "display_angle": 88.39999999999998
+        },
+        {
+          "angle": 102.1,
+          "display_angle": 102.10000000000002
+        },
+        {
+          "angle": 130.0,
+          "display_angle": 127.07499999999999
+        },
+        {
+          "angle": 131.9,
+          "display_angle": 134.825
+        },
+        {
+          "angle": 175.3,
+          "display_angle": 175.29999999999995
+        },
+        {
+          "angle": 210.0,
+          "display_angle": 210.0
+        },
+        {
+          "angle": 262.7,
+          "display_angle": 262.7
+        },
+        {
+          "angle": 289.0,
+          "display_angle": 289.0
+        },
+        {
+          "angle": 305.5,
+          "display_angle": 305.5
+        },
+        {
+          "angle": 340.0,
+          "display_angle": 340.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "oversubscribed52",
+      "angles": [
+        0.0,
+        7.223076923076923,
+        14.446153846153846,
+        20.76923076923077,
+        27.992307692307694,
+        35.215384615384615,
+        41.53846153846154,
+        48.76153846153846,
+        55.98461538461539,
+        62.30769230769231,
+        69.53076923076922,
+        76.75384615384615,
+        83.07692307692308,
+        90.3,
+        97.52307692307691,
+        103.84615384615384,
+        111.06923076923077,
+        118.29230769230769,
+        124.61538461538461,
+        131.83846153846156,
+        139.06153846153845,
+        145.3846153846154,
+        152.60769230769233,
+        159.83076923076922,
+        166.15384615384616,
+        173.37692307692308,
+        180.6,
+        186.92307692307693,
+        194.14615384615385,
+        201.36923076923077,
+        207.69230769230768,
+        214.91538461538462,
+        222.13846153846154,
+        228.46153846153845,
+        235.6846153846154,
+        242.90769230769232,
+        249.23076923076923,
+        256.45384615384614,
+        263.6769230769231,
+        270.0,
+        277.2230769230769,
+        284.4461538461539,
+        290.7692307692308,
+        297.9923076923077,
+        305.21538461538466,
+        311.53846153846155,
+        318.76153846153846,
+        325.9846153846154,
+        332.3076923076923,
+        339.53076923076924,
+        346.75384615384615,
+        353.0769230769231
+      ],
+      "profiles": [
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide",
+        "wide"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 0.0,
+          "display_angle": 0.0
+        },
+        {
+          "angle": 7.223076923076923,
+          "display_angle": 7.223076923076917
+        },
+        {
+          "angle": 14.446153846153846,
+          "display_angle": 14.446153846153834
+        },
+        {
+          "angle": 20.76923076923077,
+          "display_angle": 20.769230769230774
+        },
+        {
+          "angle": 27.992307692307694,
+          "display_angle": 27.99230769230769
+        },
+        {
+          "angle": 35.215384615384615,
+          "display_angle": 35.206307561234325
+        },
+        {
+          "angle": 41.53846153846154,
+          "display_angle": 41.547538592611886
+        },
+        {
+          "angle": 48.76153846153846,
+          "display_angle": 48.761538461538464
+        },
+        {
+          "angle": 55.98461538461539,
+          "display_angle": 55.97553833046504
+        },
+        {
+          "angle": 62.30769230769231,
+          "display_angle": 62.3167693618426
+        },
+        {
+          "angle": 69.53076923076922,
+          "display_angle": 69.53076923076924
+        },
+        {
+          "angle": 76.75384615384615,
+          "display_angle": 76.75384615384615
+        },
+        {
+          "angle": 83.07692307692308,
+          "display_angle": 83.0769230769231
+        },
+        {
+          "angle": 90.3,
+          "display_angle": 90.30000000000001
+        },
+        {
+          "angle": 97.52307692307691,
+          "display_angle": 97.52307692307693
+        },
+        {
+          "angle": 103.84615384615384,
+          "display_angle": 103.84615384615381
+        },
+        {
+          "angle": 111.06923076923077,
+          "display_angle": 111.06923076923078
+        },
+        {
+          "angle": 118.29230769230769,
+          "display_angle": 118.28323063815742
+        },
+        {
+          "angle": 124.61538461538461,
+          "display_angle": 124.62446166953498
+        },
+        {
+          "angle": 131.83846153846156,
+          "display_angle": 131.83846153846156
+        },
+        {
+          "angle": 139.06153846153845,
+          "display_angle": 139.05246140738814
+        },
+        {
+          "angle": 145.3846153846154,
+          "display_angle": 145.3936924387657
+        },
+        {
+          "angle": 152.60769230769233,
+          "display_angle": 152.60769230769233
+        },
+        {
+          "angle": 159.83076923076922,
+          "display_angle": 159.8307692307692
+        },
+        {
+          "angle": 166.15384615384616,
+          "display_angle": 166.1538461538462
+        },
+        {
+          "angle": 173.37692307692308,
+          "display_angle": 173.37692307692305
+        },
+        {
+          "angle": 180.6,
+          "display_angle": 180.60000000000002
+        },
+        {
+          "angle": 186.92307692307693,
+          "display_angle": 186.9230769230769
+        },
+        {
+          "angle": 194.14615384615385,
+          "display_angle": 194.14615384615388
+        },
+        {
+          "angle": 201.36923076923077,
+          "display_angle": 201.36923076923074
+        },
+        {
+          "angle": 207.69230769230768,
+          "display_angle": 207.69230769230762
+        },
+        {
+          "angle": 214.91538461538462,
+          "display_angle": 214.9153846153846
+        },
+        {
+          "angle": 222.13846153846154,
+          "display_angle": 222.12938448431123
+        },
+        {
+          "angle": 228.46153846153845,
+          "display_angle": 228.4706155156888
+        },
+        {
+          "angle": 235.6846153846154,
+          "display_angle": 235.68461538461543
+        },
+        {
+          "angle": 242.90769230769232,
+          "display_angle": 242.89861525354195
+        },
+        {
+          "angle": 249.23076923076923,
+          "display_angle": 249.23984628491962
+        },
+        {
+          "angle": 256.45384615384614,
+          "display_angle": 256.45384615384614
+        },
+        {
+          "angle": 263.6769230769231,
+          "display_angle": 263.6769230769231
+        },
+        {
+          "angle": 270.0,
+          "display_angle": 270.0
+        },
+        {
+          "angle": 277.2230769230769,
+          "display_angle": 277.2230769230769
+        },
+        {
+          "angle": 284.4461538461539,
+          "display_angle": 284.4461538461539
+        },
+        {
+          "angle": 290.7692307692308,
+          "display_angle": 290.7692307692308
+        },
+        {
+          "angle": 297.9923076923077,
+          "display_angle": 297.9923076923077
+        },
+        {
+          "angle": 305.21538461538466,
+          "display_angle": 305.2063075612343
+        },
+        {
+          "angle": 311.53846153846155,
+          "display_angle": 311.5475385926119
+        },
+        {
+          "angle": 318.76153846153846,
+          "display_angle": 318.76153846153846
+        },
+        {
+          "angle": 325.9846153846154,
+          "display_angle": 325.9755383304651
+        },
+        {
+          "angle": 332.3076923076923,
+          "display_angle": 332.31676936184266
+        },
+        {
+          "angle": 339.53076923076924,
+          "display_angle": 339.53076923076924
+        },
+        {
+          "angle": 346.75384615384615,
+          "display_angle": 346.75384615384615
+        },
+        {
+          "angle": 353.0769230769231,
+          "display_angle": 353.0769230769231
+        }
+      ],
+      "logs": [
+        {
+          "level": "INFO",
+          "message": "Modern decluttering: 52 points ask for more arc than the wheel has; the air between clusters was reduced from 0.45 to 0.00 wheel units so the points could stay nearer their true degrees."
+        }
+      ]
+    },
+    {
+      "name": "uniform_fallback",
+      "angles": [
+        10.0,
+        10.8,
+        11.5,
+        12.3,
+        13.1,
+        90.0,
+        200.0,
+        300.0
+      ],
+      "profiles": [
+        "wide",
+        "narrow",
+        "wide_rx",
+        "narrow",
+        "wide",
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": null,
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 10.0,
+          "display_angle": 356.03999999999996
+        },
+        {
+          "angle": 10.8,
+          "display_angle": 3.7899999999999636
+        },
+        {
+          "angle": 11.5,
+          "display_angle": 11.539999999999964
+        },
+        {
+          "angle": 12.3,
+          "display_angle": 19.289999999999964
+        },
+        {
+          "angle": 13.1,
+          "display_angle": 27.039999999999964
+        },
+        {
+          "angle": 90.0,
+          "display_angle": 90.0
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        },
+        {
+          "angle": 300.0,
+          "display_angle": 300.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "mixed_missing",
+      "angles": [
+        10.0,
+        10.8,
+        11.5,
+        12.3,
+        13.1,
+        90.0,
+        200.0,
+        300.0
+      ],
+      "profiles": [
+        "wide",
+        null,
+        "wide_rx",
+        null,
+        "wide",
+        "narrow",
+        "narrow",
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 10.0,
+          "display_angle": 356.04
+        },
+        {
+          "angle": 10.8,
+          "display_angle": 3.7900000000000205
+        },
+        {
+          "angle": 11.5,
+          "display_angle": 11.54000000000002
+        },
+        {
+          "angle": 12.3,
+          "display_angle": 19.29000000000002
+        },
+        {
+          "angle": 13.1,
+          "display_angle": 27.04000000000002
+        },
+        {
+          "angle": 90.0,
+          "display_angle": 90.0
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        },
+        {
+          "angle": 300.0,
+          "display_angle": 300.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "dual_outer",
+      "angles": [
+        40.0,
+        42.5,
+        44.0,
+        150.0,
+        260.0,
+        261.5
+      ],
+      "profiles": [
+        "wide",
+        "narrow",
+        "wide_rx",
+        "narrow",
+        "wide",
+        "narrow"
+      ],
+      "radii": "dual_outer",
+      "clearance": 0.45,
+      "ceiling": 5.75,
+      "placed": [
+        {
+          "angle": 40.0,
+          "display_angle": 36.416666666666664
+        },
+        {
+          "angle": 42.5,
+          "display_angle": 42.166666666666664
+        },
+        {
+          "angle": 44.0,
+          "display_angle": 47.916666666666664
+        },
+        {
+          "angle": 150.0,
+          "display_angle": 150.0
+        },
+        {
+          "angle": 260.0,
+          "display_angle": 257.92557510894505
+        },
+        {
+          "angle": 261.5,
+          "display_angle": 263.57442489105495
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "dual_inner",
+      "angles": [
+        40.0,
+        42.5,
+        44.0,
+        150.0,
+        260.0,
+        261.5
+      ],
+      "profiles": [
+        "wide",
+        "narrow",
+        "wide_rx",
+        "narrow",
+        "wide",
+        "narrow"
+      ],
+      "radii": "dual_inner",
+      "clearance": 0.45,
+      "ceiling": 9.0,
+      "placed": [
+        {
+          "angle": 40.0,
+          "display_angle": 33.166666666666664
+        },
+        {
+          "angle": 42.5,
+          "display_angle": 42.166666666666664
+        },
+        {
+          "angle": 44.0,
+          "display_angle": 51.166666666666664
+        },
+        {
+          "angle": 150.0,
+          "display_angle": 150.0
+        },
+        {
+          "angle": 260.0,
+          "display_angle": 256.25
+        },
+        {
+          "angle": 261.5,
+          "display_angle": 265.25
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "rx_asymmetry",
+      "angles": [
+        30.0,
+        33.0,
+        200.0
+      ],
+      "profiles": [
+        "wide_rx",
+        "narrow",
+        "station"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 30.0,
+          "display_angle": 27.825896990480878
+        },
+        {
+          "angle": 33.0,
+          "display_angle": 35.174103009519115
+        },
+        {
+          "angle": 200.0,
+          "display_angle": 200.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "singleton",
+      "angles": [
+        300.0
+      ],
+      "profiles": [
+        "narrow"
+      ],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [
+        {
+          "angle": 300.0,
+          "display_angle": 300.0
+        }
+      ],
+      "logs": []
+    },
+    {
+      "name": "empty",
+      "angles": [],
+      "profiles": [],
+      "radii": "natal",
+      "clearance": 0.45,
+      "ceiling": 7.75,
+      "placed": [],
+      "logs": []
+    }
+  ]
+}

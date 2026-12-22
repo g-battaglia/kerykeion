@@ -1,0 +1,10 @@
+=================
+Mutual Receptions
+=================
+
++Mutual Receptions-------------+------------+
+| First Planet | Second Planet | Type       |
++--------------+---------------+------------+
+| Moon         | Venus         | Exaltation |
+| Moon         | Jupiter       | Domicile   |
++--------------+---------------+------------+

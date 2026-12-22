@@ -1,0 +1,39 @@
+[package]
+name = "kerykeion-cli"
+version = "7.0.0-beta.1"
+edition = "2024"
+rust-version = "1.98.1"
+license = "AGPL-3.0-only"
+description = "Kerykeion command-line interface with native LibEphemeris default"
+publish = false
+
+[lib]
+name = "kerykeion_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kerykeion"
+path = "src/main.rs"
+# Command services are documented by the library; avoid colliding with core docs.
+doc = false
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std", "now"] }
+kerykeion-core = { path = "../.." }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+# Canonical vendor configuration follows TOML 1.0 without numeric deserialization.
+toml = { version = "0.9", default-features = false, features = ["std", "parse"] }
+# Keep the parser on its TOML 1.0 grammar rather than a later compatible range.
+toml_parser = { version = "=1.0.4", default-features = false }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Referenced only by the standalone main, never by the public CLI library.
+kerykeion-cli-accelerate-loader = { path = "../cli-accelerate-loader", version = "=0.1.0" }
+
+[dev-dependencies]
+serde_json = "1.0.151"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

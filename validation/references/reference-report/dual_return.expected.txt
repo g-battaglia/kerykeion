@@ -1,0 +1,299 @@
+==========================================
+Marco Rossi — Solar Return Comparison 2026
+==========================================
+
++Natal Subject — Birth Data----------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi               |
+| Date               | 15/06/1990                |
+| Time               | 10:30                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Friday                    |
+| ISO Local Datetime | 1990-06-15T10:30:00+02:00 |
+| Diurnality         | Diurnal                   |
++--------------------+---------------------------+
+
++Natal Subject — Settings-------------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2448057.854167      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Return Subject — Birth Data---------------------+
+| Field              | Value                     |
++--------------------+---------------------------+
+| Name               | Marco Rossi Solar Return  |
+| Return Type        | Solar                     |
+| City               | Rome                      |
+| Nation             | IT                        |
+| Latitude           | 41.9028°                  |
+| Longitude          | 12.4964°                  |
+| Timezone           | Europe/Rome               |
+| Day of Week        | Monday                    |
+| ISO Local Datetime | 2026-06-15T03:23:50+02:00 |
+| Diurnality         | Nocturnal                 |
++--------------------+---------------------------+
+
++Return Subject — Settings------------------+
+| Setting             | Value               |
++---------------------+---------------------+
+| Zodiac Type         | Tropical            |
+| Houses System       | Placidus            |
+| Perspective Type    | Apparent Geocentric |
+| Julian Day          | 2461206.558218      |
+| Active Points Count | 14                  |
++---------------------+---------------------+
+
++Natal Subject Celestial Points--+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Leo ♌ | 23.62°   | +279.3010°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Tau ♉ | 15.83°   | +361.4228°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9551°/d   | Average    | +23.31° | -   | -    | Eleventh House |
+| Moon                  | Pis ♓ | 13.41°   | +13.3102°/d  | Average    | -3.76°  | -   | -    | Seventh House  |
+| Mercury               | Gem ♊ | 5.44°    | +1.7093°/d   | Fast       | +19.55° | -   | -    | Tenth House    |
+| Venus                 | Tau ♉ | 18.61°   | +1.1759°/d   | Average    | +15.49° | -   | -    | Tenth House    |
+| Mars                  | Ari ♈ | 10.94°   | +0.7191°/d   | Fast       | +2.50°  | -   | -    | Eighth House   |
+| Jupiter               | Can ♋ | 15.86°   | +0.2166°/d   | Fast       | +22.68° | -   | -    | Eleventh House |
+| Saturn                | Cap ♑ | 24.04°   | -0.0585°/d   | Retrograde | -21.19° | -   | R    | Fifth House    |
+| Uranus                | Cap ♑ | 8.17°    | -0.0389°/d   | Retrograde | -23.51° | Y   | R    | Fifth House    |
+| Neptune               | Cap ♑ | 13.72°   | -0.0250°/d   | Retrograde | -21.86° | -   | R    | Fifth House    |
+| Pluto                 | Sco ♏ | 15.40°   | -0.0202°/d   | Retrograde | -1.25°  | -   | R    | Third House    |
+| True North Lunar Node | Aqu ♒ | 8.12°    | +0.0155°/d   | -          | -18.24° | -   | -    | Sixth House    |
+| Chiron                | Can ♋ | 16.05°   | +0.1012°/d   | -          | +16.25° | -   | -    | Eleventh House |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Return Subject Celestial Points-+----------+--------------+------------+---------+-----+------+----------------+
+| Point                 | Sign   | Position | Speed        | Motion     | Decl.   | OOB | Ret. | House          |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+| Ascendant             | Tau ♉ | 14.31°   | +518.7229°/d | -          | N/A     | -   | -    | First House    |
+| Medium Coeli          | Cap ♑ | 24.87°   | +342.2128°/d | -          | N/A     | -   | -    | Tenth House    |
+| Sun                   | Gem ♊ | 23.99°   | +0.9558°/d   | Average    | +23.30° | -   | -    | Second House   |
+| Moon                  | Gem ♊ | 23.09°   | +15.3143°/d  | Average    | +27.96° | Y   | -    | Second House   |
+| Mercury               | Can ♋ | 18.47°   | +1.0066°/d   | Slow       | +23.29° | -   | -    | Third House    |
+| Venus                 | Leo ♌ | 1.87°    | +1.1628°/d   | Average    | +21.72° | -   | -    | Fourth House   |
+| Mars                  | Tau ♉ | 20.09°   | +0.7280°/d   | Fast       | +17.30° | -   | -    | First House    |
+| Jupiter               | Can ♋ | 26.83°   | +0.2033°/d   | Fast       | +21.21° | -   | -    | Fourth House   |
+| Saturn                | Ari ♈ | 13.31°   | +0.0666°/d   | Fast       | +3.12°  | -   | -    | Twelfth House  |
+| Uranus                | Gem ♊ | 2.86°    | +0.0555°/d   | Fast       | +20.58° | -   | -    | First House    |
+| Neptune               | Ari ♈ | 4.28°    | +0.0122°/d   | Fast       | +0.46°  | -   | -    | Twelfth House  |
+| Pluto                 | Aqu ♒ | 5.17°    | -0.0162°/d   | Retrograde | -23.03° | -   | R    | Tenth House    |
+| True North Lunar Node | Pis ♓ | 2.28°    | -0.1584°/d   | -          | -10.66° | -   | R    | Eleventh House |
+| Chiron                | Ari ♈ | 29.81°   | +0.0402°/d   | -          | +11.68° | -   | -    | Twelfth House  |
++-----------------------+--------+----------+--------------+------------+---------+-----+------+----------------+
+
++Natal Subject Houses (Placidus)-----+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Leo ♌ | 23.62°   | 143.62°           |
+| Second House   | Vir ♍ | 15.63°   | 165.63°           |
+| Third House    | Lib ♎ | 12.87°   | 192.87°           |
+| Fourth House   | Sco ♏ | 15.83°   | 225.83°           |
+| Fifth House    | Sag ♐ | 21.64°   | 261.64°           |
+| Sixth House    | Cap ♑ | 24.96°   | 294.96°           |
+| Seventh House  | Aqu ♒ | 23.62°   | 323.62°           |
+| Eighth House   | Pis ♓ | 15.63°   | 345.63°           |
+| Ninth House    | Ari ♈ | 12.87°   | 12.87°            |
+| Tenth House    | Tau ♉ | 15.83°   | 45.83°            |
+| Eleventh House | Gem ♊ | 21.64°   | 81.64°            |
+| Twelfth House  | Can ♋ | 24.96°   | 114.96°           |
++----------------+--------+----------+-------------------+
+
++Return Subject Houses (Placidus)----+-------------------+
+| House          | Sign   | Position | Absolute Position |
++----------------+--------+----------+-------------------+
+| First House    | Tau ♉ | 14.31°   | 44.31°            |
+| Second House   | Gem ♊ | 12.67°   | 72.67°            |
+| Third House    | Can ♋ | 4.05°    | 94.05°            |
+| Fourth House   | Can ♋ | 24.87°   | 114.87°           |
+| Fifth House    | Leo ♌ | 19.80°   | 139.80°           |
+| Sixth House    | Vir ♍ | 25.30°   | 175.30°           |
+| Seventh House  | Sco ♏ | 14.31°   | 224.31°           |
+| Eighth House   | Sag ♐ | 12.67°   | 252.67°           |
+| Ninth House    | Cap ♑ | 4.05°    | 274.05°           |
+| Tenth House    | Cap ♑ | 24.87°   | 294.87°           |
+| Eleventh House | Aqu ♒ | 19.80°   | 319.80°           |
+| Twelfth House  | Pis ♓ | 25.30°   | 355.30°           |
++----------------+--------+----------+-------------------+
+
++Lunar Phase--------------+-----------------+
+| Lunar Phase Information | Value           |
++-------------------------+-----------------+
+| Phase Name              | Last Quarter 🌗 |
+| Sun-Moon Angle          | 259.42°         |
+| Lunation Day            | 21              |
++-------------------------+-----------------+
+
++Element Distribution-----------+
+| Element  | Count | Percentage |
++----------+-------+------------+
+| Fire 🔥  | 3.5   | 21%        |
+| Earth 🌍 | 5.0   | 30%        |
+| Air 💨   | 4.0   | 24%        |
+| Water 💧 | 4.1   | 25%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Quality Distribution-----------+
+| Quality  | Count | Percentage |
++----------+-------+------------+
+| Cardinal | 5.1   | 31%        |
+| Fixed    | 6.0   | 36%        |
+| Mutable  | 5.5   | 33%        |
+| Total    | 16.6  | 100%       |
++----------+-------+------------+
+
++Natal Subject Angularities-------+
+| Point | Angle        | Distance |
++-------+--------------+----------+
+| Venus | Medium Coeli | 2.78°    |
++-------+--------------+----------+
+
++Return Subject Angularities------+
+| Point   | Angle      | Distance |
++---------+------------+----------+
+| Jupiter | Imum Coeli | 1.96°    |
+| Mars    | Ascendant  | 5.78°    |
+| Mercury | Imum Coeli | 6.41°    |
+| Venus   | Imum Coeli | 7.00°    |
++---------+------------+----------+
+
++Marco Rossi points in Marco Rossi Solar Return houses------+---------------------+------+--------+
+| Point                               | Owner House         | Projected House     | Sign | Degree |
++-------------------------------------+---------------------+---------------------+------+--------+
+| Marco Rossi – Sun                   | 11 (Eleventh House) | 2 (Second House)    | Gem  | 23.99° |
+| Marco Rossi – Moon                  | 7 (Seventh House)   | 11 (Eleventh House) | Pis  | 13.41° |
+| Marco Rossi – Mercury               | 10 (Tenth House)    | 1 (First House)     | Gem  | 5.44°  |
+| Marco Rossi – Venus                 | 10 (Tenth House)    | 1 (First House)     | Tau  | 18.61° |
+| Marco Rossi – Mars                  | 8 (Eighth House)    | 12 (Twelfth House)  | Ari  | 10.94° |
+| Marco Rossi – Jupiter               | 11 (Eleventh House) | 3 (Third House)     | Can  | 15.86° |
+| Marco Rossi – Saturn                | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 24.04° |
+| Marco Rossi – Uranus                | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 8.17°  |
+| Marco Rossi – Neptune               | 5 (Fifth House)     | 9 (Ninth House)     | Cap  | 13.72° |
+| Marco Rossi – Pluto                 | 3 (Third House)     | 7 (Seventh House)   | Sco  | 15.40° |
+| Marco Rossi – True North Lunar Node | 6 (Sixth House)     | 10 (Tenth House)    | Aqu  | 8.12°  |
+| Marco Rossi – Chiron                | 11 (Eleventh House) | 3 (Third House)     | Can  | 16.05° |
+| Marco Rossi – Ascendant             | 1 (First House)     | 5 (Fifth House)     | Leo  | 23.62° |
+| Marco Rossi – Medium Coeli          | 10 (Tenth House)    | 1 (First House)     | Tau  | 15.83° |
++-------------------------------------+---------------------+---------------------+------+--------+
+
++Marco Rossi Solar Return points in Marco Rossi houses-------------------+---------------------+------+--------+
+| Point                                            | Owner House         | Projected House     | Sign | Degree |
++--------------------------------------------------+---------------------+---------------------+------+--------+
+| Marco Rossi Solar Return – Sun                   | 2 (Second House)    | 11 (Eleventh House) | Gem  | 23.99° |
+| Marco Rossi Solar Return – Moon                  | 2 (Second House)    | 11 (Eleventh House) | Gem  | 23.09° |
+| Marco Rossi Solar Return – Mercury               | 3 (Third House)     | 11 (Eleventh House) | Can  | 18.47° |
+| Marco Rossi Solar Return – Venus                 | 4 (Fourth House)    | 12 (Twelfth House)  | Leo  | 1.87°  |
+| Marco Rossi Solar Return – Mars                  | 1 (First House)     | 10 (Tenth House)    | Tau  | 20.09° |
+| Marco Rossi Solar Return – Jupiter               | 4 (Fourth House)    | 12 (Twelfth House)  | Can  | 26.83° |
+| Marco Rossi Solar Return – Saturn                | 12 (Twelfth House)  | 9 (Ninth House)     | Ari  | 13.31° |
+| Marco Rossi Solar Return – Uranus                | 1 (First House)     | 10 (Tenth House)    | Gem  | 2.86°  |
+| Marco Rossi Solar Return – Neptune               | 12 (Twelfth House)  | 8 (Eighth House)    | Ari  | 4.28°  |
+| Marco Rossi Solar Return – Pluto                 | 10 (Tenth House)    | 6 (Sixth House)     | Aqu  | 5.17°  |
+| Marco Rossi Solar Return – True North Lunar Node | 11 (Eleventh House) | 7 (Seventh House)   | Pis  | 2.28°  |
+| Marco Rossi Solar Return – Chiron                | 12 (Twelfth House)  | 9 (Ninth House)     | Ari  | 29.81° |
+| Marco Rossi Solar Return – Ascendant             | 1 (First House)     | 9 (Ninth House)     | Tau  | 14.31° |
+| Marco Rossi Solar Return – Medium Coeli          | 10 (Tenth House)    | 5 (Fifth House)     | Cap  | 24.87° |
++--------------------------------------------------+---------------------+---------------------+------+--------+
+
++Marco Rossi cusps in Marco Rossi Solar Return houses+------+--------+
+| Point                        | Projected House     | Sign | Degree |
++------------------------------+---------------------+------+--------+
+| Marco Rossi – First House    | 5 (Fifth House)     | Leo  | 23.62° |
+| Marco Rossi – Second House   | 5 (Fifth House)     | Vir  | 15.63° |
+| Marco Rossi – Third House    | 6 (Sixth House)     | Lib  | 12.87° |
+| Marco Rossi – Fourth House   | 7 (Seventh House)   | Sco  | 15.83° |
+| Marco Rossi – Fifth House    | 8 (Eighth House)    | Sag  | 21.64° |
+| Marco Rossi – Sixth House    | 10 (Tenth House)    | Cap  | 24.96° |
+| Marco Rossi – Seventh House  | 11 (Eleventh House) | Aqu  | 23.62° |
+| Marco Rossi – Eighth House   | 11 (Eleventh House) | Pis  | 15.63° |
+| Marco Rossi – Ninth House    | 12 (Twelfth House)  | Ari  | 12.87° |
+| Marco Rossi – Tenth House    | 1 (First House)     | Tau  | 15.83° |
+| Marco Rossi – Eleventh House | 2 (Second House)    | Gem  | 21.64° |
+| Marco Rossi – Twelfth House  | 4 (Fourth House)    | Can  | 24.96° |
++------------------------------+---------------------+------+--------+
+
++Marco Rossi Solar Return cusps in Marco Rossi houses-------------+------+--------+
+| Point                                     | Projected House     | Sign | Degree |
++-------------------------------------------+---------------------+------+--------+
+| Marco Rossi Solar Return – First House    | 9 (Ninth House)     | Tau  | 14.31° |
+| Marco Rossi Solar Return – Second House   | 10 (Tenth House)    | Gem  | 12.67° |
+| Marco Rossi Solar Return – Third House    | 11 (Eleventh House) | Can  | 4.05°  |
+| Marco Rossi Solar Return – Fourth House   | 11 (Eleventh House) | Can  | 24.87° |
+| Marco Rossi Solar Return – Fifth House    | 12 (Twelfth House)  | Leo  | 19.80° |
+| Marco Rossi Solar Return – Sixth House    | 2 (Second House)    | Vir  | 25.30° |
+| Marco Rossi Solar Return – Seventh House  | 3 (Third House)     | Sco  | 14.31° |
+| Marco Rossi Solar Return – Eighth House   | 4 (Fourth House)    | Sag  | 12.67° |
+| Marco Rossi Solar Return – Ninth House    | 5 (Fifth House)     | Cap  | 4.05°  |
+| Marco Rossi Solar Return – Tenth House    | 5 (Fifth House)     | Cap  | 24.87° |
+| Marco Rossi Solar Return – Eleventh House | 6 (Sixth House)     | Aqu  | 19.80° |
+| Marco Rossi Solar Return – Twelfth House  | 8 (Eighth House)    | Pis  | 25.30° |
++-------------------------------------------+---------------------+------+--------+
+
++Active Celestial Points-----+
+| #  | Active Point          |
++----+-----------------------+
+| 1  | Sun                   |
+| 2  | Moon                  |
+| 3  | Mercury               |
+| 4  | Venus                 |
+| 5  | Mars                  |
+| 6  | Jupiter               |
+| 7  | Saturn                |
+| 8  | Uranus                |
+| 9  | Neptune               |
+| 10 | Pluto                 |
+| 11 | True_North_Lunar_Node |
+| 12 | Chiron                |
+| 13 | Ascendant             |
+| 14 | Medium_Coeli          |
++----+-----------------------+
+
++-------------+---------+
+| Aspect      | Orb (°) |
++-------------+---------+
+| conjunction | 3.0     |
+| opposition  | 3.0     |
+| trine       | 3.0     |
+| sextile     | 3.0     |
+| square      | 3.0     |
++-------------+---------+
+
++Aspects----------------+-------------+---------------+--------------+--------------------------+-------+--------------+
+| Point 1               | Owner 1     | Aspect        | Point 2      | Owner 2                  | Orb   | Movement     |
++-----------------------+-------------+---------------+--------------+--------------------------+-------+--------------+
+| Sun                   | Marco Rossi | conjunction ☌ | Sun          | Marco Rossi Solar Return | 0.00° | Applying →   |
+| Sun                   | Marco Rossi | conjunction ☌ | Moon         | Marco Rossi Solar Return | 0.90° | Applying →   |
+| Moon                  | Marco Rossi | sextile ⚹     | Ascendant    | Marco Rossi Solar Return | 0.90° | Separating ← |
+| Mercury               | Marco Rossi | conjunction ☌ | Uranus       | Marco Rossi Solar Return | 2.58° | Applying →   |
+| Mercury               | Marco Rossi | sextile ⚹     | Neptune      | Marco Rossi Solar Return | 1.16° | Applying →   |
+| Mercury               | Marco Rossi | trine △       | Pluto        | Marco Rossi Solar Return | 0.27° | Separating ← |
+| Venus                 | Marco Rossi | sextile ⚹     | Mercury      | Marco Rossi Solar Return | 0.14° | Applying →   |
+| Venus                 | Marco Rossi | conjunction ☌ | Mars         | Marco Rossi Solar Return | 1.48° | Separating ← |
+| Mars                  | Marco Rossi | conjunction ☌ | Saturn       | Marco Rossi Solar Return | 2.37° | Separating ← |
+| Jupiter               | Marco Rossi | conjunction ☌ | Mercury      | Marco Rossi Solar Return | 2.61° | Separating ← |
+| Jupiter               | Marco Rossi | square □      | Saturn       | Marco Rossi Solar Return | 2.55° | Applying →   |
+| Jupiter               | Marco Rossi | sextile ⚹     | Ascendant    | Marco Rossi Solar Return | 1.55° | Applying →   |
+| Saturn                | Marco Rossi | opposition ☍  | Jupiter      | Marco Rossi Solar Return | 2.79° | Separating ← |
+| Saturn                | Marco Rossi | conjunction ☌ | Medium Coeli | Marco Rossi Solar Return | 0.83° | Separating ← |
+| Neptune               | Marco Rossi | square □      | Saturn       | Marco Rossi Solar Return | 0.41° | Applying →   |
+| Neptune               | Marco Rossi | trine △       | Ascendant    | Marco Rossi Solar Return | 0.59° | Separating ← |
+| Pluto                 | Marco Rossi | opposition ☍  | Ascendant    | Marco Rossi Solar Return | 1.09° | Applying →   |
+| True North Lunar Node | Marco Rossi | conjunction ☌ | Pluto        | Marco Rossi Solar Return | 2.95° | Separating ← |
+| Chiron                | Marco Rossi | conjunction ☌ | Mercury      | Marco Rossi Solar Return | 2.42° | Separating ← |
+| Chiron                | Marco Rossi | square □      | Saturn       | Marco Rossi Solar Return | 2.74° | Applying →   |
+| Chiron                | Marco Rossi | sextile ⚹     | Ascendant    | Marco Rossi Solar Return | 1.74° | Applying →   |
+| Ascendant             | Marco Rossi | sextile ⚹     | Sun          | Marco Rossi Solar Return | 0.37° | Separating ← |
+| Ascendant             | Marco Rossi | sextile ⚹     | Moon         | Marco Rossi Solar Return | 0.53° | Applying →   |
+| Medium Coeli          | Marco Rossi | sextile ⚹     | Mercury      | Marco Rossi Solar Return | 2.63° | Separating ← |
+| Medium Coeli          | Marco Rossi | conjunction ☌ | Ascendant    | Marco Rossi Solar Return | 1.52° | Static =     |
++-----------------------+-------------+---------------+--------------+--------------------------+-------+--------------+

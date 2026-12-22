@@ -1,0 +1,269 @@
+{
+ "params": {
+  "city": "Rome",
+  "nation": "IT",
+  "lat": 41.9028,
+  "lng": 12.4964,
+  "tz_str": "Europe/Rome",
+  "online": false,
+  "year": 1990,
+  "month": 6,
+  "day": 16,
+  "hour": 20,
+  "minute": 30,
+  "calculate_gauquelin": true,
+  "calculate_local_space": true,
+  "zodiac_type": "Sidereal",
+  "sidereal_mode": "LAHIRI"
+ },
+ "julian_day": 2448059.2708333335,
+ "perspective_type": "Apparent Geocentric",
+ "zodiac_type": "Sidereal",
+ "ayanamsa_value": 23.727322208942535,
+ "ascendant_abs_pos": 239.01036713898893,
+ "gauquelin_sector_cusps": [
+  239.0104,
+  232.5775,
+  226.1958,
+  219.7343,
+  213.0718,
+  206.0879,
+  198.6565,
+  190.6428,
+  181.9037,
+  172.2955,
+  161.6931,
+  150.0261,
+  137.3321,
+  123.8141,
+  109.8637,
+  96.0036,
+  82.7356,
+  70.377,
+  59.0104,
+  52.5775,
+  46.1958,
+  39.7343,
+  33.0718,
+  26.0879,
+  18.6565,
+  10.6428,
+  1.9037,
+  352.2955,
+  341.6931,
+  330.0261,
+  317.3321,
+  303.8141,
+  289.8637,
+  276.0036,
+  262.7356,
+  250.377
+ ],
+ "polar_house_fallbacks": [],
+ "points": {
+  "sun": {
+   "abs_pos": 61.61593724137278,
+   "ecliptic_latitude": 0.00015014205888881212,
+   "gauquelin_sector": 18.7634,
+   "azimuth": 120.2265,
+   "altitude_above_horizon": 1.8902
+  },
+  "moon": {
+   "abs_pos": 338.9108868474924,
+   "ecliptic_latitude": 4.208879996997176,
+   "gauquelin_sector": 29.4451,
+   "azimuth": 198.7899,
+   "altitude_above_horizon": -41.4753
+  },
+  "mercury": {
+   "abs_pos": 44.1808644072448,
+   "ecliptic_latitude": -1.4319409283947608,
+   "gauquelin_sector": 21.4295,
+   "azimuth": 131.3027,
+   "altitude_above_horizon": -11.7028
+  },
+  "venus": {
+   "abs_pos": 26.5454919771058,
+   "ecliptic_latitude": -1.9220486022734873,
+   "gauquelin_sector": 23.9745,
+   "azimuth": 144.2632,
+   "altitude_above_horizon": -24.3505
+  },
+  "mars": {
+   "abs_pos": 348.2267236279534,
+   "ecliptic_latitude": -1.9923399306138125,
+   "gauquelin_sector": 28.3078,
+   "azimuth": 184.2329,
+   "altitude_above_horizon": -45.123
+  },
+  "jupiter": {
+   "abs_pos": 82.43791792778161,
+   "ecliptic_latitude": 0.18742273073761617,
+   "gauquelin_sector": 17.008,
+   "azimuth": 105.552,
+   "altitude_above_horizon": 16.9008
+  },
+  "saturn": {
+   "abs_pos": 270.2292848138286,
+   "ecliptic_latitude": 0.11488095784058039,
+   "gauquelin_sector": 34.4369,
+   "azimuth": 279.2967,
+   "altitude_above_horizon": -22.0041
+  },
+  "uranus": {
+   "abs_pos": 254.38822724798135,
+   "ecliptic_latitude": -0.32405948524978045,
+   "gauquelin_sector": 35.6394,
+   "azimuth": 291.5381,
+   "altitude_above_horizon": -11.3201
+  },
+  "neptune": {
+   "abs_pos": 259.9577871121707,
+   "ecliptic_latitude": 0.8762288807517098,
+   "gauquelin_sector": 35.2896,
+   "azimuth": 286.6265,
+   "altitude_above_horizon": -14.4085
+  },
+  "pluto": {
+   "abs_pos": 201.64884788594898,
+   "ecliptic_latitude": 15.84532881026021,
+   "gauquelin_sector": 6.6872,
+   "azimuth": 316.934,
+   "altitude_above_horizon": 37.6951
+  },
+  "ascendant": {
+   "abs_pos": 239.01036713898893,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 1.0,
+   "azimuth": 302.0202,
+   "altitude_above_horizon": 0.0
+  },
+  "descendant": {
+   "abs_pos": 59.010367138988954,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 19.0,
+   "azimuth": 122.0202,
+   "altitude_above_horizon": 0.0
+  },
+  "medium_coeli": {
+   "abs_pos": 172.29551760809346,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 10.0,
+   "azimuth": 0.0,
+   "altitude_above_horizon": 41.793
+  },
+  "imum_coeli": {
+   "abs_pos": 352.29551760809346,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 28.0,
+   "azimuth": 180.0,
+   "altitude_above_horizon": -41.793
+  },
+  "chiron": {
+   "abs_pos": 82.46221175242817,
+   "ecliptic_latitude": -6.263185400464836,
+   "gauquelin_sector": 17.5304,
+   "azimuth": 100.9464,
+   "altitude_above_horizon": 12.2365
+  },
+  "first_house": {
+   "abs_pos": 239.01036713898893,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 1.0,
+   "azimuth": 302.0202,
+   "altitude_above_horizon": 0.0
+  },
+  "second_house": {
+   "abs_pos": 276.00355208822646,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 34.0,
+   "azimuth": 274.6155,
+   "altitude_above_horizon": -25.8853
+  },
+  "third_house": {
+   "abs_pos": 317.3321368250732,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 31.0,
+   "azimuth": 228.7377,
+   "altitude_above_horizon": -45.2771
+  },
+  "fourth_house": {
+   "abs_pos": 352.29551760809346,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 28.0,
+   "azimuth": 180.0,
+   "altitude_above_horizon": -41.793
+  },
+  "fifth_house": {
+   "abs_pos": 18.65647749483937,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 25.0,
+   "azimuth": 152.3365,
+   "altitude_above_horizon": -28.0207
+  },
+  "sixth_house": {
+   "abs_pos": 39.734269841686185,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 22.0,
+   "azimuth": 135.5525,
+   "altitude_above_horizon": -13.8579
+  },
+  "seventh_house": {
+   "abs_pos": 59.01036713898891,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 19.0,
+   "azimuth": 122.0202,
+   "altitude_above_horizon": -0.0
+  },
+  "eighth_house": {
+   "abs_pos": 96.00355208822647,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 16.0,
+   "azimuth": 94.6155,
+   "altitude_above_horizon": 25.8853
+  },
+  "ninth_house": {
+   "abs_pos": 137.3321368250732,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 13.0,
+   "azimuth": 48.7377,
+   "altitude_above_horizon": 45.2771
+  },
+  "tenth_house": {
+   "abs_pos": 172.29551760809346,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 10.0,
+   "azimuth": 0.0,
+   "altitude_above_horizon": 41.793
+  },
+  "eleventh_house": {
+   "abs_pos": 198.65647749483938,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 7.0,
+   "azimuth": 332.3365,
+   "altitude_above_horizon": 28.0207
+  },
+  "twelfth_house": {
+   "abs_pos": 219.7342698416862,
+   "ecliptic_latitude": null,
+   "gauquelin_sector": 4.0,
+   "azimuth": 315.5525,
+   "altitude_above_horizon": 13.8579
+  },
+  "true_north_lunar_node": {
+   "abs_pos": 284.39583340073403,
+   "ecliptic_latitude": 0.0,
+   "gauquelin_sector": 33.3915,
+   "azimuth": 267.1242,
+   "altitude_above_horizon": -31.0959
+  },
+  "true_south_lunar_node": {
+   "abs_pos": 104.39583340073403,
+   "ecliptic_latitude": 0.0,
+   "gauquelin_sector": 15.3945,
+   "azimuth": 87.1242,
+   "altitude_above_horizon": 31.0959
+  }
+ },
+ "fixed_stars": []
+}

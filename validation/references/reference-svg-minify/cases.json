@@ -1,0 +1,132 @@
+[
+  {
+    "name": "decimal-half-even",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g><circle cx=\"1.23455\" cy=\"1.23445\" r=\"0.0000001234567\"/><line x1=\"123456.789\" y1=\"1.235050000000001\" x2=\"-0.000001234567\" y2=\"10.999995\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <circle cx=\"1.2346\" cy=\"1.2344\" r=\"1.2346e-7\"/>\n <line x1=\"123457\" x2=\"-1.2346e-6\" y1=\"1.2351\" y2=\"11\"/>\n</svg>\n"
+  },
+  {
+    "name": "arc-annulus",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 0.0,240.00000000000006 A 240.0,240.0 0 0,0 50.87741913438674,387.758754078158 L 145.43870956719337,313.87937703907903 A 120.0,120.0 0 0,1 120.0,240.00000000000003 Z\" style=\"fill: transparent; stroke: none; pointer-events: all;\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m0 240a240 240 0 0 0 50.877 147.76l94.561-73.879a120 120 0 0 1-25.439-73.879z\" fill=\"transparent\" pointer-events=\"all\"/>\n</svg>\n"
+  },
+  {
+    "name": "relative-lines",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 10 20 L 12 22 L 14 24 L 14 26 L 14 28 H 20 H 25 V 20 V 17 Z\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m10 20 4 4v2 2h11v-11z\"/>\n</svg>\n"
+  },
+  {
+    "name": "straight-cubic",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 0 0 C 10 10 20 20 30 30 C 31 32 35 36 40 41\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m0 0 30 30c1 2 5 6 10 11\"/>\n</svg>\n"
+  },
+  {
+    "name": "reflected-cubic",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 10 20 C 10 20 20 30 25 35 C 30 40 40 50 45 55 C 50 60 70 80 80 90\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m10 20 70 70\"/>\n</svg>\n"
+  },
+  {
+    "name": "quadratic-shorthand",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 0 0 Q 0 0 10 20 Q 20 40 30 50 Q 40 60 50 70\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m0 0t10 20 20 30 20 20\"/>\n</svg>\n"
+  },
+  {
+    "name": "moves-and-close",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path d=\"M 1 2 l 0 0 4 5 z m 0 0 l 1 2 m 0 0 3 4 M 12 14 z\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m1 2 4 5zl1 2 3 4\"/>\n</svg>\n"
+  },
+  {
+    "name": "visible-zero-caps",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path stroke-linecap=\"round\" d=\"M 1 2 l 0 0 4 5 c 0 0 0 0 0 0\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m1 2v0l4 5v0\" stroke-linecap=\"round\"/>\n</svg>\n"
+  },
+  {
+    "name": "intermediate-markers",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><path marker-mid=\"url(#mark)\" d=\"M 1 2 L 3 4 L 5 6 H 10 H 12\"/><defs><marker id=\"mark\"><circle r=\"1\"/></marker></defs></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m1 2 2 2 2 2h5 2\" marker-mid=\"url(#mark)\"/>\n <defs>\n  <marker id=\"mark\">\n   <circle r=\"1\"/>\n  </marker>\n </defs>\n</svg>\n"
+  },
+  {
+    "name": "polygons",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><polygon points=\"1.234567,2.345678 3,-4 5,-6 1.234567,2.345678\"/><polyline points=\"100,-100,100-100,100-100-100,-100-100\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <polygon points=\"1.2346 2.3457 3 -4 5 -6\"/>\n <polyline points=\"\"/>\n</svg>\n"
+  },
+  {
+    "name": "invalid-css-geometry",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><circle r=\"var(--radius)\" cx=\"calc(1px + 2px)\"/><path d=\"var(--path)\"/><g transform=\"rotate(var(--angle))\"/></svg>",
+    "expected_error": "IndexError"
+  },
+  {
+    "name": "styles-and-colors",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g><path style=\"fill: #AABBCC;stroke:none;stroke-width:2;font-size:12px\" d=\"M 1 2 L 3 4\"/><circle style=\"fill:rgb(100%, 0%, 0%);opacity:1;stroke:black;stroke-width:1.000000\" r=\"12.34567\"/><text style=\"font-weight:bold;font-size:12.34567;text-anchor:start\" x=\"0\">A &amp; B</text></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m1 2 2 2\" fill=\"#abc\"/>\n <circle r=\"12.346\" fill=\"#f00\" stroke=\"#000\"/>\n <text font-size=\"12.346\" font-weight=\"bold\">A &amp; B</text>\n</svg>\n"
+  },
+  {
+    "name": "transparent-styles",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g><path style=\"fill-opacity:0;fill:red;fill-rule:nonzero;stroke:none;stroke-width:2\" d=\"M 0 0 L 1 2\"/><path style=\"stroke-opacity:0;stroke:red;stroke-width:3;fill:none\" d=\"M 0 0 L 1 2\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <path d=\"m0 0 1 2\" fill-opacity=\"0\"/>\n <path d=\"m0 0 1 2\" fill=\"none\" stroke-opacity=\"0\"/>\n</svg>\n"
+  },
+  {
+    "name": "style-inheritance",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g stroke=\"red\"><path style=\"stroke:none;stroke-width:2\" d=\"M 0 0 L 1 2\"/><g style=\"fill:none;fill-opacity:0.5\"><circle r=\"2\"/><text>A</text></g></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g stroke=\"red\">\n  <path d=\"m0 0 1 2\" stroke=\"none\"/>\n  <g fill=\"none\" fill-opacity=\".5\">\n   <circle r=\"2\"/>\n   <text>A</text>\n  </g>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "common-properties",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g><g><circle fill=\"red\" r=\"2\"/><circle fill=\"red\" r=\"3\"/></g><g><circle fill=\"blue\" r=\"4\"/><circle fill=\"blue\" r=\"5\"/></g></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g fill=\"red\">\n  <circle r=\"2\"/>\n  <circle r=\"3\"/>\n </g>\n <g fill=\"blue\">\n  <circle r=\"4\"/>\n  <circle r=\"5\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "sibling-groups",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g><g fill=\"red\"><circle r=\"1\"/></g>\n<!--notice--><g fill=\"red\"><circle r=\"2\"/></g><g fill=\"red\"><title>Keep accessible anchor</title><circle r=\"3\"/></g></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g fill=\"red\">\n  <circle r=\"1\"/>\n  <!--notice-->\n  <circle r=\"2\"/>\n  <title>Keep accessible anchor</title>\n  <circle r=\"3\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "unused-definitions",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><use xlink:href=\"#used\"/><defs><symbol id=\"unused\"><path d=\"M 0 0 L 1 2\"/></symbol><symbol id=\"used\"><circle r=\"2\"/></symbol><g><path id=\"unreachable\" d=\"M 0 0 L 1 1\"/></g></defs></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n <use xlink:href=\"#used\"/>\n <defs>\n  <symbol id=\"used\">\n   <circle r=\"2\"/>\n  </symbol>\n </defs>\n</svg>\n"
+  },
+  {
+    "name": "referenced-groups",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><use xlink:href=\"#one\"/><g><circle id=\"one\" fill=\"red\" r=\"2\"/><circle fill=\"red\" r=\"3\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n <use xlink:href=\"#one\"/>\n <circle id=\"one\" r=\"2\" fill=\"red\"/>\n <circle r=\"3\" fill=\"red\"/>\n</svg>\n"
+  },
+  {
+    "name": "default-taint",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g stroke=\"blue\" fill=\"red\"><circle stroke=\"none\" fill=\"black\" r=\"2\"/><g stroke=\"none\"><circle stroke=\"none\" fill=\"black\" r=\"3\"/></g></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g fill=\"red\">\n  <circle r=\"2\" fill=\"#000\"/>\n  <circle r=\"3\" fill=\"#000\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "element-defaults",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><svg width=\"100%\" height=\"100%\" x=\"0\" y=\"0\" viewBox=\"0.0 0.0 12.345678 20.123456\" preserveAspectRatio=\"xMidYMid meet\"><rect x=\"0\" y=\"0\" width=\"12\" height=\"20\"/><use x=\"0\" y=\"0\" xlink:href=\"#dot\"/><defs><circle id=\"dot\" cx=\"0\" cy=\"0\" r=\"1\"/></defs></svg></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">\n <svg viewBox=\"0.0 0.0 12.345678 20.123456\">\n  <rect width=\"12\" height=\"20\"/>\n  <use xlink:href=\"#dot\"/>\n  <defs>\n   <circle id=\"dot\" r=\"1\"/>\n  </defs>\n </svg>\n</svg>\n"
+  },
+  {
+    "name": "transform-basics",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g transform=\"translate(100.0,0.0) scale(0.40000,0.40000) rotate(720.0,0,0)\"><circle r=\"1\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g transform=\"translate(100) scale(.4)\">\n  <circle r=\"1\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "transform-centered",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g transform=\"rotate(300.123456,100.123456,200.123456) rotate(-500,0,0)\"><circle r=\"1\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g transform=\"rotate(-59.877 100.12 200.12) rotate(220)\">\n  <circle r=\"1\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "transform-runs",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g transform=\"translate(1,2) translate(3,4) scale(2,3) scale(4) rotate(90) rotate(90)\"><circle r=\"1\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g transform=\"translate(4 6) scale(8 12) rotate(180)\">\n  <circle r=\"1\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "matrix-recovery",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><g transform=\"matrix(1 0 0 1 2 3)\"><circle r=\"1\"/></g><g transform=\"matrix(2 0 0 3 0 0)\"><circle r=\"1\"/></g></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <g transform=\"translate(2 3)\">\n  <circle r=\"1\"/>\n </g>\n <g transform=\"scale(2 3)\">\n  <circle r=\"1\"/>\n </g>\n</svg>\n"
+  },
+  {
+    "name": "mixed-text-whitespace",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><text> leading <tspan>inside </tspan> trailing </text></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <text>leading <tspan>inside </tspan> trailing</text>\n</svg>\n"
+  },
+  {
+    "name": "style-cdata",
+    "input": "<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"100%\" height=\"100%\" viewBox=\"0 0 530 530\"><style><![CDATA[:root { --ink: #ff0000; }]]></style><path d=\"M 1 2 L 3 4\" style=\"fill:var(--ink);stroke:none\"/></svg>",
+    "expected": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg viewBox=\"0 0 530 530\" xmlns=\"http://www.w3.org/2000/svg\">\n <style><![CDATA[:root { --ink: #ff0000; }]]></style>\n <path d=\"m1 2 2 2\" fill=\"var(--ink)\"/>\n</svg>\n"
+  }
+]

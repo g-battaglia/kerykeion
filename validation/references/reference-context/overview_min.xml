@@ -1,0 +1,26 @@
+<moon_phase_overview timestamp="1750000000" datestamp="Sun, 15 Jun 2026 12:26:40 GMT">
+  <moon>
+    <phase>0.684</phase>
+    <phase_name>Waning Gibbous</phase_name>
+    <major_phase>Full Moon</major_phase>
+    <stage>waning</stage>
+    <illumination>73%</illumination>
+    <age_days>20</age_days>
+    <lunar_cycle>68.421%</lunar_cycle>
+    <emoji>🌖</emoji>
+    <zodiac sun_sign="Gemini" moon_sign="Capricorn" />
+    <moonrise>2026-06-15T22:10:00+02:00</moonrise>
+    <moonrise_timestamp>1750020600</moonrise_timestamp>
+    <moonset>2026-06-15T07:40:00+02:00</moonset>
+    <moonset_timestamp>1749968400</moonset_timestamp>
+    <detailed>
+      <upcoming_phases>
+        <new_moon>
+          <last timestamp="1748750000" datestamp="Sun, 01 Jun 2026 00:00:00 GMT" days_ago="14" />
+          <next timestamp="1751340000" datestamp="Tue, 01 Jul 2026 00:00:00 GMT" days_ahead="15" name="New Moon" description="Dark sky" />
+        </new_moon>
+      </upcoming_phases>
+      <illumination_details percentage="73.0" visible_fraction="0.7312" phase_angle="105.42" />
+    </detailed>
+  </moon>
+</moon_phase_overview>

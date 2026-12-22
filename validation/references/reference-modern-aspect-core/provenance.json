@@ -1,0 +1,7 @@
+{
+  "source": "kerykeion 6.0.3 (read-only https://github.com/g-battaglia/kerykeion)",
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "emitter": "kerykeion.charts.draw_modern._draw_aspect_core",
+  "inputs": "hand-built synthetic aspect dicts; no backend, no network",
+  "allowances": "zero (byte-exact)"
+}

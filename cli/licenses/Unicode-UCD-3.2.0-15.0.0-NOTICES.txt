@@ -1,0 +1,108 @@
+Unicode Character Database data used by the CPython 3.12.13 IDNA adapter
+=====================================================================
+
+The adapted tables originate in Unicode Character Database 15.0.0 and
+3.2.0 through CPython v3.12.13 Tools/unicode/makeunicodedata.py. The
+following original notices and grants are retained byte-for-byte.
+
+Unicode 15.0.0 release notice
+Source: https://www.unicode.org/Public/15.0.0/ucd/ReadMe.txt
+
+# Unicode Character Database
+# Date: 2022-09-02
+# © 2022 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use, see https://www.unicode.org/terms_of_use.html
+#
+# For documentation, see the following:
+# NamesList.html
+# UAX #38, "Unicode Han Database (Unihan)"
+# UAX #44, "Unicode Character Database"
+# UTS #51, "Unicode Emoji"
+#
+# The UAXes and UTS #51 can be accessed at https://www.unicode.org/versions/Unicode15.0.0/
+
+This directory contains the final data files
+for the Unicode Character Database, for Version 15.0.0 of the Unicode Standard.
+
+Unicode Data Files and Software grant, 1991-2022
+Source: https://raw.githubusercontent.com/unicode-org/icu/ff3514f257ea10afe7e710e9f946f68d256704b1/icu4c/LICENSE
+Exact original Unicode grant block, before the ICU-specific notices.
+
+UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
+
+See Terms of Use <https://www.unicode.org/copyright.html>
+for definitions of Unicode Inc.’s Data Files and Software.
+
+NOTICE TO USER: Carefully read the following legal agreement.
+BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S
+DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"),
+YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT.
+IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE
+THE DATA FILES OR SOFTWARE.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2022 Unicode, Inc. All rights reserved.
+Distributed under the Terms of Use in https://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Unicode data files and any associated documentation
+(the "Data Files") or Unicode software and any associated documentation
+(the "Software") to deal in the Data Files or Software
+without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, and/or sell copies of
+the Data Files or Software, and to permit persons to whom the Data Files
+or Software are furnished to do so, provided that either
+(a) this copyright and permission notice appear with all copies
+of the Data Files or Software, or
+(b) this copyright and permission notice appear in associated
+Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT OF THIRD PARTY RIGHTS.
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS
+NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL
+DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
+DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder
+shall not be used in advertising or otherwise to promote the sale,
+use or other dealings in these Data Files or Software without prior
+written authorization of the copyright holder.
+
+
+Unicode 3.2.0 original UCD disclaimer and redistribution/extraction terms
+Source: https://www.unicode.org/Public/3.2-Update/UnicodeCharacterDatabase-3.2.0.html#UCD_Terms
+Exact original HTML section, including original CRLF line endings.
+
+  <h2><br>
+  <i><a name="UCD_Terms">UCD Terms of Use</a></i></h2>
+  <h3><i>Disclaimer</i></h3>
+  <blockquote>
+    <p><i>The Unicode Character Database is provided as is by Unicode, Inc. No 
+    claims are made as to fitness for any particular purpose. No warranties of 
+    any kind are expressed or implied. The recipient agrees to determine 
+    applicability of information provided. If this file has been purchased on 
+    magnetic or optical media from Unicode, Inc., the sole remedy for any claim 
+    will be exchange of defective media within 90 days of receipt.</i></p>
+    <p><i>This disclaimer is applicable for all other data files accompanying 
+    the Unicode Character Database, some of which have been compiled by the 
+    Unicode Consortium, and some of which have been supplied by other sources.</i></p>
+  </blockquote>
+  <h3><i>Limitations on Rights to Redistribute This Data</i></h3>
+  <blockquote>
+    <p><i>Recipient is granted the right to make copies in any form for internal 
+    distribution and to freely use the information supplied in the creation of 
+    products supporting the Unicode<sup>TM</sup> Standard. The files in the 
+    Unicode Character Database can be redistributed to third parties or other 
+    organizations (whether for profit or not) as long as this notice and the 
+    disclaimer notice are retained. Information can be extracted from these 
+    files and used in documentation or programs, as long as there is an 
+    accompanying notice indicating the source.</i></p>
+  </blockquote>

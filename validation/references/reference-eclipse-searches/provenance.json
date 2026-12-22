@@ -1,0 +1,58 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "EclipseFactory.search_global/search_from_location direct calls",
+ "cases": {
+  "global_2026_2": {
+   "start_year": 2026,
+   "count": 2
+  },
+  "global_2025_1": {
+   "start_year": 2025,
+   "count": 1
+  },
+  "global_2026_4": {
+   "start_year": 2026,
+   "count": 4
+  },
+  "global_2020_1": {
+   "start_year": 2020,
+   "count": 1
+  },
+  "local_rome_2020_3": {
+   "lat": 41.9,
+   "lng": 12.5,
+   "start_year": 2020,
+   "count": 3
+  },
+  "local_equator_2020_1": {
+   "lat": 0.0,
+   "lng": 0.0,
+   "start_year": 2020,
+   "count": 1
+  },
+  "global_sidereal_2026_2": {
+   "start_year": 2026,
+   "count": 2,
+   "zodiac_type": "Sidereal",
+   "sidereal_mode": "LAHIRI"
+  },
+  "local_rome_2026_2": {
+   "lat": 41.9,
+   "lng": 12.5,
+   "start_year": 2026,
+   "count": 2
+  },
+  "local_sidereal_rome_2026_2": {
+   "lat": 41.9,
+   "lng": 12.5,
+   "start_year": 2026,
+   "count": 2,
+   "zodiac_type": "Sidereal",
+   "sidereal_mode": "LAHIRI"
+  }
+ }
+}

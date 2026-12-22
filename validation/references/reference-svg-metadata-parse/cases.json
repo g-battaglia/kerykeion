@@ -1,0 +1,113 @@
+{
+  "points": {
+    "svg": "<g kr:node=\"ChartPoint\" kr:house=\"Tenth_House\" kr:sign=\"capricorn\" kr:absoluteposition=\"280.0\" kr:signposition=\"10.0\" kr:slug=\"Sun\" kr:horoscope=\"0\" kr:retrograde=\"true\" kr:motionstate=\"Retrograde\" kr:speed=\"-0.123457\" kr:declination=\"12.3457\" kr:oob=\"true\" kr:angularity=\"Ascendant:0.9 Medium_Coeli:4.3156\" kr:stellium=\"5\" kr:cx=\"240.0\" kr:cy=\"120.0\" transform=\"rotate(-280.0 50.0 50.0)\"></g><g kr:node='ChartPoint' kr:slug='Moon' kr:horoscope='1' kr:signposition='22.5' kr:magnitude='1.26' kr:nearpoint='Sirius' kr:orb='0.1235' kr:sign='taurus' transform='rotate(-7 50.0 50.0)'></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:signposition=\"3.25\" transform=\"rotate(-280.0 50.0 50.0)\"></g><g kr:node=\"ChartPoint\" kr:horoscope=\"0\" kr:signposition=\"3.25\" transform=\"rotate(-280.0 50.0 50.0)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Aldebaran\" kr:horoscope=\"0\" kr:magnitude=\"0.87\" kr:nearpoint=\"Ain &amp; Co\" kr:orb=\"1.5\" transform=\"rotate(-65.0 50.0 50.0)\"></g><g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:horoscope=\"0\" transform=\"rotate(-280.0 50.0 50.0)\"></g><g kr:slug=\"Ceres\" kr:node=\"ChartPoint\" kr:horoscope=\"0\" transform=\"rotate(-12.0 50.0 50.0)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"0\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Jupiter\" kr:horoscope=\"0\" transform=\"rotate(-12.0 60.0 50.0)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Saturn\" kr:horoscope=\"0\"",
+    "expected": [
+      {
+        "slug": "Sun",
+        "horoscope": "0",
+        "display_angle": 280.0,
+        "sign": "capricorn",
+        "sign_position": 10.0,
+        "retrograde": true,
+        "motion_state": "Retrograde",
+        "speed": -0.123457,
+        "declination": 12.3457,
+        "out_of_bounds": true,
+        "angularities": [
+          [
+            "Ascendant",
+            0.9
+          ],
+          [
+            "Medium_Coeli",
+            4.3156
+          ]
+        ],
+        "stellium": "5",
+        "magnitude": null,
+        "near_point": null,
+        "orb": null
+      },
+      {
+        "slug": "Moon",
+        "horoscope": "1",
+        "display_angle": 7.0,
+        "sign": "taurus",
+        "sign_position": 22.5,
+        "retrograde": false,
+        "motion_state": null,
+        "speed": null,
+        "declination": null,
+        "out_of_bounds": false,
+        "angularities": [],
+        "stellium": null,
+        "magnitude": 1.26,
+        "near_point": "Sirius",
+        "orb": 0.1235
+      },
+      {
+        "slug": "Mars",
+        "horoscope": "0",
+        "display_angle": 280.0,
+        "sign": null,
+        "sign_position": 3.25,
+        "retrograde": false,
+        "motion_state": null,
+        "speed": null,
+        "declination": null,
+        "out_of_bounds": false,
+        "angularities": [],
+        "stellium": null,
+        "magnitude": null,
+        "near_point": null,
+        "orb": null
+      },
+      {
+        "slug": "Aldebaran",
+        "horoscope": "0",
+        "display_angle": 65.0,
+        "sign": null,
+        "sign_position": null,
+        "retrograde": false,
+        "motion_state": null,
+        "speed": null,
+        "declination": null,
+        "out_of_bounds": false,
+        "angularities": [],
+        "stellium": null,
+        "magnitude": 0.87,
+        "near_point": "Ain &amp; Co",
+        "orb": 1.5
+      }
+    ]
+  },
+  "indicators": {
+    "svg": "<g kr:node=\"Indicator\" kr:slug=\"Sun\" kr:horoscope=\"0\" transform=\"rotate(-280.0 50.0 50.0)\"></g><g kr:node='Indicator' kr:slug='Moon' transform='rotate(-10.25 50.0 50.0)'></g><g kr:node=\"Indicator\" kr:horoscope=\"1\" transform=\"rotate(-5.0 50.0 50.0)\"></g><g kr:node=\"ChartPoint\" kr:slug=\"Mars\" kr:horoscope=\"1\" transform=\"rotate(-200.0 50.0 50.0)\"></g>",
+    "expected": [
+      {
+        "slug": "Sun",
+        "horoscope": "0",
+        "true_angle": 280.0
+      },
+      {
+        "slug": "Moon",
+        "horoscope": "0",
+        "true_angle": 10.25
+      }
+    ]
+  },
+  "adaptations": [
+    {
+      "id": "speed-unparseable",
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Mercury\" kr:horoscope=\"0\" kr:speed=\"n/a\" kr:declination=\"1.5\" transform=\"rotate(-100.0 50.0 50.0)\"></g>",
+      "field": "speed",
+      "python_error": "ValueError: could not convert string to float: 'n/a'"
+    },
+    {
+      "id": "angularity-distance-unparseable",
+      "svg": "<g kr:node=\"ChartPoint\" kr:slug=\"Venus\" kr:horoscope=\"0\" kr:angularity=\"Ascendant:oops Medium_Coeli:4.3\" transform=\"rotate(-100.0 50.0 50.0)\"></g>",
+      "field": "angularities",
+      "python_error": "ValueError: could not convert string to float: 'oops'"
+    }
+  ]
+}

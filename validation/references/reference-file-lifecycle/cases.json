@@ -1,0 +1,16 @@
+{
+ "overwrite": {
+  "default_name": "John Lennon - Natal Chart - Modern.svg",
+  "same_path": true,
+  "final_content": "second-content-with-more-bytes",
+  "returns_path_object": "PosixPath"
+ },
+ "extension": {
+  "dotted_name": "mychart.svg.svg",
+  "hostile_name": "____evil.svg"
+ },
+ "quotes": {
+  "input": "<svg  viewBox=\"0 0 1 1\">\n  <g id=\"a\"> x </g>\n</svg>",
+  "non_minify": "<svg  viewBox='0 0 1 1'>\n  <g id='a'> x </g>\n</svg>"
+ }
+}

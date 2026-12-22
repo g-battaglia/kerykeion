@@ -1,0 +1,945 @@
+[
+  {
+    "name": "table.ApsisKind",
+    "kind": "table",
+    "payload": {
+      "alias": "ApsisKind"
+    },
+    "expected": {
+      "values": [
+        "heliocentric",
+        "geocentric"
+      ]
+    }
+  },
+  {
+    "name": "table.AspectMovementType",
+    "kind": "table",
+    "payload": {
+      "alias": "AspectMovementType"
+    },
+    "expected": {
+      "values": [
+        "Applying",
+        "Separating",
+        "Static"
+      ]
+    }
+  },
+  {
+    "name": "table.AspectName",
+    "kind": "table",
+    "payload": {
+      "alias": "AspectName"
+    },
+    "expected": {
+      "values": [
+        "conjunction",
+        "semi-sextile",
+        "semi-square",
+        "sextile",
+        "quintile",
+        "square",
+        "trine",
+        "sesquiquadrate",
+        "biquintile",
+        "quincunx",
+        "opposition",
+        "parallel",
+        "contra-parallel"
+      ]
+    }
+  },
+  {
+    "name": "table.AstrologicalPoint",
+    "kind": "table",
+    "payload": {
+      "alias": "AstrologicalPoint"
+    },
+    "expected": {
+      "values": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune",
+        "Pluto",
+        "Mean_North_Lunar_Node",
+        "True_North_Lunar_Node",
+        "Mean_South_Lunar_Node",
+        "True_South_Lunar_Node",
+        "Chiron",
+        "Mean_Lilith",
+        "True_Lilith",
+        "Interpolated_Lilith",
+        "Mean_Priapus",
+        "True_Priapus",
+        "Interpolated_Perigee",
+        "White_Moon",
+        "Earth",
+        "Pholus",
+        "Ceres",
+        "Pallas",
+        "Juno",
+        "Vesta",
+        "Eris",
+        "Sedna",
+        "Haumea",
+        "Makemake",
+        "Ixion",
+        "Orcus",
+        "Quaoar",
+        "Regulus",
+        "Spica",
+        "Aldebaran",
+        "Antares",
+        "Sirius",
+        "Fomalhaut",
+        "Algol",
+        "Betelgeuse",
+        "Canopus",
+        "Procyon",
+        "Arcturus",
+        "Pollux",
+        "Deneb",
+        "Altair",
+        "Rigel",
+        "Achernar",
+        "Capella",
+        "Vega",
+        "Alcyone",
+        "Alphecca",
+        "Algorab",
+        "Deneb_Algedi",
+        "Alkaid",
+        "Cupido",
+        "Hades",
+        "Zeus",
+        "Kronos",
+        "Apollon",
+        "Admetos",
+        "Vulkanus",
+        "Poseidon",
+        "Pars_Fortunae",
+        "Pars_Spiritus",
+        "Pars_Amoris",
+        "Pars_Fidei",
+        "Vertex",
+        "Anti_Vertex",
+        "Ascendant",
+        "Medium_Coeli",
+        "Descendant",
+        "Imum_Coeli"
+      ]
+    }
+  },
+  {
+    "name": "table.ChartType",
+    "kind": "table",
+    "payload": {
+      "alias": "ChartType"
+    },
+    "expected": {
+      "values": [
+        "Natal",
+        "Synastry",
+        "Transit",
+        "Composite",
+        "DualReturnChart",
+        "SingleReturnChart",
+        "Progression"
+      ]
+    }
+  },
+  {
+    "name": "table.ClassicalPlanet",
+    "kind": "table",
+    "payload": {
+      "alias": "ClassicalPlanet"
+    },
+    "expected": {
+      "values": [
+        "Sun",
+        "Moon",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ]
+    }
+  },
+  {
+    "name": "table.CompositeChartType",
+    "kind": "table",
+    "payload": {
+      "alias": "CompositeChartType"
+    },
+    "expected": {
+      "values": [
+        "Midpoint",
+        "Davison"
+      ]
+    }
+  },
+  {
+    "name": "table.CompositeHouseAnchor",
+    "kind": "table",
+    "payload": {
+      "alias": "CompositeHouseAnchor"
+    },
+    "expected": {
+      "values": [
+        "auto",
+        "ascendant",
+        "midheaven"
+      ]
+    }
+  },
+  {
+    "name": "table.CompositeHouseFrame",
+    "kind": "table",
+    "payload": {
+      "alias": "CompositeHouseFrame"
+    },
+    "expected": {
+      "values": [
+        "anchored",
+        "midpoints",
+        "gapped"
+      ]
+    }
+  },
+  {
+    "name": "table.DominantMethod",
+    "kind": "table",
+    "payload": {
+      "alias": "DominantMethod"
+    },
+    "expected": {
+      "values": [
+        "modern",
+        "almuten_figuris",
+        "elemental"
+      ]
+    }
+  },
+  {
+    "name": "table.Element",
+    "kind": "table",
+    "payload": {
+      "alias": "Element"
+    },
+    "expected": {
+      "values": [
+        "Air",
+        "Fire",
+        "Earth",
+        "Water"
+      ]
+    }
+  },
+  {
+    "name": "table.Houses",
+    "kind": "table",
+    "payload": {
+      "alias": "Houses"
+    },
+    "expected": {
+      "values": [
+        "First_House",
+        "Second_House",
+        "Third_House",
+        "Fourth_House",
+        "Fifth_House",
+        "Sixth_House",
+        "Seventh_House",
+        "Eighth_House",
+        "Ninth_House",
+        "Tenth_House",
+        "Eleventh_House",
+        "Twelfth_House"
+      ]
+    }
+  },
+  {
+    "name": "table.HousesSystemIdentifier",
+    "kind": "table",
+    "payload": {
+      "alias": "HousesSystemIdentifier"
+    },
+    "expected": {
+      "values": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "H",
+        "I",
+        "i",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y"
+      ]
+    }
+  },
+  {
+    "name": "table.KerykeionChartLanguage",
+    "kind": "table",
+    "payload": {
+      "alias": "KerykeionChartLanguage"
+    },
+    "expected": {
+      "values": [
+        "EN",
+        "FR",
+        "PT",
+        "IT",
+        "CN",
+        "ES",
+        "RU",
+        "TR",
+        "DE",
+        "HI"
+      ]
+    }
+  },
+  {
+    "name": "table.KerykeionChartStyle",
+    "kind": "table",
+    "payload": {
+      "alias": "KerykeionChartStyle"
+    },
+    "expected": {
+      "values": [
+        "classic",
+        "modern"
+      ]
+    }
+  },
+  {
+    "name": "table.KerykeionChartTheme",
+    "kind": "table",
+    "payload": {
+      "alias": "KerykeionChartTheme"
+    },
+    "expected": {
+      "values": [
+        "classic",
+        "dark",
+        "black-and-white"
+      ]
+    }
+  },
+  {
+    "name": "table.KerykeionGlyphSize",
+    "kind": "table",
+    "payload": {
+      "alias": "KerykeionGlyphSize"
+    },
+    "expected": {
+      "values": [
+        "small",
+        "medium",
+        "large"
+      ]
+    }
+  },
+  {
+    "name": "table.LunarPhaseEmoji",
+    "kind": "table",
+    "payload": {
+      "alias": "LunarPhaseEmoji"
+    },
+    "expected": {
+      "values": [
+        "🌑",
+        "🌒",
+        "🌓",
+        "🌔",
+        "🌕",
+        "🌖",
+        "🌗",
+        "🌘"
+      ]
+    }
+  },
+  {
+    "name": "table.LunarPhaseName",
+    "kind": "table",
+    "payload": {
+      "alias": "LunarPhaseName"
+    },
+    "expected": {
+      "values": [
+        "New Moon",
+        "Waxing Crescent",
+        "First Quarter",
+        "Waxing Gibbous",
+        "Full Moon",
+        "Waning Gibbous",
+        "Last Quarter",
+        "Waning Crescent"
+      ]
+    }
+  },
+  {
+    "name": "table.LunarPhaseStage",
+    "kind": "table",
+    "payload": {
+      "alias": "LunarPhaseStage"
+    },
+    "expected": {
+      "values": [
+        "waxing",
+        "waning"
+      ]
+    }
+  },
+  {
+    "name": "table.MotionState",
+    "kind": "table",
+    "payload": {
+      "alias": "MotionState"
+    },
+    "expected": {
+      "values": [
+        "retrograde",
+        "stationary",
+        "stationary_retrograde",
+        "stationary_direct",
+        "slow",
+        "average",
+        "fast"
+      ]
+    }
+  },
+  {
+    "name": "table.PerspectiveType",
+    "kind": "table",
+    "payload": {
+      "alias": "PerspectiveType"
+    },
+    "expected": {
+      "values": [
+        "Apparent Geocentric",
+        "Heliocentric",
+        "Topocentric",
+        "True Geocentric",
+        "Selenocentric",
+        "Mercurycentric",
+        "Venuscentric",
+        "Marscentric",
+        "Jupitercentric",
+        "Saturncentric",
+        "Barycentric"
+      ]
+    }
+  },
+  {
+    "name": "table.PointType",
+    "kind": "table",
+    "payload": {
+      "alias": "PointType"
+    },
+    "expected": {
+      "values": [
+        "AstrologicalPoint",
+        "House",
+        "Midpoint"
+      ]
+    }
+  },
+  {
+    "name": "table.Quality",
+    "kind": "table",
+    "payload": {
+      "alias": "Quality"
+    },
+    "expected": {
+      "values": [
+        "Cardinal",
+        "Fixed",
+        "Mutable"
+      ]
+    }
+  },
+  {
+    "name": "table.RelationshipScoreDescription",
+    "kind": "table",
+    "payload": {
+      "alias": "RelationshipScoreDescription"
+    },
+    "expected": {
+      "values": [
+        "Minimal",
+        "Medium",
+        "Important",
+        "Very Important",
+        "Exceptional",
+        "Rare Exceptional"
+      ]
+    }
+  },
+  {
+    "name": "table.ReturnType",
+    "kind": "table",
+    "payload": {
+      "alias": "ReturnType"
+    },
+    "expected": {
+      "values": [
+        "Lunar",
+        "Solar",
+        "Heliocentric",
+        "Lunar_Node_Crossing"
+      ]
+    }
+  },
+  {
+    "name": "table.SiderealMode",
+    "kind": "table",
+    "payload": {
+      "alias": "SiderealMode"
+    },
+    "expected": {
+      "values": [
+        "FAGAN_BRADLEY",
+        "LAHIRI",
+        "DELUCE",
+        "RAMAN",
+        "USHASHASHI",
+        "KRISHNAMURTI",
+        "DJWHAL_KHUL",
+        "YUKTESHWAR",
+        "JN_BHASIN",
+        "BABYL_KUGLER1",
+        "BABYL_KUGLER2",
+        "BABYL_KUGLER3",
+        "BABYL_HUBER",
+        "BABYL_ETPSC",
+        "ALDEBARAN_15TAU",
+        "HIPPARCHOS",
+        "SASSANIAN",
+        "J2000",
+        "J1900",
+        "B1950",
+        "ARYABHATA",
+        "ARYABHATA_522",
+        "ARYABHATA_MSUN",
+        "GALCENT_0SAG",
+        "GALCENT_COCHRANE",
+        "GALCENT_MULA_WILHELM",
+        "GALCENT_RGILBRAND",
+        "GALEQU_FIORENZA",
+        "GALEQU_IAU1958",
+        "GALEQU_MULA",
+        "GALEQU_TRUE",
+        "GALALIGN_MARDYKS",
+        "KRISHNAMURTI_VP291",
+        "LAHIRI_1940",
+        "LAHIRI_ICRC",
+        "LAHIRI_VP285",
+        "SURYASIDDHANTA",
+        "SURYASIDDHANTA_MSUN",
+        "SS_CITRA",
+        "SS_REVATI",
+        "TRUE_CITRA",
+        "TRUE_MULA",
+        "TRUE_PUSHYA",
+        "TRUE_REVATI",
+        "TRUE_SHEORAN",
+        "BABYL_BRITTON",
+        "VALENS_MOON",
+        "USER"
+      ]
+    }
+  },
+  {
+    "name": "table.Sign",
+    "kind": "table",
+    "payload": {
+      "alias": "Sign"
+    },
+    "expected": {
+      "values": [
+        "Ari",
+        "Tau",
+        "Gem",
+        "Can",
+        "Leo",
+        "Vir",
+        "Lib",
+        "Sco",
+        "Sag",
+        "Cap",
+        "Aqu",
+        "Pis"
+      ]
+    }
+  },
+  {
+    "name": "table.SignsEmoji",
+    "kind": "table",
+    "payload": {
+      "alias": "SignsEmoji"
+    },
+    "expected": {
+      "values": [
+        "♈️",
+        "♉️",
+        "♊️",
+        "♋️",
+        "♌️",
+        "♍️",
+        "♎️",
+        "♏️",
+        "♐️",
+        "♑️",
+        "♒️",
+        "♓️"
+      ]
+    }
+  },
+  {
+    "name": "table.SolarPhase",
+    "kind": "table",
+    "payload": {
+      "alias": "SolarPhase"
+    },
+    "expected": {
+      "values": [
+        "cazimi",
+        "combust",
+        "under_the_beams",
+        "free"
+      ]
+    }
+  },
+  {
+    "name": "table.VocAspectName",
+    "kind": "table",
+    "payload": {
+      "alias": "VocAspectName"
+    },
+    "expected": {
+      "values": [
+        "conjunction",
+        "sextile",
+        "square",
+        "trine",
+        "opposition"
+      ]
+    }
+  },
+  {
+    "name": "table.VocTargetPlanet",
+    "kind": "table",
+    "payload": {
+      "alias": "VocTargetPlanet"
+    },
+    "expected": {
+      "values": [
+        "Sun",
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Saturn"
+      ]
+    }
+  },
+  {
+    "name": "table.ZodiacType",
+    "kind": "table",
+    "payload": {
+      "alias": "ZodiacType"
+    },
+    "expected": {
+      "values": [
+        "Tropical",
+        "Sidereal"
+      ]
+    }
+  },
+  {
+    "name": "exclusion.non-string-aliases",
+    "kind": "exclusion",
+    "payload": {
+      "module": "kerykeion/schemas/literals.py"
+    },
+    "expected": {
+      "int_aliases": [
+        "HouseNumbers",
+        "SignNumbers"
+      ],
+      "tuple_constant": "SIGN_CODES"
+    }
+  },
+  {
+    "name": "coverage.language-keys",
+    "kind": "coverage",
+    "payload": {
+      "module": "kerykeion/settings/translation_strings.py"
+    },
+    "expected": {
+      "languages": [
+        "CN",
+        "DE",
+        "EN",
+        "ES",
+        "FR",
+        "HI",
+        "IT",
+        "PT",
+        "RU",
+        "TR"
+      ],
+      "leaves_per_language": {
+        "CN": 214,
+        "DE": 214,
+        "EN": 214,
+        "ES": 214,
+        "FR": 214,
+        "HI": 214,
+        "IT": 214,
+        "PT": 214,
+        "RU": 214,
+        "TR": 214
+      },
+      "leaf_keys": [
+        "Composite",
+        "ExternalNatal",
+        "Natal",
+        "Return",
+        "Synastry",
+        "Transit",
+        "air",
+        "and_word",
+        "apparent_geocentric",
+        "ayanamsa",
+        "barycentric",
+        "birth_chart",
+        "cardinal",
+        "celestial_points.Achernar",
+        "celestial_points.Admetos",
+        "celestial_points.Alcyone",
+        "celestial_points.Aldebaran",
+        "celestial_points.Algol",
+        "celestial_points.Algorab",
+        "celestial_points.Alkaid",
+        "celestial_points.Alphecca",
+        "celestial_points.Altair",
+        "celestial_points.Antares",
+        "celestial_points.Anti_Vertex",
+        "celestial_points.Apollon",
+        "celestial_points.Arcturus",
+        "celestial_points.Ascendant",
+        "celestial_points.Betelgeuse",
+        "celestial_points.Canopus",
+        "celestial_points.Capella",
+        "celestial_points.Ceres",
+        "celestial_points.Chiron",
+        "celestial_points.Cupido",
+        "celestial_points.Deneb",
+        "celestial_points.Deneb_Algedi",
+        "celestial_points.Descendant",
+        "celestial_points.Earth",
+        "celestial_points.Eris",
+        "celestial_points.Fomalhaut",
+        "celestial_points.Hades",
+        "celestial_points.Haumea",
+        "celestial_points.Imum_Coeli",
+        "celestial_points.Interpolated_Lilith",
+        "celestial_points.Interpolated_Perigee",
+        "celestial_points.Ixion",
+        "celestial_points.Juno",
+        "celestial_points.Jupiter",
+        "celestial_points.Kronos",
+        "celestial_points.Makemake",
+        "celestial_points.Mars",
+        "celestial_points.Mean_Lilith",
+        "celestial_points.Mean_North_Lunar_Node",
+        "celestial_points.Mean_Priapus",
+        "celestial_points.Mean_South_Lunar_Node",
+        "celestial_points.Medium_Coeli",
+        "celestial_points.Mercury",
+        "celestial_points.Moon",
+        "celestial_points.Neptune",
+        "celestial_points.Orcus",
+        "celestial_points.Pallas",
+        "celestial_points.Pars_Amoris",
+        "celestial_points.Pars_Fidei",
+        "celestial_points.Pars_Fortunae",
+        "celestial_points.Pars_Spiritus",
+        "celestial_points.Pholus",
+        "celestial_points.Pluto",
+        "celestial_points.Pollux",
+        "celestial_points.Poseidon",
+        "celestial_points.Procyon",
+        "celestial_points.Quaoar",
+        "celestial_points.Regulus",
+        "celestial_points.Rigel",
+        "celestial_points.Saturn",
+        "celestial_points.Sedna",
+        "celestial_points.Sirius",
+        "celestial_points.Spica",
+        "celestial_points.Sun",
+        "celestial_points.True_Lilith",
+        "celestial_points.True_North_Lunar_Node",
+        "celestial_points.True_Priapus",
+        "celestial_points.True_South_Lunar_Node",
+        "celestial_points.Uranus",
+        "celestial_points.Vega",
+        "celestial_points.Venus",
+        "celestial_points.Vertex",
+        "celestial_points.Vesta",
+        "celestial_points.Vulkanus",
+        "celestial_points.White_Moon",
+        "celestial_points.Zeus",
+        "chart_contents",
+        "chart_info_natal_label",
+        "chart_info_progression_label",
+        "chart_info_transit_label",
+        "composite_chart",
+        "couple_aspects",
+        "cusp",
+        "cusp_position_comparison",
+        "day",
+        "day_of_week",
+        "diurnal",
+        "diurnality",
+        "domification",
+        "earth",
+        "east",
+        "east_letter",
+        "elements",
+        "fire",
+        "first_quarter",
+        "fixed",
+        "full_moon",
+        "heliocentric",
+        "heliocentric_return",
+        "house",
+        "house_position",
+        "house_position_comparison",
+        "houses",
+        "houses_system_A",
+        "houses_system_B",
+        "houses_system_C",
+        "houses_system_D",
+        "houses_system_F",
+        "houses_system_H",
+        "houses_system_I",
+        "houses_system_K",
+        "houses_system_L",
+        "houses_system_M",
+        "houses_system_N",
+        "houses_system_O",
+        "houses_system_P",
+        "houses_system_Q",
+        "houses_system_R",
+        "houses_system_S",
+        "houses_system_T",
+        "houses_system_U",
+        "houses_system_V",
+        "houses_system_W",
+        "houses_system_X",
+        "houses_system_Y",
+        "houses_system_i",
+        "info",
+        "inner_wheel",
+        "jupitercentric",
+        "last_quarter",
+        "latitude",
+        "location",
+        "longitude",
+        "lunar_phase",
+        "lunar_return",
+        "lunation_day",
+        "marscentric",
+        "mercurycentric",
+        "midpoints",
+        "mutable",
+        "natal",
+        "natal_house",
+        "new_moon",
+        "nocturnal",
+        "node_return",
+        "north",
+        "north_letter",
+        "outer_wheel",
+        "perspective_type",
+        "planets_and_house",
+        "point",
+        "polar_fallback",
+        "progressed_cusp",
+        "progressed_point",
+        "progression",
+        "progression_aspects",
+        "qualities",
+        "relationship_score",
+        "relationship_score_exceptional",
+        "relationship_score_important",
+        "relationship_score_medium",
+        "relationship_score_minimal",
+        "relationship_score_rare_exceptional",
+        "relationship_score_very_important",
+        "return_aspects",
+        "return_cusp",
+        "return_point",
+        "saturncentric",
+        "selenocentric",
+        "sidereal",
+        "solar_return",
+        "south",
+        "south_letter",
+        "synastry_aspects",
+        "synastry_chart",
+        "topocentric",
+        "transit",
+        "transit_aspects",
+        "transit_cusp",
+        "transit_name",
+        "transit_point",
+        "transits",
+        "tropical",
+        "true_geocentric",
+        "type",
+        "venuscentric",
+        "waning_crescent",
+        "waning_gibbous",
+        "water",
+        "waxing_crescent",
+        "waxing_gibbous",
+        "weekdays.Friday",
+        "weekdays.Monday",
+        "weekdays.Saturday",
+        "weekdays.Sunday",
+        "weekdays.Thursday",
+        "weekdays.Tuesday",
+        "weekdays.Wednesday",
+        "west",
+        "west_letter",
+        "zodiac"
+      ]
+    }
+  }
+]

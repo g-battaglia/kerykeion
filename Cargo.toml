@@ -1,0 +1,360 @@
+[workspace]
+members = [".", "crates/backend-libephemeris", "crates/cli", "crates/cli-accelerate-loader", "crates/python"]
+# Build the public Rust library by default.
+default-members = ["."]
+resolver = "3"
+
+[package]
+autotests = false
+name = "kerykeion-core"
+version = "7.0.0-beta.1"
+edition = "2024"
+rust-version = "1.98.1"
+license = "AGPL-3.0-only"
+description = "Astrology library for Rust to calculate natal charts, synastry, planetary transits and aspects, with SVG rendering"
+repository = "https://github.com/g-battaglia/kerykeion"
+readme = "README.md"
+documentation = "https://docs.rs/kerykeion-core/7.0.0-beta.1/kerykeion_core/"
+homepage = "https://www.kerykeion.net/"
+keywords = ["astrology", "astronomy", "ephemeris", "charts", "svg"]
+categories = ["science"]
+publish = ["crates-io"]
+# Core ships its rendering resources, notices and reproducible test fixtures.
+# Internal harnesses, Python bindings and local process artifacts are not shipped.
+include = [
+    "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md", "/CHANGELOG.md",
+    "/src/**", "/assets/**", "/docs/*.md", "/docs/upstream-NOTICE.txt",
+    "/tests/**/*.rs", "/tests/api/public-constant-values.json", "/examples/*.rs",
+    "/validation/references/**", "/validation/manifests/rust-core/iso-grammar-cases.json",
+    "/validation/dependencies/**",
+    "!**/__pycache__/**", "!*.pyc",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lib]
+name = "kerykeion_core"
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "deny"
+
+[features]
+default = ["libephemeris"]
+libephemeris = ["dep:libephemeris-core", "dep:sha2"]
+
+[dependencies]
+# Native SVG image resources share the same URL/base64 owners as the CLI.
+base64 = "0.22"
+url = "2.5"
+percent-encoding = "2.3"
+# Upstream blocking HTTP client with rustls; no local HTTP engine fork.
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+libc = "0.2"
+libephemeris-core = { version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
+sha2 = { version = "0.11", optional = true }
+tz-rs = "0.7"
+bigdecimal = "=0.4.11"
+# UTC clock reads do not require Chrono's separate system-zone discovery stack.
+chrono = { version = "0.4", default-features = false, features = ["std", "now", "serde"] }
+chrono-tz = "=0.10.4"
+log = "0.4.34"
+# Efficient ASCII delimiter search in CSS inlining; already resolved transitively.
+memchr = "2.8"
+quick-xml = "0.42"
+# Fixed source timestamp grammar; matching only, application policy remains native.
+regex = "=1.13.1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.151", features = ["float_roundtrip", "raw_value"] }
+# Ordered numerical metadata uses the already-locked, already-attributed map.
+indexmap = { version = "2.14", features = ["serde"] }
+# Exact non-strict datetime grammar consumed by the canonical model dependency.
+speedate = "=0.17.0"
+unicode-width = "0.2.2"
+# Native Unicode property classification; same resolved ICU data as the URL stack.
+icu_properties = "=2.3.0"
+
+[target.'cfg(not(any(target_os = "macos", target_os = "linux")))'.dependencies]
+# Other targets retain the previously used Chrono system-local implementation.
+chrono = { version = "0.4" }
+
+[[test]]
+name = "rust_api"
+path = "tests/api/rust_api.rs"
+
+[[test]]
+name = "aspect_grids_conformance"
+path = "tests/rendering/aspect_grids_conformance.rs"
+
+[[test]]
+name = "aspect_movement_conformance"
+path = "tests/analysis/aspect_movement_conformance.rs"
+
+[[test]]
+name = "aspects_conformance"
+path = "tests/analysis/aspects_conformance.rs"
+
+[[test]]
+name = "chart_data_conformance"
+path = "tests/subjects/chart_data_conformance.rs"
+
+[[test]]
+name = "chart_language_conformance"
+path = "tests/rendering/chart_language_conformance.rs"
+
+[[test]]
+name = "chart_settings_conformance"
+path = "tests/rendering/chart_settings_conformance.rs"
+
+[[test]]
+name = "cluster_profiles_conformance"
+path = "tests/rendering/cluster_profiles_conformance.rs"
+
+[[test]]
+name = "composite_chartdata_conformance"
+path = "tests/subjects/composite_chartdata_conformance.rs"
+
+[[test]]
+name = "context_conformance"
+path = "tests/subjects/context_conformance.rs"
+
+[[test]]
+name = "dual_gauquelin_conformance"
+path = "tests/rendering/dual_gauquelin_conformance.rs"
+
+[[test]]
+name = "dual_packing_conformance"
+path = "tests/rendering/dual_packing_conformance.rs"
+
+[[test]]
+name = "dual_wheels_conformance"
+path = "tests/rendering/dual_wheels_conformance.rs"
+
+[[test]]
+name = "element_quality_conformance"
+path = "tests/rendering/element_quality_conformance.rs"
+
+[[test]]
+name = "file_lifecycle_conformance"
+path = "tests/rendering/file_lifecycle_conformance.rs"
+
+[[test]]
+name = "file_output_conformance"
+path = "tests/rendering/file_output_conformance.rs"
+
+[[test]]
+name = "full_output_wiring_conformance"
+path = "tests/rendering/full_output_wiring_conformance.rs"
+
+[[test]]
+name = "house_grid_chaining_i18n_conformance"
+path = "tests/rendering/house_grid_chaining_i18n_conformance.rs"
+
+[[test]]
+name = "info_rows_i18n_conformance"
+path = "tests/rendering/info_rows_i18n_conformance.rs"
+
+[[test]]
+name = "ink_metrics_conformance"
+path = "tests/rendering/ink_metrics_conformance.rs"
+
+[[test]]
+name = "language_defaults_conformance"
+path = "tests/rendering/language_defaults_conformance.rs"
+
+[[test]]
+name = "literals_conformance"
+path = "tests/foundation/literals_conformance.rs"
+
+[[test]]
+name = "location_cache_override"
+path = "tests/location_cache_override.rs"
+
+[[test]]
+name = "modern_aspect_core_conformance"
+path = "tests/rendering/modern_aspect_core_conformance.rs"
+
+[[test]]
+name = "modern_cusp_ring_conformance"
+path = "tests/rendering/modern_cusp_ring_conformance.rs"
+
+[[test]]
+name = "modern_exact_conformance"
+path = "tests/rendering/modern_exact_conformance.rs"
+
+[[test]]
+name = "modern_gauquelin_conformance"
+path = "tests/rendering/modern_gauquelin_conformance.rs"
+
+[[test]]
+name = "modern_house_sectors_conformance"
+path = "tests/rendering/modern_house_sectors_conformance.rs"
+
+[[test]]
+name = "modern_zodiac_ring_conformance"
+path = "tests/rendering/modern_zodiac_ring_conformance.rs"
+
+[[test]]
+name = "natal_info_conformance"
+path = "tests/rendering/natal_info_conformance.rs"
+
+[[test]]
+name = "output_variant_i18n_conformance"
+path = "tests/rendering/output_variant_i18n_conformance.rs"
+
+[[test]]
+name = "output_variants_conformance"
+path = "tests/rendering/output_variants_conformance.rs"
+
+[[test]]
+name = "planet_ring_conformance"
+path = "tests/rendering/planet_ring_conformance.rs"
+
+[[test]]
+name = "composites_relocation_conformance"
+path = "tests/techniques/composites_relocation_conformance.rs"
+
+[[test]]
+name = "ephemeris_series_transits_conformance"
+path = "tests/techniques/ephemeris_series_transits_conformance.rs"
+
+[[test]]
+name = "progressions_solar_arc_conformance"
+path = "tests/techniques/progressions_solar_arc_conformance.rs"
+
+[[test]]
+name = "primary_directions_conformance"
+path = "tests/techniques/primary_directions_conformance.rs"
+
+[[test]]
+name = "midpoints_conformance"
+path = "tests/sky/midpoints_conformance.rs"
+
+[[test]]
+name = "dignities_nakshatras_conformance"
+path = "tests/sky/dignities_nakshatras_conformance.rs"
+
+[[test]]
+name = "dominants_conformance"
+path = "tests/sky/dominants_conformance.rs"
+
+[[test]]
+name = "relationship_score_house_comparison_conformance"
+path = "tests/sky/relationship_score_house_comparison_conformance.rs"
+
+[[test]]
+name = "receptions_horary_conformance"
+path = "tests/sky/receptions_horary_conformance.rs"
+
+[[test]]
+name = "predictive_periods_conformance"
+path = "tests/sky/predictive_periods_conformance.rs"
+
+[[test]]
+name = "progression_chartdata_conformance"
+path = "tests/subjects/progression_chartdata_conformance.rs"
+
+[[test]]
+name = "public_surface"
+path = "tests/api/public_surface.rs"
+
+[[test]]
+name = "report_conformance"
+path = "tests/reports/report_conformance.rs"
+
+[[test]]
+name = "return_chartdata_conformance"
+path = "tests/subjects/return_chartdata_conformance.rs"
+
+[[test]]
+name = "separation_conformance"
+path = "tests/rendering/separation_conformance.rs"
+
+[[test]]
+name = "serialization_conformance"
+path = "tests/foundation/serialization_conformance.rs"
+
+[[test]]
+name = "settings_loader_conformance"
+path = "tests/rendering/settings_loader_conformance.rs"
+
+[[test]]
+name = "side_grid_glyphs_conformance"
+path = "tests/rendering/side_grid_glyphs_conformance.rs"
+
+[[test]]
+name = "side_grids_i18n_conformance"
+path = "tests/rendering/side_grids_i18n_conformance.rs"
+
+[[test]]
+name = "single_derived_conformance"
+path = "tests/subjects/single_derived_conformance.rs"
+
+[[test]]
+name = "single_planets_conformance"
+path = "tests/rendering/single_planets_conformance.rs"
+
+[[test]]
+name = "single_sizing_conformance"
+path = "tests/rendering/single_sizing_conformance.rs"
+
+[[test]]
+name = "single_wheels_conformance"
+path = "tests/rendering/single_wheels_conformance.rs"
+
+[[test]]
+name = "css_inlining_conformance"
+path = "tests/rendering/css_inlining_conformance.rs"
+
+[[test]]
+name = "svg_determinism_conformance"
+path = "tests/rendering/svg_determinism_conformance.rs"
+
+[[test]]
+name = "svg_metadata_conformance"
+path = "tests/rendering/svg_metadata_conformance.rs"
+
+[[test]]
+name = "svg_metadata_parse_conformance"
+path = "tests/rendering/svg_metadata_parse_conformance.rs"
+
+[[test]]
+name = "svg_minify_conformance"
+path = "tests/rendering/svg_minify_conformance.rs"
+
+[[test]]
+name = "svg_template_substitution_conformance"
+path = "tests/rendering/svg_template_substitution_conformance.rs"
+
+[[test]]
+name = "time_precision_conformance"
+path = "tests/foundation/time_precision_conformance.rs"
+
+[[test]]
+name = "translations_conformance"
+path = "tests/rendering/translations_conformance.rs"
+
+# Development artifacts are disposable caches; full DWARF data previously
+# exhausted the host disk across the four build targets. Keep incremental
+# compilation and debug assertions while omitting debug symbols.
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.test]
+debug = 0
+incremental = true
+
+# Portable artifacts share one optimized profile; preserve unwinding across
+# Rust error boundaries and do not enable host-specific CPU instructions.
+[profile.release]
+# Match the original LibEphemeris release's binary64 house-speed words.
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+
+[[example]]
+name = "perf_core"
+required-features = ["libephemeris"]

@@ -1,0 +1,19 @@
+Kerykeion checked host primitives
+
+Copyright (c) 2025-2026 Giacomo Battaglia.
+The owned code is distributed under AGPL-3.0-only; see LICENSE at the repository root.
+
+src/platform_time/float_power.rs adapts the finite positive-integer-power special cases and
+range adjustment from CPython 3.12.13, Objects/floatobject.c::float_pow and
+Include/internal/pycore_pymath.h. The original complete PSF/historical license
+bundle is retained unchanged in assets/licenses/CPython-3.12.13-LICENSE.txt.
+
+src/platform_time/local_time.rs adapts the system-local fold/gap conversion from CPython
+3.14.7, commit 823f0323ee6ec1402088b73bce1a38473cac36dc,
+Modules/_datetimemodule.c and Python/pytime.c. The original complete
+PSF/historical license bundle is retained unchanged in
+licenses/CPython-3.14.7-LICENSE.txt. Source identities remain documented in the
+module headers.
+
+These attributions cover host formatting/time primitives, not an ephemeris
+engine or astronomical coefficient data.

@@ -1,0 +1,12 @@
+{
+  "pin": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_repo": "https://github.com/g-battaglia/kerykeion",
+  "method": "real pinned _subject_from/_given/_sampling_kwargs/_sampled exec-ed from `git show <pin>` (subject_resolver/errors exec-ed for real; options/warnings/rendering stubbed; EphemerisDataFactory script-stubbed with queued ValueError/TypeError/success arms; no backend)",
+  "files": {
+    "cli/kerykeion_cli/commands/_shared.py": "35e184f1c4fb29459248c1c7f4062331a6c38ee57d19c894d4aca86bd3734f0e",
+    "cli/kerykeion_cli/subject_resolver.py": "3a5b7c959698eb81d08ef0adde937def4ec9f799fc1604606a0a67ae5bca2763",
+    "cli/kerykeion_cli/commands/series.py": "ddcf8857c1a5e4376b18e19f5a3e44477d7592824826d4e89ecfde13348ae170",
+    "cli/kerykeion_cli/errors.py": "b1d1430662d9323f745c0ebc1c935a79ff6499b4893934bc6d00201b0fb024ed"
+  },
+  "scope": "subject_from scope assertion/merge/overrides, given None filter, sampling_kwargs ceiling lift, sampled ceiling-refusal mapping"
+}

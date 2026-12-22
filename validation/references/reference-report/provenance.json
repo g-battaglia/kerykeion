@@ -1,0 +1,7 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_version": "6.0.3",
+  "backend": "libephemeris",
+  "libephemeris": "3.2.1",
+  "note": "Owned Kerykeion/LibEphemeris fixtures with explicit engine identity; day_length normalized from ISO-8601 durations to total seconds."
+}

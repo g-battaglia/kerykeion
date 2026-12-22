@@ -1,0 +1,88 @@
+{
+ "source": "kerykeion",
+ "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+ "python_backend": "libephemeris",
+ "libephemeris_version": "3.2.1",
+ "libephemeris_calc_mode": "auto",
+ "factory": "PlanetaryPhenomenaFactory.from_subject/from_julian_day + PlanetaryNodesFactory.from_subject/from_julian_day direct calls",
+ "cases": {
+  "phenomena_subject": {
+   "julian_day": 2448057.9166666665,
+   "planets": null,
+   "count": 9
+  },
+  "phenomena_jd": {
+   "julian_day": 2448057.9166666665,
+   "planets": null,
+   "count": 9
+  },
+  "phenomena_subset": {
+   "julian_day": 2448057.9166666665,
+   "planets": [
+    "Mercury",
+    "Venus",
+    "Mars"
+   ],
+   "count": 3
+  },
+  "phenomena_custom_thresholds": {
+   "julian_day": 2448057.9166666665,
+   "planets": null,
+   "count": 9,
+   "thresholds": {
+    "cazimi_deg": 1.0,
+    "combust_deg": 5.0,
+    "under_beams_deg": 10.0
+   }
+  },
+  "phenomena_frame_identity": {
+   "tropical": "phenomena_subject.json",
+   "note": "sidereal subject payload identical"
+  },
+  "phenomena_empty": {
+   "julian_day": 2448057.9166666665,
+   "planets": [],
+   "count": 0
+  },
+  "nodes_mean": {
+   "julian_day": 2448057.9166666665,
+   "method": "mean",
+   "planets": null,
+   "count": 9
+  },
+  "nodes_osculating": {
+   "julian_day": 2448057.9166666665,
+   "method": "osculating",
+   "planets": null,
+   "count": 9
+  },
+  "nodes_subject": {
+   "method": "mean",
+   "planets": null,
+   "count": 9,
+   "note": "tropical subject echoes the JD path plus the UTC clock"
+  },
+  "nodes_sidereal": {
+   "method": "mean",
+   "planets": null,
+   "count": 9,
+   "zodiac_type": "Sidereal",
+   "sidereal_mode": "LAHIRI"
+  },
+  "nodes_subset": {
+   "julian_day": 2448057.9166666665,
+   "method": "mean",
+   "planets": [
+    "Moon",
+    "Mars"
+   ],
+   "count": 2
+  },
+  "nodes_empty": {
+   "julian_day": 2448057.9166666665,
+   "method": "mean",
+   "planets": [],
+   "count": 0
+  }
+ }
+}

@@ -1,0 +1,7 @@
+Owned synthetic fixtures: hand-built aspect dicts rendered by the
+pinned Kerykeion 6.0.3 aspect emitters
+(kerykeion.charts.utils.draw_aspect_line and
+kerykeion.charts.draw_modern._draw_aspect_core).
+No backend, no ephemeris, no network. Regenerate read-only with:
+  PYTHONPATH=<pin> <venv>/bin/python tools/dump_aspect_movement_reference.py
+Source pin: f7608a1dee404afc16a440e4bf565eeeec46bcbd (tag v6.0.3).

@@ -1,0 +1,6 @@
+{
+  "source_commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "source_tag": "v6.0.3",
+  "source_module": "kerykeion/settings/chart_defaults.py",
+  "backend": "none (isolated exec of the pinned module, typing-only import)"
+}

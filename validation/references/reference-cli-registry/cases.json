@@ -1,0 +1,399 @@
+{
+  "groups": [
+    {
+      "name": "technique",
+      "help": "Analytical techniques on a stored subject."
+    },
+    {
+      "name": "sky",
+      "help": "Sun, Moon and planet events, at a moment or over a range."
+    },
+    {
+      "name": "subject",
+      "help": "Save and inspect subjects; -s <name> reuses them everywhere."
+    },
+    {
+      "name": "info",
+      "help": "What the flags accept: literals, point sets, fixed stars, methods."
+    }
+  ],
+  "commands": [
+    {
+      "path": [
+        "natal"
+      ],
+      "func": "natal",
+      "summary": "Natal chart: text report, JSON, XML or SVG."
+    },
+    {
+      "path": [
+        "now"
+      ],
+      "func": "now",
+      "summary": "Chart of the current moment at a place."
+    },
+    {
+      "path": [
+        "synastry"
+      ],
+      "func": "synastry",
+      "summary": "Synastry of two stored subjects (dual wheel)."
+    },
+    {
+      "path": [
+        "transit"
+      ],
+      "func": "transit",
+      "summary": "Natal chart against a transit moment (dual wheel)."
+    },
+    {
+      "path": [
+        "composite"
+      ],
+      "func": "composite",
+      "summary": "Midpoint composite of two stored subjects."
+    },
+    {
+      "path": [
+        "return"
+      ],
+      "func": "return_chart",
+      "summary": "Solar or lunar return for a year (dual wheel)."
+    },
+    {
+      "path": [
+        "progression"
+      ],
+      "func": "progression",
+      "summary": "Secondary progression to a target year (dual wheel)."
+    },
+    {
+      "path": [
+        "aspects"
+      ],
+      "func": "aspects",
+      "summary": "Aspects within a chart, or between two (-S)."
+    },
+    {
+      "path": [
+        "dominants"
+      ],
+      "func": "dominants",
+      "summary": "Dominant signs, elements, qualities and planets."
+    },
+    {
+      "path": [
+        "moon"
+      ],
+      "func": "moon",
+      "summary": "Moon phase at the subject's moment and place."
+    },
+    {
+      "path": [
+        "relationship-score"
+      ],
+      "func": "relationship_score",
+      "summary": "Discepolo relationship score of two stored subjects."
+    },
+    {
+      "path": [
+        "technique",
+        "profections"
+      ],
+      "func": "profections",
+      "summary": "Annual profections around a target date."
+    },
+    {
+      "path": [
+        "technique",
+        "firdaria"
+      ],
+      "func": "firdaria",
+      "summary": "Firdaria, the Persian time lords."
+    },
+    {
+      "path": [
+        "technique",
+        "zr"
+      ],
+      "func": "zr",
+      "summary": "Zodiacal releasing from the Lot of Fortune (or Spirit)."
+    },
+    {
+      "path": [
+        "technique",
+        "receptions"
+      ],
+      "func": "receptions",
+      "summary": "Mutual receptions by domicile and exaltation."
+    },
+    {
+      "path": [
+        "technique",
+        "horary"
+      ],
+      "func": "horary",
+      "summary": "Horary indicators and considerations before judgement."
+    },
+    {
+      "path": [
+        "technique",
+        "midpoints"
+      ],
+      "func": "midpoints",
+      "summary": "Midpoints and midpoint aspects."
+    },
+    {
+      "path": [
+        "technique",
+        "directions"
+      ],
+      "func": "directions",
+      "summary": "Primary directions (Ptolemy or Naibod rate)."
+    },
+    {
+      "path": [
+        "technique",
+        "acg"
+      ],
+      "func": "acg",
+      "summary": "Astrocartography: where each planet rises, sets and culminates."
+    },
+    {
+      "path": [
+        "technique",
+        "heliacal"
+      ],
+      "func": "heliacal",
+      "summary": "Heliacal risings and settings at the birthplace."
+    },
+    {
+      "path": [
+        "technique",
+        "relocate"
+      ],
+      "func": "relocate",
+      "summary": "The same birth moment recast at another place."
+    },
+    {
+      "path": [
+        "technique",
+        "nodes"
+      ],
+      "func": "nodes",
+      "summary": "Planetary nodes and apsides (perigee and apogee for the Moon)."
+    },
+    {
+      "path": [
+        "technique",
+        "house-comparison"
+      ],
+      "func": "house_comparison",
+      "summary": "Each subject's points in the other's houses."
+    },
+    {
+      "path": [
+        "technique",
+        "solar-arc"
+      ],
+      "func": "solar_arc",
+      "summary": "Solar-arc directions to a target year or moment."
+    },
+    {
+      "path": [
+        "technique",
+        "fixed-stars"
+      ],
+      "func": "fixed_stars",
+      "summary": "Fixed stars conjunct the subject's points."
+    },
+    {
+      "path": [
+        "sky",
+        "sun-times"
+      ],
+      "func": "sun_times",
+      "summary": "Sunrise, sunset, noon and twilights for a date and place."
+    },
+    {
+      "path": [
+        "sky",
+        "hours"
+      ],
+      "func": "hours",
+      "summary": "Planetary hours and rulers for a moment."
+    },
+    {
+      "path": [
+        "sky",
+        "voc"
+      ],
+      "func": "voc",
+      "summary": "Void-of-course Moon: the windows in a range, or the state at a moment."
+    },
+    {
+      "path": [
+        "sky",
+        "eclipses"
+      ],
+      "func": "eclipses",
+      "summary": "Solar and lunar eclipses, global or as seen from a place."
+    },
+    {
+      "path": [
+        "sky",
+        "lunations"
+      ],
+      "func": "lunations",
+      "summary": "New, quarter and full moons in a range."
+    },
+    {
+      "path": [
+        "sky",
+        "ingresses"
+      ],
+      "func": "ingresses",
+      "summary": "Sign ingresses in a range, or the sign stays with --periods."
+    },
+    {
+      "path": [
+        "sky",
+        "stations"
+      ],
+      "func": "stations",
+      "summary": "Retrograde and direct stations in a range, or the spans with --periods."
+    },
+    {
+      "path": [
+        "sky",
+        "mundane"
+      ],
+      "func": "mundane",
+      "summary": "Exact planet-to-planet aspects in a range."
+    },
+    {
+      "path": [
+        "sky",
+        "phenomena"
+      ],
+      "func": "phenomena",
+      "summary": "Phase, elongation, magnitude and diameter of the planets."
+    },
+    {
+      "path": [
+        "sky",
+        "occultations"
+      ],
+      "func": "occultations",
+      "summary": "Lunar occultations of a body, from the subject's moment on."
+    },
+    {
+      "path": [
+        "ephemeris"
+      ],
+      "func": "ephemeris",
+      "summary": "Planet positions and house cusps over a date range."
+    },
+    {
+      "path": [
+        "transits"
+      ],
+      "func": "transits",
+      "summary": "Transits to a natal chart over a date range."
+    },
+    {
+      "path": [
+        "subject",
+        "save"
+      ],
+      "func": "save",
+      "summary": "Save a subject under a name, for -s <name> everywhere."
+    },
+    {
+      "path": [
+        "subject",
+        "show"
+      ],
+      "func": "show",
+      "summary": "Print a stored profile."
+    },
+    {
+      "path": [
+        "subject",
+        "list"
+      ],
+      "func": "list_cmd",
+      "summary": "List the stored profile names."
+    },
+    {
+      "path": [
+        "subject",
+        "path"
+      ],
+      "func": "path_cmd",
+      "summary": "Print a profile's file path."
+    },
+    {
+      "path": [
+        "subject",
+        "verify"
+      ],
+      "func": "verify",
+      "summary": "Rebuild a profile and print a short summary."
+    },
+    {
+      "path": [
+        "info",
+        "literals"
+      ],
+      "func": "literals",
+      "summary": "Accepted values by literal name (house systems, ayanamsas, ...)."
+    },
+    {
+      "path": [
+        "info",
+        "points"
+      ],
+      "func": "points",
+      "summary": "The --points presets and their contents."
+    },
+    {
+      "path": [
+        "info",
+        "stars"
+      ],
+      "func": "stars",
+      "summary": "The --fixed-stars presets and their contents."
+    },
+    {
+      "path": [
+        "info",
+        "houses"
+      ],
+      "func": "houses",
+      "summary": "What --houses accepts: letters (case matters) and names."
+    },
+    {
+      "path": [
+        "info",
+        "methods"
+      ],
+      "func": "methods",
+      "summary": "Strategy and method names per flag, as the library reports them."
+    },
+    {
+      "path": [
+        "status"
+      ],
+      "func": "status",
+      "summary": "Backend, ephemeris data and calc mode in use; --check judges the install."
+    },
+    {
+      "path": [
+        "call"
+      ],
+      "func": "call",
+      "summary": "Any public factory method, for what has no command of its own."
+    }
+  ]
+}

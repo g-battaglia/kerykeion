@@ -1,0 +1,14 @@
+{
+  "source": "kerykeion",
+  "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+  "backend": "none (pure synthetic renderer inputs)",
+  "data": "hand-declared longitude rings; no ephemeris",
+  "operations": [
+    "utilities.core.get_kerykeion_point_from_degree",
+    "charts.utils.draw_house_sectors",
+    "charts.draw_modern._draw_ruler_ring",
+    "charts.draw_modern._draw_house_ring"
+  ],
+  "case_count": 37,
+  "cases_sha256": "a1483aad14893e2331e5616ae6a1d7cff12e3cd70f9aada6ea4be5f03dc25b67"
+}

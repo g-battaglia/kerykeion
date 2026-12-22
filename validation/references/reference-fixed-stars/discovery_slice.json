@@ -1,0 +1,1410 @@
+[
+ {
+  "name": "132Tau",
+  "magnitude": 4.88
+ },
+ {
+  "name": "13Com",
+  "magnitude": 5.17
+ },
+ {
+  "name": "13Mon",
+  "magnitude": 4.47
+ },
+ {
+  "name": "13Vul",
+  "magnitude": 4.57
+ },
+ {
+  "name": "140Pup",
+  "magnitude": 4.98
+ },
+ {
+  "name": "14Ari",
+  "magnitude": 4.98
+ },
+ {
+  "name": "14Aur",
+  "magnitude": 5.01
+ },
+ {
+  "name": "14CVn",
+  "magnitude": 5.2
+ },
+ {
+  "name": "14Com",
+  "magnitude": 4.92
+ },
+ {
+  "name": "14Peg",
+  "magnitude": 5.07
+ },
+ {
+  "name": "15CMa",
+  "magnitude": 4.82
+ },
+ {
+  "name": "15Cyg",
+  "magnitude": 4.89
+ },
+ {
+  "name": "15Eri",
+  "magnitude": 4.86
+ },
+ {
+  "name": "15Lac",
+  "magnitude": 4.95
+ },
+ {
+  "name": "15Lyn",
+  "magnitude": 4.35
+ },
+ {
+  "name": "15Ori",
+  "magnitude": 4.81
+ },
+ {
+  "name": "15Vul",
+  "magnitude": 4.66
+ },
+ {
+  "name": "16Aur",
+  "magnitude": 4.54
+ },
+ {
+  "name": "16Cep",
+  "magnitude": 5.04
+ },
+ {
+  "name": "16Com",
+  "magnitude": 4.98
+ },
+ {
+  "name": "16Lib",
+  "magnitude": 4.47
+ },
+ {
+  "name": "16Lyn",
+  "magnitude": 4.9
+ },
+ {
+  "name": "16Lyr",
+  "magnitude": 5.0
+ },
+ {
+  "name": "16Peg",
+  "magnitude": 5.09
+ },
+ {
+  "name": "16Per",
+  "magnitude": 4.22
+ },
+ {
+  "name": "16Pup",
+  "magnitude": 4.4
+ },
+ {
+  "name": "25CVn",
+  "magnitude": 4.82
+ },
+ {
+  "name": "25Cyg",
+  "magnitude": 5.15
+ },
+ {
+  "name": "25Ori",
+  "magnitude": 4.89
+ },
+ {
+  "name": "26Hya",
+  "magnitude": 4.77
+ },
+ {
+  "name": "26UMa",
+  "magnitude": 4.47
+ },
+ {
+  "name": "29Per",
+  "magnitude": 5.16
+ },
+ {
+  "name": "29Psc",
+  "magnitude": 5.13
+ },
+ {
+  "name": "29Vul",
+  "magnitude": 4.81
+ },
+ {
+  "name": "30Cyg",
+  "magnitude": 4.8
+ },
+ {
+  "name": "30Dra",
+  "magnitude": 5.02
+ },
+ {
+  "name": "30Gem",
+  "magnitude": 4.49
+ },
+ {
+  "name": "30LMi",
+  "magnitude": 4.72
+ },
+ {
+  "name": "30Oph",
+  "magnitude": 4.82
+ },
+ {
+  "name": "30Psc",
+  "magnitude": 4.37
+ },
+ {
+  "name": "30Vul",
+  "magnitude": 4.92
+ },
+ {
+  "name": "37Com",
+  "magnitude": 4.88
+ },
+ {
+  "name": "37LMi",
+  "magnitude": 4.68
+ },
+ {
+  "name": "37Lib",
+  "magnitude": 4.61
+ },
+ {
+  "name": "3And",
+  "magnitude": 4.64
+ },
+ {
+  "name": "3Cet",
+  "magnitude": 4.99
+ },
+ {
+  "name": "3Mon",
+  "magnitude": 4.92
+ },
+ {
+  "name": "3Vul",
+  "magnitude": 5.22
+ },
+ {
+  "name": "45Eri",
+  "magnitude": 4.91
+ },
+ {
+  "name": "46Cet",
+  "magnitude": 4.9
+ },
+ {
+  "name": "46UMa",
+  "magnitude": 5.02
+ },
+ {
+  "name": "4Aql",
+  "magnitude": 5.02
+ },
+ {
+  "name": "4Aur",
+  "magnitude": 4.93
+ },
+ {
+  "name": "4Cas",
+  "magnitude": 4.96
+ },
+ {
+  "name": "4Cyg",
+  "magnitude": 5.17
+ },
+ {
+  "name": "4Dra",
+  "magnitude": 5.01
+ },
+ {
+  "name": "4Lac",
+  "magnitude": 4.55
+ },
+ {
+  "name": "4Pup",
+  "magnitude": 5.03
+ },
+ {
+  "name": "4Sgr",
+  "magnitude": 4.74
+ },
+ {
+  "name": "4UMi",
+  "magnitude": 4.8
+ },
+ {
+  "name": "51Gem",
+  "magnitude": 5.07
+ },
+ {
+  "name": "55Cyg",
+  "magnitude": 4.81
+ },
+ {
+  "name": "55Peg",
+  "magnitude": 4.54
+ },
+ {
+  "name": "55UMa",
+  "magnitude": 4.76
+ },
+ {
+  "name": "56Cet",
+  "magnitude": 4.92
+ },
+ {
+  "name": "56Cyg",
+  "magnitude": 5.06
+ },
+ {
+  "name": "56Ori",
+  "magnitude": 4.76
+ },
+ {
+  "name": "56Peg",
+  "magnitude": 4.76
+ },
+ {
+  "name": "56UMa",
+  "magnitude": 4.99
+ },
+ {
+  "name": "59Dra",
+  "magnitude": 5.11
+ },
+ {
+  "name": "59Peg",
+  "magnitude": 5.15
+ },
+ {
+  "name": "63Aur",
+  "magnitude": 4.91
+ },
+ {
+  "name": "65And",
+  "magnitude": 4.73
+ },
+ {
+  "name": "66Eri",
+  "magnitude": 5.12
+ },
+ {
+  "name": "66Oph",
+  "magnitude": 4.79
+ },
+ {
+  "name": "67Oph",
+  "magnitude": 3.93
+ },
+ {
+  "name": "69Aql",
+  "magnitude": 4.91
+ },
+ {
+  "name": "69Vir",
+  "magnitude": 4.76
+ },
+ {
+  "name": "6CMi",
+  "magnitude": 4.55
+ },
+ {
+  "name": "6CVn",
+  "magnitude": 5.01
+ },
+ {
+  "name": "6Cep",
+  "magnitude": 5.19
+ },
+ {
+  "name": "6Cet",
+  "magnitude": 4.89
+ },
+ {
+  "name": "6Com",
+  "magnitude": 5.09
+ },
+ {
+  "name": "6Dra",
+  "magnitude": 4.95
+ },
+ {
+  "name": "6Lac",
+  "magnitude": 4.52
+ },
+ {
+  "name": "6Tri",
+  "magnitude": 4.94
+ },
+ {
+  "name": "70Aql",
+  "magnitude": 4.91
+ },
+ {
+  "name": "70Her",
+  "magnitude": 5.13
+ },
+ {
+  "name": "70Peg",
+  "magnitude": 4.54
+ },
+ {
+  "name": "70Vir",
+  "magnitude": 4.97
+ },
+ {
+  "name": "72Cyg",
+  "magnitude": 4.87
+ },
+ {
+  "name": "72Leo",
+  "magnitude": 4.56
+ },
+ {
+  "name": "72Oph",
+  "magnitude": 3.71
+ },
+ {
+  "name": "72Peg",
+  "magnitude": 4.97
+ },
+ {
+  "name": "83UMa",
+  "magnitude": 4.63
+ },
+ {
+  "name": "93Her",
+  "magnitude": 4.67
+ },
+ {
+  "name": "93Leo",
+  "magnitude": 4.5
+ },
+ {
+  "name": "94Cet",
+  "magnitude": 5.07
+ },
+ {
+  "name": "Achernar",
+  "magnitude": 0.46
+ },
+ {
+  "name": "Ain",
+  "magnitude": 3.53
+ },
+ {
+  "name": "Ainalrami",
+  "magnitude": 4.86
+ },
+ {
+  "name": "Albaldah",
+  "magnitude": 2.88
+ },
+ {
+  "name": "Alchiba",
+  "magnitude": 4.02
+ },
+ {
+  "name": "Alcyone",
+  "magnitude": 2.87
+ },
+ {
+  "name": "Aldebaran",
+  "magnitude": 0.85
+ },
+ {
+  "name": "Alderamin",
+  "magnitude": 2.45
+ },
+ {
+  "name": "Algenib",
+  "magnitude": 2.84
+ },
+ {
+  "name": "Algol",
+  "magnitude": 2.12
+ },
+ {
+  "name": "Algorab",
+  "magnitude": 2.95
+ },
+ {
+  "name": "Alkaid",
+  "magnitude": 1.86
+ },
+ {
+  "name": "Alnilam",
+  "magnitude": 1.69
+ },
+ {
+  "name": "Alnitak",
+  "magnitude": 1.74
+ },
+ {
+  "name": "Alphecca",
+  "magnitude": 2.23
+ },
+ {
+  "name": "Altair",
+  "magnitude": 0.77
+ },
+ {
+  "name": "Alya",
+  "magnitude": 4.62
+ },
+ {
+  "name": "Alzirr",
+  "magnitude": 3.35
+ },
+ {
+  "name": "Ankaa",
+  "magnitude": 2.4
+ },
+ {
+  "name": "Antares",
+  "magnitude": 1.06
+ },
+ {
+  "name": "Arcturus",
+  "magnitude": -0.04
+ },
+ {
+  "name": "Arkab Posterior",
+  "magnitude": 4.27
+ },
+ {
+  "name": "Arkab Prior",
+  "magnitude": 3.96
+ },
+ {
+  "name": "Arneb",
+  "magnitude": 2.58
+ },
+ {
+  "name": "Ascella",
+  "magnitude": 2.59
+ },
+ {
+  "name": "Betelgeuse",
+  "magnitude": 0.42
+ },
+ {
+  "name": "Bharani",
+  "magnitude": 3.61
+ },
+ {
+  "name": "Botein",
+  "magnitude": 4.35
+ },
+ {
+  "name": "Bubup",
+  "magnitude": 6.69
+ },
+ {
+  "name": "Canopus",
+  "magnitude": -0.72
+ },
+ {
+  "name": "Capella",
+  "magnitude": 0.08
+ },
+ {
+  "name": "Castor",
+  "magnitude": 1.58
+ },
+ {
+  "name": "Chechia",
+  "magnitude": 6.44
+ },
+ {
+  "name": "Citala",
+  "magnitude": 6.29
+ },
+ {
+  "name": "Deneb",
+  "magnitude": 1.25
+ },
+ {
+  "name": "Deneb Algedi",
+  "magnitude": 2.81
+ },
+ {
+  "name": "Diadem",
+  "magnitude": 4.32
+ },
+ {
+  "name": "Dziban",
+  "magnitude": 4.57
+ },
+ {
+  "name": "Elnath",
+  "magnitude": 1.65
+ },
+ {
+  "name": "Epsilon Centauri",
+  "magnitude": 2.3
+ },
+ {
+  "name": "Fomalhaut",
+  "magnitude": 1.16
+ },
+ {
+  "name": "Fumalsamakah",
+  "magnitude": 4.48
+ },
+ {
+  "name": "Gienah",
+  "magnitude": 2.58
+ },
+ {
+  "name": "Hatysa",
+  "magnitude": 2.75
+ },
+ {
+  "name": "Homam",
+  "magnitude": 3.41
+ },
+ {
+  "name": "Kaus Borealis",
+  "magnitude": 2.81
+ },
+ {
+  "name": "Lilii",
+  "magnitude": 4.52
+ },
+ {
+  "name": "Mago",
+  "magnitude": 6.43
+ },
+ {
+  "name": "Mebsuta",
+  "magnitude": 3.06
+ },
+ {
+  "name": "Meissa",
+  "magnitude": 3.33
+ },
+ {
+  "name": "Mekbuda",
+  "magnitude": 4.01
+ },
+ {
+  "name": "Menkib",
+  "magnitude": 3.98
+ },
+ {
+  "name": "Meridiana",
+  "magnitude": 4.11
+ },
+ {
+  "name": "Minelauva",
+  "magnitude": 3.39
+ },
+ {
+  "name": "Mintaka",
+  "magnitude": 2.23
+ },
+ {
+  "name": "Nunki",
+  "magnitude": 2.02
+ },
+ {
+  "name": "Peacock",
+  "magnitude": 1.94
+ },
+ {
+  "name": "Phact",
+  "magnitude": 2.65
+ },
+ {
+  "name": "Polaris",
+  "magnitude": 1.98
+ },
+ {
+  "name": "Pollux",
+  "magnitude": 1.14
+ },
+ {
+  "name": "Porrima",
+  "magnitude": 2.74
+ },
+ {
+  "name": "Prima Hyadum",
+  "magnitude": 3.65
+ },
+ {
+  "name": "Procyon",
+  "magnitude": 0.34
+ },
+ {
+  "name": "Ran",
+  "magnitude": 3.72
+ },
+ {
+  "name": "Rana",
+  "magnitude": 3.52
+ },
+ {
+  "name": "Regulus",
+  "magnitude": 1.4
+ },
+ {
+  "name": "Rigel",
+  "magnitude": 0.12
+ },
+ {
+  "name": "Ruchbah",
+  "magnitude": 2.66
+ },
+ {
+  "name": "Rukbat",
+  "magnitude": 3.96
+ },
+ {
+  "name": "Saiph",
+  "magnitude": 2.06
+ },
+ {
+  "name": "Sceptrum",
+  "magnitude": 3.86
+ },
+ {
+  "name": "Secunda Hyadum",
+  "magnitude": 3.77
+ },
+ {
+  "name": "Sirius",
+  "magnitude": -1.46
+ },
+ {
+  "name": "Spica",
+  "magnitude": 1.04
+ },
+ {
+  "name": "Sulafat",
+  "magnitude": 3.25
+ },
+ {
+  "name": "Terebellum",
+  "magnitude": 4.7
+ },
+ {
+  "name": "Theta Tauri",
+  "magnitude": 3.4
+ },
+ {
+  "name": "Tianguan",
+  "magnitude": 2.97
+ },
+ {
+  "name": "Tupa",
+  "magnitude": 6.99
+ },
+ {
+  "name": "Vega",
+  "magnitude": 0.03
+ },
+ {
+  "name": "Veritate",
+  "magnitude": 5.22
+ },
+ {
+  "name": "Vindemiatrix",
+  "magnitude": 2.83
+ },
+ {
+  "name": "Wasat",
+  "magnitude": 3.53
+ },
+ {
+  "name": "Wazn",
+  "magnitude": 3.12
+ },
+ {
+  "name": "Zeta Centauri",
+  "magnitude": 2.55
+ },
+ {
+  "name": "Zubenelgenubi",
+  "magnitude": 2.75
+ },
+ {
+  "name": "alMic",
+  "magnitude": 4.89
+ },
+ {
+  "name": "alSct",
+  "magnitude": 3.85
+ },
+ {
+  "name": "alTuc",
+  "magnitude": 2.87
+ },
+ {
+  "name": "beCrA",
+  "magnitude": 4.1
+ },
+ {
+  "name": "beHor",
+  "magnitude": 4.98
+ },
+ {
+  "name": "beHya",
+  "magnitude": 4.29
+ },
+ {
+  "name": "beLac",
+  "magnitude": 4.42
+ },
+ {
+  "name": "bePav",
+  "magnitude": 3.42
+ },
+ {
+  "name": "bePic",
+  "magnitude": 3.85
+ },
+ {
+  "name": "beSct",
+  "magnitude": 4.22
+ },
+ {
+  "name": "chAqr",
+  "magnitude": 4.93
+ },
+ {
+  "name": "chAur",
+  "magnitude": 4.71
+ },
+ {
+  "name": "chCas",
+  "magnitude": 4.68
+ },
+ {
+  "name": "chCen",
+  "magnitude": 4.36
+ },
+ {
+  "name": "chPeg",
+  "magnitude": 4.79
+ },
+ {
+  "name": "chVir",
+  "magnitude": 4.66
+ },
+ {
+  "name": "de01Tel",
+  "magnitude": 4.92
+ },
+ {
+  "name": "de02Lyr",
+  "magnitude": 4.22
+ },
+ {
+  "name": "de02Tel",
+  "magnitude": 5.07
+ },
+ {
+  "name": "deAql",
+  "magnitude": 3.36
+ },
+ {
+  "name": "deCae",
+  "magnitude": 5.07
+ },
+ {
+  "name": "deCrA",
+  "magnitude": 4.57
+ },
+ {
+  "name": "deCrB",
+  "magnitude": 4.59
+ },
+ {
+  "name": "deInd",
+  "magnitude": 4.4
+ },
+ {
+  "name": "deLep",
+  "magnitude": 3.76
+ },
+ {
+  "name": "deLib",
+  "magnitude": 4.91
+ },
+ {
+  "name": "dePer",
+  "magnitude": 3.01
+ },
+ {
+  "name": "dePsc",
+  "magnitude": 4.44
+ },
+ {
+  "name": "deScl",
+  "magnitude": 4.59
+ },
+ {
+  "name": "deSct",
+  "magnitude": 4.7
+ },
+ {
+  "name": "deSer",
+  "magnitude": 3.8
+ },
+ {
+  "name": "deTuc",
+  "magnitude": 4.51
+ },
+ {
+  "name": "epAri",
+  "magnitude": 4.63
+ },
+ {
+  "name": "epCep",
+  "magnitude": 4.18
+ },
+ {
+  "name": "epCrA",
+  "magnitude": 4.83
+ },
+ {
+  "name": "epCrv",
+  "magnitude": 3.02
+ },
+ {
+  "name": "epInd",
+  "magnitude": 4.69
+ },
+ {
+  "name": "epMus",
+  "magnitude": 4.06
+ },
+ {
+  "name": "epPav",
+  "magnitude": 3.97
+ },
+ {
+  "name": "epPer",
+  "magnitude": 2.9
+ },
+ {
+  "name": "epSct",
+  "magnitude": 4.88
+ },
+ {
+  "name": "etCet",
+  "magnitude": 3.46
+ },
+ {
+  "name": "etSct",
+  "magnitude": 4.83
+ },
+ {
+  "name": "etSer",
+  "magnitude": 3.23
+ },
+ {
+  "name": "etTel",
+  "magnitude": 5.03
+ },
+ {
+  "name": "gaCae",
+  "magnitude": 4.55
+ },
+ {
+  "name": "gaCrA",
+  "magnitude": 4.23
+ },
+ {
+  "name": "gaCrB",
+  "magnitude": 3.81
+ },
+ {
+  "name": "gaHyi",
+  "magnitude": 3.26
+ },
+ {
+  "name": "gaLep",
+  "magnitude": 3.59
+ },
+ {
+  "name": "gaMic",
+  "magnitude": 4.67
+ },
+ {
+  "name": "gaPic",
+  "magnitude": 4.5
+ },
+ {
+  "name": "gaSct",
+  "magnitude": 4.67
+ },
+ {
+  "name": "gaSge",
+  "magnitude": 3.51
+ },
+ {
+  "name": "ioAql",
+  "magnitude": 4.36
+ },
+ {
+  "name": "ioCMa",
+  "magnitude": 4.36
+ },
+ {
+  "name": "ioGem",
+  "magnitude": 3.78
+ },
+ {
+  "name": "ioPeg",
+  "magnitude": 3.77
+ },
+ {
+  "name": "ioRet",
+  "magnitude": 4.97
+ },
+ {
+  "name": "ioSer",
+  "magnitude": 4.51
+ },
+ {
+  "name": "ioSgr",
+  "magnitude": 4.12
+ },
+ {
+  "name": "kaAql",
+  "magnitude": 4.93
+ },
+ {
+  "name": "kaCMa",
+  "magnitude": 3.5
+ },
+ {
+  "name": "kaCep",
+  "magnitude": 4.38
+ },
+ {
+  "name": "kaCet",
+  "magnitude": 4.84
+ },
+ {
+  "name": "kaCrB",
+  "magnitude": 4.79
+ },
+ {
+  "name": "kaLyr",
+  "magnitude": 4.33
+ },
+ {
+  "name": "kaPav",
+  "magnitude": 4.4
+ },
+ {
+  "name": "kaPhe",
+  "magnitude": 3.93
+ },
+ {
+  "name": "kaTau",
+  "magnitude": 4.21
+ },
+ {
+  "name": "laAur",
+  "magnitude": 4.69
+ },
+ {
+  "name": "laCMa",
+  "magnitude": 4.47
+ },
+ {
+  "name": "laCrA",
+  "magnitude": 5.11
+ },
+ {
+  "name": "laGem",
+  "magnitude": 3.58
+ },
+ {
+  "name": "laLyr",
+  "magnitude": 4.94
+ },
+ {
+  "name": "laPav",
+  "magnitude": 4.22
+ },
+ {
+  "name": "laTel",
+  "magnitude": 4.85
+ },
+ {
+  "name": "muAql",
+  "magnitude": 4.45
+ },
+ {
+  "name": "muCMa",
+  "magnitude": 5.0
+ },
+ {
+  "name": "muCep",
+  "magnitude": 4.23
+ },
+ {
+  "name": "muCol",
+  "magnitude": 5.18
+ },
+ {
+  "name": "muLyr",
+  "magnitude": 5.11
+ },
+ {
+  "name": "muPhe",
+  "magnitude": 4.59
+ },
+ {
+  "name": "muTau",
+  "magnitude": 4.27
+ },
+ {
+  "name": "muVel",
+  "magnitude": 2.69
+ },
+ {
+  "name": "nu02CMa",
+  "magnitude": 3.95
+ },
+ {
+  "name": "nu02Sgr",
+  "magnitude": 5.0
+ },
+ {
+  "name": "nu03CMa",
+  "magnitude": 4.42
+ },
+ {
+  "name": "nuAql",
+  "magnitude": 4.64
+ },
+ {
+  "name": "nuEri",
+  "magnitude": 3.93
+ },
+ {
+  "name": "nuHyi",
+  "magnitude": 4.76
+ },
+ {
+  "name": "nuPer",
+  "magnitude": 3.77
+ },
+ {
+  "name": "nuPup",
+  "magnitude": 3.17
+ },
+ {
+  "name": "nuTuc",
+  "magnitude": 4.91
+ },
+ {
+  "name": "omeCap",
+  "magnitude": 4.12
+ },
+ {
+  "name": "omeOri",
+  "magnitude": 4.5
+ },
+ {
+  "name": "omeTau",
+  "magnitude": 4.93
+ },
+ {
+  "name": "omi01CMa",
+  "magnitude": 3.89
+ },
+ {
+  "name": "omiHya",
+  "magnitude": 4.7
+ },
+ {
+  "name": "omiPav",
+  "magnitude": 5.06
+ },
+ {
+  "name": "omiSgr",
+  "magnitude": 3.76
+ },
+ {
+  "name": "omiTau",
+  "magnitude": 3.61
+ },
+ {
+  "name": "ph01Ori",
+  "magnitude": 4.39
+ },
+ {
+  "name": "ph01Pav",
+  "magnitude": 4.75
+ },
+ {
+  "name": "ph02Ori",
+  "magnitude": 4.09
+ },
+ {
+  "name": "phAqr",
+  "magnitude": 4.22
+ },
+ {
+  "name": "phCen",
+  "magnitude": 3.83
+ },
+ {
+  "name": "phSgr",
+  "magnitude": 3.17
+ },
+ {
+  "name": "phTau",
+  "magnitude": 4.97
+ },
+ {
+  "name": "piCMa",
+  "magnitude": 4.66
+ },
+ {
+  "name": "piEri",
+  "magnitude": 4.43
+ },
+ {
+  "name": "piTau",
+  "magnitude": 4.69
+ },
+ {
+  "name": "ps01Aqr",
+  "magnitude": 4.24
+ },
+ {
+  "name": "ps02Aqr",
+  "magnitude": 4.41
+ },
+ {
+  "name": "ps03Aqr",
+  "magnitude": 4.99
+ },
+ {
+  "name": "ps07Aur",
+  "magnitude": 4.99
+ },
+ {
+  "name": "psCap",
+  "magnitude": 4.13
+ },
+ {
+  "name": "psCen",
+  "magnitude": 4.05
+ },
+ {
+  "name": "psPeg",
+  "magnitude": 4.63
+ },
+ {
+  "name": "psPer",
+  "magnitude": 4.32
+ },
+ {
+  "name": "rhAql",
+  "magnitude": 4.94
+ },
+ {
+  "name": "rhAur",
+  "magnitude": 5.22
+ },
+ {
+  "name": "rhGem",
+  "magnitude": 4.16
+ },
+ {
+  "name": "rhPav",
+  "magnitude": 4.86
+ },
+ {
+  "name": "rhPeg",
+  "magnitude": 4.91
+ },
+ {
+  "name": "siAur",
+  "magnitude": 5.02
+ },
+ {
+  "name": "siOri",
+  "magnitude": 3.77
+ },
+ {
+  "name": "ta06Eri",
+  "magnitude": 4.22
+ },
+ {
+  "name": "ta08Eri",
+  "magnitude": 4.64
+ },
+ {
+  "name": "ta09Eri",
+  "magnitude": 4.62
+ },
+ {
+  "name": "taCrB",
+  "magnitude": 4.73
+ },
+ {
+  "name": "taGem",
+  "magnitude": 4.41
+ },
+ {
+  "name": "taHer",
+  "magnitude": 3.91
+ },
+ {
+  "name": "taSgr",
+  "magnitude": 3.32
+ },
+ {
+  "name": "th01Mic",
+  "magnitude": 4.8
+ },
+ {
+  "name": "th01OriA",
+  "magnitude": 4.98
+ },
+ {
+  "name": "th01OriB",
+  "magnitude": 5.13
+ },
+ {
+  "name": "th01OriC",
+  "magnitude": 6.71
+ },
+ {
+  "name": "th01Sgr",
+  "magnitude": 4.37
+ },
+ {
+  "name": "th01Tau",
+  "magnitude": 3.84
+ },
+ {
+  "name": "th02Ori",
+  "magnitude": 4.98
+ },
+ {
+  "name": "th02Ser",
+  "magnitude": 4.98
+ },
+ {
+  "name": "thCMa",
+  "magnitude": 4.08
+ },
+ {
+  "name": "thCrA",
+  "magnitude": 4.62
+ },
+ {
+  "name": "thDor",
+  "magnitude": 4.81
+ },
+ {
+  "name": "thGem",
+  "magnitude": 3.6
+ },
+ {
+  "name": "up01Cen",
+  "magnitude": 3.87
+ },
+ {
+  "name": "up02Cen",
+  "magnitude": 4.34
+ },
+ {
+  "name": "upDra",
+  "magnitude": 4.82
+ },
+ {
+  "name": "upOri",
+  "magnitude": 4.62
+ },
+ {
+  "name": "upPav",
+  "magnitude": 5.14
+ },
+ {
+  "name": "upTau",
+  "magnitude": 4.28
+ },
+ {
+  "name": "xi01CMa",
+  "magnitude": 4.34
+ },
+ {
+  "name": "xi01Sgr",
+  "magnitude": 5.02
+ },
+ {
+  "name": "xi02CMa",
+  "magnitude": 4.54
+ },
+ {
+  "name": "xi02Sgr",
+  "magnitude": 3.52
+ },
+ {
+  "name": "xiHya",
+  "magnitude": 3.54
+ },
+ {
+  "name": "xiPeg",
+  "magnitude": 4.2
+ },
+ {
+  "name": "xiTau",
+  "magnitude": 3.73
+ },
+ {
+  "name": "xiTel",
+  "magnitude": 4.93
+ },
+ {
+  "name": "zeCep",
+  "magnitude": 3.39
+ },
+ {
+  "name": "zeCrA",
+  "magnitude": 4.74
+ },
+ {
+  "name": "zeDor",
+  "magnitude": 4.71
+ },
+ {
+  "name": "zeLep",
+  "magnitude": 3.55
+ },
+ {
+  "name": "zePer",
+  "magnitude": 2.84
+ },
+ {
+  "name": "zeScl",
+  "magnitude": 5.04
+ },
+ {
+  "name": "zeSct",
+  "magnitude": 4.66
+ },
+ {
+  "name": "zeVol",
+  "magnitude": 3.93
+ }
+]

@@ -1,0 +1,334 @@
+{
+  "dominant_element": "Earth",
+  "dominant_house": "Tenth_House",
+  "dominant_planet": "Venus",
+  "dominant_quality": "Cardinal",
+  "dominant_sign": "Tau",
+  "elements": [
+    {
+      "is_dominant": true,
+      "name": "Earth",
+      "percentage": 40.0,
+      "rank": 1,
+      "score": 29.5267
+    },
+    {
+      "is_dominant": false,
+      "name": "Water",
+      "percentage": 39.0,
+      "rank": 2,
+      "score": 28.5889
+    },
+    {
+      "is_dominant": false,
+      "name": "Air",
+      "percentage": 16.0,
+      "rank": 3,
+      "score": 11.8224
+    },
+    {
+      "is_dominant": false,
+      "name": "Fire",
+      "percentage": 5.0,
+      "rank": 4,
+      "score": 3.4102
+    }
+  ],
+  "hemispheres": [
+    {
+      "is_dominant": true,
+      "name": "South",
+      "percentage": 34.0,
+      "rank": 1,
+      "score": 49.2104
+    },
+    {
+      "is_dominant": true,
+      "name": "East",
+      "percentage": 33.0,
+      "rank": 2,
+      "score": 48.5506
+    },
+    {
+      "is_dominant": false,
+      "name": "West",
+      "percentage": 17.0,
+      "rank": 3,
+      "score": 24.7975
+    },
+    {
+      "is_dominant": false,
+      "name": "North",
+      "percentage": 16.0,
+      "rank": 4,
+      "score": 24.1378
+    }
+  ],
+  "houses": [
+    {
+      "is_dominant": true,
+      "name": "Tenth_House",
+      "percentage": 27.0,
+      "rank": 1,
+      "score": 26.4585
+    },
+    {
+      "is_dominant": true,
+      "name": "Eleventh_House",
+      "percentage": 20.0,
+      "rank": 2,
+      "score": 19.5495
+    },
+    {
+      "is_dominant": true,
+      "name": "Fifth_House",
+      "percentage": 19.0,
+      "rank": 3,
+      "score": 18.859
+    },
+    {
+      "is_dominant": false,
+      "name": "Third_House",
+      "percentage": 18.0,
+      "rank": 4,
+      "score": 18.4058
+    },
+    {
+      "is_dominant": false,
+      "name": "Seventh_House",
+      "percentage": 8.0,
+      "rank": 5,
+      "score": 7.7238
+    },
+    {
+      "is_dominant": false,
+      "name": "Fourth_House",
+      "percentage": 5.0,
+      "rank": 6,
+      "score": 5.2371
+    },
+    {
+      "is_dominant": false,
+      "name": "Eighth_House",
+      "percentage": 3.0,
+      "rank": 7,
+      "score": 3.4102
+    }
+  ],
+  "method": "modern",
+  "planets": [
+    {
+      "is_dominant": true,
+      "name": "Venus",
+      "percentage": 22.0,
+      "rank": 1,
+      "score": 15.8631
+    },
+    {
+      "is_dominant": true,
+      "name": "Pluto",
+      "percentage": 14.0,
+      "rank": 2,
+      "score": 10.4742
+    },
+    {
+      "is_dominant": true,
+      "name": "Jupiter",
+      "percentage": 14.0,
+      "rank": 3,
+      "score": 10.3909
+    },
+    {
+      "is_dominant": false,
+      "name": "Sun",
+      "percentage": 12.0,
+      "rank": 4,
+      "score": 9.1586
+    },
+    {
+      "is_dominant": false,
+      "name": "Moon",
+      "percentage": 11.0,
+      "rank": 5,
+      "score": 7.7238
+    },
+    {
+      "is_dominant": false,
+      "name": "Neptune",
+      "percentage": 10.0,
+      "rank": 6,
+      "score": 7.3908
+    },
+    {
+      "is_dominant": false,
+      "name": "Saturn",
+      "percentage": 5.0,
+      "rank": 7,
+      "score": 3.7312
+    },
+    {
+      "is_dominant": false,
+      "name": "Mars",
+      "percentage": 5.0,
+      "rank": 8,
+      "score": 3.4102
+    },
+    {
+      "is_dominant": false,
+      "name": "Mercury",
+      "percentage": 4.0,
+      "rank": 9,
+      "score": 2.6638
+    },
+    {
+      "is_dominant": false,
+      "name": "Uranus",
+      "percentage": 3.0,
+      "rank": 10,
+      "score": 2.5416
+    }
+  ],
+  "polarities": [
+    {
+      "is_dominant": true,
+      "name": "Yin",
+      "percentage": 79.0,
+      "rank": 1,
+      "score": 58.1156
+    },
+    {
+      "is_dominant": false,
+      "name": "Yang",
+      "percentage": 21.0,
+      "rank": 2,
+      "score": 15.2326
+    }
+  ],
+  "quadrants": [
+    {
+      "is_dominant": true,
+      "name": "Fourth_Quadrant",
+      "percentage": 52.0,
+      "rank": 1,
+      "score": 38.0764
+    },
+    {
+      "is_dominant": false,
+      "name": "Second_Quadrant",
+      "percentage": 19.0,
+      "rank": 2,
+      "score": 13.6635
+    },
+    {
+      "is_dominant": false,
+      "name": "Third_Quadrant",
+      "percentage": 15.0,
+      "rank": 3,
+      "score": 11.134
+    },
+    {
+      "is_dominant": false,
+      "name": "First_Quadrant",
+      "percentage": 14.0,
+      "rank": 4,
+      "score": 10.4742
+    }
+  ],
+  "qualities": [
+    {
+      "is_dominant": true,
+      "name": "Cardinal",
+      "percentage": 37.0,
+      "rank": 1,
+      "score": 27.4646
+    },
+    {
+      "is_dominant": false,
+      "name": "Fixed",
+      "percentage": 36.0,
+      "rank": 2,
+      "score": 26.3374
+    },
+    {
+      "is_dominant": false,
+      "name": "Mutable",
+      "percentage": 27.0,
+      "rank": 3,
+      "score": 19.5462
+    }
+  ],
+  "score_breakdown": [],
+  "signs": [
+    {
+      "is_dominant": true,
+      "name": "Tau",
+      "percentage": 25.0,
+      "rank": 1,
+      "score": 31.7263
+    },
+    {
+      "is_dominant": true,
+      "name": "Sco",
+      "percentage": 16.0,
+      "rank": 2,
+      "score": 20.9485
+    },
+    {
+      "is_dominant": true,
+      "name": "Lib",
+      "percentage": 12.0,
+      "rank": 3,
+      "score": 15.8631
+    },
+    {
+      "is_dominant": false,
+      "name": "Cap",
+      "percentage": 11.0,
+      "rank": 4,
+      "score": 13.6635
+    },
+    {
+      "is_dominant": false,
+      "name": "Gem",
+      "percentage": 9.0,
+      "rank": 5,
+      "score": 11.8224
+    },
+    {
+      "is_dominant": false,
+      "name": "Can",
+      "percentage": 8.0,
+      "rank": 6,
+      "score": 10.3909
+    },
+    {
+      "is_dominant": false,
+      "name": "Sag",
+      "percentage": 8.0,
+      "rank": 7,
+      "score": 10.3909
+    },
+    {
+      "is_dominant": false,
+      "name": "Pis",
+      "percentage": 6.0,
+      "rank": 8,
+      "score": 7.7238
+    },
+    {
+      "is_dominant": false,
+      "name": "Ari",
+      "percentage": 3.0,
+      "rank": 9,
+      "score": 3.4102
+    },
+    {
+      "is_dominant": false,
+      "name": "Leo",
+      "percentage": 2.0,
+      "rank": 10,
+      "score": 3.0
+    }
+  ],
+  "strategy_name": "modern"
+}

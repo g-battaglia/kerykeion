@@ -1,0 +1,419 @@
+{
+  "basic": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "conjunction",
+          "p1_name": "Sun",
+          "p2_name": "Mars",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 20.296,
+          "orbit": 2.992,
+          "aspect_degrees": 0,
+          "diff": 122.992,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "trine",
+          "p1_name": "Sun",
+          "p2_name": "Jupiter",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 137.9,
+          "orbit": 0.604,
+          "aspect_degrees": 120,
+          "diff": 119.396,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "square",
+          "p1_name": "Moon",
+          "p2_name": "Saturn",
+          "p1_abs_pos": 1.29,
+          "p2_abs_pos": 91.7,
+          "orbit": 0.41,
+          "aspect_degrees": 90,
+          "diff": 90.41,
+          "aspect_movement": "Separating"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 19.5,
+      "show_aspect_movement": false
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"conjunction\" kr:to=\"Sun\" kr:tooriginaldegrees=\"257.304\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"20.296\" kr:orb=\"2.992\" kr:aspectdegrees=\"0\" kr:planetsdiff=\"122.992\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"97.688398\" y1=\"72.436390\" x2=\"42.851068\" y2=\"-2.215588\" stroke=\"var(--ink-conj)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(70.269733 35.110401) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb0\" fill=\"var(--ink-conj)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Sun\" kr:tooriginaldegrees=\"257.304\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"137.9\" kr:orb=\"0.604\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"119.396\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"97.688398\" y1=\"72.436390\" x2=\"7.040562\" y2=\"80.529683\" stroke=\"var(--ink-trine)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(52.364480 76.483037) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb120\" fill=\"var(--ink-trine)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Moon\" kr:tooriginaldegrees=\"1.29\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"91.7\" kr:orb=\"0.41\" kr:aspectdegrees=\"90\" kr:planetsdiff=\"90.41\" kr:aspectmovement=\"Separating\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"60.245698\" y1=\"-1.697200\" x2=\"-1.769193\" y2=\"40.124498\" stroke=\"var(--ink-square)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(29.238253 19.213649) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb90\" fill=\"var(--ink-square)\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "movement_on": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "conjunction",
+          "p1_name": "Sun",
+          "p2_name": "Mars",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 20.296,
+          "orbit": 2.992,
+          "aspect_degrees": 0,
+          "diff": 122.992,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "trine",
+          "p1_name": "Sun",
+          "p2_name": "Jupiter",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 137.9,
+          "orbit": 0.604,
+          "aspect_degrees": 120,
+          "diff": 119.396,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "square",
+          "p1_name": "Moon",
+          "p2_name": "Saturn",
+          "p1_abs_pos": 1.29,
+          "p2_abs_pos": 91.7,
+          "orbit": 0.41,
+          "aspect_degrees": 90,
+          "diff": 90.41,
+          "aspect_movement": "Separating"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 19.5,
+      "show_aspect_movement": true
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"conjunction\" kr:to=\"Sun\" kr:tooriginaldegrees=\"257.304\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"20.296\" kr:orb=\"2.992\" kr:aspectdegrees=\"0\" kr:planetsdiff=\"122.992\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"97.688398\" y1=\"72.436390\" x2=\"42.851068\" y2=\"-2.215588\" stroke=\"var(--ink-conj)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(70.269733 35.110401) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb0\" fill=\"var(--ink-conj)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Sun\" kr:tooriginaldegrees=\"257.304\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"137.9\" kr:orb=\"0.604\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"119.396\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"97.688398\" y1=\"72.436390\" x2=\"7.040562\" y2=\"80.529683\" stroke=\"var(--ink-trine)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(52.364480 76.483037) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb120\" fill=\"var(--ink-trine)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"square\" kr:to=\"Moon\" kr:tooriginaldegrees=\"1.29\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"91.7\" kr:orb=\"0.41\" kr:aspectdegrees=\"90\" kr:planetsdiff=\"90.41\" kr:aspectmovement=\"Separating\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"60.245698\" y1=\"-1.697200\" x2=\"-1.769193\" y2=\"40.124498\" stroke=\"var(--ink-square)\" stroke-width=\"0.32\" stroke-dasharray=\"1.5 1\"/>\n  <g transform=\"translate(29.238253 19.213649) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb90\" fill=\"var(--ink-square)\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "unknown_skipped": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "parallel",
+          "p1_name": "Sun",
+          "p2_name": "Mars",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 20.296,
+          "orbit": 0.5,
+          "aspect_degrees": 0,
+          "diff": 0.5,
+          "aspect_movement": "Static"
+        },
+        {
+          "aspect": "sesquiquadrate",
+          "p1_name": "Moon",
+          "p2_name": "Venus",
+          "p1_abs_pos": 1.29,
+          "p2_abs_pos": 136.5,
+          "orbit": 0.21,
+          "aspect_degrees": 135,
+          "diff": 135.21,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "sextile",
+          "p1_name": "Mercury",
+          "p2_name": "Venus",
+          "p1_abs_pos": 10.0,
+          "p2_abs_pos": 70.4,
+          "orbit": 0.4,
+          "aspect_degrees": 60,
+          "diff": 60.4,
+          "aspect_movement": "Static"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 19.5,
+      "show_aspect_movement": false
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"sextile\" kr:to=\"Mercury\" kr:tooriginaldegrees=\"10.0\" kr:from=\"Venus\" kr:fromoriginaldegrees=\"70.4\" kr:orb=\"0.4\" kr:aspectdegrees=\"60\" kr:planetsdiff=\"60.4\" kr:aspectmovement=\"Static\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"52.298860\" y1=\"-2.652541\" x2=\"5.354385\" y2=\"21.993859\" stroke=\"var(--ink-sext)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(28.826622 9.670659) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb60\" fill=\"var(--ink-sext)\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "collision": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "trine",
+          "p1_name": "Sun",
+          "p2_name": "Mars",
+          "p1_abs_pos": 100.0,
+          "p2_abs_pos": 220.0,
+          "orbit": 0.3,
+          "aspect_degrees": 120,
+          "diff": 120.3,
+          "aspect_movement": "Applying"
+        },
+        {
+          "aspect": "trine",
+          "p1_name": "Moon",
+          "p2_name": "Venus",
+          "p1_abs_pos": 100.4,
+          "p2_abs_pos": 220.4,
+          "orbit": 0.2,
+          "aspect_degrees": 120,
+          "diff": 120.2,
+          "aspect_movement": "Static"
+        },
+        {
+          "aspect": "sextile",
+          "p1_name": "Mercury",
+          "p2_name": "Saturn",
+          "p1_abs_pos": 101.0,
+          "p2_abs_pos": 161.2,
+          "orbit": 0.2,
+          "aspect_degrees": 60,
+          "diff": 60.2,
+          "aspect_movement": "Static"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 19.5,
+      "show_aspect_movement": false
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Sun\" kr:tooriginaldegrees=\"100.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"220.0\" kr:orb=\"0.3\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"120.3\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"-2.652541\" y1=\"47.701140\" x2=\"74.335400\" y2=\"96.747868\" stroke=\"var(--ink-trine)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(35.841429 72.224504) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb120\" fill=\"var(--ink-trine)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Moon\" kr:tooriginaldegrees=\"100.4\" kr:from=\"Venus\" kr:fromoriginaldegrees=\"220.4\" kr:orb=\"0.2\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"120.2\" kr:aspectmovement=\"Static\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"-2.667307\" y1=\"48.068778\" x2=\"74.661166\" y2=\"96.576837\" stroke=\"var(--ink-trine)\" stroke-width=\"0.32\"/>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"sextile\" kr:to=\"Mercury\" kr:tooriginaldegrees=\"101.0\" kr:from=\"Saturn\" kr:fromoriginaldegrees=\"161.2\" kr:orb=\"0.2\" kr:aspectdegrees=\"60\" kr:planetsdiff=\"60.2\" kr:aspectmovement=\"Static\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"-2.684643\" y1=\"48.620404\" x2=\"22.619939\" y2=\"95.032290\" stroke=\"var(--ink-sext)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(9.967648 71.826347) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb60\" fill=\"var(--ink-sext)\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "syn": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "opposition",
+          "p1_name": "Sun",
+          "p2_name": "Moon",
+          "p1_abs_pos": 257.304,
+          "p2_abs_pos": 77.9,
+          "orbit": 0.596,
+          "aspect_degrees": 180,
+          "diff": 179.404,
+          "aspect_movement": "Separating"
+        },
+        {
+          "aspect": "sextile",
+          "p1_name": "Mars",
+          "p2_name": "Jupiter",
+          "p1_abs_pos": 20.296,
+          "p2_abs_pos": 80.1,
+          "orbit": 0.196,
+          "aspect_degrees": 60,
+          "diff": 59.804,
+          "aspect_movement": "Applying"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 12.5,
+      "show_aspect_movement": true
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 37.5,50.0 A 12.5,12.5 0 1,1 62.5,50.0 A 12.5,12.5 0 1,1 37.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"opposition\" kr:to=\"Sun\" kr:tooriginaldegrees=\"257.304\" kr:from=\"Moon\" kr:fromoriginaldegrees=\"77.9\" kr:orb=\"0.596\" kr:aspectdegrees=\"180\" kr:planetsdiff=\"179.404\" kr:aspectmovement=\"Separating\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"80.569486\" y1=\"64.382301\" x2=\"19.282564\" y2=\"35.936460\" stroke=\"var(--ink-opp)\" stroke-width=\"0.32\" stroke-dasharray=\"1.5 1\"/>\n  <g transform=\"translate(49.926025 50.159381) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb180\" fill=\"var(--ink-opp)\"/>\n  </g>\n</g>\n<g kr:node=\"Aspect\" kr:aspectname=\"sextile\" kr:to=\"Mars\" kr:tooriginaldegrees=\"20.296\" kr:from=\"Jupiter\" kr:fromoriginaldegrees=\"80.1\" kr:orb=\"0.196\" kr:aspectdegrees=\"60\" kr:planetsdiff=\"59.804\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"45.417351\" y1=\"16.528469\" x2=\"18.765337\" y2=\"37.126001\" stroke=\"var(--ink-sext)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(32.091344 26.827235) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb60\" fill=\"var(--ink-sext)\"/>\n  </g>\n</g>\n</g>\n"
+  },
+  "escaped": {
+    "inputs": {
+      "aspects": [
+        {
+          "aspect": "trine",
+          "p1_name": "Test <A> & Co",
+          "p2_name": "Mars",
+          "p1_abs_pos": 100.0,
+          "p2_abs_pos": 220.0,
+          "orbit": 0.3,
+          "aspect_degrees": 120,
+          "diff": 120.3,
+          "aspect_movement": "Applying"
+        }
+      ],
+      "settings": [
+        {
+          "name": "conjunction",
+          "color": "var(--ink-conj)",
+          "degree": 0
+        },
+        {
+          "name": "trine",
+          "color": "var(--ink-trine)",
+          "degree": 120
+        },
+        {
+          "name": "square",
+          "color": "var(--ink-square)",
+          "degree": 90
+        },
+        {
+          "name": "opposition",
+          "color": "var(--ink-opp)",
+          "degree": 180
+        },
+        {
+          "name": "sextile",
+          "color": "var(--ink-sext)",
+          "degree": 60
+        },
+        {
+          "name": "sesquiquadrate",
+          "color": "",
+          "degree": 135
+        }
+      ],
+      "seventh": 192.5,
+      "core_radius": 19.5,
+      "show_aspect_movement": false
+    },
+    "expected": "<g kr:node=\"AspectCore\">\n<path d=\"M 30.5,50.0 A 19.5,19.5 0 1,1 69.5,50.0 A 19.5,19.5 0 1,1 30.5,50.0 Z\" fill=\"var(--kerykeion-chart-color-paper-1, #ffffff)\" fill-rule=\"evenodd\"/>\n<g kr:node=\"Aspect\" kr:aspectname=\"trine\" kr:to=\"Test &lt;A&gt; &amp; Co\" kr:tooriginaldegrees=\"100.0\" kr:from=\"Mars\" kr:fromoriginaldegrees=\"220.0\" kr:orb=\"0.3\" kr:aspectdegrees=\"120\" kr:planetsdiff=\"120.3\" kr:aspectmovement=\"Applying\" transform=\"translate(50.0 50.0) scale(0.37) translate(-50.0 -50.0)\">\n  <line x1=\"-2.652541\" y1=\"47.701140\" x2=\"74.335400\" y2=\"96.747868\" stroke=\"var(--ink-trine)\" stroke-width=\"0.32\"/>\n  <g transform=\"translate(35.841429 72.224504) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb120\" fill=\"var(--ink-trine)\"/>\n  </g>\n</g>\n</g>\n"
+  }
+}

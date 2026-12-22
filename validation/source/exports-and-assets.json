@@ -1,0 +1,1025 @@
+{
+  "commit": "6ed3438f9ac9bb5b3bef1d3e1386923b3caef292",
+  "static_all_assignments": [
+    {
+      "path": "cli/kerykeion_cli/__init__.py",
+      "line": 17,
+      "names": [
+        "main"
+      ],
+      "expression": "['main']"
+    },
+    {
+      "path": "kerykeion/__init__.py",
+      "line": 212,
+      "names": [
+        "AstrologicalSubjectFactory",
+        "CompositeSubjectFactory",
+        "PlanetaryReturnFactory",
+        "ChartDataFactory",
+        "EphemerisDataFactory",
+        "TransitsTimeRangeFactory",
+        "MoonPhaseDetailsFactory",
+        "SunTimesFactory",
+        "PlanetaryHoursFactory",
+        "VoidOfCourseMoonFactory",
+        "PlanetaryPhenomenaFactory",
+        "EclipseFactory",
+        "EclipseSearchResultModel",
+        "SolarEclipseModel",
+        "LunarEclipseModel",
+        "LunationFinderFactory",
+        "LunationModel",
+        "LunationsCollectionModel",
+        "RetrogradeStationFactory",
+        "StationModel",
+        "RetrogradePeriodModel",
+        "RetrogradePeriodsCollectionModel",
+        "RetrogradeStationsCollectionModel",
+        "SignIngressFactory",
+        "IngressModel",
+        "SignPeriodModel",
+        "SignPeriodsCollectionModel",
+        "SignIngressesCollectionModel",
+        "MundaneAspectFactory",
+        "MundaneAspectModel",
+        "MundaneAspectsCollectionModel",
+        "PlanetaryNodesFactory",
+        "PlanetaryNodeModel",
+        "PlanetaryNodesCollectionModel",
+        "HeliacalFactory",
+        "HeliacalEventModel",
+        "OccultationFactory",
+        "OccultationModel",
+        "RelocatedChartFactory",
+        "FixedStarDiscoveryFactory",
+        "FixedStarMetadataModel",
+        "PrimaryDirectionsFactory",
+        "PrimaryDirectionModel",
+        "SpeculumEntryModel",
+        "AstroCartographyFactory",
+        "ACGLineModel",
+        "ACGLinePointModel",
+        "MidpointFactory",
+        "MidpointModel",
+        "MidpointAspectModel",
+        "ProgressedPointModel",
+        "ProgressedToNatalAspectModel",
+        "SecondaryProgressionFactory",
+        "SecondaryProgressionsResultModel",
+        "SolarArcFactory",
+        "SolarArcDirectedAspectModel",
+        "SolarArcDirectedPointModel",
+        "SolarArcSubjectModel",
+        "AspectsFactory",
+        "RelationshipScoreFactory",
+        "HouseComparisonFactory",
+        "DominantsFactory",
+        "DominantStrategy",
+        "BaseDominantStrategy",
+        "ZodiacalReleasingFactory",
+        "ProfectionsFactory",
+        "FirdariaFactory",
+        "MutualReceptionsFactory",
+        "HoraryIndicatorsFactory",
+        "ChartDrawer",
+        "ReportGenerator",
+        "KerykeionException",
+        "AstrologicalSubjectModel",
+        "CompositeSubjectModel",
+        "KerykeionPointModel",
+        "EphemerisWarningModel",
+        "AspectModel",
+        "ChartDataModel",
+        "AngularityModel",
+        "StelliumModel",
+        "SingleChartDataModel",
+        "DualChartDataModel",
+        "SingleChartAspectsModel",
+        "DualChartAspectsModel",
+        "ElementDistributionModel",
+        "QualityDistributionModel",
+        "HouseComparisonModel",
+        "PlanetReturnModel",
+        "TransitEventModel",
+        "TransitEventsTimeRangeModel",
+        "TransitsTimeRangeModel",
+        "PlanetaryPhenomenaModel",
+        "PlanetaryPhenomenaCollectionModel",
+        "MoonPhaseOverviewModel",
+        "SunTimesModel",
+        "PlanetaryHourModel",
+        "PlanetaryHoursModel",
+        "VoidOfCourseAspectModel",
+        "VoidOfCourseMoonModel",
+        "VoidOfCourseWindowModel",
+        "VoidOfCourseWindowsCollectionModel",
+        "DominantsModel",
+        "TriplicityLordsModel",
+        "DominantScoreModel",
+        "DominantBreakdownItemModel",
+        "ZodiacalReleasingModel",
+        "ZRPeriodModel",
+        "ProfectionsModel",
+        "ProfectionYearModel",
+        "FirdariaModel",
+        "FirdariaPeriodModel",
+        "FirdariaSubPeriodModel",
+        "MutualReceptionModel",
+        "MutualReceptionsModel",
+        "HoraryIndicatorsModel",
+        "HorarySignificatorModel",
+        "HoraryConsiderationModel",
+        "RelationshipScoreModel",
+        "EphemerisDictModel",
+        "DominantMethod",
+        "KerykeionSettingsModel",
+        "to_context",
+        "PTOLEMAIC_ASPECTS",
+        "BACKEND_NAME"
+      ],
+      "expression": "['AstrologicalSubjectFactory', 'CompositeSubjectFactory', 'PlanetaryReturnFactory', 'ChartDataFactory', 'EphemerisDataFactory', 'TransitsTimeRangeFactory', 'MoonPhaseDetailsFactory', 'SunTimesFactory', 'PlanetaryHoursFactory', 'VoidOfCourseMoonFactory', 'PlanetaryPhenomenaFactory', 'EclipseFactory', 'EclipseSearchResultModel', 'SolarEclipseModel', 'LunarEclipseModel', 'LunationFinderFactory', 'LunationModel', 'LunationsCollectionModel', 'RetrogradeStationFactory', 'StationModel', 'RetrogradePeriodModel', 'RetrogradePeriodsCollectionModel', 'RetrogradeStationsCollectionModel', 'SignIngressFactory', 'IngressModel', 'SignPeriodModel', 'SignPeriodsCollectionModel', 'SignIngressesCollectionModel', 'MundaneAspectFactory', 'MundaneAspectModel', 'MundaneAspectsCollectionModel', 'PlanetaryNodesFactory', 'PlanetaryNodeModel', 'PlanetaryNodesCollectionModel', 'HeliacalFactory', 'HeliacalEventModel', 'OccultationFactory', 'OccultationModel', 'RelocatedChartFactory', 'FixedStarDiscoveryFactory', 'FixedStarMetadataModel', 'PrimaryDirectionsFactory', 'PrimaryDirectionModel', 'SpeculumEntryModel', 'AstroCartographyFactory', 'ACGLineModel', 'ACGLinePointModel', 'MidpointFactory', 'MidpointModel', 'MidpointAspectModel', 'ProgressedPointModel', 'ProgressedToNatalAspectModel', 'SecondaryProgressionFactory', 'SecondaryProgressionsResultModel', 'SolarArcFactory', 'SolarArcDirectedAspectModel', 'SolarArcDirectedPointModel', 'SolarArcSubjectModel', 'AspectsFactory', 'RelationshipScoreFactory', 'HouseComparisonFactory', 'DominantsFactory', 'DominantStrategy', 'BaseDominantStrategy', 'ZodiacalReleasingFactory', 'ProfectionsFactory', 'FirdariaFactory', 'MutualReceptionsFactory', 'HoraryIndicatorsFactory', 'ChartDrawer', 'ReportGenerator', 'KerykeionException', 'AstrologicalSubjectModel', 'CompositeSubjectModel', 'KerykeionPointModel', 'EphemerisWarningModel', 'AspectModel', 'ChartDataModel', 'AngularityModel', 'StelliumModel', 'SingleChartDataModel', 'DualChartDataModel', 'SingleChartAspectsModel', 'DualChartAspectsModel', 'ElementDistributionModel', 'QualityDistributionModel', 'HouseComparisonModel', 'PlanetReturnModel', 'TransitEventModel', 'TransitEventsTimeRangeModel', 'TransitsTimeRangeModel', 'PlanetaryPhenomenaModel', 'PlanetaryPhenomenaCollectionModel', 'MoonPhaseOverviewModel', 'SunTimesModel', 'PlanetaryHourModel', 'PlanetaryHoursModel', 'VoidOfCourseAspectModel', 'VoidOfCourseMoonModel', 'VoidOfCourseWindowModel', 'VoidOfCourseWindowsCollectionModel', 'DominantsModel', 'TriplicityLordsModel', 'DominantScoreModel', 'DominantBreakdownItemModel', 'ZodiacalReleasingModel', 'ZRPeriodModel', 'ProfectionsModel', 'ProfectionYearModel', 'FirdariaModel', 'FirdariaPeriodModel', 'FirdariaSubPeriodModel', 'MutualReceptionModel', 'MutualReceptionsModel', 'HoraryIndicatorsModel', 'HorarySignificatorModel', 'HoraryConsiderationModel', 'RelationshipScoreModel', 'EphemerisDictModel', 'DominantMethod', 'KerykeionSettingsModel', 'to_context', 'PTOLEMAIC_ASPECTS', 'BACKEND_NAME']"
+    },
+    {
+      "path": "kerykeion/aspects/__init__.py",
+      "line": 11,
+      "names": [
+        "AspectsFactory"
+      ],
+      "expression": "['AspectsFactory']"
+    },
+    {
+      "path": "kerykeion/astro_cartography/__init__.py",
+      "line": 13,
+      "names": [
+        "AstroCartographyFactory",
+        "ACGLineModel",
+        "ACGLinePointModel"
+      ],
+      "expression": "['AstroCartographyFactory', 'ACGLineModel', 'ACGLinePointModel']"
+    },
+    {
+      "path": "kerykeion/astrological_subject/__init__.py",
+      "line": 15,
+      "names": [
+        "AstrologicalSubjectFactory"
+      ],
+      "expression": "['AstrologicalSubjectFactory']"
+    },
+    {
+      "path": "kerykeion/chart_data/__init__.py",
+      "line": 14,
+      "names": [
+        "ChartDataFactory"
+      ],
+      "expression": "['ChartDataFactory']"
+    },
+    {
+      "path": "kerykeion/charts/__init__.py",
+      "line": 5,
+      "names": [
+        "ChartDrawer"
+      ],
+      "expression": "['ChartDrawer']"
+    },
+    {
+      "path": "kerykeion/charts/spreading.py",
+      "line": 35,
+      "names": [
+        "isotonic_non_decreasing",
+        "spread_around_wheel"
+      ],
+      "expression": "['isotonic_non_decreasing', 'spread_around_wheel']"
+    },
+    {
+      "path": "kerykeion/composite_subject/__init__.py",
+      "line": 14,
+      "names": [
+        "CompositeSubjectFactory"
+      ],
+      "expression": "['CompositeSubjectFactory']"
+    },
+    {
+      "path": "kerykeion/context/__init__.py",
+      "line": 32,
+      "names": [
+        "to_context",
+        "kerykeion_point_to_context",
+        "lunar_phase_to_context",
+        "aspect_to_context",
+        "point_in_house_to_context",
+        "house_comparison_to_context",
+        "element_distribution_to_context",
+        "quality_distribution_to_context",
+        "astrological_subject_to_context",
+        "single_chart_data_to_context",
+        "dual_chart_data_to_context",
+        "transit_moment_to_context",
+        "transits_time_range_to_context",
+        "moon_phase_overview_to_context",
+        "solar_arc_to_context",
+        "midpoints_to_context"
+      ],
+      "expression": "['to_context', 'kerykeion_point_to_context', 'lunar_phase_to_context', 'aspect_to_context', 'point_in_house_to_context', 'house_comparison_to_context', 'element_distribution_to_context', 'quality_distribution_to_context', 'astrological_subject_to_context', 'single_chart_data_to_context', 'dual_chart_data_to_context', 'transit_moment_to_context', 'transits_time_range_to_context', 'moon_phase_overview_to_context', 'solar_arc_to_context', 'midpoints_to_context']"
+    },
+    {
+      "path": "kerykeion/context/serializer.py",
+      "line": 1262,
+      "names": [
+        "to_context",
+        "kerykeion_point_to_context",
+        "lunar_phase_to_context",
+        "aspect_to_context",
+        "point_in_house_to_context",
+        "house_comparison_to_context",
+        "element_distribution_to_context",
+        "quality_distribution_to_context",
+        "astrological_subject_to_context",
+        "single_chart_data_to_context",
+        "dual_chart_data_to_context",
+        "transit_moment_to_context",
+        "transits_time_range_to_context",
+        "moon_phase_overview_to_context",
+        "solar_arc_to_context",
+        "midpoints_to_context"
+      ],
+      "expression": "['to_context', 'kerykeion_point_to_context', 'lunar_phase_to_context', 'aspect_to_context', 'point_in_house_to_context', 'house_comparison_to_context', 'element_distribution_to_context', 'quality_distribution_to_context', 'astrological_subject_to_context', 'single_chart_data_to_context', 'dual_chart_data_to_context', 'transit_moment_to_context', 'transits_time_range_to_context', 'moon_phase_overview_to_context', 'solar_arc_to_context', 'midpoints_to_context']"
+    },
+    {
+      "path": "kerykeion/dignities/__init__.py",
+      "line": 8,
+      "names": [
+        "calculate_essential_dignity",
+        "get_domicile_ruler",
+        "get_exaltation_ruler",
+        "get_triplicity_lords"
+      ],
+      "expression": "['calculate_essential_dignity', 'get_domicile_ruler', 'get_exaltation_ruler', 'get_triplicity_lords']"
+    },
+    {
+      "path": "kerykeion/dignities/rulers.py",
+      "line": 17,
+      "names": [
+        "get_domicile_ruler",
+        "get_exaltation_ruler"
+      ],
+      "expression": "['get_domicile_ruler', 'get_exaltation_ruler']"
+    },
+    {
+      "path": "kerykeion/dominants/__init__.py",
+      "line": 50,
+      "names": [
+        "DominantsFactory",
+        "DominantStrategy",
+        "BaseDominantStrategy",
+        "DominantsConfig",
+        "ModernDominantStrategy",
+        "AlmutenFigurisStrategy",
+        "ElementalBalanceStrategy",
+        "Category",
+        "BreakdownItem"
+      ],
+      "expression": "['DominantsFactory', 'DominantStrategy', 'BaseDominantStrategy', 'DominantsConfig', 'ModernDominantStrategy', 'AlmutenFigurisStrategy', 'ElementalBalanceStrategy', 'Category', 'BreakdownItem']"
+    },
+    {
+      "path": "kerykeion/dominants/strategies/__init__.py",
+      "line": 19,
+      "names": [
+        "ElementalBalanceStrategy",
+        "AlmutenFigurisStrategy",
+        "ModernDominantStrategy"
+      ],
+      "expression": "['ElementalBalanceStrategy', 'AlmutenFigurisStrategy', 'ModernDominantStrategy']"
+    },
+    {
+      "path": "kerykeion/eclipses/__init__.py",
+      "line": 11,
+      "names": [
+        "EclipseFactory",
+        "EclipseSearchResultModel",
+        "LunarEclipseModel",
+        "SolarEclipseModel"
+      ],
+      "expression": "['EclipseFactory', 'EclipseSearchResultModel', 'LunarEclipseModel', 'SolarEclipseModel']"
+    },
+    {
+      "path": "kerykeion/ephemeris_backend/__init__.py",
+      "line": 37,
+      "names": [
+        "ephe",
+        "BACKEND_NAME",
+        "EPHE_DATA_PATH",
+        "EPHEMERIS_LOCK",
+        "ephemeris_session",
+        "reset_ephemeris_session",
+        "DEFAULT_SWEPH_DOWNLOAD_DIR",
+        "houses_ex2_with_polar_fallback",
+        "houses_ex2_with_polar_fallback_ex",
+        "houses_ring_with_polar_fallback",
+        "HouseRing",
+        "POLAR_HOUSES_ERROR_TYPES"
+      ],
+      "expression": "['ephe', 'BACKEND_NAME', 'EPHE_DATA_PATH', 'EPHEMERIS_LOCK', 'ephemeris_session', 'reset_ephemeris_session', 'DEFAULT_SWEPH_DOWNLOAD_DIR', 'houses_ex2_with_polar_fallback', 'houses_ex2_with_polar_fallback_ex', 'houses_ring_with_polar_fallback', 'HouseRing', 'POLAR_HOUSES_ERROR_TYPES']"
+    },
+    {
+      "path": "kerykeion/ephemeris_backend/backend.py",
+      "line": 842,
+      "names": [
+        "ephe",
+        "BACKEND_NAME",
+        "EPHE_DATA_PATH",
+        "EPHEMERIS_LOCK",
+        "ephemeris_session",
+        "reset_ephemeris_session"
+      ],
+      "expression": "['ephe', 'BACKEND_NAME', 'EPHE_DATA_PATH', 'EPHEMERIS_LOCK', 'ephemeris_session', 'reset_ephemeris_session']"
+    },
+    {
+      "path": "kerykeion/ephemeris_data/__init__.py",
+      "line": 14,
+      "names": [
+        "EphemerisDataFactory"
+      ],
+      "expression": "['EphemerisDataFactory']"
+    },
+    {
+      "path": "kerykeion/firdaria/__init__.py",
+      "line": 11,
+      "names": [
+        "FirdariaFactory"
+      ],
+      "expression": "['FirdariaFactory']"
+    },
+    {
+      "path": "kerykeion/fixed_stars/__init__.py",
+      "line": 19,
+      "names": [
+        "FixedStarCatalog",
+        "FixedStarMetadataModel",
+        "FixedStarDiscoveryFactory"
+      ],
+      "expression": "['FixedStarCatalog', 'FixedStarMetadataModel', 'FixedStarDiscoveryFactory']"
+    },
+    {
+      "path": "kerykeion/geonames/__init__.py",
+      "line": 25,
+      "names": [
+        "FetchGeonames",
+        "DEFAULT_GEONAMES_CACHE_NAME",
+        "GEONAMES_CACHE_ENV_VAR",
+        "TRANSIENT_GEONAMES_ERROR_CODES"
+      ],
+      "expression": "['FetchGeonames', 'DEFAULT_GEONAMES_CACHE_NAME', 'GEONAMES_CACHE_ENV_VAR', 'TRANSIENT_GEONAMES_ERROR_CODES']"
+    },
+    {
+      "path": "kerykeion/heliacal/__init__.py",
+      "line": 18,
+      "names": [
+        "HeliacalFactory",
+        "HeliacalEventModel",
+        "HELIACAL_RISING",
+        "HELIACAL_SETTING",
+        "EVENING_FIRST",
+        "MORNING_LAST"
+      ],
+      "expression": "['HeliacalFactory', 'HeliacalEventModel', 'HELIACAL_RISING', 'HELIACAL_SETTING', 'EVENING_FIRST', 'MORNING_LAST']"
+    },
+    {
+      "path": "kerykeion/horary/__init__.py",
+      "line": 12,
+      "names": [
+        "HoraryIndicatorsFactory"
+      ],
+      "expression": "['HoraryIndicatorsFactory']"
+    },
+    {
+      "path": "kerykeion/house_comparison/__init__.py",
+      "line": 5,
+      "names": [
+        "HouseComparisonFactory"
+      ],
+      "expression": "['HouseComparisonFactory']"
+    },
+    {
+      "path": "kerykeion/lunations/__init__.py",
+      "line": 10,
+      "names": [
+        "LunationFinderFactory",
+        "LunationModel",
+        "LunationsCollectionModel"
+      ],
+      "expression": "['LunationFinderFactory', 'LunationModel', 'LunationsCollectionModel']"
+    },
+    {
+      "path": "kerykeion/midpoints/__init__.py",
+      "line": 17,
+      "names": [
+        "MidpointAspectModel",
+        "MidpointFactory",
+        "MidpointModel"
+      ],
+      "expression": "['MidpointAspectModel', 'MidpointFactory', 'MidpointModel']"
+    },
+    {
+      "path": "kerykeion/moon_phase_details/__init__.py",
+      "line": 20,
+      "names": [
+        "MoonPhaseDetailsFactory"
+      ],
+      "expression": "['MoonPhaseDetailsFactory']"
+    },
+    {
+      "path": "kerykeion/moon_phase_details/factory.py",
+      "line": 907,
+      "names": [
+        "MoonPhaseDetailsFactory"
+      ],
+      "expression": "['MoonPhaseDetailsFactory']"
+    },
+    {
+      "path": "kerykeion/moon_phase_details/utils.py",
+      "line": 695,
+      "names": [
+        "safe_parse_iso_datetime",
+        "describe_solar_eclipse_type",
+        "describe_lunar_eclipse_type",
+        "configure_ephemeris_path",
+        "compute_next_solar_eclipse_jd",
+        "compute_next_lunar_eclipse_jd",
+        "compute_rise_set_ephe",
+        "compute_sun_rise_set_ephe",
+        "compute_sun_transit_ephe",
+        "compute_lunar_phase_jd",
+        "greenwich_mean_sidereal_time",
+        "equatorial_to_horizontal",
+        "compute_sun_position"
+      ],
+      "expression": "['safe_parse_iso_datetime', 'describe_solar_eclipse_type', 'describe_lunar_eclipse_type', 'configure_ephemeris_path', 'compute_next_solar_eclipse_jd', 'compute_next_lunar_eclipse_jd', 'compute_rise_set_ephe', 'compute_sun_rise_set_ephe', 'compute_sun_transit_ephe', 'compute_lunar_phase_jd', 'greenwich_mean_sidereal_time', 'equatorial_to_horizontal', 'compute_sun_position']"
+    },
+    {
+      "path": "kerykeion/motion/__init__.py",
+      "line": 22,
+      "names": [
+        "MEAN_DAILY_MOTION_DEGREES",
+        "classify_motion_state",
+        "STATIONARY_FRACTION",
+        "SLOW_FRACTION",
+        "FAST_FRACTION",
+        "MotionState"
+      ],
+      "expression": "['MEAN_DAILY_MOTION_DEGREES', 'classify_motion_state', 'STATIONARY_FRACTION', 'SLOW_FRACTION', 'FAST_FRACTION', 'MotionState']"
+    },
+    {
+      "path": "kerykeion/motion/state.py",
+      "line": 30,
+      "names": [
+        "MEAN_DAILY_MOTION_DEGREES",
+        "STATION_TREND_DELTA_DAYS",
+        "classify_motion_state"
+      ],
+      "expression": "['MEAN_DAILY_MOTION_DEGREES', 'STATION_TREND_DELTA_DAYS', 'classify_motion_state']"
+    },
+    {
+      "path": "kerykeion/mundane_aspects/__init__.py",
+      "line": 10,
+      "names": [
+        "MundaneAspectFactory",
+        "MundaneAspectModel",
+        "MundaneAspectsCollectionModel"
+      ],
+      "expression": "['MundaneAspectFactory', 'MundaneAspectModel', 'MundaneAspectsCollectionModel']"
+    },
+    {
+      "path": "kerykeion/occultations/__init__.py",
+      "line": 11,
+      "names": [
+        "OccultationFactory",
+        "OccultationModel"
+      ],
+      "expression": "['OccultationFactory', 'OccultationModel']"
+    },
+    {
+      "path": "kerykeion/planetary_hours/__init__.py",
+      "line": 15,
+      "names": [
+        "PlanetaryHoursFactory"
+      ],
+      "expression": "['PlanetaryHoursFactory']"
+    },
+    {
+      "path": "kerykeion/planetary_nodes/__init__.py",
+      "line": 6,
+      "names": [
+        "PlanetaryNodesFactory",
+        "PlanetaryNodeModel",
+        "PlanetaryNodesCollectionModel"
+      ],
+      "expression": "['PlanetaryNodesFactory', 'PlanetaryNodeModel', 'PlanetaryNodesCollectionModel']"
+    },
+    {
+      "path": "kerykeion/planetary_phenomena/__init__.py",
+      "line": 6,
+      "names": [
+        "PlanetaryPhenomenaFactory"
+      ],
+      "expression": "['PlanetaryPhenomenaFactory']"
+    },
+    {
+      "path": "kerykeion/planetary_returns/__init__.py",
+      "line": 14,
+      "names": [
+        "PlanetaryReturnFactory"
+      ],
+      "expression": "['PlanetaryReturnFactory']"
+    },
+    {
+      "path": "kerykeion/predictive/__init__.py",
+      "line": 16,
+      "names": [
+        "PTOLEMAIC_ASPECTS"
+      ],
+      "expression": "['PTOLEMAIC_ASPECTS']"
+    },
+    {
+      "path": "kerykeion/primary_directions/__init__.py",
+      "line": 14,
+      "names": [
+        "PrimaryDirectionsFactory",
+        "PrimaryDirectionModel",
+        "SpeculumEntryModel"
+      ],
+      "expression": "['PrimaryDirectionsFactory', 'PrimaryDirectionModel', 'SpeculumEntryModel']"
+    },
+    {
+      "path": "kerykeion/profections/__init__.py",
+      "line": 11,
+      "names": [
+        "ProfectionsFactory"
+      ],
+      "expression": "['ProfectionsFactory']"
+    },
+    {
+      "path": "kerykeion/receptions/__init__.py",
+      "line": 11,
+      "names": [
+        "MutualReceptionsFactory"
+      ],
+      "expression": "['MutualReceptionsFactory']"
+    },
+    {
+      "path": "kerykeion/relationship_score/__init__.py",
+      "line": 37,
+      "names": [
+        "RelationshipScoreFactory",
+        "RelationshipScoreV2Model",
+        "ScoreContactV2Model",
+        "ScoreMetadataV2Model"
+      ],
+      "expression": "['RelationshipScoreFactory', 'RelationshipScoreV2Model', 'ScoreContactV2Model', 'ScoreMetadataV2Model']"
+    },
+    {
+      "path": "kerykeion/relationship_score/v2/__init__.py",
+      "line": 7,
+      "names": [
+        "RelationshipScoreFactoryV2",
+        "RelationshipScoreV2Model",
+        "ScoreContactV2Model",
+        "ScoreMetadataV2Model",
+        "score_positions"
+      ],
+      "expression": "['RelationshipScoreFactoryV2', 'RelationshipScoreV2Model', 'ScoreContactV2Model', 'ScoreMetadataV2Model', 'score_positions']"
+    },
+    {
+      "path": "kerykeion/relocated_chart/__init__.py",
+      "line": 14,
+      "names": [
+        "RelocatedChartFactory"
+      ],
+      "expression": "['RelocatedChartFactory']"
+    },
+    {
+      "path": "kerykeion/report/__init__.py",
+      "line": 21,
+      "names": [
+        "ReportGenerator",
+        "ASPECT_SYMBOLS",
+        "MOVEMENT_SYMBOLS",
+        "HORARY_CONSIDERATION_LABELS",
+        "SubjectLike",
+        "LiteralReportKind"
+      ],
+      "expression": "['ReportGenerator', 'ASPECT_SYMBOLS', 'MOVEMENT_SYMBOLS', 'HORARY_CONSIDERATION_LABELS', 'SubjectLike', 'LiteralReportKind']"
+    },
+    {
+      "path": "kerykeion/retrograde_stations/__init__.py",
+      "line": 13,
+      "names": [
+        "RetrogradePeriodModel",
+        "RetrogradePeriodsCollectionModel",
+        "RetrogradeStationFactory",
+        "RetrogradeStationsCollectionModel",
+        "StationModel"
+      ],
+      "expression": "['RetrogradePeriodModel', 'RetrogradePeriodsCollectionModel', 'RetrogradeStationFactory', 'RetrogradeStationsCollectionModel', 'StationModel']"
+    },
+    {
+      "path": "kerykeion/schemas/__init__.py",
+      "line": 253,
+      "names": [
+        "KerykeionException",
+        "ChartTemplateModel",
+        "KerykeionSettingsModel",
+        "KerykeionSettingsCelestialPointModel",
+        "KerykeionLanguageCelestialPointModel",
+        "KerykeionLanguageModel",
+        "ZodiacType",
+        "Sign",
+        "SIGN_CODES",
+        "SignNumbers",
+        "AspectMovementType",
+        "MotionState",
+        "ClassicalPlanet",
+        "VocAspectName",
+        "VocTargetPlanet",
+        "Houses",
+        "HouseNumbers",
+        "AstrologicalPoint",
+        "Element",
+        "Quality",
+        "ChartType",
+        "PointType",
+        "LunarPhaseEmoji",
+        "LunarPhaseName",
+        "LunarPhaseStage",
+        "SiderealMode",
+        "HousesSystemIdentifier",
+        "PerspectiveType",
+        "SignsEmoji",
+        "KerykeionChartTheme",
+        "KerykeionChartStyle",
+        "KerykeionGlyphSize",
+        "KerykeionChartLanguage",
+        "RelationshipScoreDescription",
+        "CompositeChartType",
+        "CompositeHouseAnchor",
+        "CompositeHouseFrame",
+        "AspectName",
+        "ReturnType",
+        "DominantMethod",
+        "SubscriptableBaseModel",
+        "LunarPhaseModel",
+        "KerykeionPointModel",
+        "EphemerisWarningModel",
+        "PolarHouseFallbackModel",
+        "AstrologicalBaseModel",
+        "AstrologicalSubjectModel",
+        "CompositeSubjectModel",
+        "PlanetReturnModel",
+        "EphemerisDictModel",
+        "AspectModel",
+        "ZodiacSignModel",
+        "RelationshipScoreAspectModel",
+        "ScoreBreakdownItemModel",
+        "RelationshipScoreModel",
+        "RelationshipScoreV2Model",
+        "ScoreContactV2Model",
+        "ScoreMetadataV2Model",
+        "ActiveAspect",
+        "NutationObliquityModel",
+        "TransitMomentModel",
+        "TransitsTimeRangeModel",
+        "DominantScoreModel",
+        "DominantBreakdownItemModel",
+        "DominantsModel",
+        "TriplicityLordsModel",
+        "ChartDataModel",
+        "AngularityModel",
+        "StelliumModel",
+        "SingleChartDataModel",
+        "DualChartDataModel",
+        "SingleChartAspectsModel",
+        "DualChartAspectsModel",
+        "ElementDistributionModel",
+        "QualityDistributionModel",
+        "HouseComparisonModel",
+        "PointInHouseModel",
+        "TransitEventModel",
+        "TransitEventsTimeRangeModel",
+        "SunTimesModel",
+        "PlanetaryHourModel",
+        "PlanetaryHoursModel",
+        "VoidOfCourseAspectModel",
+        "VoidOfCourseMoonModel",
+        "VoidOfCourseWindowModel",
+        "VoidOfCourseWindowsCollectionModel",
+        "SolarPhase",
+        "SolarPhaseThresholdsModel",
+        "ApsisKind",
+        "PlanetaryPhenomenaModel",
+        "PlanetaryPhenomenaCollectionModel",
+        "ZodiacalReleasingModel",
+        "ZRPeriodModel",
+        "ProfectionsModel",
+        "ProfectionYearModel",
+        "FirdariaModel",
+        "FirdariaPeriodModel",
+        "FirdariaSubPeriodModel",
+        "MutualReceptionModel",
+        "MutualReceptionsModel",
+        "HoraryIndicatorsModel",
+        "HorarySignificatorModel",
+        "HoraryConsiderationModel",
+        "MoonPhaseOverviewModel",
+        "MoonPhaseEclipseModel",
+        "MoonPhaseEventMomentModel",
+        "MoonPhaseEventsModel",
+        "MoonPhaseIlluminationDetailsModel",
+        "MoonPhaseLocationModel",
+        "MoonPhaseMajorPhaseWindowModel",
+        "MoonPhaseMoonDetailedModel",
+        "MoonPhaseMoonPositionModel",
+        "MoonPhaseMoonSummaryModel",
+        "MoonPhaseOptimalViewingPeriodModel",
+        "MoonPhaseSolarEclipseModel",
+        "MoonPhaseSunInfoModel",
+        "MoonPhaseSunPositionModel",
+        "MoonPhaseUpcomingPhasesModel",
+        "MoonPhaseViewingConditionsModel",
+        "MoonPhaseViewingEquipmentModel",
+        "MoonPhaseVisibilityModel",
+        "MoonPhaseZodiacModel",
+        "LunationModel",
+        "LunationsCollectionModel",
+        "StationModel",
+        "RetrogradeStationsCollectionModel",
+        "RetrogradePeriodModel",
+        "RetrogradePeriodsCollectionModel",
+        "IngressModel",
+        "SignIngressesCollectionModel",
+        "SignPeriodModel",
+        "SignPeriodsCollectionModel",
+        "MundaneAspectModel",
+        "MundaneAspectsCollectionModel",
+        "MidpointModel",
+        "MidpointAspectModel",
+        "ProgressedPointModel",
+        "ProgressedToNatalAspectModel",
+        "SecondaryProgressionsResultModel",
+        "SolarArcDirectedAspectModel",
+        "SolarArcDirectedPointModel",
+        "SolarArcSubjectModel",
+        "SolarEclipseModel",
+        "LunarEclipseModel",
+        "EclipseSearchResultModel",
+        "OccultationModel",
+        "HeliacalEventModel",
+        "PlanetaryNodeModel",
+        "PlanetaryNodesCollectionModel",
+        "PrimaryDirectionModel",
+        "SpeculumEntryModel",
+        "ACGLineModel",
+        "ACGLinePointModel",
+        "FixedStarMetadataModel"
+      ],
+      "expression": "['KerykeionException', 'ChartTemplateModel', 'KerykeionSettingsModel', 'KerykeionSettingsCelestialPointModel', 'KerykeionLanguageCelestialPointModel', 'KerykeionLanguageModel', 'ZodiacType', 'Sign', 'SIGN_CODES', 'SignNumbers', 'AspectMovementType', 'MotionState', 'ClassicalPlanet', 'VocAspectName', 'VocTargetPlanet', 'Houses', 'HouseNumbers', 'AstrologicalPoint', 'Element', 'Quality', 'ChartType', 'PointType', 'LunarPhaseEmoji', 'LunarPhaseName', 'LunarPhaseStage', 'SiderealMode', 'HousesSystemIdentifier', 'PerspectiveType', 'SignsEmoji', 'KerykeionChartTheme', 'KerykeionChartStyle', 'KerykeionGlyphSize', 'KerykeionChartLanguage', 'RelationshipScoreDescription', 'CompositeChartType', 'CompositeHouseAnchor', 'CompositeHouseFrame', 'AspectName', 'ReturnType', 'DominantMethod', 'SubscriptableBaseModel', 'LunarPhaseModel', 'KerykeionPointModel', 'EphemerisWarningModel', 'PolarHouseFallbackModel', 'AstrologicalBaseModel', 'AstrologicalSubjectModel', 'CompositeSubjectModel', 'PlanetReturnModel', 'EphemerisDictModel', 'AspectModel', 'ZodiacSignModel', 'RelationshipScoreAspectModel', 'ScoreBreakdownItemModel', 'RelationshipScoreModel', 'RelationshipScoreV2Model', 'ScoreContactV2Model', 'ScoreMetadataV2Model', 'ActiveAspect', 'NutationObliquityModel', 'TransitMomentModel', 'TransitsTimeRangeModel', 'DominantScoreModel', 'DominantBreakdownItemModel', 'DominantsModel', 'TriplicityLordsModel', 'ChartDataModel', 'AngularityModel', 'StelliumModel', 'SingleChartDataModel', 'DualChartDataModel', 'SingleChartAspectsModel', 'DualChartAspectsModel', 'ElementDistributionModel', 'QualityDistributionModel', 'HouseComparisonModel', 'PointInHouseModel', 'TransitEventModel', 'TransitEventsTimeRangeModel', 'SunTimesModel', 'PlanetaryHourModel', 'PlanetaryHoursModel', 'VoidOfCourseAspectModel', 'VoidOfCourseMoonModel', 'VoidOfCourseWindowModel', 'VoidOfCourseWindowsCollectionModel', 'SolarPhase', 'SolarPhaseThresholdsModel', 'ApsisKind', 'PlanetaryPhenomenaModel', 'PlanetaryPhenomenaCollectionModel', 'ZodiacalReleasingModel', 'ZRPeriodModel', 'ProfectionsModel', 'ProfectionYearModel', 'FirdariaModel', 'FirdariaPeriodModel', 'FirdariaSubPeriodModel', 'MutualReceptionModel', 'MutualReceptionsModel', 'HoraryIndicatorsModel', 'HorarySignificatorModel', 'HoraryConsiderationModel', 'MoonPhaseOverviewModel', 'MoonPhaseEclipseModel', 'MoonPhaseEventMomentModel', 'MoonPhaseEventsModel', 'MoonPhaseIlluminationDetailsModel', 'MoonPhaseLocationModel', 'MoonPhaseMajorPhaseWindowModel', 'MoonPhaseMoonDetailedModel', 'MoonPhaseMoonPositionModel', 'MoonPhaseMoonSummaryModel', 'MoonPhaseOptimalViewingPeriodModel', 'MoonPhaseSolarEclipseModel', 'MoonPhaseSunInfoModel', 'MoonPhaseSunPositionModel', 'MoonPhaseUpcomingPhasesModel', 'MoonPhaseViewingConditionsModel', 'MoonPhaseViewingEquipmentModel', 'MoonPhaseVisibilityModel', 'MoonPhaseZodiacModel', 'LunationModel', 'LunationsCollectionModel', 'StationModel', 'RetrogradeStationsCollectionModel', 'RetrogradePeriodModel', 'RetrogradePeriodsCollectionModel', 'IngressModel', 'SignIngressesCollectionModel', 'SignPeriodModel', 'SignPeriodsCollectionModel', 'MundaneAspectModel', 'MundaneAspectsCollectionModel', 'MidpointModel', 'MidpointAspectModel', 'ProgressedPointModel', 'ProgressedToNatalAspectModel', 'SecondaryProgressionsResultModel', 'SolarArcDirectedAspectModel', 'SolarArcDirectedPointModel', 'SolarArcSubjectModel', 'SolarEclipseModel', 'LunarEclipseModel', 'EclipseSearchResultModel', 'OccultationModel', 'HeliacalEventModel', 'PlanetaryNodeModel', 'PlanetaryNodesCollectionModel', 'PrimaryDirectionModel', 'SpeculumEntryModel', 'ACGLineModel', 'ACGLinePointModel', 'FixedStarMetadataModel']"
+    },
+    {
+      "path": "kerykeion/secondary_progressions/__init__.py",
+      "line": 25,
+      "names": [
+        "ProgressedPointModel",
+        "ProgressedToNatalAspectModel",
+        "SecondaryProgressionFactory",
+        "SecondaryProgressionsResultModel",
+        "SolarArcDirectedAspectModel",
+        "SolarArcDirectedPointModel",
+        "SolarArcFactory",
+        "SolarArcSubjectModel"
+      ],
+      "expression": "['ProgressedPointModel', 'ProgressedToNatalAspectModel', 'SecondaryProgressionFactory', 'SecondaryProgressionsResultModel', 'SolarArcDirectedAspectModel', 'SolarArcDirectedPointModel', 'SolarArcFactory', 'SolarArcSubjectModel']"
+    },
+    {
+      "path": "kerykeion/settings/__init__.py",
+      "line": 21,
+      "names": [
+        "KerykeionSettingsModel",
+        "DEFAULT_CHART_COLORS",
+        "DEFAULT_CELESTIAL_POINTS_SETTINGS",
+        "DEFAULT_CHART_ASPECTS_SETTINGS",
+        "DEFAULT_ACTIVE_POINTS",
+        "DEFAULT_ACTIVE_ASPECTS",
+        "ALL_ACTIVE_POINTS",
+        "V5_DEFAULT_ACTIVE_POINTS",
+        "LANGUAGE_SETTINGS",
+        "load_language_pair",
+        "load_language_settings",
+        "get_translations",
+        "SettingsSource"
+      ],
+      "expression": "['KerykeionSettingsModel', 'DEFAULT_CHART_COLORS', 'DEFAULT_CELESTIAL_POINTS_SETTINGS', 'DEFAULT_CHART_ASPECTS_SETTINGS', 'DEFAULT_ACTIVE_POINTS', 'DEFAULT_ACTIVE_ASPECTS', 'ALL_ACTIVE_POINTS', 'V5_DEFAULT_ACTIVE_POINTS', 'LANGUAGE_SETTINGS', 'load_language_pair', 'load_language_settings', 'get_translations', 'SettingsSource']"
+    },
+    {
+      "path": "kerykeion/settings/chart_defaults.py",
+      "line": 701,
+      "names": [
+        "DEFAULT_CHART_COLORS",
+        "DEFAULT_CELESTIAL_POINTS_SETTINGS",
+        "DEFAULT_CHART_ASPECTS_SETTINGS",
+        "DEFAULT_PREDICTIVE_POINTS",
+        "DYNAMIC_FIXED_STAR_SETTING_ID_BASE",
+        "DYNAMIC_MIDPOINT_SETTING_ID_BASE",
+        "DEFAULT_MIDPOINT_COLOR",
+        "build_dynamic_midpoint_settings",
+        "DEFAULT_FIXED_STAR_COLOR",
+        "build_dynamic_fixed_star_settings",
+        "KNOWN_GLYPH_NAMES",
+        "resolve_glyph_id"
+      ],
+      "expression": "['DEFAULT_CHART_COLORS', 'DEFAULT_CELESTIAL_POINTS_SETTINGS', 'DEFAULT_CHART_ASPECTS_SETTINGS', 'DEFAULT_PREDICTIVE_POINTS', 'DYNAMIC_FIXED_STAR_SETTING_ID_BASE', 'DYNAMIC_MIDPOINT_SETTING_ID_BASE', 'DEFAULT_MIDPOINT_COLOR', 'build_dynamic_midpoint_settings', 'DEFAULT_FIXED_STAR_COLOR', 'build_dynamic_fixed_star_settings', 'KNOWN_GLYPH_NAMES', 'resolve_glyph_id']"
+    },
+    {
+      "path": "kerykeion/settings/loader.py",
+      "line": 59,
+      "names": [
+        "SettingsSource",
+        "load_settings_mapping",
+        "LANGUAGE_SETTINGS"
+      ],
+      "expression": "['SettingsSource', 'load_settings_mapping', 'LANGUAGE_SETTINGS']"
+    },
+    {
+      "path": "kerykeion/settings/translations.py",
+      "line": 180,
+      "names": [
+        "get_translations",
+        "load_language_pair",
+        "load_language_settings"
+      ],
+      "expression": "['get_translations', 'load_language_pair', 'load_language_settings']"
+    },
+    {
+      "path": "kerykeion/sign_ingresses/__init__.py",
+      "line": 13,
+      "names": [
+        "IngressModel",
+        "SignIngressFactory",
+        "SignIngressesCollectionModel",
+        "SignPeriodModel",
+        "SignPeriodsCollectionModel"
+      ],
+      "expression": "['IngressModel', 'SignIngressFactory', 'SignIngressesCollectionModel', 'SignPeriodModel', 'SignPeriodsCollectionModel']"
+    },
+    {
+      "path": "kerykeion/sun_times/__init__.py",
+      "line": 15,
+      "names": [
+        "SunTimesFactory"
+      ],
+      "expression": "['SunTimesFactory']"
+    },
+    {
+      "path": "kerykeion/swisseph_setup/__init__.py",
+      "line": 20,
+      "names": [
+        "download_swisseph_data",
+        "main",
+        "DEFAULT_SWEPH_DOWNLOAD_DIR"
+      ],
+      "expression": "['download_swisseph_data', 'main', 'DEFAULT_SWEPH_DOWNLOAD_DIR']"
+    },
+    {
+      "path": "kerykeion/transits/__init__.py",
+      "line": 14,
+      "names": [
+        "TransitsTimeRangeFactory"
+      ],
+      "expression": "['TransitsTimeRangeFactory']"
+    },
+    {
+      "path": "kerykeion/utilities/__init__.py",
+      "line": 108,
+      "names": [
+        "HOUSE_FIELD_NAMES",
+        "TERRESTRIAL_PERSPECTIVES",
+        "angle_house_identities",
+        "calculate_moon_phase",
+        "check_and_adjust_polar_latitude",
+        "circular_mean",
+        "circular_sort",
+        "civil_jd",
+        "civil_leap_year",
+        "coincident_cusp_groups",
+        "datetime_to_julian",
+        "distribute_percentages_to_100",
+        "extract_year_from_iso",
+        "find_common_active_points",
+        "format_ancient_iso",
+        "format_astronomical_iso_date",
+        "format_degrees_below_bound",
+        "format_iso_display",
+        "format_timedelta_hhmm",
+        "get_available_astrological_points_list",
+        "get_house_name",
+        "get_house_number",
+        "get_houses_list",
+        "get_kerykeion_point_from_degree",
+        "get_moon_emoji_from_phase_int",
+        "get_moon_phase_name_from_phase_int",
+        "get_number_from_name",
+        "get_planet_house",
+        "has_terrestrial_frame",
+        "house_spans",
+        "inline_css_variables_in_svg",
+        "is_ambiguous",
+        "is_nonexistent",
+        "is_point_between",
+        "jd_to_iso_date",
+        "jd_to_iso_datetime",
+        "julian_to_datetime",
+        "localize_naive",
+        "lunar_major_phase_from_degrees",
+        "lunar_phase_name_from_degrees",
+        "lunar_stage_from_degrees",
+        "normalize_degree",
+        "normalize_longitude",
+        "normalize_zodiac_type",
+        "parse_astronomical_iso_moment",
+        "require_same_frame",
+        "resolve_sect_is_diurnal",
+        "resolve_subject_birth_datetime",
+        "resolve_subject_local_moment",
+        "resolve_subject_local_now",
+        "safe_timezone",
+        "setup_logging",
+        "strip_illegal_control_chars",
+        "validate_latitude",
+        "validate_longitude",
+        "wrap_180"
+      ],
+      "expression": "['HOUSE_FIELD_NAMES', 'TERRESTRIAL_PERSPECTIVES', 'angle_house_identities', 'calculate_moon_phase', 'check_and_adjust_polar_latitude', 'circular_mean', 'circular_sort', 'civil_jd', 'civil_leap_year', 'coincident_cusp_groups', 'datetime_to_julian', 'distribute_percentages_to_100', 'extract_year_from_iso', 'find_common_active_points', 'format_ancient_iso', 'format_astronomical_iso_date', 'format_degrees_below_bound', 'format_iso_display', 'format_timedelta_hhmm', 'get_available_astrological_points_list', 'get_house_name', 'get_house_number', 'get_houses_list', 'get_kerykeion_point_from_degree', 'get_moon_emoji_from_phase_int', 'get_moon_phase_name_from_phase_int', 'get_number_from_name', 'get_planet_house', 'has_terrestrial_frame', 'house_spans', 'inline_css_variables_in_svg', 'is_ambiguous', 'is_nonexistent', 'is_point_between', 'jd_to_iso_date', 'jd_to_iso_datetime', 'julian_to_datetime', 'localize_naive', 'lunar_major_phase_from_degrees', 'lunar_phase_name_from_degrees', 'lunar_stage_from_degrees', 'normalize_degree', 'normalize_longitude', 'normalize_zodiac_type', 'parse_astronomical_iso_moment', 'require_same_frame', 'resolve_sect_is_diurnal', 'resolve_subject_birth_datetime', 'resolve_subject_local_moment', 'resolve_subject_local_now', 'safe_timezone', 'setup_logging', 'strip_illegal_control_chars', 'validate_latitude', 'validate_longitude', 'wrap_180']"
+    },
+    {
+      "path": "kerykeion/vedic/__init__.py",
+      "line": 6,
+      "names": [
+        "calculate_nakshatra"
+      ],
+      "expression": "['calculate_nakshatra']"
+    },
+    {
+      "path": "kerykeion/void_of_course_moon/__init__.py",
+      "line": 15,
+      "names": [
+        "VoidOfCourseMoonFactory"
+      ],
+      "expression": "['VoidOfCourseMoonFactory']"
+    },
+    {
+      "path": "kerykeion/zodiacal_releasing/__init__.py",
+      "line": 25,
+      "names": [
+        "ZodiacalReleasingFactory"
+      ],
+      "expression": "['ZodiacalReleasingFactory']"
+    }
+  ],
+  "package_non_python_files": [
+    {
+      "path": "kerykeion/charts/templates/aspect_grid_only.xml",
+      "blob": "dc690804415e5b0e47e17e4a98ffef14cb884272"
+    },
+    {
+      "path": "kerykeion/charts/templates/chart.xml",
+      "blob": "93183822d7ec50d9edbe6b8eeb04a2f4f767e261"
+    },
+    {
+      "path": "kerykeion/charts/templates/modern_wheel.xml",
+      "blob": "6869bba2df150f74577fe96b55db47007977f16b"
+    },
+    {
+      "path": "kerykeion/charts/templates/wheel_only.xml",
+      "blob": "034ae88072fcc097f1acc7df25291a43c652a4f3"
+    },
+    {
+      "path": "kerykeion/charts/themes/black-and-white.css",
+      "blob": "c93b20bcfe7e1eb3bcf63e43a75a81b6960c49ff"
+    },
+    {
+      "path": "kerykeion/charts/themes/classic.css",
+      "blob": "4a2ff8655ba926421bc22734470f3f6e9d8d6898"
+    },
+    {
+      "path": "kerykeion/charts/themes/dark.css",
+      "blob": "09db69229caeecf10745329045e396682912ee92"
+    },
+    {
+      "path": "kerykeion/llms.txt",
+      "blob": "0fb4a8f242e1c61b72e071991194d1500dca96cb"
+    },
+    {
+      "path": "kerykeion/py.typed",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "limitations": "No re-export resolution, schema/default extraction, root notices or CLI option census"
+}

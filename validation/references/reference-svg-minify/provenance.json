@@ -1,0 +1,16 @@
+{
+  "producer": "svg_polish.optimize, default OptimizeOptions",
+  "version": "1.0.0",
+  "source_sha256": "20dc6035c617485df921a5053d78efda22fbc8f4af7750d7d3f7831ac29cf67f",
+  "license": "Apache-2.0; adjacent LICENSE and NOTICE preserved verbatim",
+  "engine": "none",
+  "astronomical_data": "none",
+  "cases": 26,
+  "cases_sha256": "0fc55c2e292a6f4a8748e6609c8fa4fe18c3e69548fdecb1e0ee44d5bce6c978",
+  "integration_source": {
+    "commit": "f7608a1dee404afc16a440e4bf565eeeec46bcbd",
+    "path": "kerykeion/charts/drawer.py",
+    "sha256": "31faed2e1fcd8bfc004ac910e7b16012415d6700c67f2a1251723ae9706c9e7b",
+    "scope": "Pinned chart minify calls the separately identified optimizer; fixtures are engine-free synthetic SVG."
+  }
+}

@@ -1,0 +1,15 @@
+[package]
+name = "kerykeion-cli-accelerate-loader"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "AGPL-3.0-only"
+description = "Private lazy system BLAS resource forwarding for the standalone CLI"
+publish = false
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"

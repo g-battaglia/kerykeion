@@ -1,0 +1,5 @@
+Owned synthetic fixtures: hand-built point/house rows rendered by
+the pinned Kerykeion 6.0.3 pure single-wheel grid emitters (no
+backend, no ephemeris, no network). Regenerate read-only with:
+  PYTHONPATH=<pin> <venv>/bin/python tools/dump_single_grids_reference.py
+Source pin: f7608a1dee404afc16a440e4bf565eeeec46bcbd (tag v6.0.3).

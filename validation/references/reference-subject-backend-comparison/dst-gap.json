@@ -1,0 +1,3 @@
+{
+ "error": "KerykeionException: Non-existent time error! The wall time 2024-03-31T02:30:00 never occurred in Europe/Rome: the zone's clocks jumped forward across it, either for daylight saving or for a change of standard time. Please specify a valid time, or pass is_dst to choose a reading."
+}

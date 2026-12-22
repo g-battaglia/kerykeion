@@ -1,0 +1,1 @@
+{"error": "KerykeionException: get_davison_composite_subject_model requires both custom_ayanamsa_t0 and custom_ayanamsa_ayan_t0 when sidereal_mode='USER'."}

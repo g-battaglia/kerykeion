@@ -1,0 +1,159 @@
+{
+  "cases": {
+    "target": [
+      {
+        "target_arg": null,
+        "err": "call needs a target (Factory.method) or --list."
+      }
+    ],
+    "param": [
+      {
+        "item": "target_date=2025-06-01",
+        "ok": "passed-guard",
+        "coerced": [
+          [
+            "target_date",
+            "2025-06-01"
+          ]
+        ],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ]
+        ]
+      },
+      {
+        "item": " target_date = 2025-06-01 ",
+        "ok": "passed-guard",
+        "coerced": [
+          [
+            "target_date",
+            " 2025-06-01 "
+          ]
+        ],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ]
+        ]
+      },
+      {
+        "item": "bare",
+        "err": "--param expects key=value, got 'bare'"
+      },
+      {
+        "item": "dat=1",
+        "err": "--param 'dat' is not a parameter of Prog.from_subject (known: subject, target_date)"
+      },
+      {
+        "item": "=v",
+        "err": "--param '' is not a parameter of Prog.from_subject (known: subject, target_date)"
+      },
+      {
+        "item": "target_date=2025=06=01",
+        "ok": "passed-guard",
+        "coerced": [
+          [
+            "target_date",
+            "2025=06=01"
+          ]
+        ],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ]
+        ]
+      },
+      {
+        "item": "subject=xx",
+        "ok": "passed-guard",
+        "coerced": [
+          [
+            "subject",
+            "xx"
+          ]
+        ],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ]
+        ]
+      }
+    ],
+    "slots": [
+      {
+        "target": "Misc.plain",
+        "first": "ada",
+        "second": null,
+        "err": "Misc.plain has no subject parameter; -s is not used here."
+      },
+      {
+        "target": "Prog.from_subject",
+        "first": null,
+        "second": "bob",
+        "err": "Prog.from_subject has fewer than two subject parameters; -S is not used here."
+      },
+      {
+        "target": "Prog.from_subject",
+        "first": "ada",
+        "second": null,
+        "ok": "passed-guard",
+        "coerced": [],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ]
+        ]
+      },
+      {
+        "target": "Dual.compare",
+        "first": "ada",
+        "second": "bob",
+        "ok": "passed-guard",
+        "coerced": [],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "ada"
+          ],
+          [
+            "<stub SubjectFlags>",
+            "bob"
+          ]
+        ]
+      },
+      {
+        "target": "Dual.compare",
+        "first": null,
+        "second": "bob",
+        "ok": "passed-guard",
+        "coerced": [],
+        "resolved": [
+          [
+            "<stub SubjectFlags>",
+            "bob"
+          ]
+        ]
+      },
+      {
+        "target": "Misc.plain",
+        "first": "ada",
+        "second": "bob",
+        "err": "Misc.plain has no subject parameter; -s is not used here."
+      },
+      {
+        "target": "Misc.plain",
+        "first": null,
+        "second": null,
+        "ok": "passed-guard",
+        "coerced": [],
+        "resolved": []
+      }
+    ]
+  }
+}
