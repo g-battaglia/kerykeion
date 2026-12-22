@@ -58,7 +58,7 @@ impl CapturedNativeConfiguration {
     /// Returns an error if the requested calculation mode is invalid. The
     /// supplied home is used by the SDK for configuration and data defaults.
     pub fn capture(home: PathBuf, mode: Option<&str>) -> Result<Self> {
-        let mode = super::metadata::validate_setup_mode(mode)?;
+        let mode = Self::startup_mode(mode)?;
         let environment = std::env::vars_os()
             .filter_map(|(name, value)| Some((name.into_string().ok()?, value.into_string().ok()?)))
             .filter(|(name, _)| name.starts_with("LIBEPHEMERIS_"))
@@ -71,6 +71,15 @@ impl CapturedNativeConfiguration {
         Ok(Self { sources, mode })
     }
 
+    /// Apply the product default only to unconfigured discovery. Explicit files
+    /// and cumulative inventories retain their strict constructor policies.
+    fn startup_mode(mode: Option<&str>) -> Result<LebCalculationMode> {
+        match mode {
+            Some(value) => super::metadata::validate_setup_mode(Some(value)),
+            None => Ok(LebCalculationMode::default()),
+        }
+    }
+
     /// Bind a new explicit mode to the existing SDK configuration capture.
     ///
     /// Files and environment entries are kept from the original capture.
@@ -78,7 +87,7 @@ impl CapturedNativeConfiguration {
     pub fn for_mode(&self, mode: Option<&str>) -> Result<Self> {
         Ok(Self {
             sources: self.sources.clone(),
-            mode: super::metadata::validate_setup_mode(mode)?,
+            mode: Self::startup_mode(mode)?,
         })
     }
 

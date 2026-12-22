@@ -185,10 +185,15 @@ fn auto_typed_local_hit_keeps_leb_and_missing_local_errors_cleanup() {
     let mut missing = backend("asteroids", scratch.0.clone());
     let token = missing.start_tracing();
     trace::try_record(900, "parent marker").unwrap();
-    assert!(
-        missing.position(&request).is_err(),
-        "a cold sealed remote miss must remain an error"
-    );
+    let result = missing.position(&request);
+    if cfg!(feature = "analytical") {
+        assert_eq!(
+            result.unwrap().source,
+            crate::backend::EphemerisSource::Analytical
+        );
+    } else {
+        assert!(result.is_err());
+    }
     assert_eq!(
         missing
             .trace_results()

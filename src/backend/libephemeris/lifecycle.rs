@@ -283,7 +283,7 @@ impl LebLifecycle {
             ProviderMode::NativeJpl => Ok(LebCalculationMode::Skyfield),
             ProviderMode::HorizonsRemote => Ok(LebCalculationMode::Horizons),
             ProviderMode::Analytical => Err(KerykeionError::value_error(
-                "Calculation mode 'analytical' is not enabled in Kerykeion".to_owned(),
+                "Direct 'analytical' mode is not supported by Kerykeion; use 'auto' for offline fallback".to_owned(),
             )),
         }
     }

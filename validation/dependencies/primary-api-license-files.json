@@ -54,6 +54,25 @@
       ]
     },
     {
+      "name": "libephemeris-harmonics",
+      "version": "1.0.0",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "AGPL-3.0",
+      "standalone_grant_present": true,
+      "files": [
+        {
+          "upstream_file": "COPYING",
+          "file": "assets/licenses/rust/libephemeris-harmonics-1.0.0/COPYING",
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+        },
+        {
+          "upstream_file": "THIRD_PARTY_NOTICES.md",
+          "file": "assets/licenses/rust/libephemeris-harmonics-1.0.0/THIRD_PARTY_NOTICES.md",
+          "sha256": "0ddaaaed68ce5e0feb60d56fbf412f0b9e3c084b96f796c44f6eea59e9989957"
+        }
+      ]
+    },
+    {
       "name": "md-5",
       "version": "0.10.6",
       "source": "registry+https://github.com/rust-lang/crates.io-index",

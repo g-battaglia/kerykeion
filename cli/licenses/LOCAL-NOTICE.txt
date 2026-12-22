@@ -5,8 +5,8 @@ from the pinned Python source. Their historical backend/dependency descriptions
 are not the runtime dependency inventory of this native distribution.
 
 LibEphemeris Rust 2.0.0 is the native default. Its original
-COPYING and third-party notices are in licenses/rust/libephemeris-core-2.0.0
-and licenses/rust/libephemeris-core-data-1.0.0.
+COPYING and third-party notices are in licenses/rust/libephemeris-core-2.0.0,
+licenses/rust/libephemeris-core-data-1.0.0 and licenses/rust/libephemeris-harmonics-1.0.0.
 The upstream notices describe the Rust n-body implementation and its history.
 Base LEB coefficients are included by the SDK bundled-data feature. Wider LEB,
 SPK and ASSIST datasets remain external inputs.

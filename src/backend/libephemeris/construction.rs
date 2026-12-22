@@ -196,7 +196,8 @@ impl LibEphemerisBackend {
     ///   when nonempty after trimming. A relative path uses the current working
     ///   directory; no shell expansion is performed. Missing, blank or non-Unicode
     ///   values select native discovery, **not** a synthesized default filename.
-    /// * [`LEB_MODE_ENV`] (`KERYKEION_LEB_MODE`) defaults to `leb`; mode names
+    /// * [`LEB_MODE_ENV`] (`KERYKEION_LEB_MODE`) defaults to offline `auto` for
+    ///   discovery with `analytical`, or `leb` without it or for an explicit file. Mode names
     ///   are trimmed and lowercased. Native discovery admits `leb`, `auto`,
     ///   `skyfield` or `horizons`; explicit files admit only `leb`/`auto`.
     /// * Without a file override, `LIBEPHEMERIS_*`, project/user configuration

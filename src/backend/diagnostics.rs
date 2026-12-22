@@ -5,8 +5,7 @@
 //! LibEphemeris reports a mode (`leb`, `auto`, `skyfield` or `horizons`), precision
 //! tier and network policy. The bound LEB image runs with sealed networking.
 //!
-//! LibEphemeris configuration reads `KERYKEION_LEB_MODE` with `"leb"` as
-//! the default. The CLI presents the resolved status.
+//! `KERYKEION_LEB_MODE` overrides the offline default. The CLI presents the resolved status.
 
 use std::collections::BTreeMap;
 
@@ -30,10 +29,9 @@ pub const VALID_LEB_MODES: [&str; 4] = ["leb", "auto", "skyfield", "horizons"];
 ///
 /// * [`LebCalculationMode::Leb`] — mandatory precomputed `.leb` binaries;
 ///   the backend raises (`RuntimeError`) when no `.leb` file is found
-///   rather than silently falling back to Skyfield. This is also the
-///   source default (`KERYKEION_LEB_MODE` unset means `"leb"`).
-/// * [`LebCalculationMode::Auto`] — LEB binaries when available, Skyfield
-///   otherwise.
+///   rather than substituting a planetary model.
+/// * [`LebCalculationMode::Auto`] — offline planetary positions use LEB, then
+///   an available local JPL kernel, then the optional `DE441-H1` series.
 /// * [`LebCalculationMode::Skyfield`] — always Skyfield/DE440.
 /// * [`LebCalculationMode::Horizons`] — accepted by the pinned mode gate
 ///   and forwarded to `set_calc_mode`; further operational semantics are
@@ -43,14 +41,15 @@ pub const VALID_LEB_MODES: [&str; 4] = ["leb", "auto", "skyfield", "horizons"];
 /// use kerykeion_core::backend::diagnostics::LebCalculationMode;
 ///
 /// assert_eq!(LebCalculationMode::parse("LEB ")?.as_str(), "leb");
-/// assert_eq!(LebCalculationMode::default(), LebCalculationMode::Leb);
+/// let default = if cfg!(feature = "analytical") { "auto" } else { "leb" };
+/// assert_eq!(LebCalculationMode::default().as_str(), default);
 /// # Ok::<(), kerykeion_core::foundation::error::KerykeionError>(())
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LebCalculationMode {
-    /// Mandatory `.leb` binaries (source default).
+    /// Mandatory `.leb` binaries for stored planetary states.
     Leb,
-    /// LEB when available, Skyfield otherwise.
+    /// Local LEB, then local JPL, then enabled analytical planetary series.
     Auto,
     /// Always Skyfield/DE440.
     Skyfield,
@@ -103,9 +102,13 @@ impl LebCalculationMode {
 }
 
 impl Default for LebCalculationMode {
-    /// The source default: an unset `KERYKEION_LEB_MODE` means `"leb"`.
+    /// Default to offline Auto only when the embedded planetary series is available.
     fn default() -> Self {
-        LebCalculationMode::Leb
+        if cfg!(feature = "analytical") {
+            Self::Auto
+        } else {
+            Self::Leb
+        }
     }
 }
 
@@ -242,7 +245,7 @@ impl BodyCoverage {
 ///
 /// * labels starting with `"keplerian"` → `"approximate"` (traced local
 ///   Keplerian fallback, e.g. Chiron outside its LEB range);
-/// * labels starting with `"analytical"` → `"analytical"`;
+/// * labels starting with `"analytical"` or `"de441-h1"` → `"analytical"`;
 /// * `"leb"`, `"spk"`, `"skyfield"` (the tabulated-ephemeris reads) →
 ///   `"ephemeris"`;
 /// * anything else — ASSIST (the live n-body integration fallback, which the
@@ -306,7 +309,9 @@ pub fn precision_class_with<E>(
     if test(PrecisionLabelTest::Prefix("keplerian"))? {
         return Ok("approximate");
     }
-    if test(PrecisionLabelTest::Prefix("analytical"))? {
+    if test(PrecisionLabelTest::Prefix("analytical"))?
+        || test(PrecisionLabelTest::Prefix("de441-h1"))?
+    {
         return Ok("analytical");
     }
     if test(PrecisionLabelTest::EphemerisGrade)? {
@@ -514,9 +519,13 @@ mod tests {
     }
 
     #[test]
-    fn unset_mode_defaults_to_leb() {
-        assert_eq!(LebCalculationMode::default(), LebCalculationMode::Leb);
-        assert_eq!(LebCalculationMode::default().as_str(), "leb");
+    fn unset_mode_matches_the_compiled_planetary_providers() {
+        let expected = if cfg!(feature = "analytical") {
+            "auto"
+        } else {
+            "leb"
+        };
+        assert_eq!(LebCalculationMode::default().as_str(), expected);
     }
 
     #[test]
@@ -570,7 +579,7 @@ mod tests {
                 "{label}"
             );
         }
-        for label in ["Analytical", "analytical", "analytical-model"] {
+        for label in ["Analytical", "analytical", "analytical-model", "DE441-H1"] {
             assert_eq!(
                 precision_class_for_source_label(label),
                 "analytical",

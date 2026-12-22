@@ -81,7 +81,11 @@ pub(super) fn ephe_import_mode(backend: &str) -> PyResult<Option<String>> {
     if backend != "libephemeris" {
         return Ok(None);
     }
-    let request = std::env::var_os("KERYKEION_LEB_MODE").unwrap_or_else(|| "leb".into());
+    let request = std::env::var_os("KERYKEION_LEB_MODE").unwrap_or_else(|| {
+        kerykeion_core::backend::diagnostics::LebCalculationMode::default()
+            .as_str()
+            .into()
+    });
     policy::import::import_mode_from_environment(backend, &request)
         .map_err(pyo3::exceptions::PyValueError::new_err)
 }

@@ -12,9 +12,9 @@ The application reference is Kerykeion 6.1.1 at
 `6ed3438f9ac9bb5b3bef1d3e1386923b3caef292`. Numerical comparisons use the same
 selected engine and configuration on both sides. The default adapter pins
 `libephemeris-core` 2.0.0 at packaged revision
-`ecb69ef1a37cee908719e66de5c341dfdb60ea6d`. The adapter enables `bundled-data`
-and `nbody`, not `analytical`. Auto uses local LEB and JPL resources; it does
-not consult the Horizons cache. Its Rust imports use `libephemeris_core`. The native `Runtime`
+`ecb69ef1a37cee908719e66de5c341dfdb60ea6d`. The default build enables `bundled-data`,
+`nbody` and `analytical`. Auto tries LEB, local JPL and then DE441-H1 for
+supported planetary positions. It does not consult the Horizons cache. Its Rust imports use `libephemeris_core`. The native `Runtime`
 captures configuration and retains resources. The primary `Session` dispatches
 `calc` and `calc_ut` synchronously. The adapter carries the selected SDK's
 result and typed diagnostics across the Core boundary.
@@ -249,7 +249,7 @@ other directories are not carried across close. The operation needing data
 reports missing coverage. Resource identity describes acquired native owners,
 never a future search path.
 
-The Python import mode (`KERYKEION_LEB_MODE`, default `leb`) is distinct from
+The Python import mode (`KERYKEION_LEB_MODE`, default `auto`) is distinct from
 the current native `set_calc_mode` value. Public ephemeris-session cleanup resets
 the captured provider and re-applies that import mode, including on errors.
 Original built-in operations use typed native calls; replaced public setters

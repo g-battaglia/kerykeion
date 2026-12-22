@@ -174,10 +174,10 @@ fn auto_local_miss_without_local_data_and_unrelated_errors_stay_explicit() {
     let token = backend.start_tracing();
     trace::try_record(900, "parent marker").unwrap();
     let missing = backend.calc_ut_raw(2_451_545.0, SUN, flags);
-    assert!(
-        missing.is_err(),
-        "this slice must not acquire an absent local kernel remotely"
-    );
+    assert_eq!(missing.is_ok(), cfg!(feature = "analytical"));
+    if missing.is_ok() {
+        assert_eq!(backend.trace_results().unwrap()[&SUN], "DE441-H1");
+    }
     let invalid = backend.calc_ut_raw(f64::NAN, SUN, flags).unwrap_err();
     assert!(
         matches!(invalid, KerykeionError::InvalidConfiguration(_)),
@@ -200,7 +200,10 @@ fn auto_local_miss_without_local_data_and_unrelated_errors_stay_explicit() {
         Err(KerykeionError::BackendFailure(_))
     ));
     backend.reopen().unwrap();
-    assert!(backend.calc_ut_raw(2_451_545.0, SUN, flags).is_err());
+    assert_eq!(
+        backend.calc_ut_raw(2_451_545.0, SUN, flags).is_ok(),
+        cfg!(feature = "analytical")
+    );
     assert!(
         !scratch.0.join(".libephemeris/de440.bsp").exists(),
         "sealed missing-local branch created a kernel"

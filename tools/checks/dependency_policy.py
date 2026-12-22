@@ -50,6 +50,7 @@ LIBEPHEMERIS_PACKAGES = [
     {"name": "md-5", "version": "0.10.6", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
     {"name": "libephemeris-core", "version": "2.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
+    {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "bytemuck", "version": "1.25.2", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "safe_arch", "version": "0.7.4", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "wide", "version": "0.7.33", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
@@ -79,6 +80,7 @@ SOURCES[("ureq", "2.12.1")] = "registry+https://github.com/rust-lang/crates.io-i
 APPROVED_COPYLEFT = {
     ("libephemeris-core", "2.0.0"): "AGPL-3.0",
     ("libephemeris-core-data", "1.0.0"): "AGPL-3.0",
+    ("libephemeris-harmonics", "1.0.0"): "AGPL-3.0",
 }
 PERMISSIVE_LICENSES = frozenset({
     "0BSD OR MIT OR Apache-2.0", "MIT OR Apache-2.0", "Apache-2.0 OR MIT", "Apache-2.0",
@@ -225,6 +227,7 @@ def primary_sdk_license_failures(root):
         required_notices = {
             "libephemeris-core": {"COPYING", "THIRD_PARTY_NOTICES.md"},
             "libephemeris-core-data": {"COPYING", "THIRD_PARTY_NOTICES.md"},
+            "libephemeris-harmonics": {"COPYING", "THIRD_PARTY_NOTICES.md"},
             "rust-swisseph-bindings": {
                 "LICENSE", "swisseph/LICENSE", "swisseph/LICENSE.TXT", "swisseph/agpl-3.0.txt",
             },

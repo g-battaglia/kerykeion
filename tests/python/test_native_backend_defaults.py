@@ -58,6 +58,45 @@ class NativeBackendDefaults(unittest.TestCase):
                 self.assertEqual(actual["selected"], "leb")
                 self.assertEqual(actual["version"], version)
 
+    def test_default_planetary_fallback_and_explicit_leb_override(self):
+        """Use only the bundled Base image, with no external kernels or network."""
+        source = """
+            import json
+            from kerykeion import AstrologicalSubjectFactory
+            from kerykeion.ephemeris_backend import backend
+
+            def sun(year):
+                subject = AstrologicalSubjectFactory.from_birth_data(
+                    name='Offline coverage', year=year, month=6, day=1, hour=12,
+                    minute=0, lng=0.0, lat=51.5, tz_str='UTC', online=False,
+                    active_points=['Sun', 'Moon'], calculate_lunar_phase=False,
+                )
+                return subject.sun
+
+            assert sun(2000).source == 'LEB'
+            mode = backend.ephe.get_calc_mode()
+            if mode == 'auto':
+                for year in (1800, 2200):
+                    point = sun(year)
+                    assert point.source == 'DE441-H1', point.source
+                    assert point.precision_class == 'analytical', point.precision_class
+                    assert point.source_reviewed is not True
+            else:
+                from kerykeion.schemas.exceptions import KerykeionException
+                try:
+                    sun(1800)
+                except KerykeionException:
+                    pass
+                else:
+                    raise AssertionError('Strict LEB must reject uncovered planets')
+            print(json.dumps(mode))
+        """
+        with tempfile.TemporaryDirectory() as home:
+            env = {"HOME": home, "USERPROFILE": home, "LIBEPHEMERIS_DATA_DIR": home,
+                   "LIBEPHEMERIS_PRECISION": "base", "LIBEPHEMERIS_NETWORK_POLICY": "sealed"}
+            self.assertEqual(self.fresh(source, extra=env), "auto")
+            self.assertEqual(self.fresh(source, extra={**env, "KERYKEION_LEB_MODE": "leb"}), "leb")
+
     def test_calendar_method_retains_its_public_signature_and_docstring(self):
         # Public Python metadata belongs in the Python contract checks. The
         # native binding reads typed values rather than Python documentation.

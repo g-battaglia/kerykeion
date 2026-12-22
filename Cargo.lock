@@ -648,6 +648,7 @@ checksum = "b2d1a4ae974b158e03fce511c8a2fcb291091b73f5885a04da0c13c65502ae9c"
 dependencies = [
  "chrono",
  "libephemeris-core-data",
+ "libephemeris-harmonics",
  "log",
  "md-5",
  "memmap2",
@@ -666,6 +667,12 @@ name = "libephemeris-core-data"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eeac871ccb6c7635c529207489cf238826c88ff66a2d4c585fbeb09535a5d059"
+
+[[package]]
+name = "libephemeris-harmonics"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e207babaadcf38e08d7179c0ca2e31deba0cc37f77ef3686e664b635010e403c"
 
 [[package]]
 name = "libm"

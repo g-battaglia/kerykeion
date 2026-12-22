@@ -1,0 +1,115 @@
+name: v7 beta wheels
+
+# Build the four native targets not covered by the local Apple Silicon build.
+# Only v7 pushes can start these checks. No registry tokens or publishing jobs.
+on:
+  push:
+    branches: [v7]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v7-beta-wheels-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  wheels:
+    name: ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+            image: quay.io/pypa/manylinux_2_28_x86_64@sha256:70ef1f19865cfe172f19bc340a8937d119f29a00822803ae3f1880a6e5ae4de7
+            rustup_sha: dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+          - platform: linux-aarch64
+            runner: ubuntu-24.04-arm
+            image: quay.io/pypa/manylinux_2_28_aarch64@sha256:1f465d74b21124b939ef162897c89b92d97d287e3e82480618edd5a9ae5126a6
+            rustup_sha: 62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125
+          - platform: macos-x86_64
+            runner: macos-15-intel
+          - platform: windows-x86_64
+            runner: windows-2025
+    defaults:
+      run:
+        shell: bash
+    env:
+      CARGO_BUILD_JOBS: '2'
+      RUST_TEST_THREADS: '2'
+      TZ: UTC
+      PYTHONUTF8: '1'
+    steps:
+      - name: Keep source and license bytes unchanged
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check host space and prepare the test tools
+        run: |
+          # Some hosted Linux images start below the minimum build headroom.
+          # Reclaim only writable, unused SDKs on this disposable runner.
+          if [[ "$RUNNER_OS" == Linux && "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            for sdk in /usr/local/lib/android/sdk /usr/share/dotnet; do
+              if python -c 'import shutil, sys; sys.exit(shutil.disk_usage(".").free < 20 * 2**30)'; then break; fi
+              if [[ -d "$sdk" && -w "$sdk" && "$(realpath -- "$sdk")" == "$sdk" ]]; then
+                find "$sdk" -mindepth 1 -maxdepth 1 -writable -exec rm -rf -- {} +
+              fi
+            done
+          fi
+          python -c 'import shutil; print(shutil.disk_usage(".")); assert shutil.disk_usage(".").free >= 20 * 2**30'
+          python -m pip install uv==0.14.0 psutil==7.2.2
+      - name: Build native manylinux wheels on the matching hosted CPU
+        if: runner.os == 'Linux'
+        env:
+          IMAGE: ${{ matrix.image }}
+          RUSTUP_SHA: ${{ matrix.rustup_sha }}
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/project" --workdir /project \
+            --env RUSTUP_SHA --env CARGO_BUILD_JOBS --env RUST_TEST_THREADS --env CARGO_TARGET_DIR=/tmp/target \
+            "$IMAGE" bash .github/scripts/build-beta-wheels.sh
+      - name: Build native macOS or Windows wheels
+        if: runner.os != 'Linux'
+        env:
+          MACOSX_DEPLOYMENT_TARGET: '11.0'
+        run: bash .github/scripts/build-beta-wheels.sh
+      - name: Verify the two wheels in clean Python environments
+        run: |
+          python tools/checks/engine_policy.py dist/*.whl
+          python tools/checks/cli_package_contents.py --wheel dist/kerykeion_cli-*.whl
+          for version in 3.12 3.13 3.14; do
+            prefix="$RUNNER_TEMP/installed-$version"
+            uv venv --python "$version" "$prefix"
+            interpreter="$prefix/bin/python"
+            fixtures=()
+            options=()
+            if [[ "$RUNNER_OS" == Windows ]]; then
+              interpreter="$prefix/Scripts/python.exe"
+              fixtures+=(tzdata==2026.3)
+            fi
+            uv pip install --python "$interpreter" dist/*.whl "${fixtures[@]}"
+            uv pip check --python "$interpreter"
+            if [[ "$RUNNER_OS" == Windows ]]; then
+              tzpath=$("$interpreter" -I -c 'import tzdata, pathlib; print(pathlib.Path(tzdata.__file__).parent / "zoneinfo")')
+              options+=(--tzpath "$tzpath")
+            fi
+            python tools/run_resource_limited.py --rss-limit-mib 12288 -- \
+              "$interpreter" -I tools/checks/verify_wheel_install.py --out "target/results-$version" "${options[@]}"
+          done
+      - name: Retain verified wheels and snapshot indexes
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beta-${{ matrix.platform }}-${{ github.sha }}
+          path: |
+            dist/*.whl
+            target/results-*/index.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

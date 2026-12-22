@@ -192,10 +192,15 @@ fn auto_equatorial_local_hit_and_error_admission_keep_scope_and_cleanup() {
     let mut missing = backend("asteroids", scratch.0.clone());
     let token = missing.start_tracing();
     trace::try_record(900, "parent marker").unwrap();
-    assert!(
-        missing.equatorial_full(&request).is_err(),
-        "a cold sealed remote miss must remain an error"
-    );
+    let result = missing.equatorial_full(&request);
+    if cfg!(feature = "analytical") {
+        assert_eq!(
+            result.unwrap().source,
+            crate::backend::EphemerisSource::Analytical
+        );
+    } else {
+        assert!(result.is_err());
+    }
     let mut invalid = request.clone();
     invalid.perspective = Perspective::Selenocentric;
     assert!(matches!(

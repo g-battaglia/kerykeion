@@ -15,8 +15,9 @@ never retries through another backend.
 
 LibEphemeris calculation mode
 ----------------------------
-The default ``KERYKEION_LEB_MODE=leb`` uses local LEB coefficient files with
-sealed networking. Explicit ``auto``, ``skyfield`` and ``horizons`` modes use
+The default ``KERYKEION_LEB_MODE=auto`` tries LEB, local JPL and then offline
+DE441-H1 for supported planetary positions. Set ``leb`` before import to require
+LEB for planets. Explicit ``skyfield`` and ``horizons`` modes use
 the SDK's native provider policies. The historical ``skyfield`` mode name
 selects the Rust JPL pipeline; it does not import Python Skyfield.
 
@@ -466,9 +467,8 @@ def reset_ephemeris_session() -> None:
     Falls back to ``close()`` on backends without ``reset_session()``.
 
     Both reset paths clear the libephemeris calculation mode, so the mode
-    pinned at import time (``KERYKEION_LEB_MODE``, default ``"leb"``) is
-    re-applied afterwards — otherwise a single reset would silently re-enable
-    the Skyfield auto-fallback this module explicitly disables.
+    pinned at import time (``KERYKEION_LEB_MODE``, default ``"auto"``) is
+    re-applied afterwards, including an explicit strict ``"leb"`` selection.
 
     Callers must hold ``EPHEMERIS_LOCK``. Never call ``ephe.close()``
     directly; use this function (or ``ephemeris_session``) instead.

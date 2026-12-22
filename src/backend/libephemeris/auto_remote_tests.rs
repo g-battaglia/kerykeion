@@ -1,4 +1,4 @@
-//! Core 2 Auto must not serve a missing local position from Horizons or harmonics.
+//! Verify the offline Auto route with and without the embedded planetary series.
 
 use super::*;
 use crate::backend::diagnostics::TraceService;
@@ -26,8 +26,11 @@ fn auto_offers_only_local_legs_in_this_build() {
             LegAvailability::new(leb, jpl),
             EffectiveNetworkPolicy::Sealed,
         );
-        assert_eq!(plan.legs(), expected);
-        assert!(!plan.legs().contains(&BackendLeg::Analytical));
+        let mut legs = expected.to_vec();
+        if cfg!(feature = "analytical") {
+            legs.push(BackendLeg::Analytical);
+        }
+        assert_eq!(plan.legs(), legs);
     }
 }
 
@@ -61,7 +64,8 @@ fn with_local_miss(check: impl FnOnce(&mut LibEphemerisBackend)) {
     check(&mut backend);
     let records = backend.trace_results().unwrap();
     assert_eq!(records.get(&900).map(String::as_str), Some("parent marker"));
-    assert!(!records.contains_key(&SUN));
+    let expected = cfg!(feature = "analytical").then_some("DE441-H1");
+    assert_eq!(records.get(&SUN).map(String::as_str), expected);
     assert!(backend.reset_tracing(token));
     assert!(!trace::is_active());
     assert!(backend.horizons_context.is_none());
@@ -96,11 +100,27 @@ fn assert_native_error(
     assert_eq!(actual.to_string(), expected.to_string());
 }
 
-/// Neither raw clock may turn a sealed local miss into a remote or analytical success.
+/// Both raw clocks keep the SDK's binary64 values, flags or missing-provider error.
 #[test]
-fn auto_raw_ut_and_tt_preserve_the_missing_provider_error() {
+fn auto_raw_ut_and_tt_preserve_the_native_result() {
     with_local_miss(|backend| {
         let flags = FLG_SWIEPH | FLG_SPEED | FLG_TRUEPOS | FLG_BARYCTR | FLG_XYZ;
+        if cfg!(feature = "analytical") {
+            let session = Session::from_context(backend.raw_position_context().unwrap());
+            let ut = session.calc_ut(DAY, SUN, flags).unwrap();
+            let tt = session.calc(DAY, SUN, flags).unwrap();
+            for (actual, expected) in [
+                (backend.calc_ut_raw(DAY, SUN, flags).unwrap(), ut),
+                (backend.calc_tt_raw(DAY, SUN, flags).unwrap(), tt),
+            ] {
+                assert_eq!(
+                    actual.0.map(f64::to_bits),
+                    expected.values.map(f64::to_bits)
+                );
+                assert_eq!(actual.1, expected.returned_flags);
+            }
+            return;
+        }
         let ut = backend.calc_ut_raw(DAY, SUN, flags).unwrap_err();
         assert_native_error(backend, flags, true, "raw retained sidereal position", ut);
         let RawPositionError::Calculation(tt) = backend.calc_tt_raw(DAY, SUN, flags).unwrap_err()
@@ -114,9 +134,9 @@ fn auto_raw_ut_and_tt_preserve_the_missing_provider_error() {
     });
 }
 
-/// A failed sidereal read publishes neither a position nor a spurious source.
+/// A sidereal read reports the answering provider, never a fictitious LEB hit.
 #[test]
-fn auto_typed_position_preserves_the_missing_provider_error() {
+fn auto_typed_position_preserves_the_native_source_or_error() {
     with_local_miss(|backend| {
         backend.set_sid_mode(SIDM_LAHIRI, 0.0, 0.0);
         let request = PositionRequest {
@@ -132,6 +152,13 @@ fn auto_typed_position_preserves_the_missing_provider_error() {
             planetocentric_center: None,
         };
         let flags = FLG_SWIEPH | FLG_SPEED | FLG_TRUEPOS | FLG_SIDEREAL;
+        if cfg!(feature = "analytical") {
+            let result = backend.position(&request).unwrap();
+            assert_eq!(result.source, crate::backend::EphemerisSource::Analytical);
+            assert_eq!(result.precision_class, PrecisionClass::Analytical);
+            assert!(!result.source_is_requested);
+            return;
+        }
         let error = backend.position(&request).unwrap_err();
         assert_native_error(backend, flags, true, "position", error);
     });
@@ -139,7 +166,7 @@ fn auto_typed_position_preserves_the_missing_provider_error() {
 
 /// Both equatorial projections refuse to substitute a remote vector.
 #[test]
-fn auto_equatorial_preserves_the_missing_provider_error() {
+fn auto_equatorial_preserves_the_native_result_or_error() {
     with_local_miss(|backend| {
         let request = EquatorialRequest {
             julian_day: DAY,
@@ -150,6 +177,18 @@ fn auto_equatorial_preserves_the_missing_provider_error() {
             planetocentric_center: None,
         };
         let flags = FLG_SWIEPH | FLG_SPEED | FLG_TRUEPOS | FLG_EQUATORIAL;
+        if cfg!(feature = "analytical") {
+            let full = backend.equatorial_full(&request).unwrap();
+            let simple = backend.equatorial(&request).unwrap();
+            assert_eq!(full.source, crate::backend::EphemerisSource::Analytical);
+            assert!(!full.source_is_requested);
+            assert_eq!(
+                simple.right_ascension.to_bits(),
+                full.right_ascension.to_bits()
+            );
+            assert_eq!(simple.declination.to_bits(), full.declination.to_bits());
+            return;
+        }
         let full = backend.equatorial_full(&request).unwrap_err();
         let simple = backend.equatorial(&request).unwrap_err();
         for error in [full, simple] {

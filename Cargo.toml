@@ -42,8 +42,10 @@ unsafe_op_in_unsafe_fn = "deny"
 missing_docs = "deny"
 
 [features]
-default = ["libephemeris"]
+default = ["libephemeris", "analytical"]
 libephemeris = ["dep:libephemeris-core", "dep:sha2"]
+# Strict LEB consumers can select just `libephemeris` without the harmonic series.
+analytical = ["libephemeris", "libephemeris-core/analytical"]
 
 [dependencies]
 # Native SVG image resources share the same URL/base64 owners as the CLI.

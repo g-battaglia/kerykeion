@@ -207,7 +207,8 @@ when comparing an installed artifact against its reference.
 
 For LibEphemeris, `LIBEPHEMERIS_DATA_DIR` is the root containing `leb/`.
 `LIBEPHEMERIS_PRECISION` selects its native tier. `KERYKEION_LEB_MODE` defaults
-to `leb` and keeps networking sealed; explicit `auto`, `skyfield` and `horizons`
+to offline `auto` (LEB, local JPL, then DE441-H1 for supported positions).
+Set it to `leb` to require LEB for planets. Explicit `skyfield` and `horizons`
 modes have separate native resource/network requirements. Native discovery
 captures configuration without opening coefficient files. The operation needing
 them obtains the actual SDK Session and reports missing resources then.

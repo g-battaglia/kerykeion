@@ -238,7 +238,8 @@ pub const LEB_PATH_ENV: &str = "KERYKEION_LEB_FILE";
 
 /// Source calculation-mode override for environment-backed setup.
 ///
-/// Defaults to `leb`; text is trimmed and lowercased. Native discovery admits
+/// Offline discovery defaults to `auto` with the `analytical` feature and `leb`
+/// without it. Text is trimmed and lowercased. Native discovery admits
 /// `leb`, `auto`, `skyfield` and `horizons`; explicit single-image bindings admit
 /// `leb`/`auto`. These are LibEphemeris provider modes, not engine selectors.
 /// Constructors do not switch engines when a requested mode cannot serve an

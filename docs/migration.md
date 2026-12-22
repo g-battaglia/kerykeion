@@ -365,10 +365,12 @@ mode is the Kerykeion default and uses sealed networking; missing required
 resources produce explicit native errors. `auto`, `skyfield` and `horizons`
 are explicit native provider modes with their own resource and network requirements.
 
-In this beta, `auto` tries available LEB and local JPL data, not Horizons.
-If neither can serve a planetary position, the SDK can report a missing
-`analytical` provider. The distributed builds do not enable the optional
-DE441-H1 harmonics. Choose `horizons` explicitly for remote calculations.
+By default `auto` tries LEB, then local JPL, then the offline DE441-H1
+model for supported planetary positions. The model is not a JPL precision
+guarantee and does not extend event or minor-body coverage. Check the actual
+source on each point. The `leb` setting above disables this planetary fallback.
+Rust consumers can omit the coefficients with `default-features = false` and
+`features = ["libephemeris"]`. Choose `horizons` explicitly for remote calculations.
 
 `LIBEPHEMERIS_LEB` is the SDK's native explicit-file configuration and retains
 its companion-group resolution. `KERYKEION_LEB_FILE`, CLI `--leb-file` and

@@ -123,9 +123,9 @@ Before upgrading from v4 or v5, read the <a href="https://github.com/g-battaglia
 
 ### Supported date ranges
 
-The default reviewed ephemeris tier uses JPL DE440s and covers **1850–2150**.
+Kerykeion includes LibEphemeris **Base LEB** data from JPL DE440s for **1850–2150**. Outside local coverage, the default `auto` mode tries a local JPL kernel, then LibEphemeris 5’s offline **DE441-H1** analytical model for supported planetary positions. Set `KERYKEION_LEB_MODE=leb` before import to disable this fallback.
 
-For wider coverage, install the optional data download tool with `python -m pip install "libephemeris==5.0.0"` in your v7 environment:
+For higher-precision planetary positions over a wider date range, install the optional data download tool with `python -m pip install "libephemeris==5.0.0"` in your v7 environment:
 
 ```python
 # doc-snippet: no-run - downloads ephemeris kernels
@@ -135,7 +135,7 @@ libephemeris.download_leb_for_tier("medium")    # 1550–2650
 libephemeris.download_leb_for_tier("extended")  # DE441, including BCE dates
 ```
 
-The core tier controls the date range of the core bodies. Asteroids, exotics, and lunar apsides use separate data groups or runtime models and can have different coverage. See <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a> and <a href="https://www.kerykeion.net/python-library/docs/v6/backend_precision_comparison" target="_blank" rel="noopener noreferrer">Backend Precision Comparison</a>.
+Extended data is optional for local use. **Astrologer API v7** uses all three LEB tiers through Extended, without the analytical planetary fallback. Asteroids, exotics, lunar apsides and event searches have their own coverage limits. See <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a> and <a href="https://www.kerykeion.net/python-library/docs/v6/backend_precision_comparison" target="_blank" rel="noopener noreferrer">Backend Precision Comparison</a>.
 
 ## Quick start
 
@@ -753,13 +753,13 @@ For every commercial CLI workflow, use the <a href="https://rapidapi.com/gbattag
 
 Common first-run issues:
 
-- `KerykeionException` for dates outside the active kernel (default tier covers **1850–2150**, upper bound exclusive). Install a wider tier or narrow the range; see [Supported date ranges](#supported-date-ranges).
+- `KerykeionException` if the selected providers cannot cover the requested date, body or operation. Install a wider tier or narrow the range; see [Supported date ranges](#supported-date-ranges).
 - Ambiguous or nonexistent local times during timezone transitions need an explicit `is_dst` choice or a known UTC instant supplied through `from_iso_utc_time()`. The factory refuses to guess; see the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a> for offset-selection semantics.
 - `online=True` without a GeoNames username fails. Either stay offline with explicit `lng`/`lat`/`tz_str` and `online=False`, or configure `geonames_username` / `KERYKEION_GEONAMES_USERNAME`. See the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a>.
 
 ## Ephemeris backend
 
-Kerykeion 7 uses **LibEphemeris Core 2.0.0**, the Rust engine behind LibEphemeris 5. The optional Swiss Ephemeris backend from v6 is no longer included. Leave `KERYKEION_BACKEND` unset and use the default offline `leb` mode for local calculations.
+Kerykeion 7 uses **LibEphemeris Core 2.0.0**, the Rust engine behind LibEphemeris 5. The optional Swiss Ephemeris backend from v6 is no longer included. Leave `KERYKEION_BACKEND` unset for the default offline `auto` mode.
 
 To use a wider tier after downloading it, set `LIBEPHEMERIS_PRECISION=medium` or `extended` before importing Kerykeion. See [offline data and coverage](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md#real-offline-libephemeris-library-paths).
 

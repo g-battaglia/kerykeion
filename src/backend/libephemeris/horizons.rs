@@ -99,7 +99,7 @@ pub(super) fn successful_source(
         "Skyfield" | "JPL" => (EphemerisSource::Jpl, false),
         "SPK" => (EphemerisSource::Spk, false),
         "LEB" => (EphemerisSource::Leb, false),
-        "Analytical" => (EphemerisSource::Analytical, false),
+        "Analytical" | "DE441-H1" => (EphemerisSource::Analytical, false),
         _ => (EphemerisSource::Other, false),
     };
     Ok((label, source, requested))
