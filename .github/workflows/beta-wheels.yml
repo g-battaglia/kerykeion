@@ -88,20 +88,21 @@ jobs:
             prefix="$RUNNER_TEMP/installed-$version"
             uv venv --python "$version" "$prefix"
             interpreter="$prefix/bin/python"
-            fixtures=()
-            options=()
+            packages=(dist/*.whl)
+            options=(--wheel-contracts --out "target/results-$version")
             if [[ "$RUNNER_OS" == Windows ]]; then
               interpreter="$prefix/Scripts/python.exe"
-              fixtures+=(tzdata==2026.3)
+              packages+=(tzdata==2026.3)
             fi
-            uv pip install --python "$interpreter" dist/*.whl "${fixtures[@]}"
+            uv pip install --python "$interpreter" "${packages[@]}"
             uv pip check --python "$interpreter"
             if [[ "$RUNNER_OS" == Windows ]]; then
-              tzpath=$("$interpreter" -I -c 'import tzdata, pathlib; print(pathlib.Path(tzdata.__file__).parent / "zoneinfo")')
+              # Avoid carrying a Windows CRLF terminator into the path in Bash.
+              tzpath=$("$interpreter" -I -c 'import tzdata, pathlib; print(pathlib.Path(tzdata.__file__).parent / "zoneinfo", end="")')
               options+=(--tzpath "$tzpath")
             fi
             python tools/run_resource_limited.py --rss-limit-mib 12288 -- \
-              "$interpreter" -I tools/checks/verify_wheel_install.py --out "target/results-$version" "${options[@]}"
+              "$interpreter" -I tools/checks/verify_wheel_install.py "${options[@]}"
           done
       - name: Retain verified wheels and snapshot indexes
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

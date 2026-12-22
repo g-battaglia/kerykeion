@@ -3,7 +3,8 @@
 # inside the pinned PyPA image on a GitHub-hosted runner, not on the host.
 set -euo pipefail
 
-compatibility=()
+# Bash 3.2 treats empty arrays as unset under nounset on macOS.
+build_args=(--release --locked -j 2)
 if [[ $(uname -s) == Linux ]]; then
   export PATH="/opt/python/cp312-cp312/bin:$HOME/.cargo/bin:$PATH"
   target="$(uname -m)-unknown-linux-gnu"
@@ -11,7 +12,7 @@ if [[ $(uname -s) == Linux ]]; then
   printf '%s  /tmp/rustup-init\n' "$RUSTUP_SHA" | sha256sum --check -
   chmod +x /tmp/rustup-init
   /tmp/rustup-init -y --profile minimal --default-toolchain none --no-modify-path
-  compatibility+=(--compatibility manylinux_2_28)
+  build_args+=(--compatibility manylinux_2_28)
 fi
 
 python -m pip install --only-binary=:all: maturin==1.16.0 psutil==7.2.2
@@ -28,6 +29,6 @@ for project in . cli; do
     root=.
     if [[ "$project" == cli ]]; then root=..; fi
     python "$root/tools/run_resource_limited.py" --rss-limit-mib 12288 -- \
-      maturin build --release --locked -j 2 "${compatibility[@]}" --out "$root/dist"
+      maturin build "${build_args[@]}" --out "$root/dist"
   )
 done

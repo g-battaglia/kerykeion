@@ -72,6 +72,43 @@ def smoke_cli(binary: Path, home: Path, env):
     print("Installed CLI smoke passed", flush=True)
 
 
+def wheel_contracts(env: dict[str, str]) -> int:
+    """Check shipped interfaces without a reference checkout or external kernels.
+
+    Source discovery also exercises historical private renderer hooks and reads
+    older Git objects. Keep that separate from the installed-product contract.
+    Run each module in its own interpreter so import guards cannot leak.
+    """
+    suites = {
+        "python": (
+            "test_candidate_origin",
+            "test_native_backend_defaults",
+            "test_native_context_models",
+        ),
+        "python_compatibility": (
+            "test_native_package_exports",
+            "test_native_models",
+            "test_public_relationship_score",
+            "test_public_score_positions",
+            "test_relationship_score_v2",
+        ),
+    }
+    status = 0
+    for directory, modules in suites.items():
+        for module in modules:
+            # Run from the repository root for tools.* imports, but never add
+            # python/ to sys.path: the product must come from the installed wheel.
+            if not (ROOT / "tests" / directory / f"{module}.py").is_file():
+                raise FileNotFoundError(f"Missing installed-wheel contract: {module}")
+            result = subprocess.run(
+                (sys.executable, "-B", "-m", "unittest", "discover", "-v",
+                 "-s", f"tests/{directory}", "-p", f"{module}.py"),
+                cwd=ROOT, env=env, check=False,
+            )
+            status = status or result.returncode
+    return status
+
+
 def main() -> int:
     """Check the wheels, run Python tests, and write deterministic snapshot files."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -79,7 +116,11 @@ def main() -> int:
     mode.add_argument("--out", type=Path, help="Run the suite and write a snapshot here")
     mode.add_argument("--smoke-only", action="store_true", help="Check the installed release products only")
     parser.add_argument("--tzpath", type=Path, help="Use an explicit system TZif fixture directory")
+    parser.add_argument("--wheel-contracts", action="store_true",
+                        help="With --out, run installed product contracts instead of historical source discovery")
     args = parser.parse_args()
+    if args.wheel_contracts and not args.out:
+        parser.error("--wheel-contracts requires --out")
     snapshot_options = []
     tzpath = args.tzpath.resolve() if args.tzpath is not None else None
     if tzpath is not None:
@@ -97,13 +138,16 @@ def main() -> int:
         smoke_cli(binary, home, env)
         if args.smoke_only:
             return 0
-        # The test directory is not a package, so use it as the discovery root.
-        tests = subprocess.run((sys.executable, "-m", "unittest", "discover", "-v", "-s", "tests/python"),
-                               cwd=ROOT, env=env, check=False)
+        if args.wheel_contracts:
+            status = wheel_contracts(env)
+        else:
+            # The test directory is not a package, so use it as the discovery root.
+            status = subprocess.run((sys.executable, "-m", "unittest", "discover", "-v", "-s", "tests/python"),
+                                    cwd=ROOT, env=env, check=False).returncode
         # Preserve digest evidence even if an independent unittest fails.
         subprocess.run((sys.executable, str(ROOT / "tools/snapshot/run.py"), "--out", str(args.out.resolve()),
                         "--cli", str(binary), *snapshot_options), cwd=ROOT, env=env, check=True)
-        return tests.returncode
+        return status
 
 
 if __name__ == "__main__":

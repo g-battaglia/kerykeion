@@ -167,10 +167,21 @@ def wheel_errors(path: Path, root: Path = WORKSPACE) -> list[str]:
             errors.append("wheel contains duplicate paths")
         if "LICENSE" in names or any(name.startswith("licenses/") for name in names):
             errors.append("wheel legal files must stay in its distribution-owned license directory")
-        required = {f"{info}/METADATA", f"{info}/WHEEL", f"{info}/RECORD", executable,
+        required = {f"{info}/METADATA", f"{info}/WHEEL", f"{info}/RECORD",
                     f"{info}/licenses/LICENSE", "man/man1/kerykeion.1"}
-        if required - set(names):
-            return errors + ["wheel is missing required binary/package resources"]
+        missing = required - set(names)
+        if missing:
+            return errors + [f"wheel is missing required package resources: {sorted(missing)}"]
+        # Inspect the wheel target, not the host collecting the release artifacts.
+        tags = BytesParser().parsebytes(wheel.read(f"{info}/WHEEL")).get_all("Tag", [])
+        platforms = {tag.rsplit("-", 1)[-1] for tag in tags}
+        if not platforms or "any" in platforms:
+            errors.append("native executable wheel must have a platform tag")
+        windows = bool(platforms) and all(platform.startswith("win") for platform in platforms)
+        if windows:
+            executable += ".exe"
+        if executable not in names:
+            return errors + [f"wheel is missing required command: {executable}"]
         originals = cli_legal_sources(root)
         legal_members = {f"{info}/licenses/{name}": source
                          for name, source in originals.items()}
@@ -191,10 +202,13 @@ def wheel_errors(path: Path, root: Path = WORKSPACE) -> list[str]:
                 errors.append("wheel legal resource differs from original bytes: " + name)
         if metadata.get_all("Requires-Dist", []):
             errors.append("CLI binary wheel must not require Python distributions")
-        tags = BytesParser().parsebytes(wheel.read(f"{info}/WHEEL")).get_all("Tag", [])
-        if not tags or any(tag.rsplit("-", 1)[-1] == "any" for tag in tags):
-            errors.append("native executable wheel must have a platform tag")
-        if not wheel.read(executable) or not (wheel.getinfo(executable).external_attr >> 16) & 0o111:
+        # Windows loaders use the executable header, not POSIX permission bits.
+        command = wheel.getinfo(executable)
+        if windows:
+            with wheel.open(command) as stream:
+                if stream.read(2) != b"MZ":
+                    errors.append("wheel command lacks a Windows executable header")
+        elif not command.file_size or not (command.external_attr >> 16) & 0o111:
             errors.append("wheel command is empty or lacks executable permissions")
         if any(name.endswith((".py", ".pyc", "/entry_points.txt")) for name in names):
             errors.append("binary wheel contains Python code or Python entry points")

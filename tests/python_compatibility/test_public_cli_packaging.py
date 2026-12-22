@@ -358,11 +358,13 @@ class NativeCliPackaging(unittest.TestCase):
     def _wheel(self, directory, *, requires="", tag="py3-none-macosx_11_0_arm64",
                python_code=False, executable=True, manual=None, bad_record=False,
                missing_legal=None, changed_legal=False, missing_legal_metadata=False,
-               long_description=None, top_level_license=False):
+               long_description=None, top_level_license=False, windows_binary=False):
         """Build only a synthetic archive to exercise package admission failures."""
         version = tomllib.loads((ROOT / "cli/pyproject.toml").read_text())["project"]["version"]
         info = f"kerykeion_cli-{version}.dist-info"
         command = f"kerykeion_cli-{version}.data/scripts/kerykeion"
+        if windows_binary:
+            command += ".exe"
         legal = cli_legal_sources(ROOT)
         declarations = "" if missing_legal_metadata else "".join(
             f"License-File: {name}\n" for name in legal)
@@ -372,7 +374,7 @@ class NativeCliPackaging(unittest.TestCase):
             f"{info}/METADATA": (f"Name: kerykeion-cli\nVersion: {version}\n{requires}{declarations}"
                                  "Description-Content-Type: text/markdown\n\n").encode() + description,
             f"{info}/WHEEL": f"Wheel-Version: 1.0\nRoot-Is-Purelib: false\nTag: {tag}\n".encode(),
-            command: b"synthetic native command fixture",
+            command: b"MZ synthetic Windows fixture" if windows_binary else b"synthetic native command fixture",
             f"{info}/licenses/LICENSE": (ROOT / "LICENSE").read_bytes(),
             "man/man1/kerykeion.1": (MANPAGE_PATH.read_bytes() if manual is None else manual),
         }
@@ -407,6 +409,16 @@ class NativeCliPackaging(unittest.TestCase):
     def test_native_wheel_resources_and_record_are_admitted(self):
         with tempfile.TemporaryDirectory() as directory:
             self.assertEqual(wheel_errors(self._wheel(directory), ROOT), [])
+
+    def test_windows_command_is_selected_by_wheel_tag_not_build_host(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tag = "py3-none-win_amd64"
+            windows = self._wheel(directory, tag=tag, windows_binary=True, executable=False)
+            self.assertEqual(wheel_errors(windows, ROOT), [])
+            for options in ({"tag": tag}, {"windows_binary": True}):
+                with self.subTest(options=options):
+                    errors = wheel_errors(self._wheel(directory, **options), ROOT)
+                    self.assertTrue(any("missing required command" in error for error in errors))
 
     def test_wheel_rejects_old_python_architecture_and_invalid_resources(self):
         cases = [
