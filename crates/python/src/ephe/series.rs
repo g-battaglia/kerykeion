@@ -276,22 +276,22 @@ impl SeriesSettings {
     }
 }
 
-struct Batch {
-    dates: Vec<SampleInstant>,
-    subjects: Vec<kerykeion_core::foundation::models::Subject>,
-    include_stars: bool,
-}
-fn execute(factory: &Bound<'_, PyAny>) -> PyResult<Batch> {
+/// Calculate every configured sample and project each one before the next.
+///
+/// Only one native subject is alive at a time; the returned list retains the
+/// projected Python values. All dates are still resolved before the first
+/// calculation. A projection failure is reported after the remaining samples
+/// have been calculated, so provider calls and their errors keep precedence.
+fn project_samples<'py>(
+    factory: &Bound<'py, PyAny>,
+    mut project: impl FnMut(SampleInstant, &Subject, bool) -> PyResult<Bound<'py, PyAny>>,
+) -> PyResult<Bound<'py, PyList>> {
     let py = factory.py();
     let dates = factory.getattr("dates_list")?.cast_into::<PyList>()?;
     let settings = SeriesSettings::read(factory)?;
     let date_values = dates.iter().collect::<Vec<_>>();
     if date_values.is_empty() {
-        return Ok(Batch {
-            dates: Vec::new(),
-            subjects: Vec::new(),
-            include_stars: false,
-        });
+        return Ok(PyList::empty(py));
     }
     let options = &settings.birth;
     let paths = crate::host_timezone_bridge::python_paths(py)?;
@@ -318,16 +318,28 @@ fn execute(factory: &Bound<'_, PyAny>) -> PyResult<Batch> {
     .map_err(|error| core_error(py, error))?;
     let captured = CapturedEphe::capture(py)?;
     let template = options.location_data();
-    let subjects = ephemeris::create_subjects_using(&template, &dates, &paths, &mut |civil| {
-        let data = options.clone().with_civil(civil).into_core()?;
-        crate::subject_typed::calculate_result(py, &captured, &data, &paths).map_err(callback_error)
-    })
-    .map_err(|error| core_error(py, error))?;
-    Ok(Batch {
-        dates,
-        subjects,
-        include_stars: settings.include_stars(),
-    })
+    let include_stars = settings.include_stars();
+    let mut samples = Vec::with_capacity(dates.len());
+    let mut projection_error = None;
+    for instant in dates {
+        let subject =
+            ephemeris::create_sample_subject_using(&template, &instant, &paths, &mut |civil| {
+                let data = options.clone().with_civil(civil).into_core()?;
+                crate::subject_typed::calculate_result(py, &captured, &data, &paths)
+                    .map_err(callback_error)
+            })
+            .map_err(|error| core_error(py, error))?;
+        if projection_error.is_none() {
+            match project(instant, &subject, include_stars) {
+                Ok(sample) => samples.push(sample),
+                Err(error) => projection_error = Some(error),
+            }
+        }
+    }
+    match projection_error {
+        Some(error) => Err(error),
+        None => PyList::new(py, samples),
+    }
 }
 
 fn point<'py>(py: Python<'py>, value: &ChartPoint) -> PyResult<Bound<'py, PyAny>> {
@@ -356,18 +368,15 @@ fn ephemeris_series_data<'py>(
     result_type: Option<Bound<'py, PyType>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let result_type = output_model(as_model, result_type)?;
-    let batch = execute(factory)?;
-    let output = PyList::empty(py);
-    for (date, subject) in batch.dates.into_iter().zip(batch.subjects) {
-        output.append(sample_output(
+    project_samples(factory, |instant, subject, include_stars| {
+        sample_output(
             py,
-            date.date,
-            &subject,
-            batch.include_stars,
+            instant.date,
+            subject,
+            include_stars,
             result_type.as_ref(),
-        )?)?;
-    }
-    Ok(output)
+        )
+    })
 }
 
 fn sample_output<'py>(
@@ -571,15 +580,7 @@ fn ephemeris_series_subjects<'py>(
     py: Python<'py>,
     factory: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyList>> {
-    let batch = execute(factory)?;
-    PyList::new(
-        py,
-        batch
-            .subjects
-            .iter()
-            .map(|value| subject_model(py, value, false))
-            .collect::<PyResult<Vec<_>>>()?,
-    )
+    project_samples(factory, |_, subject, _| subject_model(py, subject, false))
 }
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ephemeris_series_initialize, module)?)?;
