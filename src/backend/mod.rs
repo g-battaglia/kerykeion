@@ -173,6 +173,15 @@ pub trait PositionService {
     /// Engine answering through this service.
     fn engine(&self) -> EngineId;
 
+    /// Whether answers follow the real sky, with speeds matching the motion.
+    ///
+    /// Searches may then rule out candidates from physical bounds instead of
+    /// refining each one. Defaults to `false`: a custom service may answer
+    /// arbitrary positions, so its complete call sequence is retained.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
+
     /// Position for `request`, or a classified error.
     ///
     /// Required-point failures must surface (never zeros); optional-point

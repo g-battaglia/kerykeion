@@ -31,6 +31,10 @@ impl PositionService for LibEphemerisBackend {
         EngineId::LibEphemeris
     }
 
+    fn follows_physical_motion(&self) -> bool {
+        true
+    }
+
     /// Geocentric LEB longitude without an unrequested speed/equatorial read.
     /// Other providers and perspectives retain complete-position admission.
     fn ecliptic_longitude(&self, request: &PositionRequest) -> Result<f64> {

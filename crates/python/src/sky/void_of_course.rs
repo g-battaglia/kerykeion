@@ -81,6 +81,10 @@ impl<'a, 'py> Provider<'a, 'py> {
     }
 }
 impl LongitudeProvider for Provider<'_, '_> {
+    fn follows_physical_motion(&self) -> bool {
+        self.native_positions && self.native_difference
+    }
+
     fn lon_speed(&self, jd: f64, body: VocBody) -> Result<(f64, f64)> {
         let read = (|| -> PyResult<_> {
             let body = if body == VocBody::Moon {
