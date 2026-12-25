@@ -344,9 +344,9 @@ impl LibEphemerisBackend {
     ///
     /// The optional candidate matches the current path spelling or the
     /// effective loader directory in sealed LEB mode. An empty implicit
-    /// candidate also matches an unset JPL path in that mode. Sealed LEB
-    /// uses its configured reader and the empty path names no directory to
-    /// scan. An unavailable Runtime or unresolved mode yields no match.
+    /// candidate also matches an unset JPL path in sealed LEB and Auto modes:
+    /// it names no directory, and storing it would only drop the open readers
+    /// and make the SDK scan the process working directory. An unavailable Runtime or unresolved mode yields no match.
     /// This configuration read opens no image.
     pub fn scoped_ephe_path(&self, candidate: Option<&std::path::Path>) -> (Option<PathBuf>, bool) {
         let Some(runtime) = &self.runtime else {
@@ -354,16 +354,23 @@ impl LibEphemerisBackend {
         };
         let current = runtime.context().paths().jpl_dir.clone();
         let matches_default = candidate.is_some_and(|path| {
+            use libephemeris_core::context::ProviderMode;
+            let blank_and_unset = path.as_os_str().is_empty() && current.is_none();
             current
                 .as_ref()
                 .is_some_and(|directory| directory.as_os_str() == path.as_os_str())
-                || runtime.effective_context().is_ok_and(|context| {
-                    context.mode() == libephemeris_core::context::ProviderMode::SealedLeb
-                        && (path.as_os_str().is_empty() && current.is_none()
-                            || context
-                                .jpl_data_dir()
-                                .is_some_and(|directory| directory.as_os_str() == path.as_os_str()))
-                })
+                || runtime
+                    .effective_context()
+                    .is_ok_and(|context| match context.mode() {
+                        ProviderMode::SealedLeb => {
+                            blank_and_unset
+                                || context.jpl_data_dir().is_some_and(|directory| {
+                                    directory.as_os_str() == path.as_os_str()
+                                })
+                        }
+                        ProviderMode::Auto => blank_and_unset,
+                        _ => false,
+                    })
         });
         (current, matches_default)
     }
@@ -557,14 +564,14 @@ mod tests {
     }
 
     #[test]
-    fn empty_implicit_directory_matches_only_unset_sealed_discovery() {
+    fn empty_implicit_directory_matches_only_unset_discovery() {
         let missing = PathBuf::from("unused-sealed-image.leb2");
         let mut backend = LibEphemerisBackend::with_native_sources(sources(missing), "leb")
             .expect("configuration does not open the image");
         let blank = std::path::Path::new("");
         assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, true));
         backend.set_calc_mode(Some("auto")).unwrap();
-        assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, false));
+        assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, true));
         backend.set_calc_mode(Some("leb")).unwrap();
         let manual = std::env::temp_dir().join("kerykeion-missing-jpl-directory");
         backend.set_ephe_path(Some(manual.clone())).unwrap();
