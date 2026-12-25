@@ -1234,7 +1234,8 @@ impl NodesService for LibEphemerisBackend {
         };
         let nodes = self.with_event_session(|session| {
             session
-                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH | FLG_SPEED)
+                // Only the four longitudes are returned; rates cost four more epochs.
+                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH)
                 .map_err(|error| map_leb_error("nodes/apsides", julian_day, error))
         })?;
         Ok(NodesApsidesData {
