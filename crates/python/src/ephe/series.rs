@@ -1,10 +1,12 @@
 //! Typed public series configuration, shared subject execution and output models.
 use crate::convert::{
+    ModelValidator,
     birth::BirthArguments,
     callback_error, core_error,
     ephe::CapturedEphe,
+    models::project,
     subject::{point_fields, subject_model},
-    validate_fields, validate_model,
+    validate_model,
 };
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use kerykeion_core::{
@@ -342,22 +344,20 @@ fn project_samples<'py>(
     }
 }
 
-fn point<'py>(py: Python<'py>, value: &ChartPoint) -> PyResult<Bound<'py, PyAny>> {
-    let fields = pythonize::pythonize(py, value)?.cast_into::<PyDict>()?;
-    point_fields(&fields)?;
-    validate_fields(py, "KerykeionPointModel", fields.as_any())
-}
 fn points<'py, 'point>(
     py: Python<'py>,
     values: impl IntoIterator<Item = &'point ChartPoint>,
 ) -> PyResult<Bound<'py, PyList>> {
-    PyList::new(
-        py,
-        values
-            .into_iter()
-            .map(|value| point(py, value))
-            .collect::<PyResult<Vec<_>>>()?,
-    )
+    let validator = ModelValidator::new(py, "KerykeionPointModel")?;
+    let models = values
+        .into_iter()
+        .map(|value| {
+            let fields = project(py, value)?.cast_into::<PyDict>()?;
+            point_fields(&fields)?;
+            validator.validate(fields.as_any())
+        })
+        .collect::<PyResult<Vec<_>>>()?;
+    PyList::new(py, models)
 }
 #[pyfunction]
 #[pyo3(signature = (*, factory, as_model, result_type=None))]
