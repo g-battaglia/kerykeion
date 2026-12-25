@@ -194,7 +194,8 @@ fn explicit_file_is_not_copied_and_keeps_values_and_errors() {
     let copied = LibEphemerisBackend::with_leb_file_with_validation(path.clone(), strict).unwrap();
     assert_eq!(bounded.memory_usage().0, 0);
     assert!(copied.memory_usage().0 > 0);
-    assert!(bounded.memory_usage().2 < copied.memory_usage().2);
+    let indexed_default = libephemeris_core::leb::IndexedLimits::default().cache_bytes;
+    assert_eq!(bounded.memory_usage().2, indexed_default);
     let evaluate = |backend: &LibEphemerisBackend| {
         backend
             .image
