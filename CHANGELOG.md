@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged.
+- Reuse the opened ephemeris files between requests in `auto` mode. SPK files in the current directory are no longer loaded implicitly: select them explicitly.
+- Drop NumPy from the runtime dependencies.
+
 ## 7.0.0b1 — Beta
 
 - Run the Python factories and standalone CLI on Kerykeion Core `7.0.0-beta.1`, using LibEphemeris Core 2.0.0. Python wheels include the native extension, Base LEB data and the DE441-H1 planetary model. Offline `auto` is the default; set `KERYKEION_LEB_MODE=leb` to require LEB for planetary positions.
