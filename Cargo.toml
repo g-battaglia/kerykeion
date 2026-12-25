@@ -360,3 +360,8 @@ panic = "unwind"
 [[example]]
 name = "perf_core"
 required-features = ["libephemeris"]
+
+# Unreleased engine branch required by this work. Replace it with the published
+# `libephemeris-core` version before any Kerykeion release.
+[patch.crates-io]
+libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "fed31b69792258d2ac7dbb1098f1a773a5bbf91e" }
