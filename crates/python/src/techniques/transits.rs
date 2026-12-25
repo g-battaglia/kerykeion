@@ -1,6 +1,7 @@
 //! Public transit input snapshots and canonical result construction.
 use crate::convert::{
-    callback_error, core_error, ephe::CapturedEphe, extract_model, validate_fields,
+    ModelValidator, callback_error, core_error, ephe::CapturedEphe, extract_model, models::project,
+    validate_fields,
 };
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::{
@@ -290,6 +291,7 @@ fn transits_moments<'py>(
         .transit_moments_with(false, &runtime)
         .map_err(|e| core_error(py, e))?;
     let moments = PyList::empty(py);
+    let validator = ModelValidator::new(py, "TransitMomentModel")?;
     for (index, moment) in result.transits.iter().enumerate() {
         let fields = PyDict::new(py);
         fields.set_item("date", &moment.date)?;
@@ -305,7 +307,7 @@ fn transits_moments<'py>(
                 py.None().into_bound(py)
             },
         )?;
-        moments.append(validate_fields(py, "TransitMomentModel", fields.as_any())?)?;
+        moments.append(validator.validate(fields.as_any())?)?;
     }
     let fields = PyDict::new(py);
     fields.set_item("dates", result.dates)?;
@@ -500,6 +502,7 @@ fn transits_events<'py>(
         )
         .map_err(|e| core_error(py, e))?;
     let fields = PyDict::new(py);
+    let validator = ModelValidator::new(py, "TransitEventModel")?;
     fields.set_item(
         "events",
         PyList::new(
@@ -508,13 +511,13 @@ fn transits_events<'py>(
                 .events
                 .iter()
                 .map(|event| {
-                    let fields = pythonize::pythonize(py, event)?.cast_into::<PyDict>()?;
+                    let fields = project(py, event)?.cast_into::<PyDict>()?;
                     for name in ["applying_start", "separating_end", "orb_rate"] {
                         if !fields.contains(name)? {
                             fields.set_item(name, py.None())?;
                         }
                     }
-                    validate_fields(py, "TransitEventModel", fields.as_any())
+                    validator.validate(fields.as_any())
                 })
                 .collect::<PyResult<Vec<_>>>()?,
         )?,
