@@ -184,7 +184,7 @@ takes a `BTreeMap<PathBuf, String>` of SHA-256 digests instead of an optional
 validation policy. It requires the exact path of every selected image and
 streams each digest through the same file descriptor used for positional
 reads. No complete image buffer or mapping is retained. Each file has its
-own 1 MiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
+own 512 KiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
 budget. The SDK limits compressed reads to 4 MiB and decoded frames and
 windows to 8 MiB. These limits are not reservations or a process RAM cap.
 

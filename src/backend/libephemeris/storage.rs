@@ -3,6 +3,7 @@
 #![allow(unsafe_code)]
 use super::{LebError, LebFile, LebSourceSelection, LebValidationPolicy, LibEphemerisBackend};
 use crate::foundation::error::{KerykeionError, Result};
+use libephemeris_core::leb::IndexedLimits;
 use std::path::{Path, PathBuf};
 
 /// Original file-read failure or the existing native admission/decode failure.
@@ -142,15 +143,7 @@ fn bounded_memory_image(path: &Path, validation: &LebValidationPolicy) -> Option
     if copies_whole_files {
         return None;
     }
-    LebFile::open_indexed(path, indexed_limits()).ok()
-}
-
-/// SDK limits with the coefficient cache of a whole-file image.
-fn indexed_limits() -> libephemeris_core::leb::IndexedLimits {
-    libephemeris_core::leb::IndexedLimits {
-        cache_bytes: libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES,
-        ..Default::default()
-    }
+    LebFile::open_indexed(path, IndexedLimits::default()).ok()
 }
 
 /// Open and authenticate one positional image without allocating a whole-file buffer.
@@ -174,7 +167,7 @@ fn indexed_image(path: &Path, validation: &LebValidationPolicy) -> Result<(LebFi
             error,
         )
     };
-    let image = LebFile::open_indexed(path, indexed_limits()).map_err(read_error)?;
+    let image = LebFile::open_indexed(path, IndexedLimits::default()).map_err(read_error)?;
     let reviewed = validation.validate_digest(path, || {
         image.sha256().map(str::to_owned).map_err(read_error)
     })?;

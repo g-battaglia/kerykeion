@@ -181,7 +181,8 @@ impl LibEphemerisBackend {
             iers: None,
             lifecycle,
             validation,
-            decoded_cache_budget: Some(libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES),
+            // Each image keeps the default of its own storage.
+            decoded_cache_budget: None,
             storage,
             raw_sidereal: None,
             raw_topo: None,

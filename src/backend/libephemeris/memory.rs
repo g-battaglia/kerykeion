@@ -260,16 +260,11 @@ fn real_requests_reuse_bounded_cache_across_contexts() {
     let context = backend.base_context().unwrap();
     // Native discovery may mix bundled and external images. Each image has
     // its own cache limit; indexed readers also share an SDK resource ceiling.
+    // The bundled image and indexed files retain the same compact frames.
     let expected_limit: usize = context
         .leb_files()
         .iter()
-        .map(|image| {
-            if image.indexed_resource_usage().is_some() {
-                libephemeris_core::leb::IndexedLimits::default().cache_bytes
-            } else {
-                libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES
-            }
-        })
+        .map(|_| libephemeris_core::leb::IndexedLimits::default().cache_bytes)
         .sum();
     // Embedded coefficient bytes do not allocate an owned image, but their
     // decoded chunks still occupy the same bounded cache as disk-backed data.
