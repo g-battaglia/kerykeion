@@ -69,10 +69,40 @@ fn read(
         .map_err(|error| map_leb_error("position", request.julian_day, error))
 }
 
+/// Longitude and speed of a geocentric Auto request, without its declination.
+///
+/// `None` keeps the complete position for every other mode and perspective.
+fn auto_read(
+    backend: &LibEphemerisBackend,
+    request: &PositionRequest,
+) -> Option<Result<(f64, f64)>> {
+    let body = map_body(request.body.raw())?;
+    if backend.lifecycle.requested_mode() == LebCalculationMode::Horizons
+        || !backend.lifecycle.uses_auto_position(body)
+        || request.perspective != Perspective::ApparentGeocentric
+        || request.planetocentric_center.is_some()
+    {
+        return None;
+    }
+    Some(
+        LibEphemerisBackend::sidereal_selection(
+            request.zodiac,
+            request.sidereal,
+            request.custom_ayanamsa_t0,
+            request.custom_ayanamsa_ayan_t0,
+        )
+        .and_then(|sidereal| backend.auto_ecliptic_position(request, body, sidereal))
+        .map(|place| (normalize(place[0]), place[3])),
+    )
+}
+
 pub(super) fn ecliptic_longitude(
     backend: &LibEphemerisBackend,
     request: &PositionRequest,
 ) -> Result<f64> {
+    if let Some(read) = auto_read(backend, request) {
+        return read.map(|(longitude, _)| longitude);
+    }
     if !geocentric_leb(backend, request) {
         return backend.position(request).map(|position| position.longitude);
     }
@@ -83,6 +113,9 @@ pub(super) fn ecliptic_longitude_speed(
     backend: &LibEphemerisBackend,
     request: &PositionRequest,
 ) -> Result<(f64, f64)> {
+    if let Some(read) = auto_read(backend, request) {
+        return read;
+    }
     if !geocentric_leb(backend, request) && !heliocentric_planet(backend, request) {
         return backend
             .position(request)

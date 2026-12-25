@@ -14,6 +14,30 @@ pub(super) fn position(session: &Session, jd: f64, body: i32, flags: i32) -> Res
 }
 
 impl LibEphemerisBackend {
+    /// Read only the ecliptic place of an apparent geocentric Auto request.
+    ///
+    /// Longitude searches use neither the declination nor the source label of
+    /// [`Self::auto_typed_position`]. The session, flags and native call are the
+    /// same, so coordinates, rates and failures are the same too.
+    pub(super) fn auto_ecliptic_position(
+        &self,
+        request: &PositionRequest,
+        body: i32,
+        sidereal: Option<(i32, f64, f64)>,
+    ) -> crate::foundation::error::Result<[f64; 6]> {
+        let session = self.planetary_session(sidereal, None)?;
+        let flags = libephemeris_core::constants::FLG_SWIEPH
+            | libephemeris_core::constants::FLG_SPEED
+            | Self::center_flags(request.perspective)
+            | if sidereal.is_some() {
+                libephemeris_core::constants::FLG_SIDEREAL
+            } else {
+                0
+            };
+        position(&session, request.julian_day, body, flags)
+            .map_err(|error| map_leb_error("position", request.julian_day, error))
+    }
+
     /// Project a center-free typed Auto position through its actual native legs.
     ///
     /// Existing request/body/center admission precedes this opt-in. Configure the
