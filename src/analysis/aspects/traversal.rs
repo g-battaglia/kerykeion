@@ -743,14 +743,7 @@ pub(super) fn single_declination(
     wanted: Option<&[String]>,
     orb: f64,
 ) -> Result<Vec<Aspect>> {
-    declination_with_settings(
-        subject.into(),
-        None,
-        wanted,
-        orb,
-        &BUILT_IN_SETTINGS,
-        None,
-    )
+    declination_with_settings(subject.into(), None, wanted, orb, &BUILT_IN_SETTINGS, None)
 }
 pub(super) fn dual_declination(
     first: &Subject,
