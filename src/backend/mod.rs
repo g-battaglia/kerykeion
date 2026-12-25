@@ -1166,6 +1166,39 @@ pub trait RiseSetService {
         longitude: f64,
     ) -> Result<RiseSetEvents>;
 
+    /// Whether a caller may leave out horizon events that it never uses.
+    ///
+    /// Defaults to `false`: a custom service keeps its complete call sequence.
+    /// A service that returns `true` answers [`Self::next_rise`] and
+    /// [`Self::next_set`] with the same values as [`Self::rise_set`].
+    fn allows_single_events(&self) -> bool {
+        false
+    }
+
+    /// Next rise alone, equal to the one in [`Self::rise_set`].
+    fn next_rise(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.rise_jd)
+    }
+
+    /// Next set alone, equal to the one in [`Self::rise_set`].
+    fn next_set(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.set_jd)
+    }
+
     /// Next upper-meridian transit (culmination) of `body` after
     /// `julian_day` (UT) for an observer at (`latitude`, `longitude`)
     /// degrees, or `None` when the backend produces none.

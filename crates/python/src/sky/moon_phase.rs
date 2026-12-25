@@ -270,6 +270,36 @@ impl<'a, 'py> MoonBackend<'a, 'py> {
         })
         .map_err(callback_error)
     }
+    /// Whether horizon events and positions come from the unchanged native service.
+    pub(crate) fn allows_single_events(&self) -> bool {
+        self.captured.original("rise_trans") && self.captured.original("calc_ut")
+    }
+    /// Read one half of [`Self::rise_pair`]. The caller repeats a failed search
+    /// through the pair, which reports the failure.
+    pub(crate) fn single_event(
+        &self,
+        jd: f64,
+        rising: bool,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.configure_utility_path()
+            .and_then(|()| {
+                self.raw_rise(
+                    jd,
+                    self.config.sun,
+                    if rising {
+                        self.config.rise
+                    } else {
+                        self.config.set
+                    },
+                    (latitude, longitude),
+                    self.config.pressure,
+                    self.config.temperature,
+                )
+            })
+            .map_err(callback_error)
+    }
     pub(crate) fn raw_rise(
         &self,
         jd: f64,

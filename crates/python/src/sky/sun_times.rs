@@ -41,6 +41,26 @@ impl RiseSetService for SolarBackend<'_, '_> {
     fn rise_set(&self, jd: f64, body: BodyId, lat: f64, lng: f64) -> Result<RiseSetEvents> {
         self.events.rise_set(jd, body, lat, lng)
     }
+    fn allows_single_events(&self) -> bool {
+        self.events.allows_single_events()
+    }
+    /// The planetary-hours search asks only for the Sun.
+    fn next_rise(&self, jd: f64, body: BodyId, lat: f64, lng: f64) -> Result<Option<f64>> {
+        if body.raw() != 0 {
+            return self
+                .rise_set(jd, body, lat, lng)
+                .map(|events| events.rise_jd);
+        }
+        self.events.single_event(jd, true, lat, lng)
+    }
+    fn next_set(&self, jd: f64, body: BodyId, lat: f64, lng: f64) -> Result<Option<f64>> {
+        if body.raw() != 0 {
+            return self
+                .rise_set(jd, body, lat, lng)
+                .map(|events| events.set_jd);
+        }
+        self.events.single_event(jd, false, lat, lng)
+    }
     fn meridian_transit(&self, jd: f64, body: BodyId, lat: f64, lng: f64) -> Result<Option<f64>> {
         self.events.meridian_transit(jd, body, lat, lng)
     }
