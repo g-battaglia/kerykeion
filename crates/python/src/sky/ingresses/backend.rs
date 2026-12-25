@@ -42,6 +42,10 @@ impl<'a, 'py> Search<'a, 'py> {
     }
 }
 impl IngressEphemeris for Search<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may not.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+    }
     fn longitude(&self, day: f64, body: IngressBody) -> Result<f64> {
         self.recoverable.set(true);
         let read = || -> PyResult<f64> {
