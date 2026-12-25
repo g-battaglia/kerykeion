@@ -16,6 +16,7 @@ use super::{
 use super::{ELEMENT_LOWER_TO_TITLE, POLARITY_BY_ELEMENT, QUALITY_LOWER_TO_TITLE};
 use chrono::{Datelike, Weekday};
 use std::collections::{BTreeMap, HashMap, HashSet};
+use std::sync::LazyLock;
 
 /// Dominant weights and lookup tables, with the built-in schools' defaults.
 ///
@@ -147,6 +148,9 @@ impl Default for DominantsSettings {
         }
     }
 }
+
+/// Built-in weights shared by every call that supplies none.
+static BUILT_IN_SETTINGS: LazyLock<DominantsSettings> = LazyLock::new(DominantsSettings::default);
 
 fn score_error(message: impl Into<String>) -> crate::foundation::error::KerykeionError {
     crate::foundation::error::KerykeionError::InvalidConfiguration(message.into())
@@ -436,13 +440,7 @@ pub(super) fn modern_angularity(
     breakdown: &mut Vec<BreakdownItem>,
     include: bool,
 ) -> HashMap<String, f64> {
-    angularity(
-        planets,
-        angles,
-        &DominantsSettings::default(),
-        breakdown,
-        include,
-    )
+    angularity(planets, angles, &BUILT_IN_SETTINGS, breakdown, include)
 }
 fn dignity(
     subject: &Subject,
@@ -505,13 +503,7 @@ pub(super) fn modern_dignity(
     breakdown: &mut Vec<BreakdownItem>,
     include: bool,
 ) -> Result<HashMap<String, f64>> {
-    dignity(
-        subject,
-        planets,
-        &DominantsSettings::default(),
-        breakdown,
-        include,
-    )
+    dignity(subject, planets, &BUILT_IN_SETTINGS, breakdown, include)
 }
 fn rulership(
     subject: &Subject,
@@ -561,13 +553,7 @@ pub(super) fn modern_rulership(
     breakdown: &mut Vec<BreakdownItem>,
     include: bool,
 ) -> HashMap<String, f64> {
-    rulership(
-        subject,
-        names,
-        &DominantsSettings::default(),
-        breakdown,
-        include,
-    )
+    rulership(subject, names, &BUILT_IN_SETTINGS, breakdown, include)
 }
 fn activity(
     subject: &Subject,
@@ -582,19 +568,21 @@ fn activity(
         .collect::<HashMap<_, _>>();
     let mut requested = names.to_vec();
     requested.extend(ANGLE_NAMES.iter().map(|s| s.to_string()));
-    let mut widened = subject.clone();
+    let mut tracked = subject.active_points.clone();
     for name in &requested {
         let p = name.parse()?;
-        if !widened.active_points.contains(&p) {
-            widened.active_points.push(p);
+        if !tracked.contains(&p) {
+            tracked.push(p);
         }
     }
     let options = crate::analysis::aspects::AspectOptions {
-        active_points: Some(requested.clone()),
+        active_points: Some(requested),
         active_aspects: Some(settings.aspects.clone()),
         ..Default::default()
     };
-    for aspect in crate::analysis::aspects::single_chart_aspects(&widened, &options)?.aspects {
+    for aspect in
+        crate::analysis::aspects::single_chart_aspects_tracking(subject.into(), &tracked, &options)?
+    {
         let weight = *settings
             .aspect_strength
             .get(
@@ -709,7 +697,7 @@ pub(super) fn modern_derived(
         planets,
         totals,
         dominants,
-        &DominantsSettings::default(),
+        &BUILT_IN_SETTINGS,
         houses,
     )
 }
@@ -805,11 +793,11 @@ pub(super) fn modern_category(
     totals: &[(String, f64)],
     kind: u8,
 ) -> Category {
-    derived_category(planets, totals, kind, &DominantsSettings::default())
+    derived_category(planets, totals, kind, &BUILT_IN_SETTINGS)
 }
 
 pub(super) fn modern_compute(subject: &Subject, config: &DominantsConfig) -> Result<Dominants> {
-    modern_with(subject, config, &DominantsSettings::default())
+    modern_with(subject, config, &BUILT_IN_SETTINGS)
 }
 pub(super) fn modern_with(
     subject: &Subject,
@@ -875,7 +863,7 @@ pub(super) fn modern_with(
     build_model("modern", Some(DominantMethod::Modern), &categories, &audit)
 }
 pub(super) fn elemental_compute(subject: &Subject, config: &DominantsConfig) -> Result<Dominants> {
-    elemental_with(subject, config, &DominantsSettings::default())
+    elemental_with(subject, config, &BUILT_IN_SETTINGS)
 }
 pub(super) fn elemental_with(
     subject: &Subject,
@@ -1117,13 +1105,7 @@ pub(super) fn almuten_accidental(
     include: bool,
 ) -> Result<()> {
     let mut owned = scores.iter().map(|(k, v)| (k.to_string(), *v)).collect();
-    accidental(
-        subject,
-        &mut owned,
-        audit,
-        include,
-        &DominantsSettings::default(),
-    )?;
+    accidental(subject, &mut owned, audit, include, &BUILT_IN_SETTINGS)?;
     for (key, v) in scores {
         *v = owned[*key];
     }
@@ -1167,20 +1149,15 @@ pub(super) fn almuten_ranking(
 ) -> Result<Vec<&'static str>> {
     let own = |m: &HashMap<&str, f64>| m.iter().map(|(k, v)| (k.to_string(), *v)).collect();
     let major = major.iter().map(|(k, v)| (k.to_string(), *v)).collect();
-    ranking(
-        &own(totals),
-        &own(essential),
-        &major,
-        &DominantsSettings::default(),
-    )?
-    .into_iter()
-    .map(|n| {
-        CLASSICAL_PLANETS
-            .into_iter()
-            .find(|p| *p == n)
-            .ok_or_else(|| score_error("unknown classical planet"))
-    })
-    .collect()
+    ranking(&own(totals), &own(essential), &major, &BUILT_IN_SETTINGS)?
+        .into_iter()
+        .map(|n| {
+            CLASSICAL_PLANETS
+                .into_iter()
+                .find(|p| *p == n)
+                .ok_or_else(|| score_error("unknown classical planet"))
+        })
+        .collect()
 }
 fn placement(
     subject: &Subject,
@@ -1223,7 +1200,7 @@ pub(super) fn almuten_compute(
     config: &DominantsConfig,
     syzygy: Option<&SyzygyInfo>,
 ) -> Result<Dominants> {
-    almuten_with(subject, config, syzygy, &DominantsSettings::default())
+    almuten_with(subject, config, syzygy, &BUILT_IN_SETTINGS)
 }
 pub(super) fn almuten_with(
     subject: &Subject,
