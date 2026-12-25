@@ -51,10 +51,11 @@ fn current(request: TransitInputs<'_>) -> PyResult<Input<'_>> {
     } = request;
     let samples = samples.try_iter()?.collect::<PyResult<Vec<_>>>()?;
     let natal_value = extract_model::<Subject>(&natal)?;
-    let values = samples
-        .iter()
-        .map(extract_model::<Subject>)
-        .collect::<PyResult<Vec<_>>>()?;
+    // Native subjects are large: reserve once instead of growing by doubling.
+    let mut values = Vec::with_capacity(samples.len());
+    for sample in &samples {
+        values.push(extract_model::<Subject>(sample)?);
+    }
     let factory =
         TransitsFactory::from_current(natal_value, values, points, extract_model(&aspects)?, axis);
     Ok(Input {
@@ -157,12 +158,16 @@ fn transits_initialize<'py>(
     kerykeion_core::techniques::transits::validate_axis_scalar(scalar)
         .map_err(|e| core_error(py, e))?;
     fields.set_item("axis_orb_limit", axis)?;
+    let natal = extract_model(natal)?;
+    // Only a list reports its length here, so no caller-defined method runs.
+    let mut values =
+        Vec::<Subject>::with_capacity(samples.cast::<PyList>().map_or(0, |list| list.len()));
+    for sample in samples.try_iter()? {
+        values.push(extract_model(&sample?)?);
+    }
     let factory = TransitsFactory::from_current(
-        extract_model(natal)?,
-        samples
-            .try_iter()?
-            .map(|sample| extract_model(&sample?))
-            .collect::<PyResult<Vec<Subject>>>()?,
+        natal,
+        values,
         points,
         extract_model(aspects.as_any())?,
         scalar.map(|value| value.real()),
