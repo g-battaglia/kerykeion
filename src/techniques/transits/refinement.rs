@@ -560,7 +560,7 @@ pub(super) fn refine(
         &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
         &mut |jd, point, body| {
             Ok(backend
-                .position(&PositionRequest {
+                .ecliptic_longitude(&PositionRequest {
                     julian_day: jd,
                     point,
                     body,
@@ -572,8 +572,7 @@ pub(super) fn refine(
                     observer: None,
                     planetocentric_center: None,
                 })
-                .ok()
-                .map(|position| position.longitude))
+                .ok())
         },
     )
 }
