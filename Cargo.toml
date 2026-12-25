@@ -364,4 +364,4 @@ required-features = ["libephemeris"]
 # Unreleased engine branch required by this work. Replace it with the published
 # `libephemeris-core` version before any Kerykeion release.
 [patch.crates-io]
-libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "8871a96d8765c5ba095f74331830d00c2131d086" }
+libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "3bc2e9f91761494bae13c723cc7716627097cbbe" }
