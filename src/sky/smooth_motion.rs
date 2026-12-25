@@ -403,6 +403,14 @@ pub(crate) fn between(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::backend::{
+        EclipticPosition, EngineId, EphemerisSource, PositionRequest, PositionService,
+        PrecisionClass,
+    };
+    use crate::foundation::enums::ZodiacType;
+    use crate::foundation::error::{KerykeionError, Result};
+    use crate::sky::{ingresses, lunations, mundane_aspects, stations};
+    use std::cell::Cell;
 
     /// Mean longitude, mean speed, then amplitude and period of one oscillation.
     const ORBITS: [(f64, f64, f64, f64); 10] = [
@@ -418,6 +426,78 @@ mod tests {
         (251.0, 0.0040, 1.7, 366.7),
     ];
     const EPOCH: f64 = 2_451_545.0;
+
+    /// Smooth sky whose bodies respect [`motion_bounds`].
+    struct Sky {
+        physical: bool,
+        reads: Cell<usize>,
+        /// Last served Julian day.
+        end: f64,
+    }
+    impl PositionService for Sky {
+        fn engine(&self) -> EngineId {
+            EngineId::External("smooth sky")
+        }
+        fn follows_physical_motion(&self) -> bool {
+            self.physical
+        }
+        fn position(&self, request: &PositionRequest) -> Result<EclipticPosition> {
+            self.reads.set(self.reads.get() + 1);
+            if request.julian_day > self.end {
+                return Err(KerykeionError::BackendFailure(format!(
+                    "no data at {}",
+                    request.julian_day
+                )));
+            }
+            let days = request.julian_day - EPOCH;
+            let orbit = |body: usize| {
+                let (mean, rate, amplitude, period) = ORBITS[body];
+                let frequency = std::f64::consts::TAU / period;
+                let (sine, cosine) = (frequency * days).sin_cos();
+                (
+                    mean + rate * days + amplitude * sine,
+                    rate + amplitude * frequency * cosine,
+                )
+            };
+            let body = request.body.raw() as usize;
+            let (mut longitude, mut speed) = orbit(body);
+            if body > 1 {
+                // Light bent by the Sun, as strong as for a planet behind it.
+                let (sun, solar_speed) = orbit(0);
+                let half = (0.5 * (longitude - sun)).to_radians();
+                // Close to the angular distance, and infinite at the opposition.
+                let distance = 2.0 * half.tan().to_degrees();
+                let square = distance * distance + 0.0064;
+                longitude += 1.3e-4 * distance / square;
+                speed += 1.3e-4 * (0.0128 - square) / (square * square) / half.cos().powi(2)
+                    * (speed - solar_speed);
+            }
+            Ok(EclipticPosition {
+                longitude: longitude.rem_euclid(360.0),
+                latitude: 0.0,
+                distance: 1.0,
+                longitude_speed: speed,
+                latitude_speed: 0.0,
+                distance_speed: 0.0,
+                declination: 0.0,
+                source: EphemerisSource::Other,
+                precision_class: PrecisionClass::Ephemeris,
+                source_is_requested: true,
+            })
+        }
+    }
+
+    /// Same outcome with and without estimates, and the reads of both searches.
+    fn compared<T: std::fmt::Debug>(end: f64, search: impl Fn(&Sky) -> Result<T>) -> [usize; 2] {
+        let sky = [false, true].map(|physical| Sky {
+            physical,
+            reads: Cell::new(0),
+            end,
+        });
+        let outcomes = [0, 1].map(|index| format!("{:?}", search(&sky[index])));
+        assert_eq!(outcomes[0], outcomes[1]);
+        sky.map(|sky| sky.reads.get())
+    }
 
     #[test]
     fn synthetic_orbits_respect_the_published_bounds() {
@@ -475,5 +555,68 @@ mod tests {
         // The same direction, then the jump of a planet behind the Sun.
         assert!(around(-0.01).is_none());
         assert!(around(0.6).is_none());
+    }
+
+    #[test]
+    fn estimated_searches_repeat_the_complete_ones_with_fewer_reads() {
+        let names = [
+            "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune",
+            "Pluto",
+        ];
+        let frame = ZodiacType::Tropical;
+        for start in [EPOCH, EPOCH + 1234.567, EPOCH + 9000.25] {
+            // Complete coverage, then coverage that ends inside the range.
+            for (served, saves) in [(f64::INFINITY, true), (start + 100.0, false)] {
+                let end = start + 200.0;
+                let counts = [
+                    compared(served, |sky| {
+                        lunations::LunationFinderFactory::from_julian_day(
+                            sky, start, end, None, frame, None,
+                        )
+                    }),
+                    compared(served, |sky| {
+                        ingresses::SignIngressFactory::from_julian_day(
+                            sky,
+                            start,
+                            end,
+                            Some(&names),
+                            frame,
+                            None,
+                        )
+                    }),
+                    compared(served, |sky| {
+                        ingresses::SignIngressFactory::sign_periods_from_julian_day(
+                            sky, start, end, None, frame, None,
+                        )
+                    }),
+                    compared(served, |sky| {
+                        stations::RetrogradeStationFactory::from_julian_day(
+                            sky, start, end, None, frame, None,
+                        )
+                    }),
+                    compared(served, |sky| {
+                        stations::RetrogradeStationFactory::retrograde_periods_from_julian_day(
+                            sky, start, end, None, frame, None,
+                        )
+                    }),
+                    compared(served, |sky| {
+                        mundane_aspects::MundaneAspectFactory::from_julian_day_backend(
+                            sky,
+                            start,
+                            end,
+                            mundane_aspects::MundaneSearchOptions::default(),
+                        )
+                    }),
+                ];
+                for (index, [complete, estimated]) in counts.into_iter().enumerate() {
+                    // Stations read their weekly samples and estimate the rest.
+                    let factor = if matches!(index, 3 | 4) { 1 } else { 2 };
+                    assert!(
+                        !saves || factor * estimated < complete,
+                        "{estimated} {complete}"
+                    );
+                }
+            }
+        }
     }
 }
