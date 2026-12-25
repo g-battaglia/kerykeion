@@ -5,6 +5,7 @@
 - Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged.
 - Reuse the opened ephemeris files between requests in `auto` mode. SPK files in the current directory are no longer loaded implicitly: select them explicitly.
 - Drop NumPy from the runtime dependencies.
+- On Unix, read explicitly selected LEB files by blocks instead of loading them whole, as automatic discovery already does. Set `LIBEPHEMERIS_LEB_READER=owned` for files rewritten in place.
 
 ## 7.0.0b1 — Beta
 

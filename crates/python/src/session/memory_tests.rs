@@ -63,7 +63,7 @@ fn grouped_native_session_keeps_owned_selection_and_per_image_budget() {
         Some(directory.to_string_lossy().into_owned())
     );
     assert_eq!(session.mapped_file_bytes(), 0);
-    assert!(session.memory_usage().0 > 0);
+    assert_eq!(session.memory_usage().0 == 0, cfg!(unix));
     assert_eq!(session.memory_usage().2, 0);
     session.set_decoded_cache_budget(65536).unwrap();
     assert_eq!(session.memory_usage().2, 4 * 65536);
@@ -110,7 +110,7 @@ fn native_session_cache_budget_is_bounded_and_survives_reopen() {
                 .join(".libephemeris/leb/base_core.leb2")
         });
     let mut session = LebSession::new(path, Some(0)).unwrap();
-    assert!(session.memory_usage().0 > 0);
+    assert_eq!(session.memory_usage().0 == 0, cfg!(unix));
     assert_eq!(session.memory_usage().2, 0);
     assert_eq!(session.retained_chunk_index_bytes(), 0);
     let birth = kerykeion_core::subjects::subject::BirthData {

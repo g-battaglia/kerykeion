@@ -151,11 +151,16 @@ fn mapped_atomic_release_update_and_failed_reopen_keep_old_clone_valid() {
 }
 
 #[test]
-fn strict_mapping_rejects_digest_mismatch_and_owned_stays_a_snapshot() {
+fn strict_mapping_rejects_digest_mismatch_and_strict_copy_stays_a_snapshot() {
     let dir = Scratch::new();
     let path = dir.0.join("base_core.leb2");
     std::fs::write(&path, synthetic_image(1.0)).unwrap();
-    let owned = LibEphemerisBackend::with_leb_file(path.clone()).unwrap();
+    let digest = libephemeris_core::download::file_sha256(&path).unwrap();
+    let owned = LibEphemerisBackend::with_leb_file_with_validation(
+        path.clone(),
+        LebValidationPolicy::StrictManifest(BTreeMap::from([(path.clone(), digest)])),
+    )
+    .unwrap();
     let expected = owned.image.as_ref().unwrap().bytes().unwrap().to_vec();
     let policy =
         LebValidationPolicy::StrictManifest(BTreeMap::from([(path.clone(), "0".repeat(64))]));
@@ -173,4 +178,37 @@ fn strict_mapping_rejects_digest_mismatch_and_owned_stays_a_snapshot() {
     assert_eq!(owned.image.as_ref().unwrap().bytes().unwrap(), expected);
     assert_eq!(owned.mapped_file_bytes(), 0);
     assert!(owned.memory_usage().0 > 0);
+}
+
+/// An explicitly selected file is read by blocks, with the values and the
+/// errors of the whole-file copy that a strict manifest still makes.
+#[cfg(unix)]
+#[test]
+fn explicit_file_is_not_copied_and_keeps_values_and_errors() {
+    let dir = Scratch::new();
+    let path = dir.0.join("base_core.leb2");
+    std::fs::write(&path, synthetic_image(1.0)).unwrap();
+    let digest = libephemeris_core::download::file_sha256(&path).unwrap();
+    let strict = LebValidationPolicy::StrictManifest(BTreeMap::from([(path.clone(), digest)]));
+    let bounded = LibEphemerisBackend::with_leb_file(path.clone()).unwrap();
+    let copied = LibEphemerisBackend::with_leb_file_with_validation(path.clone(), strict).unwrap();
+    assert_eq!(bounded.memory_usage().0, 0);
+    assert!(copied.memory_usage().0 > 0);
+    assert_eq!(bounded.memory_usage().2, copied.memory_usage().2);
+    let evaluate = |backend: &LibEphemerisBackend| {
+        backend
+            .image
+            .as_ref()
+            .unwrap()
+            .eval_body_any(0, 1.25)
+            .unwrap()
+    };
+    assert_eq!(evaluate(&bounded), evaluate(&copied));
+
+    let missing = dir.0.join("absent.leb2");
+    let error = LibEphemerisBackend::with_leb_file(missing).err().unwrap();
+    assert!(error.to_string().contains("cannot read LEB image"));
+    std::fs::write(&path, b"corrupt").unwrap();
+    let error = LibEphemerisBackend::with_leb_file(path).err().unwrap();
+    assert!(error.to_string().contains("cannot decode"));
 }

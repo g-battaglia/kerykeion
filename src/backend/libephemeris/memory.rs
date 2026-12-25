@@ -147,21 +147,22 @@ fn compatible_metadata_reset_reopen_never_hash_and_contexts_share_bytes() {
     std::fs::write(&path, synthetic_image(1.0)).unwrap();
     let before = validation::hash_calls();
     let mut backend = LibEphemerisBackend::with_leb_file(path.clone()).unwrap();
-    let pointer = backend.image.as_ref().unwrap().bytes().unwrap().as_ptr();
+    let index = std::ptr::from_ref(backend.image.as_ref().unwrap().index().unwrap());
     assert_eq!(backend.retained_chunk_index_bytes(), 0); // LEB1 has no chunk directories
     for _ in 0..100 {
         let ctx = backend.base_context().unwrap();
         assert_eq!(ctx.tier(), Tier::Base);
-        assert_eq!(ctx.leb_files()[0].bytes().unwrap().as_ptr(), pointer);
+        assert!(std::ptr::eq(ctx.leb_files()[0].index().unwrap(), index));
         let other = backend.context_for(Some((SIDM_LAHIRI, 0.0, 0.0))).unwrap();
-        assert_eq!(other.leb_files()[0].bytes().unwrap().as_ptr(), pointer);
+        assert!(std::ptr::eq(other.leb_files()[0].index().unwrap(), index));
         assert_ne!(other.sidereal(), ctx.sidereal());
         backend.diagnostics();
         backend.leb_inventory().unwrap();
     }
     backend.reset_session().unwrap();
     backend.reset_session().unwrap();
-    assert!(backend.memory_usage().0 > 0);
+    // Unix reads blocks from the open file; elsewhere the image is a copy.
+    assert_eq!(backend.memory_usage().0 == 0, cfg!(unix));
     backend.close();
     backend.close();
     assert_eq!(backend.memory_usage(), (0, 0, 0));

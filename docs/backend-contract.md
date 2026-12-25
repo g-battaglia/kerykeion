@@ -202,8 +202,10 @@ this lifetime requirement.
 SDK discovery defaults to `indexed` on Unix and `owned` on Windows. Set
 `LIBEPHEMERIS_LEB_READER=owned` for mutable sources or `indexed` for positional
 reads of immutable files. Neither reader requires POSIX `mmap`. The bundled Base
-image uses static bytes; single-file `KERYKEION_LEB_FILE` and CLI `--leb-file` selections
-use owned storage. The separately opt-in immutable mapping API delegates to
+image uses static bytes. On Unix, files selected with `KERYKEION_LEB_FILE`, the CLI
+`--leb-file` option or an explicit directory are also read by blocks and never
+copied whole to memory; `LIBEPHEMERIS_LEB_READER=owned`, a strict manifest and
+Windows keep the whole-file copy. The separately opt-in immutable mapping API delegates to
 the SDK and does not fall back to owned storage after a mapping failure.
 Neither storage choice changes the selected engine or the available coverage.
 

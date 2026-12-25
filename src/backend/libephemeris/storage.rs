@@ -56,6 +56,9 @@ impl std::error::Error for LebFileLoadError {
 /// passing/copying this capability internally preserves its lifetime contract.
 #[derive(Clone, Copy)]
 pub(super) enum StorageMode {
+    /// Safe default for any selected path. Unix reads blocks through the opened
+    /// descriptor, as native discovery does; see [`bounded_memory_image`] for
+    /// the cases that still copy the whole file.
     Owned,
     /// Read immutable cumulative release images through retained file descriptors.
     Indexed,
@@ -83,6 +86,9 @@ impl StorageMode {
         let label = path.to_string_lossy().into_owned();
         match self {
             Self::Owned => {
+                if let Some(image) = bounded_memory_image(path, validation) {
+                    return Ok((image, false));
+                }
                 let bytes = std::fs::read(path).map_err(|error| LebFileLoadError::Io {
                     path: path.to_owned(),
                     error,
@@ -122,6 +128,31 @@ impl StorageMode {
     }
 }
 
+/// Open a selected file without copying it to memory, or `None` when the
+/// original whole-file read must decide the result.
+///
+/// Three cases keep that read: `LIBEPHEMERIS_LEB_READER=owned`, for files that
+/// may be rewritten in place; a strict manifest, which authenticates the exact
+/// bytes it retains; and any failure to open, so its original error is kept.
+/// Windows cannot replace a file that is open, so it always copies.
+fn bounded_memory_image(path: &Path, validation: &LebValidationPolicy) -> Option<LebFile> {
+    let copies_whole_files = !cfg!(unix)
+        || matches!(validation, LebValidationPolicy::StrictManifest(_))
+        || std::env::var("LIBEPHEMERIS_LEB_READER").is_ok_and(|reader| reader.trim() == "owned");
+    if copies_whole_files {
+        return None;
+    }
+    LebFile::open_indexed(path, indexed_limits()).ok()
+}
+
+/// SDK limits with the coefficient cache of a whole-file image.
+fn indexed_limits() -> libephemeris_core::leb::IndexedLimits {
+    libephemeris_core::leb::IndexedLimits {
+        cache_bytes: libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES,
+        ..Default::default()
+    }
+}
+
 /// Open and authenticate one positional image without allocating a whole-file buffer.
 ///
 /// # Errors
@@ -129,10 +160,6 @@ impl StorageMode {
 /// Propagates descriptor, index, resource and digest errors without retrying
 /// with a mapped image or an owned copy.
 fn indexed_image(path: &Path, validation: &LebValidationPolicy) -> Result<(LebFile, bool)> {
-    let limits = libephemeris_core::leb::IndexedLimits {
-        cache_bytes: libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES,
-        ..Default::default()
-    };
     let read_error = |error: LebError| {
         let kind = match &error {
             LebError::LebFileNotFound { .. } => std::io::ErrorKind::NotFound,
@@ -147,7 +174,7 @@ fn indexed_image(path: &Path, validation: &LebValidationPolicy) -> Result<(LebFi
             error,
         )
     };
-    let image = LebFile::open_indexed(path, limits).map_err(read_error)?;
+    let image = LebFile::open_indexed(path, indexed_limits()).map_err(read_error)?;
     let reviewed = validation.validate_digest(path, || {
         image.sha256().map(str::to_owned).map_err(read_error)
     })?;
