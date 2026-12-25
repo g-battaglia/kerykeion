@@ -53,6 +53,49 @@ pub struct PreparedProgression {
     /// Day-for-a-year ephemeris instant in UT Julian Days.
     pub progressed_jd: f64,
 }
+impl PreparedProgression {
+    /// Drop every point but the Sun when the caller reads nothing else.
+    ///
+    /// A solar arc needs one progressed longitude. Place, instant, zodiac and
+    /// houses stay in the request, so their admission and errors do not change.
+    /// Omitted points could only add diagnostics, and only where the natal ones
+    /// did not already fail: outside their recorded coverage, or for the angles
+    /// near the poles. The complete request is kept in both cases.
+    #[must_use]
+    pub fn reading_only_the_sun(mut self, natal: &Subject) -> Self {
+        /// Wider than the light time and the samples around the instant.
+        const COVERAGE_MARGIN_DAYS: f64 = 2.0;
+        /// Below both polar circles in every epoch served.
+        const ORDINARY_LATITUDE_DEG: f64 = 60.0;
+        let well_covered = natal
+            .active_points
+            .iter()
+            .filter_map(|name| natal.point(*name))
+            .all(|point| {
+                point
+                    .ephemeris_coverage_start_jd
+                    .is_none_or(|start| self.progressed_jd - COVERAGE_MARGIN_DAYS >= start)
+                    && point
+                        .ephemeris_coverage_end_jd
+                        .is_none_or(|end| self.progressed_jd + COVERAGE_MARGIN_DAYS <= end)
+            });
+        if !well_covered
+            || natal.lat.abs() > ORDINARY_LATITUDE_DEG
+            || !natal.active_points.contains(&AstrologicalPoint::Sun)
+        {
+            return self;
+        }
+        self.birth.active_points = Some(vec![AstrologicalPoint::Sun]);
+        self.birth.active_fixed_stars = None;
+        self.birth.calculate_lunar_phase = false;
+        self.birth.calculate_nutation = false;
+        self.birth.calculate_gauquelin = false;
+        self.birth.calculate_dignities = false;
+        self.birth.calculate_nakshatra = false;
+        self.birth.calculate_local_space = false;
+        self
+    }
+}
 /// Prepare the ordinary natal recast through captured calendar services.
 /// The warning sink receives only the source BCE-gap Julian Day. Original
 /// calendar/sink errors propagate; no backend or foreign model is acquired.
@@ -211,6 +254,24 @@ pub(super) fn compute<B: EphemerisBackend + ?Sized>(
             &warning,
         )?,
     )
+}
+/// Recast the natal subject for a caller that reads only the progressed Sun.
+pub(super) fn compute_sun<B: EphemerisBackend + ?Sized>(
+    backend: &B,
+    natal: &Subject,
+    iso: Option<&str>,
+    year: Option<i32>,
+) -> Result<Subject> {
+    let prepared = prepare_with_services(
+        natal,
+        iso,
+        year,
+        None,
+        &ProgressionSettings::default(),
+        &NativeCalendar,
+        &warning,
+    )?;
+    recast(backend, prepared.reading_only_the_sun(natal))
 }
 pub(super) fn full<B: EphemerisBackend + ?Sized>(
     backend: &B,

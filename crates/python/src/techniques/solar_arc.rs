@@ -263,6 +263,19 @@ fn capture_public_field<'py>(
     Ok(result)
 }
 
+/// Replaced `ephe` functions keep their complete original call sequence.
+fn sun_request(
+    natal: &Subject,
+    prepared: progressions::PreparedProgression,
+    captured: &CapturedEphe<'_>,
+) -> progressions::PreparedProgression {
+    if captured.original("calc_ut") {
+        prepared.reading_only_the_sun(natal)
+    } else {
+        prepared
+    }
+}
+
 /// The same Solar/Secondary admission stages over the captured public fields.
 /// Calendar callbacks and Core calculation never reread the caller's model.
 fn directed_arc<'py>(
@@ -316,7 +329,7 @@ fn directed_arc<'py>(
             shared::warning(py, day)
         })
         .map_err(|error| core_error(py, error))?;
-    let (progressed, _) = shared::recast(py, captured, prepared)?;
+    let (progressed, _) = shared::recast(py, captured, sun_request(&natal, prepared, captured))?;
     let (arc, speed) = progressions::arc_from_subjects(&natal, &progressed)
         .map_err(|error| core_error(py, error))?;
     Ok((natal, arc, speed))
@@ -350,7 +363,7 @@ fn arc<'py>(
     let target = progressions::progression_target_with_calendar(&calendar, iso, year)
         .map_err(|error| core_error(py, error))?;
     let (natal, prepared) = shared::prepare(py, natal, iso, year, None, settings, &calendar)?;
-    let (progressed, _) = shared::recast(py, captured, prepared)?;
+    let (progressed, _) = shared::recast(py, captured, sun_request(&natal, prepared, captured))?;
     let (arc, speed) = progressions::arc_from_subjects(&natal, &progressed)
         .map_err(|error| core_error(py, error))?;
     Ok((natal, arc, target, speed))
