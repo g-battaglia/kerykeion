@@ -69,6 +69,10 @@ impl<'a, 'py> Search<'a, 'py> {
     }
 }
 impl StationEphemeris for Search<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may not.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+    }
     fn speed_tropical(&self, jd: f64, body: StationBody) -> Result<f64> {
         self.coordinate(jd, body, 3, true)
     }
