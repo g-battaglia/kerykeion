@@ -262,6 +262,7 @@ impl HouseService for LibEphemerisBackend {
                     letter,
                     flags,
                     topo_observer: None,
+                    rates: super::HouseRates::Read,
                 },
             )
             .map_err(|error| match error {

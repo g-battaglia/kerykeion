@@ -30,6 +30,8 @@ struct Provider<'a> {
     context: &'a EphemerisContext,
     /// Optional topocentric observer passed unchanged to the SDK.
     observer: Option<(f64, f64, f64)>,
+    /// Whether the caller reads the daily rates of the ring.
+    rates: super::HouseRates,
     /// Threshold and obliquity from the preceding failure, consumed before retry.
     polar: Cell<Option<polar::PolarMetadata>>,
 }
@@ -62,6 +64,7 @@ impl polar::Backend for Provider<'_> {
                 letter: char::from(system),
                 flags,
                 topo_observer: self.observer,
+                rates: self.rates,
             },
         ) {
             Ok((cusps, angles, rates, angle_rates)) => {
@@ -117,12 +120,14 @@ pub(super) fn read_with_policy(
     backend: &LibEphemerisBackend,
     context: &EphemerisContext,
     observer: Option<(f64, f64, f64)>,
+    rates: super::HouseRates,
     request: polar::Request<'_>,
 ) -> Result<polar::Resolved> {
     let provider = Provider {
         backend,
         context,
         observer,
+        rates,
         polar: Cell::new(None),
     };
     polar::extended(&provider, request)
@@ -140,6 +145,7 @@ pub(super) fn resolve(
         backend,
         context,
         observer,
+        super::HouseRates::Read,
         polar::Request {
             day: request.julian_day,
             latitude: request.latitude,

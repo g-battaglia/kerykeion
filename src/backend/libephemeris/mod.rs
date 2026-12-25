@@ -1633,6 +1633,7 @@ impl LibEphemerisBackend {
             letter,
             flags,
             topo_observer,
+            rates,
         } = request;
         let mut ctx = ctx.clone();
         self.configure_house_observer(&mut ctx, letter, flags, topo_observer)?;
@@ -1649,10 +1650,19 @@ impl LibEphemerisBackend {
                     .map_err(|error| HouseError::from_native(error, "houses", julian_day));
             }
         }
+        let positions_suffice = rates == HouseRates::Unread
+            && neighbours_cannot_refuse(&ctx, julian_day, latitude, letter, flags);
         let session = ctx
             .primary_session_builder()
             .build()
             .map_err(|error| HouseError::from_primary(error, "houses", julian_day))?;
+        // A refused position is evaluated again below for its complete error.
+        if positions_suffice
+            && let Ok((sectors, angles)) = libephemeris_core::native::Session::from_context(ctx)
+                .public_houses_ex(julian_day, latitude, longitude, letter, flags)
+        {
+            return Ok((sectors, angles, Vec::new(), [f64::NAN; 8]));
+        }
         let result = if letter.eq_ignore_ascii_case(&'G') {
             session
                 .houses_gauquelin(julian_day, flags, latitude, longitude)
@@ -1680,6 +1690,38 @@ impl LibEphemerisBackend {
     }
 }
 
+/// Whether the caller of a raw house read consumes its daily rates.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum HouseRates {
+    /// The complete ring with rates.
+    Read,
+    /// Only positions are read. The rates may be absent (no cusp speeds and
+    /// NaN angle speeds) where their samples could not have failed.
+    Unread,
+}
+
+/// Whether the rate samples of a tropical Gauquelin ring, 21 seconds around the
+/// request, are certain to succeed whenever the request itself does.
+///
+/// The ring is undefined only inside the polar circle, and the model obliquity
+/// stays between 22.9 and 24 degrees over these epochs, far from the 30 needed
+/// at latitude 60. A user clock or observed rows could leave that interval or
+/// be acquired per sample, and sidereal anchors read data: they keep the rates.
+fn neighbours_cannot_refuse(
+    ctx: &EphemerisContext,
+    julian_day: f64,
+    latitude: f64,
+    letter: char,
+    flags: i32,
+) -> bool {
+    letter == 'G'
+        && flags & FLG_SIDEREAL == 0
+        && ctx.user_delta_t_days().is_none()
+        && !ctx.effective_iers_delta_t()
+        && (1_000_000.0..=4_000_000.0).contains(&julian_day)
+        && latitude.abs() <= 60.0
+}
+
 /// Native house geometry with the selected site and optional installed observer.
 pub(crate) struct RawHouseGeometry {
     pub(crate) julian_day: f64,
@@ -1688,6 +1730,7 @@ pub(crate) struct RawHouseGeometry {
     pub(crate) letter: char,
     pub(crate) flags: i32,
     pub(crate) topo_observer: Option<(f64, f64, f64)>,
+    pub(crate) rates: HouseRates,
 }
 
 /// House/sector positions and daily rates from one native house evaluation.
@@ -1878,6 +1921,7 @@ mod tests {
                 letter: 'P',
                 flags: FLG_SIDEREAL,
                 topo_observer: None,
+                rates: HouseRates::Read,
             };
             let expected = session
                 .public_houses_ex2(
@@ -1889,6 +1933,47 @@ mod tests {
                 )
                 .unwrap();
             assert_eq!(backend.houses_ex2(&context, request).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn unread_gauquelin_rates_change_neither_positions_nor_refusals() {
+        let backend = LibEphemerisBackend::with_default_leb_file().unwrap();
+        let context = EphemerisContext::new();
+        type Words = Vec<u64>;
+        let words = |values: &[f64]| -> Words { values.iter().map(|v| v.to_bits()).collect() };
+        let read = |julian_day: f64, latitude: f64, longitude: f64, rates: HouseRates| {
+            let geometry = RawHouseGeometry {
+                julian_day,
+                latitude,
+                longitude,
+                letter: 'G',
+                flags: FLG_SWIEPH | FLG_SPEED,
+                topo_observer: None,
+                rates,
+            };
+            match backend.houses_ex2(&context, geometry) {
+                Ok((sectors, angles, speeds, _)) => {
+                    Ok((words(&sectors), words(&angles), speeds.len()))
+                }
+                Err(error) => Err(format!("{error:?}")),
+            }
+        };
+        for day in [999_999.5_f64, 1_721_057.5, 2_451_545.25, 2_460_000.123, 5e6] {
+            for latitude in [-60.0_f64, 0.0, 41.9, 60.1, 66.4, 70.0] {
+                for longitude in [-180.0_f64, 12.5, 500.0, f64::NAN] {
+                    let complete = read(day, latitude, longitude, HouseRates::Read);
+                    let positions = read(day, latitude, longitude, HouseRates::Unread);
+                    let served = (1e6..=4e6).contains(&day) && latitude.abs() <= 60.0;
+                    assert_eq!(
+                        complete.clone().map(|ring| (ring.0, ring.1)),
+                        positions.clone().map(|ring| (ring.0, ring.1))
+                    );
+                    if let Ok((_, _, rates)) = positions {
+                        assert_eq!(rates, if served { 0 } else { 36 });
+                    }
+                }
+            }
         }
     }
 

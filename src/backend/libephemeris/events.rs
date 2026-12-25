@@ -1174,6 +1174,7 @@ impl ObserverService for LibEphemerisBackend {
             self,
             &ctx,
             topo_observer,
+            super::HouseRates::Unread,
             crate::backend::houses::polar::Request {
                 day: request.julian_day,
                 latitude: request.latitude,
