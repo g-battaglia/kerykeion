@@ -74,10 +74,6 @@ replacement without executing the original Python application implementation.
 The native core and standalone command service do not depend on Python. The
 Python distribution still consumes these specific compatibility surfaces:
 
-- `numpy`: current `asarray`, `can_cast`, `dtype` and casting-error objects in
-  the observer-height and UTC-inverse bridges. The neutral native owners select
-  admission and operation order; these array/cast primitives preserve accepted
-  objects and error protocols.
 - `pyerfa`: `gd2gc` is retained as ufunc metadata inside the canonical NumPy
   casting error. The observer-height bridge does not invoke it for geometry.
 - `simple-ascii-tables`: the canonical `AsciiTable` class, descriptors and
