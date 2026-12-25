@@ -7,6 +7,7 @@ use crate::{
     KerykeionError, Result,
     analysis::aspects::{AspectMovement, AspectRuntimeSettings},
     backend::{PositionRequest, PositionService},
+    sky::smooth_motion::{Estimate, SmoothReads, SolarRegion, motion_bounds},
 };
 use chrono::{Datelike, Duration, Timelike};
 #[cfg(test)]
@@ -398,13 +399,74 @@ pub(super) fn events_with_log(
         iterations,
     )
 }
+/// Orbs at refinement probes, read only when an estimate is not enough.
+///
+/// An orb changes by at most the change in longitude, so it inherits the error of
+/// the estimated longitude. `None` always means that a position was not served.
+struct EstimatedProbes<'a> {
+    reads: SmoothReads,
+    longitude: &'a mut dyn FnMut(f64) -> Result<Option<f64>>,
+    orb_of: &'a dyn Fn(f64) -> Result<Option<f64>>,
+}
+
+impl EstimatedProbes<'_> {
+    fn read(&mut self, julian_day: f64) -> Result<Option<f64>> {
+        let longitude = match self.reads.known(julian_day) {
+            Some(longitude) => longitude,
+            None => {
+                let Some(longitude) = (self.longitude)(julian_day)? else {
+                    return Ok(None);
+                };
+                self.reads.record(julian_day, longitude);
+                longitude
+            }
+        };
+        (self.orb_of)(longitude)
+    }
+
+    fn estimate(&self, julian_day: f64) -> Result<Option<Estimate>> {
+        let Some(longitude) = self.reads.estimate(julian_day) else {
+            return Ok(None);
+        };
+        Ok((self.orb_of)(longitude.value)?.map(|value| Estimate {
+            value,
+            error: longitude.error,
+        }))
+    }
+
+    /// Two orbs whose order is certain, or both read.
+    fn comparable(&mut self, days: [f64; 2]) -> Result<Option<[Estimate; 2]>> {
+        for day_to_read in [Some(days[0]), Some(days[1]), None] {
+            let (Some(one), Some(two)) = (self.estimate(days[0])?, self.estimate(days[1])?) else {
+                return Ok(None);
+            };
+            if (one.value - two.value).abs() > one.error + two.error {
+                return Ok(Some([one, two]));
+            }
+            if let Some(day) = day_to_read {
+                self.read(day)?;
+            }
+        }
+        let (Some(one), Some(two)) = (self.read(days[0])?, self.read(days[1])?) else {
+            return Ok(None);
+        };
+        Ok(Some([one, two].map(|value| Estimate { value, error: 0.0 })))
+    }
+}
+
 /// Refine one bracket with the same calendar arithmetic and three probes per step.
 /// A missing probe keeps the coarse event; extension exceptions can propagate.
+///
+/// `physical_motion` states that `position` follows the real sky and `geometry` is
+/// the ordinary signed difference. Probes that cannot decide a comparison or be
+/// the best one are then estimated from earlier reads instead of being read.
+#[allow(clippy::too_many_arguments)]
 pub fn refine_using(
     factory: &TransitsFactory,
     names: [&str; 3],
     dates: [&str; 2],
     iterations: usize,
+    physical_motion: bool,
     settings: &crate::analysis::aspects::AspectRuntimeSettings,
     geometry: &dyn Fn(f64, f64) -> Result<Option<f64>>,
     position: &mut dyn FnMut(
@@ -486,9 +548,9 @@ pub fn refine_using(
             .num_microseconds()
             .ok_or_else(capacity)
     };
-    let mut orb_at = |date: crate::foundation::time::IsoDisplayMoment| -> Result<Option<f64>> {
+    let julian_day = |date: crate::foundation::time::IsoDisplayMoment| -> Result<f64> {
         let civil = date.naive_utc()?;
-        let jd = crate::foundation::angles::julian_day_from_utc(
+        Ok(crate::foundation::angles::julian_day_from_utc(
             civil.year(),
             civil.month() as u8,
             civil.day() as u8,
@@ -496,14 +558,100 @@ pub fn refine_using(
             civil.minute() as u8,
             civil.second() as u8,
             civil.nanosecond(),
-        );
-        let Some(longitude) = position(jd, point, body)? else {
+        ))
+    };
+    let orb_of = |longitude: f64| -> Result<Option<f64>> {
+        Ok(geometry(longitude, natal.abs_pos)?
+            .map(|angle| (angle.abs() - f64::from(setting.degree)).abs()))
+    };
+    let bracket = [julian_day(left)?, julian_day(right)?];
+    if physical_motion && let Some(bounds) = motion_bounds(body, bracket) {
+        let (mut left, mut right) = (left, right);
+        let mut search = || -> Result<Option<(_, f64)>> {
+            let solar = if bounds.bent_by_sun {
+                let sun = crate::configuration::settings::BodyId(0);
+                let Some(longitude) = position(
+                    bracket[0],
+                    crate::foundation::points::AstrologicalPoint::Sun,
+                    sun,
+                )?
+                else {
+                    return Ok(None);
+                };
+                Some(SolarRegion::from_sun(bracket[0], longitude))
+            } else {
+                None
+            };
+            let mut probes = EstimatedProbes {
+                reads: SmoothReads::longitudes(bounds, solar),
+                longitude: &mut |jd| position(jd, point, body),
+                orb_of: &orb_of,
+            };
+            // With both ends served, every estimated probe would be served too.
+            for end in bracket {
+                if probes.read(end)?.is_none() {
+                    return Ok(None);
+                }
+            }
+            let mut tried = Vec::with_capacity(2 * iterations.min(64) + 1);
+            for _ in 0..iterations {
+                let third = divide_delta(delta(left, right)?, 3)?;
+                let one = add(left, third)?;
+                let two = add(right, third.checked_neg().ok_or_else(capacity)?)?;
+                let days = [julian_day(one)?, julian_day(two)?];
+                let Some(orbs) = probes.comparable(days)? else {
+                    return Ok(None);
+                };
+                tried.push((one, days[0], orbs[0]));
+                tried.push((two, days[1], orbs[1]));
+                if orbs[0].value < orbs[1].value {
+                    right = two
+                } else {
+                    left = one
+                }
+            }
+            let middle = add(left, divide_delta(delta(left, right)?, 2)?)?;
+            let day = julian_day(middle)?;
+            let Some(orb) = probes.estimate(day)? else {
+                return Ok(None);
+            };
+            tried.push((middle, day, orb));
+            // Read each probe that may be the smallest, in the original order.
+            let limit = tried
+                .iter()
+                .map(|(_, _, orb)| orb.value + orb.error)
+                .fold(f64::INFINITY, f64::min);
+            let mut best: Option<(_, f64)> = None;
+            for (date, day, _) in tried
+                .iter()
+                .filter(|(_, _, orb)| orb.value - orb.error <= limit)
+            {
+                let Some(orb) = probes.read(*day)? else {
+                    return Ok(None);
+                };
+                if best.is_none_or(|(_, smallest)| orb < smallest) {
+                    best = Some((*date, orb));
+                }
+            }
+            Ok(best)
+        };
+        match search() {
+            Ok(Some((best, orb))) => {
+                return Ok(Some((
+                    super::assembly::display_date(best),
+                    crate::foundation::numbers::round_half_even(orb, 6),
+                )));
+            }
+            Err(error) if error.is_interruption() => return Err(error),
+            // The complete search below reports its own failure or absence.
+            Ok(None) | Err(_) => {}
+        }
+    }
+    let mut orb_at = |date: crate::foundation::time::IsoDisplayMoment| -> Result<Option<f64>> {
+        let Some(longitude) = position(julian_day(date)?, point, body)? else {
             return Ok(None);
         };
-        let Some(angle) = geometry(longitude, natal.abs_pos)? else {
-            return Ok(None);
-        };
-        Ok(Some((angle.abs() - f64::from(setting.degree)).abs()))
+        orb_of(longitude)
     };
     let mut best = left;
     let mut orb = 999.0;
@@ -556,6 +704,7 @@ pub(super) fn refine(
         names,
         dates,
         iterations,
+        backend.follows_physical_motion(),
         &crate::analysis::aspects::AspectRuntimeSettings::default(),
         &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
         &mut |jd, point, body| {
@@ -598,8 +747,11 @@ mod tests {
     }
     #[test]
     fn typed_refinement_uses_source_three_probes_and_naive_microsecond_dates() {
-        struct Curve(RefCell<Vec<crate::backend::PositionRequest>>);
+        struct Curve(RefCell<Vec<crate::backend::PositionRequest>>, bool);
         impl PositionService for Curve {
+            fn follows_physical_motion(&self) -> bool {
+                self.1
+            }
             fn engine(&self) -> crate::backend::EngineId {
                 crate::backend::EngineId::Swiss
             }
@@ -609,7 +761,7 @@ mod tests {
             ) -> Result<crate::backend::EclipticPosition> {
                 self.0.borrow_mut().push(request.clone());
                 Ok(crate::backend::EclipticPosition {
-                    longitude: (request.julian_day - 2451545.5) * 10.0,
+                    longitude: (request.julian_day - 2451545.5) * if self.1 { 1.0 } else { 10.0 },
                     latitude: 0.0,
                     distance: 1.0,
                     longitude_speed: 10.0,
@@ -630,7 +782,7 @@ mod tests {
             .unwrap();
         natal.sun.as_mut().unwrap().abs_pos = 0.0;
         let factory = TransitsFactory::new(natal, vec![], Default::default()).unwrap();
-        let curve = Curve(RefCell::new(vec![]));
+        let curve = Curve(RefCell::new(vec![]), false);
         let result = refine(
             &factory,
             &curve,
@@ -644,5 +796,32 @@ mod tests {
         assert_eq!(calls.len(), 3);
         assert!(calls.iter().all(|v| v.body.0 == 0
             && v.perspective == crate::foundation::systems::Perspective::ApparentGeocentric));
+
+        // Estimates choose the same probe and return its real orb.
+        let physical = Curve(RefCell::new(vec![]), true);
+        for (first, last) in [
+            ("2000-01-01", "2000-01-03"),
+            ("1999-12-30", "2000-01-02T07:11:13"),
+        ] {
+            for iterations in [0, 1, 7, 21, 40] {
+                let mut complete = |jd: f64, _, _| Ok(Some(jd - 2451545.5));
+                let expected = factory
+                    .refine_with(
+                        ["Sun", "Sun", "conjunction"],
+                        [first, last],
+                        iterations,
+                        &Default::default(),
+                        &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
+                        &mut complete,
+                    )
+                    .unwrap();
+                physical.0.borrow_mut().clear();
+                let names = ["Sun", "Sun", "conjunction"];
+                let actual = refine(&factory, &physical, names, [first, last], iterations).unwrap();
+                assert_eq!(actual, expected);
+                let reads = physical.0.borrow().len();
+                assert!(reads <= (2 * iterations + 3).min(24), "{reads}");
+            }
+        }
     }
 }

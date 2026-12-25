@@ -353,7 +353,14 @@ fn refined(
         topo: None,
     };
     let mut positions = None;
-    let calculation = input.refine_with(
+    // Replaced callables may answer anything, so they receive every probe.
+    let refine = if ephe.original("calc_ut") && ephe.original("difdeg2n") {
+        TransitsFactory::refine_with_physical_motion
+    } else {
+        TransitsFactory::refine_with
+    };
+    let calculation = refine(
+        input,
         names,
         dates,
         iterations,

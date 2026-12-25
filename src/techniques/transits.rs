@@ -411,7 +411,32 @@ impl TransitsFactory {
             crate::configuration::settings::BodyId,
         ) -> Result<Option<f64>>,
     ) -> Result<Option<(String, f64)>> {
-        refinement::refine_using(self, names, dates, iterations, settings, geometry, position)
+        refinement::refine_using(
+            self, names, dates, iterations, false, settings, geometry, position,
+        )
+    }
+
+    /// Refine like [`Self::refine_with`] over real positions.
+    ///
+    /// `position` must follow the real sky and `geometry` must be the ordinary
+    /// signed difference. The result is the same; probes that known positions
+    /// already decide are not read.
+    pub fn refine_with_physical_motion(
+        &self,
+        names: [&str; 3],
+        dates: [&str; 2],
+        iterations: usize,
+        settings: &crate::analysis::aspects::AspectRuntimeSettings,
+        geometry: &dyn Fn(f64, f64) -> Result<Option<f64>>,
+        position: &mut dyn FnMut(
+            f64,
+            AstrologicalPoint,
+            crate::configuration::settings::BodyId,
+        ) -> Result<Option<f64>>,
+    ) -> Result<Option<(String, f64)>> {
+        refinement::refine_using(
+            self, names, dates, iterations, true, settings, geometry, position,
+        )
     }
 
     /// Natal reference chart.
