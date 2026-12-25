@@ -782,18 +782,20 @@ impl LibEphemerisBackend {
             })
             .transpose()?
             .flatten();
-        let mut context = self.context_for(sidereal)?;
-        if flags & FLG_TOPOCTR != 0 {
-            context.set_observer(
-                libephemeris_core::context::Observer::new(geopos[0], geopos[1], geopos[2])
-                    .map_err(|error| map_leb_error("Gauquelin observer", julian_day, error))?,
-            );
-        }
+        // An unavailable owner is reported before an invalid site.
+        self.service_session(sidereal, None)?;
+        let request_site = if flags & FLG_TOPOCTR != 0 {
+            libephemeris_core::context::Observer::new(geopos[0], geopos[1], geopos[2])
+                .map_err(|error| map_leb_error("Gauquelin observer", julian_day, error))?;
+            Some((geopos[0], geopos[1], geopos[2]))
+        } else {
+            None
+        };
         let target = match star_name {
             Some(name) => libephemeris_core::api::Target::Star(name.to_owned()),
             None => libephemeris_core::api::Target::Body(body),
         };
-        crate::backend::libephemeris::primary_session(context)?
+        self.service_session(sidereal, request_site)?
             .gauquelin_sector(
                 julian_day,
                 &target,
@@ -849,7 +851,6 @@ impl LibEphemerisBackend {
             request.custom_ayanamsa_t0,
             request.custom_ayanamsa_ayan_t0,
         )?;
-        let mut ctx = self.context_for(sidereal)?;
         let observer = request
             .observer
             .filter(|_| request.perspective == Perspective::Topocentric);
@@ -861,12 +862,7 @@ impl LibEphemerisBackend {
         if sidereal.is_some() {
             flags |= FLG_SIDEREAL;
         }
-        if let Some(observer) = Self::topo_observer(observer)? {
-            ctx.set_observer(observer);
-        }
-        let session = libephemeris_core::native::SessionBuilder::from_context(ctx)
-            .build()
-            .map_err(|error| KerykeionError::InvalidConfiguration(error.to_string()))?;
+        let session = self.star_session(sidereal, observer)?;
         crate::backend::libephemeris::metadata::with_star_records(&[star_id], || {
             let read = |flags| {
                 session
@@ -998,7 +994,7 @@ impl LibEphemerisBackend {
         angles: [f64; 2],
         operation: &str,
     ) -> Result<[f64; 3]> {
-        crate::backend::libephemeris::primary_session(self.context_for(None)?)?
+        self.service_session(None, None)?
             .azalt(
                 julian_day,
                 flag,
@@ -1034,7 +1030,8 @@ impl ObserverService for LibEphemerisBackend {
         altitude_m: f64,
     ) -> Result<SunAltitude> {
         // Tropical geocentric Sun, independent of chart settings.
-        let sun = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
+        let sun = self
+            .service_session(None, None)?
             .calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED)
             .map_err(|error| map_leb_error("position", julian_day, error))?;
         let [_, altitude, _] = self.horizontal_projection(

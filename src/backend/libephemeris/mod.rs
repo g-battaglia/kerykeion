@@ -180,6 +180,7 @@ pub use heliacal::{
     HELIACAL_METADATA, RawHeliacalError, RawVisibilityError, heliacal_object_number,
 };
 pub use occultations::RawOccultationError;
+mod retained_sessions;
 mod rise;
 mod sidereal;
 use libephemeris_core::positions::context_serving as serving;
@@ -200,11 +201,15 @@ fn primary_session(context: EphemerisContext) -> Result<libephemeris_core::api::
         .map_err(|error| KerykeionError::InvalidConfiguration(error.to_string()))
 }
 
-/// One admitted LEB configuration and its SDK position session. The SDK
+/// One admitted LEB configuration and the SDK sessions derived from it. The SDK
 /// assigns a new cache identity when a session is built from a context.
 struct LebPreparation {
     context: EphemerisContext,
     raw_positions: Option<sidereal::PreparedRawPositions>,
+    /// Runtime snapshot this Auto preparation copies. The Runtime replaces its
+    /// snapshot on every edit; holding this one keeps its address unique.
+    runtime_snapshot: Option<std::sync::Arc<libephemeris_core::native::Session>>,
+    sessions: retained_sessions::RetainedSessions,
 }
 
 impl LebPreparation {
@@ -212,6 +217,8 @@ impl LebPreparation {
         Self {
             context,
             raw_positions: None,
+            runtime_snapshot: None,
+            sessions: Default::default(),
         }
     }
 }
@@ -1081,6 +1088,7 @@ impl LibEphemerisBackend {
             .unwrap_or_else(|error| error.into_inner())
         {
             prepared.context.reset_session();
+            prepared.sessions = Default::default();
             if prepared
                 .raw_positions
                 .as_ref()
@@ -1245,7 +1253,7 @@ impl LibEphemerisBackend {
             if retained_leb && let Some(snapshot) = prepared.as_mut() {
                 return project(snapshot);
             }
-            let session = runtime.session().map_err(|error| match error {
+            let session = runtime.shared_session().map_err(|error| match error {
                 error @ (libephemeris_core::errors::Error::LebFileNotFound { .. }
                 | libephemeris_core::errors::Error::LebCorrupt { .. }
                 | libephemeris_core::errors::Error::LebUnknownFormat { .. }
@@ -1262,13 +1270,26 @@ impl LibEphemerisBackend {
                         .map_err(native_configuration_error)?;
                 }
             }
+            // The SDK resolves Auto on each request. An unchanged snapshot means
+            // that nothing derived from it changed either.
+            let retained_auto = self.lifecycle.requested_mode() == LebCalculationMode::Auto;
+            if retained_auto
+                && let Some(snapshot) = prepared.as_mut()
+                && snapshot
+                    .runtime_snapshot
+                    .as_ref()
+                    .is_some_and(|copied| std::sync::Arc::ptr_eq(copied, &session))
+            {
+                return project(snapshot);
+            }
             let context = session.context().clone();
             *self
                 .runtime_context
                 .lock()
                 .unwrap_or_else(|error| error.into_inner()) = Some(context.clone());
             let mut snapshot = LebPreparation::new(context);
-            return if retained_leb {
+            snapshot.runtime_snapshot = retained_auto.then_some(session);
+            return if retained_leb || retained_auto {
                 project(prepared.insert(snapshot))
             } else {
                 project(&mut snapshot)
@@ -1420,7 +1441,9 @@ impl LibEphemerisBackend {
         &self,
         sidereal: Option<(i32, f64, f64)>,
     ) -> Result<EphemerisContext> {
-        let context = self.non_planetary_context(self.base_context()?);
+        let context = self
+            .with_leb_preparation(|prepared| Ok(prepared.non_planetary_context(self)))
+            .map_err(ContextAdmissionError::into_domain)?;
         self.configure_context(context, sidereal)
     }
 

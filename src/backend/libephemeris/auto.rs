@@ -38,20 +38,11 @@ impl LibEphemerisBackend {
         lunar: bool,
         sidereal: Option<(i32, f64, f64)>,
     ) -> crate::foundation::error::Result<EclipticPosition> {
-        let mut context = self.configure_context(self.base_context()?, sidereal)?;
-        if self.runtime.is_none() {
-            context = context.with_jpl_data_dir(
-                self.lifecycle
-                    .auto_local_directory()
-                    .map(std::path::PathBuf::from),
-            );
-        }
-        if !lunar
-            && request.perspective == crate::foundation::systems::Perspective::Topocentric
-            && let Some(observer) = Self::topo_observer(self.effective_topo(request.observer))?
-        {
-            context.set_observer(observer);
-        }
+        let request_site = (!lunar
+            && request.perspective == crate::foundation::systems::Perspective::Topocentric)
+            .then(|| self.effective_topo(request.observer))
+            .flatten();
+        let session = self.planetary_session(sidereal, request_site)?;
         let _scope = if libephemeris_core::trace::is_active() {
             None
         } else {
@@ -66,7 +57,6 @@ impl LibEphemerisBackend {
             } else {
                 0
             };
-        let session = Session::from_context(context);
         let ecliptic = position(&session, request.julian_day, body, flags)
             .map_err(|error| map_leb_error("position", request.julian_day, error))?;
         let (label, source, _) = super::horizons::successful_source(body)
