@@ -393,7 +393,9 @@ pub fn substitute_template(
 ) -> std::result::Result<String, crate::rendering::aspect_grids::AspectListError> {
     use super::wheel::template::{Part, native_invalid_location, utf8_parts};
     use crate::rendering::aspect_grids::AspectListError;
-    let mut output = String::with_capacity(template.len());
+    // Every key is normally placed once, so this holds the whole document.
+    let inserted: usize = values.values().map(String::len).sum();
+    let mut output = String::with_capacity(template.len() + inserted);
     // The shared scanner admits ASCII placeholders. Copy borrowed UTF-8 spans
     // directly into the final document, including values containing `$` syntax;
     // inserted text is never interpreted as a second template.

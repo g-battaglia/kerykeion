@@ -56,7 +56,8 @@ pub fn rebase_glyph_centers(svg: &str, scale: f64, tx: f64, ty: f64) -> String {
     if scale == 1.0 && tx == 0.0 && ty == 0.0 {
         return svg.to_owned();
     }
-    let mut out = String::with_capacity(svg.len());
+    // Rebased numbers can be slightly longer than the original ones.
+    let mut out = String::with_capacity(svg.len() + svg.len() / 64);
     let mut rest = svg;
     // Both attribute names share this ASCII prefix. A single forward search
     // skips large glyph definitions once, and avoids rescanning the remainder

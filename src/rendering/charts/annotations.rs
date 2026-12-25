@@ -344,7 +344,8 @@ fn analysis(svg: &str, rings: &[(&str, &[Angularity], &[Stellium])]) -> String {
 /// Byte/Unicode boundaries and first duplicate-attribute matching retain the
 /// legacy scanner contract; the live frontend uses the current regex primitive.
 fn splice(svg: &str, mut attributes: impl FnMut(&str) -> Option<String>) -> String {
-    let mut out = String::with_capacity(svg.len());
+    // Room for the added attributes, which are few on an ordinary chart.
+    let mut out = String::with_capacity(svg.len() + svg.len() / 32);
     let mut cursor = 0;
     for (start, end) in chart_point_tag_ranges(svg) {
         let tag = &svg[start..end];

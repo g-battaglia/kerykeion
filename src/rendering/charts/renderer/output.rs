@@ -22,7 +22,9 @@ impl<'a> ChartDrawer<'a> {
         wheel_ty: f64,
     ) -> Result<RenderedChart, AspectListError> {
         let template = ChartTemplateName::Chart.xml();
-        let svg = charts::substitute_template(template, values)?;
+        // Each pass replaces the document of the previous one, so that at most
+        // two copies of it are alive.
+        let mut svg = charts::substitute_template(template, values)?;
         // Wheel-local glyph centres rebase to root space through the same
         // affine map the template pins above: classic values are
         // `Full_Wheel`-local (`growth` plus the grown `translate(100,ty)`),
@@ -30,7 +32,7 @@ impl<'a> ChartDrawer<'a> {
         // (`scale * wheel_scale`, like the source). Projected-house metadata
         // applies only to dual charts; chart-analysis metadata follows it for
         // both shapes, after the glyph centres have reached root space.
-        let svg = match style {
+        svg = match style {
             ChartStyle::Classic => charts::rebase_glyph_centers(&svg, growth, 100.0, wheel_ty),
             ChartStyle::Modern => charts::rebase_glyph_centers(
                 &svg,
@@ -39,8 +41,8 @@ impl<'a> ChartDrawer<'a> {
                 wheel_ty,
             ),
         };
-        let svg = self.inject_projected_house_metadata(&svg);
-        let svg = self.inject_analysis_metadata(&svg);
+        svg = self.inject_projected_house_metadata(&svg);
+        svg = self.inject_analysis_metadata(&svg);
         Ok(RenderedChart {
             svg,
             template: ChartTemplateName::Chart,
