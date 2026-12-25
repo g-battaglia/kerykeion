@@ -130,6 +130,11 @@ impl<'a, 'py> Provider<'a, 'py> {
 
 /// Supply separate tropical search and configured chart reads to Core.
 impl LunationEphemeris for Provider<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may not.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+    }
+
     /// Return the tropical longitudes used to solve for phase crossings.
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
         self.pair(jd, true)

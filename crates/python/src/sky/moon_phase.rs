@@ -531,22 +531,32 @@ impl EclipseSearchService for MoonBackend<'_, '_> {
             .map_err(callback_error)
     }
 }
+impl MoonBackend<'_, '_> {
+    /// Read the Sun then the Moon longitude, without reporting a failure.
+    fn sun_moon_pair(&self, jd: f64) -> PyResult<(f64, f64)> {
+        let sun = self.calculation(jd, self.config.sun, self.config.flags)?;
+        let moon = self.calculation(jd, self.config.moon, self.config.flags)?;
+        Ok((
+            *sun.first()
+                .ok_or_else(|| PyIndexError::new_err("Sun longitude is missing"))?,
+            *moon
+                .first()
+                .ok_or_else(|| PyIndexError::new_err("Moon longitude is missing"))?,
+        ))
+    }
+}
 impl LunationEphemeris for MoonBackend<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may not.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+    }
+    fn sun_moon_attempt(&self, jd: f64) -> Result<(f64, f64)> {
+        self.sun_moon_pair(jd).map_err(callback_error)
+    }
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
-        let result = (|| {
-            let sun = self.calculation(jd, self.config.sun, self.config.flags)?;
-            let moon = self.calculation(jd, self.config.moon, self.config.flags)?;
-            Ok((
-                *sun.first()
-                    .ok_or_else(|| PyIndexError::new_err("Sun longitude is missing"))?,
-                *moon
-                    .first()
-                    .ok_or_else(|| PyIndexError::new_err("Moon longitude is missing"))?,
-            ))
-        })();
         match self
             .handled(
-                result,
+                self.sun_moon_pair(jd),
                 "Lunar phase calculation failed (expected): %s",
                 "Unexpected error in lunar phase calculation: %s",
                 true,
