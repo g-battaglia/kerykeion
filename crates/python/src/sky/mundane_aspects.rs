@@ -16,6 +16,13 @@ use pyo3::exceptions::PyIndexError;
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyType};
 
+/// Selection of the ephemeris source, as in the public calculation flags.
+const FLG_SWIEPH: i32 = 2;
+/// Request for speeds along with positions.
+const FLG_SPEED: i32 = 256;
+/// Sidereal longitudes.
+const FLG_SIDEREAL: i32 = 65_536;
+
 struct Provider<'a, 'py> {
     captured: &'a CapturedEphe<'py>,
     positions: RefCell<Option<CapturedPositions<'a, 'py>>>,
@@ -113,6 +120,13 @@ impl<'a, 'py> Provider<'a, 'py> {
 }
 
 impl MundaneEphemeris for Provider<'_, '_> {
+    /// Only the unchanged native service, read as geocentric ecliptic longitudes.
+    /// The public scan accepts any flags, so other frames keep every read.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+            && self.captured.original("difdeg2n")
+            && self.flags.get() & !FLG_SIDEREAL == (FLG_SWIEPH | FLG_SPEED)
+    }
     fn lon_speed(&self, jd: f64, body: MundaneBody) -> Result<(f64, f64)> {
         self.read(jd, body.id.0)
     }
