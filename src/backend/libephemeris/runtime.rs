@@ -1191,10 +1191,13 @@ mod tests {
         assert!(actual.horizons_client().is_none());
         assert_eq!(actual.leb_files().len(), expected.leb_files().len());
         for (actual, expected) in actual.leb_files().iter().zip(expected.leb_files()) {
-            assert!(std::ptr::eq(
-                actual.bytes().unwrap(),
-                expected.bytes().unwrap()
-            ));
+            // An indexed image retains no bytes to compare, but both handles
+            // must own the same coefficient cache.
+            assert!(actual.bytes().is_err() && expected.bytes().is_err());
+            let (_, original_limit) = expected.chunk_cache_memory().unwrap();
+            actual.set_chunk_cache_byte_budget(12_345).unwrap();
+            assert_eq!(expected.chunk_cache_memory().unwrap().1, 12_345);
+            actual.set_chunk_cache_byte_budget(original_limit).unwrap();
         }
         // Raw overrides belong to each request, never to the promoted owner.
         assert_eq!(actual.observer(), expected.observer());
