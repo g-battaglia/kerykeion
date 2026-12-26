@@ -343,14 +343,17 @@ impl<'a> ChartDrawer<'a> {
             }
         }
         self.resolve_projected_info_row()?;
-        let svg = substitute_template(ChartTemplateName::WheelOnly.xml(), &values)?;
+        let mut svg = substitute_template(ChartTemplateName::WheelOnly.xml(), &values)?;
+        drop(values);
         // Classic wheel-local values rebase through the `translate(100,50)`
         // `wheel_only.xml` pins, then both metadata passes stamp the
         // finished markup — the source `generate_wheel_only_svg_string`
         // classic tail.
-        let svg = rebase_glyph_centers(&svg, 1.0, 100.0, 50.0);
-        let svg = self.inject_projected_house_metadata(&svg);
-        let svg = self.inject_analysis_metadata(&svg);
+        svg = rebase_glyph_centers(&svg, 1.0, 100.0, 50.0);
+        if self.data.chart_type().is_dual() {
+            svg = self.inject_projected_house_metadata(&svg);
+        }
+        svg = self.inject_analysis_metadata(&svg);
         Ok(RenderedChart {
             svg,
             template: ChartTemplateName::WheelOnly,
@@ -397,12 +400,15 @@ impl<'a> ChartDrawer<'a> {
         );
         self.resolve_projected_info_row()?;
         values.insert("makeModernHoroscope".to_owned(), self.modern_wheel_inner()?);
-        let svg = substitute_template(ChartTemplateName::ModernWheel.xml(), &values)?;
+        let mut svg = substitute_template(ChartTemplateName::ModernWheel.xml(), &values)?;
+        drop(values);
         // The modern wheel-only frame already is root space, so no rebase
         // runs here; both metadata passes still stamp the finished markup —
         // the source `generate_wheel_only_svg_string` modern tail.
-        let svg = self.inject_projected_house_metadata(&svg);
-        let svg = self.inject_analysis_metadata(&svg);
+        if self.data.chart_type().is_dual() {
+            svg = self.inject_projected_house_metadata(&svg);
+        }
+        svg = self.inject_analysis_metadata(&svg);
         Ok(RenderedChart {
             svg,
             template: ChartTemplateName::ModernWheel,
