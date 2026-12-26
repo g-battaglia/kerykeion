@@ -463,7 +463,7 @@ mod tests {
                     .unwrap()
             });
             assert!(first.0.is(&second.0));
-            assert!(first.0.is(&PyString::intern(py, "shared")));
+            assert!(first.0.is(PyString::intern(py, "shared")));
         });
     }
 }

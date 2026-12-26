@@ -114,12 +114,20 @@ class SearchLimitTests(unittest.TestCase):
                         2451545.0, 2451555.0, bodies, angles[1:], APPARENT_WITH_SPEED)
                     self.assertEqual(found, defined)
 
-    def test_heliocentric_void_search_keeps_its_range_error(self):
-        first, last, _ = coverage(1)
-        with self.assertRaises(Exception):
-            compute_void_windows(last - 132.5, last - 100.5, APPARENT_WITH_SPEED | ephe.FLG_HELCTR)
-        self.assertEqual(
-            len(compute_void_windows(last - 132.5, last - 100.5, APPARENT_WITH_SPEED)), 14)
+    def test_void_search_in_any_frame_matches_the_complete_search(self):
+        _, last, _ = coverage(1)
+
+        def outcome(flags):
+            try:
+                return compute_void_windows(last - 132.5, last - 100.5, flags)
+            except Exception as error:
+                return type(error), str(error)
+
+        for flags in (APPARENT_WITH_SPEED, APPARENT_WITH_SPEED | ephe.FLG_HELCTR):
+            with self.subTest(flags=flags):
+                found = outcome(flags)
+                with patch.object(ephe, "calc_ut", side_effect=ephe.calc_ut):
+                    self.assertEqual(found, outcome(flags))
 
     def test_planetary_hours_keep_the_error_of_the_coverage_end(self):
         _, last, _ = coverage(0)

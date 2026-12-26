@@ -168,7 +168,7 @@ fn collapse_one(root: &mut Element) -> bool {
             .chain(geometry)
         {
             if reference.get(key).is_empty()
-                && let Some(value) = attributes.get(*key).filter(|v| !v.is_empty())
+                && let Some(value) = attributes.get(key).filter(|v| !v.is_empty())
             {
                 reference.attrs.insert((*key).into(), value.clone());
             }

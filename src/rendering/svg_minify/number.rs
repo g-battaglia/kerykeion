@@ -163,7 +163,7 @@ impl SmallDecimal {
         let excess = decimal_length(magnitude).saturating_sub(digits as u32);
         let mut rounded = round_half_even(magnitude, excess);
         let mut exponent = i64::from(excess) - i64::from(self.scale);
-        while rounded % 10 == 0 {
+        while rounded.is_multiple_of(10) {
             rounded /= 10;
             exponent += 1;
         }

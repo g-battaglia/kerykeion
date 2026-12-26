@@ -1423,7 +1423,7 @@ fn colors(e: &mut Element) {
         _ => &[],
     };
     for key in properties {
-        if let Some(value) = e.attrs.get_mut(*key) {
+        if let Some(value) = e.attrs.get_mut(key) {
             let short = short_color(value);
             if short.len() < value.len() {
                 *value = short;
@@ -1872,13 +1872,13 @@ fn defaults(e: &mut Element, inherited: u128, source_profile: bool) -> Result<()
         _ => &[],
     };
     for key in coordinates {
-        if let Some(value) = e.attrs.get(*key) {
+        if let Some(value) = e.attrs.get(key) {
             let end = number_end(value.as_bytes(), 0);
             if end.is_some_and(|end| {
                 ["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&&value[end..])
                     && is_decimal_zero(&value[..end])
             }) {
-                e.attrs.remove(*key);
+                e.attrs.remove(key);
             }
         }
     }
