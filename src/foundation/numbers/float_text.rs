@@ -124,6 +124,13 @@ impl fmt::Display for FloatText {
 #[derive(Clone, Copy)]
 pub(crate) struct Fixed(pub(crate) f64);
 
+impl Fixed {
+    /// The text `format!("{value:.decimals$}")` gives, in one allocation.
+    pub(crate) fn with_decimals(self, decimals: usize) -> String {
+        format!("{self:.decimals$}")
+    }
+}
+
 /// Powers of ten for the precisions with an exact integer path.
 const POWERS_OF_TEN: [u64; 11] = [
     1,

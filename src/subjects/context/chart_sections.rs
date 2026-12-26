@@ -10,7 +10,7 @@ use crate::{
 };
 
 fn append(lines: &mut Vec<String>, value: String, prefix: &str) {
-    lines.extend(value.split('\n').map(|line| format!("{prefix}{line}")));
+    lines.extend(value.split('\n').map(|line| [prefix, line].concat()));
 }
 
 fn distribution(value: Distribution<'_>, elements: bool) -> String {
