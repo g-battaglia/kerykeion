@@ -224,7 +224,7 @@ impl LebPreparation {
 }
 
 /// Identifies the pinned dependency; this is not a numerical certification.
-pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@ecb69ef1a37cee908719e66de5c341dfdb60ea6d";
+pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@d4ccdff99bc4ada904d0fb705eca5bace3d48ca5";
 
 /// Live fixed-star catalog over the pinned engine table (no bound image needed).
 pub use catalog::{

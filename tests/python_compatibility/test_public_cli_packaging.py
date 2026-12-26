@@ -154,6 +154,17 @@ class NativeCliPackaging(unittest.TestCase):
                     )
                 manifest.write_text(original)
 
+    def test_release_refuses_an_unreleased_git_dependency(self):
+        from tools.release.prepare import require_published_dependencies
+
+        row = '[[package]]\nname = "engine"\nversion = "2.0.0"\nsource = "{}"\n'
+        workspace = '[[package]]\nname = "local"\nversion = "1.0.0"\n'
+        registry = "registry+https://github.com/rust-lang/crates.io-index"
+        require_published_dependencies((workspace + row.format(registry)).encode())
+        with self.assertRaisesRegex(ValueError, "engine 2.0.0"):
+            require_published_dependencies(
+                (workspace + row.format("git+https://example.invalid/engine?rev=1#1")).encode())
+
     def test_source_archive_requires_the_unmanifested_shared_sources(self):
         import io
         import tarfile
