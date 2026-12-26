@@ -51,7 +51,7 @@ mod rasters;
 pub use rasters::{RasterIo, embed as embed_svg_raster};
 mod entities;
 mod number;
-use number::Coordinate;
+use number::{Coordinate, SmallDecimal};
 mod document;
 mod dom;
 mod gradients;
@@ -560,6 +560,13 @@ fn decimal(value: &str) -> Result<BigDecimal, SvgMinifyError> {
 fn zero() -> BigDecimal {
     BigDecimal::from(0)
 }
+/// Whether a decimal token has value zero; malformed tokens do not.
+fn is_decimal_zero(value: &str) -> bool {
+    match SmallDecimal::parse(value) {
+        Some(number) => number.is_zero(),
+        None => decimal(value).ok() == Some(zero()),
+    }
+}
 /// Decimal exponent of the most significant digit (`123.4` has exponent 2).
 fn adjusted(value: &BigDecimal) -> i64 {
     if value == &zero() {
@@ -620,11 +627,15 @@ fn scour_length(value: &str, options: &SvgOptimizeOptions) -> String {
     if !["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&unit) {
         return value.into();
     }
+    let digits = options.integer("digits");
+    if let Some(number) = SmallDecimal::parse(&value[..end])
+        && let Some(mut short) = number.scour(false, digits)
+    {
+        short.push_str(unit);
+        return short;
+    }
     match decimal(&value[..end]) {
-        Ok(v) => format!(
-            "{}{unit}",
-            scour_number(&v, false, options.integer("digits"))
-        ),
+        Ok(v) => format!("{}{unit}", scour_number(&v, false, digits)),
         Err(_) => value.into(),
     }
 }
@@ -690,6 +701,7 @@ fn arity(cmd: char) -> usize {
 /// Parse path tokens and validate segment arities; malformed data stays unchanged.
 fn parse_path(input: &str, options: &SvgOptimizeOptions) -> Option<Vec<Command>> {
     let bytes = input.as_bytes();
+    let float = options.text("decimal_engine") == "float";
     let mut i = 0;
     let mut commands: Vec<Command> = Vec::new();
     while i < bytes.len() {
@@ -704,8 +716,7 @@ fn parse_path(input: &str, options: &SvgOptimizeOptions) -> Option<Vec<Command>>
             continue;
         }
         let end = number_end(bytes, i)?;
-        let value =
-            Coordinate::parse(&input[i..end], options.text("decimal_engine") == "float").ok()?;
+        let value = Coordinate::parse(&input[i..end], float).ok()?;
         commands.last_mut()?.1.push(value);
         i = end;
     }
@@ -821,9 +832,9 @@ fn remove_empty_segments(path: &mut Vec<Command>, visible_caps: bool) {
         let mut filtered = data[..start].to_vec();
         for part in data[start..].chunks(n) {
             let empty = if *c == 'a' {
-                part[5] == Coordinate::from(0) && part[6] == Coordinate::from(0)
+                part[5].is_zero() && part[6].is_zero()
             } else {
-                part.iter().all(|n| n == &Coordinate::from(0))
+                part.iter().all(Coordinate::is_zero)
             };
             if !empty {
                 filtered.extend_from_slice(part);
@@ -848,7 +859,7 @@ fn remove_empty_segments(path: &mut Vec<Command>, visible_caps: bool) {
             }
             if anchored {
                 anchored = false;
-            } else if path[i].1[0] == Coordinate::from(0) && path[i].1[1] == Coordinate::from(0) {
+            } else if path[i].1[0].is_zero() && path[i].1[1].is_zero() {
                 path[i].0 = 'l';
                 path[i].1.drain(..2);
             }
@@ -867,8 +878,12 @@ fn straight_curves(path: Vec<Command>) -> Result<Vec<Command>, SvgMinifyError> {
         }
         let mut pending = Vec::new();
         for d in data.chunks(6) {
-            let straight = if d[4] == Coordinate::from(0) {
-                d[0] == Coordinate::from(0) && d[2] == Coordinate::from(0)
+            let straight = if d[4].is_zero() {
+                d[0].is_zero() && d[2].is_zero()
+            } else if number::surely_off_line(&d[4], &d[5], &d[0], &d[1])
+                || number::surely_off_line(&d[4], &d[5], &d[2], &d[3])
+            {
+                false
             } else {
                 let slope = coordinate_context(&d[5] / &d[4])?;
                 d[1] == coordinate_context(&slope * &d[0])?
@@ -920,9 +935,9 @@ fn shorthand_commands(path: Vec<Command>) -> Result<Vec<Command>, SvgMinifyError
             let start = if c == 'm' { 2 } else { 0 };
             let mut pending = data[..start].to_vec();
             for d in data[start..].chunks(2) {
-                let next = if d[0] == Coordinate::from(0) {
+                let next = if d[0].is_zero() {
                     Some(('v', d[1].clone()))
-                } else if d[1] == Coordinate::from(0) {
+                } else if d[1].is_zero() {
                     Some(('h', d[0].clone()))
                 } else {
                     None
@@ -992,12 +1007,13 @@ fn same_direction(
     d: &Coordinate,
     digits: i64,
 ) -> Result<bool, SvgMinifyError> {
-    if !same_sign(a, c)
-        || !same_sign(b, d)
-        || a == &Coordinate::from(0)
-        || c == &Coordinate::from(0)
-    {
+    if !same_sign(a, c) || !same_sign(b, d) || a.is_zero() || c.is_zero() {
         return Ok(false);
+    }
+    if digits == 5
+        && let Some(same) = number::clearly_same_slope(a, b, c, d)
+    {
+        return Ok(same);
     }
     let sum = if a.is_float() || b.is_float() || c.is_float() || d.is_float() {
         let first = coordinate_context(Coordinate::from(1) + coordinate_context(b / a)?)?;
@@ -1071,6 +1087,9 @@ fn serialize_path(
     options: &SvgOptimizeOptions,
 ) -> Result<String, SvgMinifyError> {
     let mut result = String::new();
+    let workaround = options.flag("renderer_workaround");
+    let digits = options.integer("digits");
+    let control_digits = options.integer("cdigits");
     for Command(c, data) in path {
         result.push(*c);
         let mut previous = String::new();
@@ -1080,18 +1099,12 @@ fn serialize_path(
                 's' | 'q' => i % 4 < 2,
                 _ => false,
             };
-            let current = scour_number(
-                &value.output_decimal()?,
-                options.flag("renderer_workaround"),
-                options.integer(if control { "cdigits" } else { "digits" }),
-            );
+            let current = value.scour(workaround, if control { control_digits } else { digits })?;
             if i > 0
                 && (current.as_bytes()[0].is_ascii_digit()
                     || (current.starts_with('.') && !previous.contains(['.', 'e']))
-                    || (options.flag("renderer_workaround")
-                        && current.starts_with('-')
-                        && previous.contains('e')))
-                && (options.flag("renderer_workaround")
+                    || (workaround && current.starts_with('-') && previous.contains('e')))
+                && (workaround
                     || !c.eq_ignore_ascii_case(&'a')
                     || ![3, 4].contains(&((i - 1) % 7)))
             {
@@ -1243,7 +1256,7 @@ fn repair_style(
     let mut remove = Vec::new();
     if map
         .get("opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v))
     {
         remove.extend([
             "fill",
@@ -1277,13 +1290,13 @@ fn repair_style(
     }
     if map
         .get("fill-opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v))
     {
         remove.extend(["fill", "fill-rule"]);
     }
     if map
         .get("stroke-opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v))
     {
         remove.extend([
             "stroke",
@@ -1296,7 +1309,7 @@ fn repair_style(
     }
     if map
         .get("stroke-width")
-        .is_some_and(|v| decimal(v.trim_end_matches("px")).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v.trim_end_matches("px")))
     {
         remove.extend([
             "stroke",
@@ -1800,7 +1813,7 @@ fn defaults(
             let end = number_end(value.as_bytes(), 0);
             if end.is_some_and(|end| {
                 ["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&&value[end..])
-                    && decimal(&value[..end]).ok() == Some(zero())
+                    && is_decimal_zero(&value[..end])
             }) {
                 e.attrs.remove(key);
             }
@@ -1858,6 +1871,7 @@ fn parse_transforms(
     options: &SvgOptimizeOptions,
 ) -> Option<Vec<(String, Vec<Coordinate>)>> {
     let mut remaining = value.trim();
+    let float = options.text("decimal_engine") == "float";
     let mut out = Vec::new();
     while !remaining.is_empty() {
         let open = remaining.find('(')?;
@@ -1875,13 +1889,7 @@ fn parse_transforms(
             if end > close {
                 return None;
             }
-            data.push(
-                Coordinate::parse(
-                    &remaining[i..end],
-                    options.text("decimal_engine") == "float",
-                )
-                .ok()?,
-            );
+            data.push(Coordinate::parse(&remaining[i..end], float).ok()?);
             i = end;
         }
         let valid = match name {
@@ -2082,6 +2090,7 @@ fn transforms(
             && let Some(mut data) = parse_transforms(&old, options)
         {
             simplify_transforms(&mut data, source_profile)?;
+            let digits = options.integer("digits");
             let optimized = data
                 .iter()
                 .map(|(name, args)| {
@@ -2091,9 +2100,7 @@ fn transforms(
                             .map(|v| if v.is_negative_zero() {
                                 Ok("-0".to_owned())
                             } else {
-                                v.output_decimal().map(|value| {
-                                    scour_number(&value, false, options.integer("digits"))
-                                })
+                                v.scour(false, digits)
                             })
                             .collect::<Result<Vec<_>, SvgMinifyError>>()?
                             .join(" ")

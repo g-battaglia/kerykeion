@@ -12,11 +12,217 @@ use bigdecimal::{
 };
 use std::{cmp::Ordering, num::NonZeroU64, ops, str::FromStr};
 
+/// Largest coefficient (exclusive) held by [`SmallDecimal`]: ten to the working
+/// precision. Every smaller coefficient has at most that many digits, so the
+/// working-context rounding of the value is the identity.
+const COEFFICIENT_LIMIT: u128 = 10u128.pow(super::WORK_PRECISION as u32);
+
+/// Largest scale admitted for integer arithmetic, enough for chart coordinates.
+const SCALE_LIMIT: u32 = 28;
+
+/// The exact value `coefficient * 10^-scale`, a cheap form of [`BigDecimal`].
+///
+/// Every operation either returns the exact result within the limits above or
+/// `None`; callers then repeat it with [`BigDecimal`], so no digit is lost.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct SmallDecimal {
+    coefficient: i128,
+    scale: u32,
+}
+
+impl SmallDecimal {
+    /// Admit only results on which the working context is the identity.
+    fn admitted(coefficient: i128, scale: u32) -> Option<Self> {
+        (coefficient.unsigned_abs() < COEFFICIENT_LIMIT && scale <= SCALE_LIMIT)
+            .then_some(Self { coefficient, scale })
+    }
+
+    /// Parse `[+-]digits[.digits]`. Exponents and other spellings return `None`
+    /// and stay with the [`BigDecimal`] parser, which also owns their errors.
+    pub(super) fn parse(text: &str) -> Option<Self> {
+        let bytes = text.as_bytes();
+        let (negative, digits) = match bytes.first()? {
+            b'-' => (true, &bytes[1..]),
+            b'+' => (false, &bytes[1..]),
+            _ => (false, bytes),
+        };
+        if digits.len() > super::WORK_PRECISION as usize || digits.last()? == &b'.' {
+            return None;
+        }
+        let mut coefficient = 0u128;
+        let mut point = None;
+        for (index, byte) in digits.iter().enumerate() {
+            match byte {
+                b'0'..=b'9' => coefficient = coefficient * 10 + u128::from(byte - b'0'),
+                b'.' if point.is_none() => point = Some(index),
+                _ => return None,
+            }
+        }
+        let scale = point.map_or(0, |index| digits.len() - index - 1) as u32;
+        let coefficient = i128::try_from(coefficient).ok()?;
+        Self::admitted(if negative { -coefficient } else { coefficient }, scale)
+    }
+
+    fn integer(value: i64) -> Self {
+        Self {
+            coefficient: i128::from(value),
+            scale: 0,
+        }
+    }
+
+    pub(super) fn is_zero(self) -> bool {
+        self.coefficient == 0
+    }
+
+    /// Binary64 value within a few units in the last place.
+    fn approximate(self) -> f64 {
+        self.coefficient as f64 / 10f64.powi(self.scale as i32)
+    }
+
+    pub(super) fn to_big(self) -> BigDecimal {
+        BigDecimal::new(self.coefficient.into(), i64::from(self.scale))
+    }
+
+    /// Both coefficients at the larger scale, unless that exceeds the integers.
+    fn aligned(self, other: Self) -> Option<(i128, i128, u32)> {
+        let scale = self.scale.max(other.scale);
+        let raise = |value: Self| {
+            value
+                .coefficient
+                .checked_mul(10i128.pow(scale - value.scale))
+        };
+        Some((raise(self)?, raise(other)?, scale))
+    }
+
+    fn add(self, other: Self) -> Option<Self> {
+        let (a, b, scale) = self.aligned(other)?;
+        Self::admitted(a.checked_add(b)?, scale)
+    }
+
+    fn sub(self, other: Self) -> Option<Self> {
+        let (a, b, scale) = self.aligned(other)?;
+        Self::admitted(a.checked_sub(b)?, scale)
+    }
+
+    fn mul(self, other: Self) -> Option<Self> {
+        Self::admitted(
+            self.coefficient.checked_mul(other.coefficient)?,
+            self.scale + other.scale,
+        )
+    }
+
+    /// Division rarely terminates; its rounding belongs to [`BigDecimal`].
+    fn div(self, _: Self) -> Option<Self> {
+        None
+    }
+
+    /// Remainder with the dividend's sign, as in [`BigDecimal`].
+    fn rem(self, other: Self) -> Option<Self> {
+        let (a, b, scale) = self.aligned(other)?;
+        Self::admitted(a.checked_rem(b)?, scale)
+    }
+
+    fn compare(self, other: Self) -> Option<Ordering> {
+        let (a, b, _) = self.aligned(other)?;
+        Some(a.cmp(&b))
+    }
+
+    /// Spell the value under [`super::scour_number`]'s rule, in integers.
+    ///
+    /// Returns `None` outside the usual precisions, where the shared decimal
+    /// implementation computes the same text.
+    pub(super) fn scour(self, workaround: bool, digits: i64) -> Option<String> {
+        if !(1..=18).contains(&digits) {
+            return None;
+        }
+        if self.is_zero() {
+            return Some("0".to_owned());
+        }
+        let magnitude = self.coefficient.unsigned_abs();
+        // Round to the significant digits, then drop trailing zeros.
+        let excess = decimal_length(magnitude).saturating_sub(digits as u32);
+        let mut rounded = round_half_even(magnitude, excess);
+        let mut exponent = i64::from(excess) - i64::from(self.scale);
+        while rounded % 10 == 0 {
+            rounded /= 10;
+            exponent += 1;
+        }
+        // Requantize the original value at the rounded scale, at least zero.
+        let scale = u32::try_from((-exponent).max(0)).ok()?;
+        let requantized = round_half_even(magnitude, self.scale - scale);
+        let mut plain = String::with_capacity(32);
+        if self.coefficient < 0 {
+            plain.push('-');
+        }
+        push_decimal(&mut plain, requantized, scale, workaround);
+        if plain.len() > 3 {
+            let length = decimal_length(rounded);
+            let scientific = i64::from(length) - 1 + exponent;
+            let mut text = String::with_capacity(16);
+            if self.coefficient < 0 {
+                text.push('-');
+            }
+            push_decimal(&mut text, rounded, length - 1, true);
+            text.push('e');
+            text.push_str(&scientific.to_string());
+            if text.len() < plain.len() {
+                return Some(text);
+            }
+        }
+        Some(plain)
+    }
+}
+
+/// Number of decimal digits in a nonzero integer.
+fn decimal_length(value: u128) -> u32 {
+    value.ilog10() + 1
+}
+
+/// Divide by `10^places`, rounding an exact half to the even neighbour.
+fn round_half_even(value: u128, places: u32) -> u128 {
+    if places == 0 {
+        return value;
+    }
+    let unit = 10u128.pow(places);
+    let (quotient, remainder) = (value / unit, value % unit);
+    let up = match (remainder * 2).cmp(&unit) {
+        Ordering::Less => false,
+        Ordering::Equal => quotient % 2 == 1,
+        Ordering::Greater => true,
+    };
+    quotient + u128::from(up)
+}
+
+/// Append `value * 10^-scale` with exactly `scale` decimals. `leading_zero`
+/// keeps the zero before the point of a value smaller than one.
+fn push_decimal(out: &mut String, value: u128, scale: u32, leading_zero: bool) {
+    let digits = value.to_string();
+    let scale = scale as usize;
+    if scale == 0 {
+        out.push_str(&digits);
+    } else if digits.len() > scale {
+        let (whole, fraction) = digits.split_at(digits.len() - scale);
+        out.push_str(whole);
+        out.push('.');
+        out.push_str(fraction);
+    } else {
+        if leading_zero {
+            out.push('0');
+        }
+        out.push('.');
+        out.extend(std::iter::repeat_n('0', scale - digits.len()));
+        out.push_str(&digits);
+    }
+}
+
 /// Operands retain their selected engine. Integer constants are shared by both
 /// modes, as Python int operands are; unlike mixed Decimal/float arithmetic,
 /// adding these constants is allowed in either mode.
 #[derive(Clone, Debug)]
 pub(super) enum Coordinate {
+    /// Exact decimal within the working precision, computed in integers.
+    Small(SmallDecimal),
+    /// Exact decimal whose digits exceed the integer representation.
     Decimal(BigDecimal),
     /// Decimal lexical negative zero, retained for SVG serialization.
     NegativeZero,
@@ -33,6 +239,12 @@ impl Coordinate {
             text.parse::<f64>()
                 .map(Self::Float)
                 .map_err(|_| SvgMinifyError(format!("invalid float {text:?}")))
+        } else if let Some(value) = SmallDecimal::parse(text) {
+            Ok(if value.is_zero() && text.starts_with('-') {
+                Self::NegativeZero
+            } else {
+                Self::Small(value)
+            })
         } else {
             BigDecimal::from_str(text)
                 .map(|value| {
@@ -65,6 +277,7 @@ impl Coordinate {
             Self::Float(n) => Ok(*n),
             Self::NegativeZero => Ok(-0.0),
             Self::Integer(n) => Ok(*n as f64),
+            Self::Small(n) => Self::Decimal(n.to_big()).to_float(),
             Self::Decimal(n) => n.to_f64().ok_or_else(|| {
                 SvgMinifyError("SVG coordinate cannot be converted to float".into())
             }),
@@ -97,6 +310,7 @@ impl Coordinate {
     /// silently become fabricated SVG numbers.
     pub(super) fn output_decimal(&self) -> Result<BigDecimal, SvgMinifyError> {
         match self {
+            Self::Small(n) => Ok(n.to_big()),
             Self::Decimal(n) => Ok(n.clone()),
             Self::NegativeZero => Ok(BigDecimal::from(0)),
             Self::Integer(n) => Ok(BigDecimal::from(*n)),
@@ -109,16 +323,52 @@ impl Coordinate {
         }
     }
 
+    /// Exact integer form of a decimal operand, when it is within the limits.
+    pub(super) fn small(&self) -> Option<SmallDecimal> {
+        match self {
+            Self::Small(value) => Some(*value),
+            Self::Integer(value) => Some(SmallDecimal::integer(*value)),
+            Self::NegativeZero => Some(SmallDecimal::integer(0)),
+            Self::Decimal(_) | Self::Float(_) => None,
+        }
+    }
+
+    /// Whether the operand equals zero, without building a second operand.
+    pub(super) fn is_zero(&self) -> bool {
+        match self.small() {
+            Some(value) => value.is_zero(),
+            None => self == &Self::Integer(0),
+        }
+    }
+
+    /// Spell the operand under the parent's shortest-number rule.
+    pub(super) fn scour(&self, workaround: bool, digits: i64) -> Result<String, SvgMinifyError> {
+        if let Some(text) = self.small().and_then(|value| value.scour(workaround, digits)) {
+            return Ok(text);
+        }
+        Ok(super::scour_number(
+            &self.output_decimal()?,
+            workaround,
+            digits,
+        ))
+    }
+
     /// Compare exact values without casting a Decimal to a rounded binary64.
     /// Float NaN has no ordering, as in Python; infinities bound finite values.
     fn compare(&self, other: &Self) -> Option<Ordering> {
         fn decimal(n: &Coordinate) -> Option<BigDecimal> {
             match n {
+                Coordinate::Small(n) => Some(n.to_big()),
                 Coordinate::Decimal(n) => Some(n.clone()),
                 Coordinate::NegativeZero => Some(BigDecimal::from(0)),
                 Coordinate::Integer(n) => Some(BigDecimal::from(*n)),
                 Coordinate::Float(n) => BigDecimal::from_f64(*n),
             }
+        }
+        if let (Some(a), Some(b)) = (self.small(), other.small())
+            && let Some(ordering) = a.compare(b)
+        {
+            return Some(ordering);
         }
         match (self, other) {
             (Self::Float(a), Self::Float(b)) => a.partial_cmp(b),
@@ -138,6 +388,50 @@ impl Coordinate {
             }
             _ => decimal(self)?.partial_cmp(&decimal(other)?),
         }
+    }
+}
+
+/// Whether `(x, y)` is certainly not on the line from the origin to `(dx, dy)`.
+///
+/// The exact test compares `y` with `dy / dx * x`, rounded twice to the working
+/// precision. Binary64 cross products carry about 16 digits, so a relative gap
+/// above `1e-9` proves inequality. `false` only means that the exact test decides.
+pub(super) fn surely_off_line(
+    dx: &Coordinate,
+    dy: &Coordinate,
+    x: &Coordinate,
+    y: &Coordinate,
+) -> bool {
+    let (Some(dx), Some(dy), Some(x), Some(y)) = (dx.small(), dy.small(), x.small(), y.small())
+    else {
+        return false;
+    };
+    let on_line = dy.approximate() * x.approximate();
+    let actual = y.approximate() * dx.approximate();
+    (on_line - actual).abs() > 1e-9 * (on_line.abs() + actual.abs())
+}
+
+/// Decide `round_5(1 + b/a - d/c) == 1` when binary64 is clearly conclusive.
+///
+/// The rounded sum is one exactly when `b/a - d/c` lies in `[-5e-6, 5e-5]`
+/// (both ends included, by half-even rounding). `None` leaves values near an end
+/// to the exact decimal computation. `a` and `c` are nonzero.
+pub(super) fn clearly_same_slope(
+    a: &Coordinate,
+    b: &Coordinate,
+    c: &Coordinate,
+    d: &Coordinate,
+) -> Option<bool> {
+    let first = b.small()?.approximate() / a.small()?.approximate();
+    let second = d.small()?.approximate() / c.small()?.approximate();
+    let difference = first - second;
+    let margin = 1e-12 * (1.0 + first.abs() + second.abs());
+    if difference > -5e-6 + margin && difference < 5e-5 - margin {
+        Some(true)
+    } else if difference < -5e-6 - margin || difference > 5e-5 + margin {
+        Some(false)
+    } else {
+        None
     }
 }
 
@@ -172,10 +466,17 @@ macro_rules! arithmetic {
             type Output = Result<Coordinate, SvgMinifyError>;
             fn $method(self, rhs: &Coordinate) -> Self::Output {
                 use Coordinate::*;
-                if $division && rhs == &Integer(0) {
+                if $division && rhs.is_zero() {
                     return Err(SvgMinifyError("division or modulo by zero in SVG coordinate arithmetic".into()));
                 }
+                if let (Some(a), Some(b)) = (self.small(), rhs.small())
+                    && let Some(value) = a.$method(b)
+                {
+                    return Ok(Small(value));
+                }
                 match (self, rhs) {
+                    (Small(a), _) => (&Decimal(a.to_big())).$method(rhs),
+                    (_, Small(b)) => self.$method(&Decimal(b.to_big())),
                     (NegativeZero, _) => (&Decimal(BigDecimal::from(0))).$method(rhs),
                     (_, NegativeZero) => self.$method(&Decimal(BigDecimal::from(0))),
                     (Float(a), Float(b)) => Ok(Float(a $operator b)),
@@ -215,6 +516,10 @@ impl ops::Neg for &Coordinate {
         match self {
             Coordinate::Float(n) => Coordinate::Float(-n),
             Coordinate::NegativeZero => Coordinate::Decimal(BigDecimal::from(0)),
+            Coordinate::Small(n) => Coordinate::Small(SmallDecimal {
+                coefficient: -n.coefficient,
+                scale: n.scale,
+            }),
             Coordinate::Decimal(n) => Coordinate::Decimal(-n),
             Coordinate::Integer(n) => Coordinate::Decimal(-BigDecimal::from(*n)),
         }
@@ -224,6 +529,89 @@ impl ops::Neg for &Coordinate {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Deterministic decimal tokens near rounding ties and digit limits.
+    fn tokens() -> Vec<String> {
+        let mut state = 7u64;
+        let mut next = |bound: u64| {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (state >> 33) % bound
+        };
+        let mut out: Vec<String> = [
+            "0", "-0", "+0", "0.0", "-0.000", "1", "-1", "+1", ".5", "-.5", "+.5", "360", "270",
+            "-90", "99999.5", "999995", "0.000099999500", "1000000", "12345.5", "12344.5",
+            "0.00001", "100000000000000000000000000", "9999999999999999999999999999",
+        ]
+        .map(str::to_owned)
+        .into();
+        for _ in 0..1500 {
+            let mut token = ["", "-", "+"][next(3) as usize].to_owned();
+            for _ in 0..next(12) {
+                token.push_str(["0", "9", "5", "1", "4", "7"][next(6) as usize]);
+            }
+            token.push_str(["0", "5", "2"][next(3) as usize]);
+            let decimals = next(18);
+            if decimals > 0 {
+                token.push('.');
+                for _ in 0..decimals {
+                    token.push_str(["0", "0", "9", "5", "3", "8"][next(6) as usize]);
+                }
+            }
+            out.push(token);
+        }
+        out
+    }
+
+    #[test]
+    fn integer_decimals_spell_like_the_decimal_formatter() {
+        for token in tokens() {
+            let big = BigDecimal::from_str(&token).unwrap();
+            let Some(small) = SmallDecimal::parse(&token) else {
+                continue;
+            };
+            assert_eq!(small.to_big(), big, "{token}");
+            for digits in [1, 2, 3, 5, 8, 18] {
+                for workaround in [false, true] {
+                    assert_eq!(
+                        small.scour(workaround, digits).unwrap(),
+                        super::super::scour_number(&big, workaround, digits),
+                        "{token} at {digits}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn integer_arithmetic_matches_rounded_decimals() {
+        let tokens = tokens();
+        for (index, first) in tokens.iter().enumerate() {
+            let second = &tokens[(index * 7 + 3) % tokens.len()];
+            let (Some(a), Some(b)) = (SmallDecimal::parse(first), SmallDecimal::parse(second))
+            else {
+                continue;
+            };
+            let (x, y) = (a.to_big(), b.to_big());
+            for (small, big) in [
+                (a.add(b), &x + &y),
+                (a.sub(b), &x - &y),
+                (a.mul(b), &x * &y),
+            ] {
+                if let Some(small) = small {
+                    assert_eq!(small.to_big(), big, "{first} {second}");
+                    assert_eq!(small.to_big(), round_context(big), "{first} {second}");
+                }
+            }
+            if !b.is_zero()
+                && let Some(small) = a.rem(b)
+            {
+                assert_eq!(small.to_big(), &x % &y, "{first} {second}");
+            }
+            if let Some(ordering) = a.compare(b) {
+                assert_eq!(ordering, x.cmp(&y), "{first} {second}");
+            }
+        }
+    }
 
     #[test]
     fn selected_float_arithmetic_returns_to_the_existing_decimal_formatter() {
