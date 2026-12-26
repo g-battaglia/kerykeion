@@ -20,6 +20,17 @@ const COEFFICIENT_LIMIT: u128 = 10u128.pow(super::WORK_PRECISION as u32);
 /// Largest scale admitted for integer arithmetic, enough for chart coordinates.
 const SCALE_LIMIT: u32 = 28;
 
+/// Powers of ten up to the largest scale difference.
+const POWERS: [i128; SCALE_LIMIT as usize + 1] = {
+    let mut powers = [1; SCALE_LIMIT as usize + 1];
+    let mut index = 1;
+    while index < powers.len() {
+        powers[index] = powers[index - 1] * 10;
+        index += 1;
+    }
+    powers
+};
+
 /// The exact value `coefficient * 10^-scale`, a cheap form of [`BigDecimal`].
 ///
 /// Every operation either returns the exact result within the limits above or
@@ -49,17 +60,21 @@ impl SmallDecimal {
         if digits.len() > super::WORK_PRECISION as usize || digits.last()? == &b'.' {
             return None;
         }
-        let mut coefficient = 0u128;
+        let mut coefficient = 0u64;
         let mut point = None;
         for (index, byte) in digits.iter().enumerate() {
             match byte {
-                b'0'..=b'9' => coefficient = coefficient * 10 + u128::from(byte - b'0'),
+                b'0'..=b'9' => {
+                    coefficient = coefficient
+                        .checked_mul(10)?
+                        .checked_add(u64::from(byte - b'0'))?;
+                }
                 b'.' if point.is_none() => point = Some(index),
                 _ => return None,
             }
         }
         let scale = point.map_or(0, |index| digits.len() - index - 1) as u32;
-        let coefficient = i128::try_from(coefficient).ok()?;
+        let coefficient = i128::from(coefficient);
         Self::admitted(if negative { -coefficient } else { coefficient }, scale)
     }
 
@@ -89,7 +104,7 @@ impl SmallDecimal {
         let raise = |value: Self| {
             value
                 .coefficient
-                .checked_mul(10i128.pow(scale - value.scale))
+                .checked_mul(POWERS[(scale - value.scale) as usize])
         };
         Some((raise(self)?, raise(other)?, scale))
     }
@@ -119,7 +134,11 @@ impl SmallDecimal {
     /// Remainder with the dividend's sign, as in [`BigDecimal`].
     fn rem(self, other: Self) -> Option<Self> {
         let (a, b, scale) = self.aligned(other)?;
-        Self::admitted(a.checked_rem(b)?, scale)
+        let remainder = match (i64::try_from(a), i64::try_from(b)) {
+            (Ok(a), Ok(b)) => i128::from(a.checked_rem(b)?),
+            _ => a.checked_rem(b)?,
+        };
+        Self::admitted(remainder, scale)
     }
 
     fn compare(self, other: Self) -> Option<Ordering> {
@@ -138,7 +157,8 @@ impl SmallDecimal {
         if self.is_zero() {
             return Some("0".to_owned());
         }
-        let magnitude = self.coefficient.unsigned_abs();
+        // Machine-word divisions are much faster and cover chart coordinates.
+        let magnitude = u64::try_from(self.coefficient.unsigned_abs()).ok()?;
         // Round to the significant digits, then drop trailing zeros.
         let excess = decimal_length(magnitude).saturating_sub(digits as u32);
         let mut rounded = round_half_even(magnitude, excess);
@@ -174,28 +194,31 @@ impl SmallDecimal {
 }
 
 /// Number of decimal digits in a nonzero integer.
-fn decimal_length(value: u128) -> u32 {
+fn decimal_length(value: u64) -> u32 {
     value.ilog10() + 1
 }
 
 /// Divide by `10^places`, rounding an exact half to the even neighbour.
-fn round_half_even(value: u128, places: u32) -> u128 {
+fn round_half_even(value: u64, places: u32) -> u64 {
     if places == 0 {
         return value;
     }
-    let unit = 10u128.pow(places);
+    let Some(unit) = 10u64.checked_pow(places) else {
+        // An overflowing unit is more than twice any word, so nothing remains.
+        return 0;
+    };
     let (quotient, remainder) = (value / unit, value % unit);
-    let up = match (remainder * 2).cmp(&unit) {
+    let up = match remainder.cmp(&(unit - remainder)) {
         Ordering::Less => false,
         Ordering::Equal => quotient % 2 == 1,
         Ordering::Greater => true,
     };
-    quotient + u128::from(up)
+    quotient + u64::from(up)
 }
 
 /// Append `value * 10^-scale` with exactly `scale` decimals. `leading_zero`
 /// keeps the zero before the point of a value smaller than one.
-fn push_decimal(out: &mut String, value: u128, scale: u32, leading_zero: bool) {
+fn push_decimal(out: &mut String, value: u64, scale: u32, leading_zero: bool) {
     let digits = value.to_string();
     let scale = scale as usize;
     if scale == 0 {
@@ -343,7 +366,10 @@ impl Coordinate {
 
     /// Spell the operand under the parent's shortest-number rule.
     pub(super) fn scour(&self, workaround: bool, digits: i64) -> Result<String, SvgMinifyError> {
-        if let Some(text) = self.small().and_then(|value| value.scour(workaround, digits)) {
+        if let Some(text) = self
+            .small()
+            .and_then(|value| value.scour(workaround, digits))
+        {
             return Ok(text);
         }
         Ok(super::scour_number(
@@ -534,13 +560,35 @@ mod tests {
     fn tokens() -> Vec<String> {
         let mut state = 7u64;
         let mut next = |bound: u64| {
-            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            state = state
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (state >> 33) % bound
         };
         let mut out: Vec<String> = [
-            "0", "-0", "+0", "0.0", "-0.000", "1", "-1", "+1", ".5", "-.5", "+.5", "360", "270",
-            "-90", "99999.5", "999995", "0.000099999500", "1000000", "12345.5", "12344.5",
-            "0.00001", "100000000000000000000000000", "9999999999999999999999999999",
+            "0",
+            "-0",
+            "+0",
+            "0.0",
+            "-0.000",
+            "1",
+            "-1",
+            "+1",
+            ".5",
+            "-.5",
+            "+.5",
+            "360",
+            "270",
+            "-90",
+            "99999.5",
+            "999995",
+            "0.000099999500",
+            "1000000",
+            "12345.5",
+            "12344.5",
+            "0.00001",
+            "100000000000000000000000000",
+            "9999999999999999999999999999",
         ]
         .map(str::to_owned)
         .into();

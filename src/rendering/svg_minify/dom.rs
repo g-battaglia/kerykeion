@@ -5,12 +5,14 @@
 //! coordinate lexer, inheritance table and reference traversal, not another
 //! parser or optimizer. All sizes here are SVG user units, never astronomy.
 
-use super::{Element, INHERITABLE, Node, SvgMinifyError, SvgOptimizeOptions, number_end};
+use super::{
+    Attributes, Element, INHERITABLE, Node, SvgMinifyError, SvgOptimizeOptions, number_end,
+};
 use bigdecimal::{BigDecimal, num_traits::FromPrimitive};
 use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
-const SVG: &str = "http://www.w3.org/2000/svg";
+pub(super) const SVG: &str = "http://www.w3.org/2000/svg";
 const XLINK: &str = "http://www.w3.org/1999/xlink";
 /// URI admission follows the dependency's unwanted_ns declaration, independent
 /// of the prefixes selected by an editor or by a nested namespace binding.
@@ -40,7 +42,7 @@ fn namespace_scope<'a>(e: &Element, inherited: &'a Namespaces) -> Cow<'a, Namesp
         return Cow::Borrowed(inherited);
     }
     let mut scope = inherited.clone();
-    for (key, value) in &e.attrs {
+    for (key, value) in e.attrs.iter() {
         if key == "xmlns" {
             scope.insert(String::new(), value.clone());
         } else if let Some(prefix) = key.strip_prefix("xmlns:") {
@@ -79,6 +81,16 @@ pub(super) fn editor_data(root: &mut Element) {
             }
             true
         });
+    }
+    /// Every removal needs an editor URI: as a declaration for scoped names, or
+    /// as a root attribute value.
+    fn mentions_editor(e: &Element) -> bool {
+        e.attrs.iter().any(|(_, value)| {
+            value.starts_with("http://") && EDITOR_NAMESPACES.contains(&value.as_str())
+        }) || e.elements().any(mentions_editor)
+    }
+    if !mentions_editor(root) {
+        return;
     }
     remove(root, &Namespaces::new());
     root.attrs
@@ -191,7 +203,7 @@ pub(super) fn create_groups(root: &mut Element) {
                     Node::Element(Element {
                         name: "g".into(),
                         namespace: SVG.into(),
-                        attrs: BTreeMap::new(),
+                        attrs: Attributes::default(),
                         children,
                     }),
                 );
@@ -242,7 +254,7 @@ pub(super) fn visit_references(
         let mut emit = |id: &str| found(id, path);
         match mode {
             ReferenceMode::Legacy => {
-                for (key, value) in &e.attrs {
+                for (key, value) in e.attrs.iter() {
                     if key.ends_with("href")
                         && let Some(id) = value.strip_prefix('#')
                     {
@@ -276,7 +288,7 @@ pub(super) fn visit_references(
                     }
                     return;
                 }
-                for (key, value) in &e.attrs {
+                for (key, value) in e.attrs.iter() {
                     if key.rsplit(':').next() == Some("href")
                         && namespace(key, &scope, true) == XLINK
                         && let Some(id) = value.strip_prefix('#').filter(|id| !id.is_empty())
@@ -641,7 +653,7 @@ fn rename_references(root: &mut Element, path: &[usize], from: &str, to: &str) -
                 && namespace(key, &scope, true) == XLINK
                 && *value == &format!("#{from}")
         })
-        .map(|(key, _)| key.clone())
+        .map(|(key, _)| key.to_owned())
         .collect();
     for key in hrefs {
         e.attrs.remove(&key);
