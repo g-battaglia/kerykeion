@@ -174,6 +174,7 @@ pub(crate) use layout::{
 };
 
 mod primitives;
+pub(crate) use primitives::svg_float;
 pub use primitives::{
     NativeSvgResources, RasterIo, SvgMinifyError, SvgOptimizeOptions, SvgOptionValue,
     SvgRasterError, SvgRasterFile, SvgRasterUrl, SvgResourceError, SvgResources,

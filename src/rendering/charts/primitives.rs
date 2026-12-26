@@ -30,6 +30,11 @@ pub fn svg_num(value: f64) -> String {
     crate::foundation::numbers::python_float_repr(value)
 }
 
+/// The [`svg_num`] spelling as inline text, for writing straight into markup.
+pub(crate) fn svg_float(value: f64) -> crate::foundation::numbers::float_text::FloatText {
+    crate::foundation::numbers::float_text::FloatText::new(value)
+}
+
 /// Escape a plain-text value for safe embedding in SVG markup.
 ///
 /// Converts `&`, `<`, `>` and both quote characters to XML entities so
