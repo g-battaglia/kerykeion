@@ -344,9 +344,9 @@ impl LibEphemerisBackend {
     ///
     /// The optional candidate matches the current path spelling or the
     /// effective loader directory in sealed LEB mode. An empty implicit
-    /// candidate also matches an unset JPL path in that mode. Sealed LEB
-    /// uses its configured reader and the empty path names no directory to
-    /// scan. An unavailable Runtime or unresolved mode yields no match.
+    /// candidate also matches an unset JPL path in sealed LEB and Auto modes:
+    /// it names no directory, and storing it would only drop the open readers
+    /// and make the SDK scan the process working directory. An unavailable Runtime or unresolved mode yields no match.
     /// This configuration read opens no image.
     pub fn scoped_ephe_path(&self, candidate: Option<&std::path::Path>) -> (Option<PathBuf>, bool) {
         let Some(runtime) = &self.runtime else {
@@ -354,16 +354,23 @@ impl LibEphemerisBackend {
         };
         let current = runtime.context().paths().jpl_dir.clone();
         let matches_default = candidate.is_some_and(|path| {
+            use libephemeris_core::context::ProviderMode;
+            let blank_and_unset = path.as_os_str().is_empty() && current.is_none();
             current
                 .as_ref()
                 .is_some_and(|directory| directory.as_os_str() == path.as_os_str())
-                || runtime.effective_context().is_ok_and(|context| {
-                    context.mode() == libephemeris_core::context::ProviderMode::SealedLeb
-                        && (path.as_os_str().is_empty() && current.is_none()
-                            || context
-                                .jpl_data_dir()
-                                .is_some_and(|directory| directory.as_os_str() == path.as_os_str()))
-                })
+                || runtime
+                    .effective_context()
+                    .is_ok_and(|context| match context.mode() {
+                        ProviderMode::SealedLeb => {
+                            blank_and_unset
+                                || context.jpl_data_dir().is_some_and(|directory| {
+                                    directory.as_os_str() == path.as_os_str()
+                                })
+                        }
+                        ProviderMode::Auto => blank_and_unset,
+                        _ => false,
+                    })
         });
         (current, matches_default)
     }
@@ -557,14 +564,14 @@ mod tests {
     }
 
     #[test]
-    fn empty_implicit_directory_matches_only_unset_sealed_discovery() {
+    fn empty_implicit_directory_matches_only_unset_discovery() {
         let missing = PathBuf::from("unused-sealed-image.leb2");
         let mut backend = LibEphemerisBackend::with_native_sources(sources(missing), "leb")
             .expect("configuration does not open the image");
         let blank = std::path::Path::new("");
         assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, true));
         backend.set_calc_mode(Some("auto")).unwrap();
-        assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, false));
+        assert_eq!(backend.scoped_ephe_path(Some(blank)), (None, true));
         backend.set_calc_mode(Some("leb")).unwrap();
         let manual = std::env::temp_dir().join("kerykeion-missing-jpl-directory");
         backend.set_ephe_path(Some(manual.clone())).unwrap();
@@ -1184,10 +1191,17 @@ mod tests {
         assert!(actual.horizons_client().is_none());
         assert_eq!(actual.leb_files().len(), expected.leb_files().len());
         for (actual, expected) in actual.leb_files().iter().zip(expected.leb_files()) {
-            assert!(std::ptr::eq(
-                actual.bytes().unwrap(),
-                expected.bytes().unwrap()
-            ));
+            // Both handles must own the same image. An indexed one retains no
+            // bytes to compare, so its shared coefficient cache proves it.
+            match (actual.bytes(), expected.bytes()) {
+                (Ok(actual), Ok(expected)) => assert_eq!(actual.as_ptr(), expected.as_ptr()),
+                (Err(_), Err(_)) => {}
+                _ => panic!("one handle retains bytes and the other does not"),
+            }
+            let (_, original_limit) = expected.chunk_cache_memory().unwrap();
+            actual.set_chunk_cache_byte_budget(12_345).unwrap();
+            assert_eq!(expected.chunk_cache_memory().unwrap().1, 12_345);
+            actual.set_chunk_cache_byte_budget(original_limit).unwrap();
         }
         // Raw overrides belong to each request, never to the promoted owner.
         assert_eq!(actual.observer(), expected.observer());

@@ -180,6 +180,7 @@ pub use heliacal::{
     HELIACAL_METADATA, RawHeliacalError, RawVisibilityError, heliacal_object_number,
 };
 pub use occultations::RawOccultationError;
+mod retained_sessions;
 mod rise;
 mod sidereal;
 use libephemeris_core::positions::context_serving as serving;
@@ -200,11 +201,15 @@ fn primary_session(context: EphemerisContext) -> Result<libephemeris_core::api::
         .map_err(|error| KerykeionError::InvalidConfiguration(error.to_string()))
 }
 
-/// One admitted LEB configuration and its SDK position session. The SDK
+/// One admitted LEB configuration and the SDK sessions derived from it. The SDK
 /// assigns a new cache identity when a session is built from a context.
 struct LebPreparation {
     context: EphemerisContext,
     raw_positions: Option<sidereal::PreparedRawPositions>,
+    /// Runtime snapshot this Auto preparation copies. The Runtime replaces its
+    /// snapshot on every edit; holding this one keeps its address unique.
+    runtime_snapshot: Option<std::sync::Arc<libephemeris_core::native::Session>>,
+    sessions: retained_sessions::RetainedSessions,
 }
 
 impl LebPreparation {
@@ -212,12 +217,14 @@ impl LebPreparation {
         Self {
             context,
             raw_positions: None,
+            runtime_snapshot: None,
+            sessions: Default::default(),
         }
     }
 }
 
 /// Identifies the pinned dependency; this is not a numerical certification.
-pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@ecb69ef1a37cee908719e66de5c341dfdb60ea6d";
+pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@48fa2ee344593bde0daefed621c6095a13032334";
 
 /// Live fixed-star catalog over the pinned engine table (no bound image needed).
 pub use catalog::{
@@ -1081,6 +1088,7 @@ impl LibEphemerisBackend {
             .unwrap_or_else(|error| error.into_inner())
         {
             prepared.context.reset_session();
+            prepared.sessions = Default::default();
             if prepared
                 .raw_positions
                 .as_ref()
@@ -1245,7 +1253,7 @@ impl LibEphemerisBackend {
             if retained_leb && let Some(snapshot) = prepared.as_mut() {
                 return project(snapshot);
             }
-            let session = runtime.session().map_err(|error| match error {
+            let session = runtime.shared_session().map_err(|error| match error {
                 error @ (libephemeris_core::errors::Error::LebFileNotFound { .. }
                 | libephemeris_core::errors::Error::LebCorrupt { .. }
                 | libephemeris_core::errors::Error::LebUnknownFormat { .. }
@@ -1262,13 +1270,26 @@ impl LibEphemerisBackend {
                         .map_err(native_configuration_error)?;
                 }
             }
+            // The SDK resolves Auto on each request. An unchanged snapshot means
+            // that nothing derived from it changed either.
+            let retained_auto = self.lifecycle.requested_mode() == LebCalculationMode::Auto;
+            if retained_auto
+                && let Some(snapshot) = prepared.as_mut()
+                && snapshot
+                    .runtime_snapshot
+                    .as_ref()
+                    .is_some_and(|copied| std::sync::Arc::ptr_eq(copied, &session))
+            {
+                return project(snapshot);
+            }
             let context = session.context().clone();
             *self
                 .runtime_context
                 .lock()
                 .unwrap_or_else(|error| error.into_inner()) = Some(context.clone());
             let mut snapshot = LebPreparation::new(context);
-            return if retained_leb {
+            snapshot.runtime_snapshot = retained_auto.then_some(session);
+            return if retained_leb || retained_auto {
                 project(prepared.insert(snapshot))
             } else {
                 project(&mut snapshot)
@@ -1420,7 +1441,9 @@ impl LibEphemerisBackend {
         &self,
         sidereal: Option<(i32, f64, f64)>,
     ) -> Result<EphemerisContext> {
-        let context = self.non_planetary_context(self.base_context()?);
+        let context = self
+            .with_leb_preparation(|prepared| Ok(prepared.non_planetary_context(self)))
+            .map_err(ContextAdmissionError::into_domain)?;
         self.configure_context(context, sidereal)
     }
 
@@ -1610,6 +1633,7 @@ impl LibEphemerisBackend {
             letter,
             flags,
             topo_observer,
+            rates,
         } = request;
         let mut ctx = ctx.clone();
         self.configure_house_observer(&mut ctx, letter, flags, topo_observer)?;
@@ -1626,10 +1650,19 @@ impl LibEphemerisBackend {
                     .map_err(|error| HouseError::from_native(error, "houses", julian_day));
             }
         }
+        let positions_suffice = rates == HouseRates::Unread
+            && neighbours_cannot_refuse(&ctx, julian_day, latitude, letter, flags);
         let session = ctx
             .primary_session_builder()
             .build()
             .map_err(|error| HouseError::from_primary(error, "houses", julian_day))?;
+        // A refused position is evaluated again below for its complete error.
+        if positions_suffice
+            && let Ok((sectors, angles)) = libephemeris_core::native::Session::from_context(ctx)
+                .public_houses_ex(julian_day, latitude, longitude, letter, flags)
+        {
+            return Ok((sectors, angles, Vec::new(), [f64::NAN; 8]));
+        }
         let result = if letter.eq_ignore_ascii_case(&'G') {
             session
                 .houses_gauquelin(julian_day, flags, latitude, longitude)
@@ -1657,6 +1690,38 @@ impl LibEphemerisBackend {
     }
 }
 
+/// Whether the caller of a raw house read consumes its daily rates.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum HouseRates {
+    /// The complete ring with rates.
+    Read,
+    /// Only positions are read. The rates may be absent (no cusp speeds and
+    /// NaN angle speeds) where their samples could not have failed.
+    Unread,
+}
+
+/// Whether the rate samples of a tropical Gauquelin ring, 21 seconds around the
+/// request, are certain to succeed whenever the request itself does.
+///
+/// The ring is undefined only inside the polar circle, and the model obliquity
+/// stays between 22.9 and 24 degrees over these epochs, far from the 30 needed
+/// at latitude 60. A user clock or observed rows could leave that interval or
+/// be acquired per sample, and sidereal anchors read data: they keep the rates.
+fn neighbours_cannot_refuse(
+    ctx: &EphemerisContext,
+    julian_day: f64,
+    latitude: f64,
+    letter: char,
+    flags: i32,
+) -> bool {
+    letter == 'G'
+        && flags & FLG_SIDEREAL == 0
+        && ctx.user_delta_t_days().is_none()
+        && !ctx.effective_iers_delta_t()
+        && (1_000_000.0..=4_000_000.0).contains(&julian_day)
+        && latitude.abs() <= 60.0
+}
+
 /// Native house geometry with the selected site and optional installed observer.
 pub(crate) struct RawHouseGeometry {
     pub(crate) julian_day: f64,
@@ -1665,6 +1730,7 @@ pub(crate) struct RawHouseGeometry {
     pub(crate) letter: char,
     pub(crate) flags: i32,
     pub(crate) topo_observer: Option<(f64, f64, f64)>,
+    pub(crate) rates: HouseRates,
 }
 
 /// House/sector positions and daily rates from one native house evaluation.
@@ -1855,6 +1921,7 @@ mod tests {
                 letter: 'P',
                 flags: FLG_SIDEREAL,
                 topo_observer: None,
+                rates: HouseRates::Read,
             };
             let expected = session
                 .public_houses_ex2(
@@ -1866,6 +1933,47 @@ mod tests {
                 )
                 .unwrap();
             assert_eq!(backend.houses_ex2(&context, request).unwrap(), expected);
+        }
+    }
+
+    #[test]
+    fn unread_gauquelin_rates_change_neither_positions_nor_refusals() {
+        let backend = LibEphemerisBackend::with_default_leb_file().unwrap();
+        let context = EphemerisContext::new();
+        type Words = Vec<u64>;
+        let words = |values: &[f64]| -> Words { values.iter().map(|v| v.to_bits()).collect() };
+        let read = |julian_day: f64, latitude: f64, longitude: f64, rates: HouseRates| {
+            let geometry = RawHouseGeometry {
+                julian_day,
+                latitude,
+                longitude,
+                letter: 'G',
+                flags: FLG_SWIEPH | FLG_SPEED,
+                topo_observer: None,
+                rates,
+            };
+            match backend.houses_ex2(&context, geometry) {
+                Ok((sectors, angles, speeds, _)) => {
+                    Ok((words(&sectors), words(&angles), speeds.len()))
+                }
+                Err(error) => Err(format!("{error:?}")),
+            }
+        };
+        for day in [999_999.5_f64, 1_721_057.5, 2_451_545.25, 2_460_000.123, 5e6] {
+            for latitude in [-60.0_f64, 0.0, 41.9, 60.1, 66.4, 70.0] {
+                for longitude in [-180.0_f64, 12.5, 500.0, f64::NAN] {
+                    let complete = read(day, latitude, longitude, HouseRates::Read);
+                    let positions = read(day, latitude, longitude, HouseRates::Unread);
+                    let served = (1e6..=4e6).contains(&day) && latitude.abs() <= 60.0;
+                    assert_eq!(
+                        complete.clone().map(|ring| (ring.0, ring.1)),
+                        positions.clone().map(|ring| (ring.0, ring.1))
+                    );
+                    if let Ok((_, _, rates)) = positions {
+                        assert_eq!(rates, if served { 0 } else { 36 });
+                    }
+                }
+            }
         }
     }
 

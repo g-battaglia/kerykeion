@@ -16,13 +16,28 @@ impl<'a> ChartDrawer<'a> {
     /// Visibility includes sibling chart modules that assemble built-in fields.
     pub(in super::super) fn compose_full_payload(
         &self,
-        values: &HashMap<String, String>,
+        values: HashMap<String, String>,
         style: ChartStyle,
         growth: f64,
         wheel_ty: f64,
     ) -> Result<RenderedChart, AspectListError> {
-        let template = ChartTemplateName::Chart.xml();
-        let svg = charts::substitute_template(template, values)?;
+        let svg = charts::substitute_template(ChartTemplateName::Chart.xml(), &values)?;
+        // The document holds a copy of every fragment from here on.
+        drop(values);
+        Ok(self.finish_full_document(svg, style, growth, wheel_ty))
+    }
+
+    /// Apply the metadata passes to a substituted full document.
+    ///
+    /// Each pass writes a new document; assigning it releases the previous one,
+    /// so at most two copies exist at any time.
+    fn finish_full_document(
+        &self,
+        mut svg: String,
+        style: ChartStyle,
+        growth: f64,
+        wheel_ty: f64,
+    ) -> RenderedChart {
         // Wheel-local glyph centres rebase to root space through the same
         // affine map the template pins above: classic values are
         // `Full_Wheel`-local (`growth` plus the grown `translate(100,ty)`),
@@ -30,7 +45,7 @@ impl<'a> ChartDrawer<'a> {
         // (`scale * wheel_scale`, like the source). Projected-house metadata
         // applies only to dual charts; chart-analysis metadata follows it for
         // both shapes, after the glyph centres have reached root space.
-        let svg = match style {
+        svg = match style {
             ChartStyle::Classic => charts::rebase_glyph_centers(&svg, growth, 100.0, wheel_ty),
             ChartStyle::Modern => charts::rebase_glyph_centers(
                 &svg,
@@ -39,13 +54,15 @@ impl<'a> ChartDrawer<'a> {
                 wheel_ty,
             ),
         };
-        let svg = self.inject_projected_house_metadata(&svg);
-        let svg = self.inject_analysis_metadata(&svg);
-        Ok(RenderedChart {
+        if self.data.chart_type().is_dual() {
+            svg = self.inject_projected_house_metadata(&svg);
+        }
+        svg = self.inject_analysis_metadata(&svg);
+        RenderedChart {
             svg,
             template: ChartTemplateName::Chart,
             style,
-        })
+        }
     }
 
     /// Compose one customized document, evaluating only its selected branch.
@@ -62,7 +79,10 @@ impl<'a> ChartDrawer<'a> {
         wheel_y: f64,
     ) -> Result<RenderedChart, AspectListError> {
         match variant {
-            SvgVariant::Full => self.compose_full_payload(fields, style, growth, wheel_y),
+            SvgVariant::Full => {
+                let svg = charts::substitute_template(ChartTemplateName::Chart.xml(), fields)?;
+                Ok(self.finish_full_document(svg, style, growth, wheel_y))
+            }
             SvgVariant::Wheel => {
                 let (template, svg) = if style == ChartStyle::Modern {
                     fields.insert("makeModernHoroscope".to_owned(), self.modern_wheel_inner()?);
@@ -84,13 +104,11 @@ impl<'a> ChartDrawer<'a> {
                         charts::substitute_template(ChartTemplateName::WheelOnly.xml(), fields),
                     )
                 };
-                let svg = svg?;
-                let svg = if style == ChartStyle::Classic {
-                    charts::rebase_glyph_centers(&svg, 1.0, 100.0, 50.0)
-                } else {
-                    svg
-                };
-                let svg = self.inject_projected_house_metadata(&svg);
+                let mut svg = svg?;
+                if style == ChartStyle::Classic {
+                    svg = charts::rebase_glyph_centers(&svg, 1.0, 100.0, 50.0);
+                }
+                svg = self.inject_projected_house_metadata(&svg);
                 Ok(RenderedChart {
                     svg: self.inject_analysis_metadata(&svg),
                     template,

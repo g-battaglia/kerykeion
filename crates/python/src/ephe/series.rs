@@ -1,10 +1,12 @@
 //! Typed public series configuration, shared subject execution and output models.
 use crate::convert::{
+    ModelValidator,
     birth::BirthArguments,
     callback_error, core_error,
     ephe::CapturedEphe,
+    models::{is_installed_model, is_installed_output, project},
     subject::{point_fields, subject_model},
-    validate_fields, validate_model,
+    validate_model,
 };
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use kerykeion_core::{
@@ -276,22 +278,24 @@ impl SeriesSettings {
     }
 }
 
-struct Batch {
-    dates: Vec<SampleInstant>,
-    subjects: Vec<kerykeion_core::foundation::models::Subject>,
-    include_stars: bool,
-}
-fn execute(factory: &Bound<'_, PyAny>) -> PyResult<Batch> {
+/// Calculate every configured sample, then project them in order.
+///
+/// All dates are resolved before the first calculation. With the unchanged
+/// native service and installed models, each sample is projected before the
+/// next one and only one native subject is alive at a time: nothing can observe
+/// that order. A replaced provider or model keeps every calculation before the
+/// first projection. Calculation errors precede projection errors in both.
+fn project_samples<'py>(
+    factory: &Bound<'py, PyAny>,
+    installed_models: bool,
+    mut project: impl FnMut(SampleInstant, &Subject, bool) -> PyResult<Bound<'py, PyAny>>,
+) -> PyResult<Bound<'py, PyList>> {
     let py = factory.py();
     let dates = factory.getattr("dates_list")?.cast_into::<PyList>()?;
     let settings = SeriesSettings::read(factory)?;
     let date_values = dates.iter().collect::<Vec<_>>();
     if date_values.is_empty() {
-        return Ok(Batch {
-            dates: Vec::new(),
-            subjects: Vec::new(),
-            include_stars: false,
-        });
+        return Ok(PyList::empty(py));
     }
     let options = &settings.birth;
     let paths = crate::host_timezone_bridge::python_paths(py)?;
@@ -318,34 +322,51 @@ fn execute(factory: &Bound<'_, PyAny>) -> PyResult<Batch> {
     .map_err(|error| core_error(py, error))?;
     let captured = CapturedEphe::capture(py)?;
     let template = options.location_data();
-    let subjects = ephemeris::create_subjects_using(&template, &dates, &paths, &mut |civil| {
-        let data = options.clone().with_civil(civil).into_core()?;
-        crate::subject_typed::calculate_result(py, &captured, &data, &paths).map_err(callback_error)
-    })
-    .map_err(|error| core_error(py, error))?;
-    Ok(Batch {
-        dates,
-        subjects,
-        include_stars: settings.include_stars(),
-    })
+    let include_stars = settings.include_stars();
+    let one_at_a_time = installed_models && captured.is_original();
+    let mut waiting = Vec::new();
+    let mut samples = Vec::with_capacity(dates.len());
+    let mut projection_error = None;
+    for instant in dates {
+        let subject =
+            ephemeris::create_sample_subject_using(&template, &instant, &paths, &mut |civil| {
+                let data = options.clone().with_civil(civil).into_core()?;
+                crate::subject_typed::calculate_result(py, &captured, &data, &paths)
+                    .map_err(callback_error)
+            })
+            .map_err(|error| core_error(py, error))?;
+        if !one_at_a_time {
+            waiting.push((instant, subject));
+        } else if projection_error.is_none() {
+            match project(instant, &subject, include_stars) {
+                Ok(sample) => samples.push(sample),
+                Err(error) => projection_error = Some(error),
+            }
+        }
+    }
+    if let Some(error) = projection_error {
+        return Err(error);
+    }
+    for (instant, subject) in waiting {
+        samples.push(project(instant, &subject, include_stars)?);
+    }
+    PyList::new(py, samples)
 }
 
-fn point<'py>(py: Python<'py>, value: &ChartPoint) -> PyResult<Bound<'py, PyAny>> {
-    let fields = pythonize::pythonize(py, value)?.cast_into::<PyDict>()?;
-    point_fields(&fields)?;
-    validate_fields(py, "KerykeionPointModel", fields.as_any())
-}
 fn points<'py, 'point>(
     py: Python<'py>,
     values: impl IntoIterator<Item = &'point ChartPoint>,
 ) -> PyResult<Bound<'py, PyList>> {
-    PyList::new(
-        py,
-        values
-            .into_iter()
-            .map(|value| point(py, value))
-            .collect::<PyResult<Vec<_>>>()?,
-    )
+    let validator = ModelValidator::new(py, "KerykeionPointModel")?;
+    let models = values
+        .into_iter()
+        .map(|value| {
+            let fields = project(py, value)?.cast_into::<PyDict>()?;
+            point_fields(&fields)?;
+            validator.validate(fields.as_any())
+        })
+        .collect::<PyResult<Vec<_>>>()?;
+    PyList::new(py, models)
 }
 #[pyfunction]
 #[pyo3(signature = (*, factory, as_model, result_type=None))]
@@ -356,18 +377,30 @@ fn ephemeris_series_data<'py>(
     result_type: Option<Bound<'py, PyType>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let result_type = output_model(as_model, result_type)?;
-    let batch = execute(factory)?;
-    let output = PyList::empty(py);
-    for (date, subject) in batch.dates.into_iter().zip(batch.subjects) {
-        output.append(sample_output(
-            py,
-            date.date,
-            &subject,
-            batch.include_stars,
-            result_type.as_ref(),
-        )?)?;
+    let mut installed = true;
+    for name in [
+        "KerykeionPointModel",
+        "EphemerisWarningModel",
+        "PolarHouseFallbackModel",
+    ] {
+        installed &= is_installed_output(py, name)?;
     }
-    Ok(output)
+    if let Some(model) = &result_type {
+        installed &= is_installed_model(
+            model.as_any(),
+            "kerykeion.schemas.models",
+            "EphemerisDictModel",
+        )?;
+    }
+    project_samples(factory, installed, |instant, subject, include_stars| {
+        sample_output(
+            py,
+            instant.date,
+            subject,
+            include_stars,
+            result_type.as_ref(),
+        )
+    })
 }
 
 fn sample_output<'py>(
@@ -571,15 +604,10 @@ fn ephemeris_series_subjects<'py>(
     py: Python<'py>,
     factory: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyList>> {
-    let batch = execute(factory)?;
-    PyList::new(
-        py,
-        batch
-            .subjects
-            .iter()
-            .map(|value| subject_model(py, value, false))
-            .collect::<PyResult<Vec<_>>>()?,
-    )
+    let installed = is_installed_output(py, "AstrologicalSubjectModel")?;
+    project_samples(factory, installed, |_, subject, _| {
+        subject_model(py, subject, false)
+    })
 }
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ephemeris_series_initialize, module)?)?;

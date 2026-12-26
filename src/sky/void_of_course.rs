@@ -252,6 +252,15 @@ pub trait LongitudeProvider {
     /// Returns [`KerykeionError`] when the backend cannot serve the position
     /// (out of range, missing data, ...).
     fn lon_speed(&self, julian_day: f64, body: VocBody) -> Result<(f64, f64)>;
+
+    /// Whether positions follow the real sky, with speeds matching the motion.
+    ///
+    /// The search then skips aspect candidates that lie farther away than the
+    /// Moon can travel inside one sign. Defaults to `false`, which refines
+    /// every candidate in the original order.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
 }
 
 /// [`LongitudeProvider`] over a [`PositionService`] backend.
@@ -285,6 +294,10 @@ impl<B: PositionService + ?Sized> BackendLongitudes<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> LongitudeProvider for BackendLongitudes<'_, B> {
+    fn follows_physical_motion(&self) -> bool {
+        self.backend.follows_physical_motion()
+    }
+
     fn lon_speed(&self, julian_day: f64, body: VocBody) -> Result<(f64, f64)> {
         self.backend.ecliptic_longitude_speed(&PositionRequest {
             julian_day,
@@ -875,6 +888,9 @@ struct BorrowedBackend<'a, B: ?Sized>(&'a B);
 impl<B: PositionService + ?Sized> PositionService for BorrowedBackend<'_, B> {
     fn engine(&self) -> crate::backend::EngineId {
         self.0.engine()
+    }
+    fn follows_physical_motion(&self) -> bool {
+        self.0.follows_physical_motion()
     }
     fn position(&self, request: &PositionRequest) -> Result<crate::backend::EclipticPosition> {
         self.0.position(request)

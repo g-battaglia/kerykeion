@@ -87,15 +87,15 @@ impl AspectPointField {
 }
 
 pub(super) fn setting_field(name: &str) -> Option<AspectPointField> {
+    // Catalog names parse directly; only a caller's own spelling is folded.
+    if let Ok(point) = name.parse::<AstrologicalPoint>() {
+        return Some(AspectPointField::Point(point));
+    }
     let lower = name.to_lowercase();
-    name.parse::<AstrologicalPoint>()
-        .ok()
-        .or_else(|| {
-            AstrologicalPoint::ALL_NAMES
-                .iter()
-                .find(|candidate| candidate.eq_ignore_ascii_case(&lower))
-                .and_then(|name| name.parse().ok())
-        })
+    AstrologicalPoint::ALL_NAMES
+        .iter()
+        .find(|candidate| candidate.eq_ignore_ascii_case(&lower))
+        .and_then(|name| name.parse().ok())
         .map(AspectPointField::Point)
         .or_else(|| {
             HouseName::ORDERED
@@ -186,6 +186,11 @@ impl<'a> PointRef<'a> {
 #[derive(Clone, Copy)]
 pub(super) enum SubjectInputRef<'a> {
     Stored(SubjectRef<'a>),
+    /// A stored subject whose tracked points are replaced for one calculation.
+    Tracking {
+        subject: SubjectRef<'a>,
+        active_points: &'a [AstrologicalPoint],
+    },
     Input(&'a AspectSubjectInput),
 }
 
@@ -204,25 +209,26 @@ impl<'a> From<&'a AspectSubjectInput> for SubjectInputRef<'a> {
 impl<'a> SubjectInputRef<'a> {
     pub(super) fn name(self) -> &'a str {
         match self {
-            Self::Stored(subject) => subject.name(),
+            Self::Stored(subject) | Self::Tracking { subject, .. } => subject.name(),
             Self::Input(subject) => &subject.name,
         }
     }
     pub(super) fn active_points(self) -> &'a [AstrologicalPoint] {
         match self {
             Self::Stored(subject) => subject.active_points(),
+            Self::Tracking { active_points, .. } => active_points,
             Self::Input(subject) => &subject.active_points,
         }
     }
     pub(super) fn frame(self) -> AspectFrame {
         match self {
-            Self::Stored(subject) => subject.into(),
+            Self::Stored(subject) | Self::Tracking { subject, .. } => subject.into(),
             Self::Input(subject) => subject.frame,
         }
     }
     pub(super) fn point(self, field: AspectPointField) -> Option<PointRef<'a>> {
         match self {
-            Self::Stored(subject) => match field {
+            Self::Stored(subject) | Self::Tracking { subject, .. } => match field {
                 AspectPointField::Point(point) => subject.point(point).map(PointRef::Stored),
                 AspectPointField::House(house) => Some(PointRef::Stored(subject.house(house))),
             },
@@ -235,7 +241,9 @@ impl<'a> SubjectInputRef<'a> {
     }
     pub(super) fn fixed_stars(self) -> impl DoubleEndedIterator<Item = PointRef<'a>> {
         let (stored, input) = match self {
-            Self::Stored(subject) => (Some(subject.fixed_stars()), None),
+            Self::Stored(subject) | Self::Tracking { subject, .. } => {
+                (Some(subject.fixed_stars()), None)
+            }
             Self::Input(subject) => (None, Some(subject.fixed_stars.as_slice())),
         };
         stored

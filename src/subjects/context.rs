@@ -58,6 +58,7 @@ use crate::analysis::house_comparison::{HouseComparison, PointInHouse};
 use crate::analysis::midpoints::Midpoint;
 use crate::foundation::enums::{Element, Quality};
 use crate::foundation::models::{ChartPoint, LunarPhase, Subject};
+use crate::foundation::numbers::float_text::Fixed;
 use crate::foundation::points::{AstrologicalPoint, LunarPhaseStage};
 use crate::sky::moon_phase::MoonPhaseOverview;
 use crate::subjects::chart_data::{
@@ -202,6 +203,9 @@ impl Attrs {
 
     /// Add a present attribute.
     fn set(&mut self, key: &'static str, value: impl AsRef<str>) -> &mut Self {
+        // Points and aspects, nearly all elements, need 100 to 230 bytes.
+        self.encoded
+            .reserve(if self.encoded.is_empty() { 240 } else { 0 });
         self.encoded.push(' ');
         self.encoded.push_str(key);
         self.encoded.push('=');
@@ -221,12 +225,12 @@ impl Attrs {
 
 /// Create a self-closing XML tag: `<tag key="value" />` (source `_sc`).
 fn self_closing(tag: &str, attrs: &Attrs) -> String {
-    format!("<{tag}{} />", attrs.encoded)
+    ["<", tag, &attrs.encoded, " />"].concat()
 }
 
 /// Create an opening XML tag: `<tag key="value">` (source `_o`).
 fn open_tag(tag: &str, attrs: &Attrs) -> String {
-    format!("<{tag}{}>", attrs.encoded)
+    ["<", tag, &attrs.encoded, ">"].concat()
 }
 
 /// Create a closing XML tag: `</tag>` (source `_c`).
@@ -254,7 +258,9 @@ fn element(tag: &str, text: Option<impl AsRef<str>>, attrs: &Attrs) -> String {
 /// `8`), `NaN` prints `nan`, everything else uses Rust display (whose output
 /// coincides with Python `str` for these ranges, including `inf`).
 fn python_float(value: f64) -> String {
-    if value.is_finite() && value.fract() == 0.0 && value.abs() < 1e15 {
+    if (1e-4..1e15).contains(&value.abs()) {
+        crate::foundation::numbers::python_float_repr(value)
+    } else if value.is_finite() && value.fract() == 0.0 && value.abs() < 1e15 {
         format!("{value:.1}")
     } else if value.is_nan() {
         "nan".to_owned()
@@ -386,10 +392,10 @@ pub fn point_fields_to_context(point: PointContext<'_>) -> String {
         attrs.set("motion", if retrograde { "retrograde" } else { "direct" });
     }
     if let Some(speed) = point.speed {
-        attrs.set("speed", format!("{speed:.4}"));
+        attrs.set("speed", Fixed(speed).with_decimals(4));
     }
     if let Some(declination) = point.declination {
-        attrs.set("declination", format!("{declination:.2}"));
+        attrs.set("declination", Fixed(declination).with_decimals(2));
     }
     attrs.set_opt("source", point.source);
     attrs.set_opt("precision_class", point.precision_class);
@@ -418,7 +424,10 @@ pub fn lunar_fields_to_context(lunar: LunarContext<'_>) -> String {
     attrs
         .set("name", lunar.name)
         .set("phase", lunar.phase.to_string())
-        .set("degrees_between", format!("{:.2}", lunar.degrees_between))
+        .set(
+            "degrees_between",
+            Fixed(lunar.degrees_between).with_decimals(2),
+        )
         .set("emoji", lunar.emoji);
     self_closing("lunar_phase", &attrs)
 }
@@ -432,24 +441,24 @@ pub fn aspect_to_context(aspect: &Aspect, is_synastry: bool, is_transit: bool) -
     let mut attrs = Attrs::new();
     if is_synastry {
         let p2_owner = if is_transit {
-            "Transit".to_owned()
+            "Transit"
         } else {
-            aspect.p2_owner.clone()
+            aspect.p2_owner.as_str()
         };
         attrs
-            .set("type", aspect.aspect.clone())
-            .set("p1_name", aspect.p1_name.clone())
-            .set("p1_owner", aspect.p1_owner.clone())
-            .set("p2_name", aspect.p2_name.clone())
+            .set("type", &aspect.aspect)
+            .set("p1_name", &aspect.p1_name)
+            .set("p1_owner", &aspect.p1_owner)
+            .set("p2_name", &aspect.p2_name)
             .set("p2_owner", p2_owner)
-            .set("orb", format!("{:.2}", aspect.orbit))
+            .set("orb", Fixed(aspect.orbit).with_decimals(2))
             .set("angle", aspect.aspect_degrees.to_string());
     } else {
         attrs
-            .set("type", aspect.aspect.clone())
-            .set("p1", aspect.p1_name.clone())
-            .set("p2", aspect.p2_name.clone())
-            .set("orb", format!("{:.2}", aspect.orbit))
+            .set("type", &aspect.aspect)
+            .set("p1", &aspect.p1_name)
+            .set("p2", &aspect.p2_name)
+            .set("orb", Fixed(aspect.orbit).with_decimals(2))
             .set("angle", aspect.aspect_degrees.to_string())
             .set("movement", aspect.aspect_movement.as_str().to_lowercase());
     }

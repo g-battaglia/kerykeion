@@ -171,6 +171,75 @@ fn glyph_value(value: &Bound<'_, PyAny>) -> PyResult<GlyphSize> {
     parse_glyph(&value.extract::<String>()?, value.py())
 }
 
+/// Installed labels already accepted by one exact public model declaration.
+struct InstalledLabels {
+    /// The class, its validator and its constructor at the time of validation.
+    declaration: [Py<PyAny>; 3],
+    /// Validated native labels, bounded by the installed languages.
+    languages: HashMap<ChartLanguage, serde_json::Value>,
+}
+
+/// Immutable installed labels; caller packs are never retained.
+static INSTALLED_LABELS: Mutex<Option<InstalledLabels>> = Mutex::new(None);
+
+/// Return the validated labels of one installed language.
+///
+/// Both the labels and the model are fixed, so their validation is repeated
+/// only if the model, its validator or its constructor has been replaced. A
+/// class that is not the installed one may return other labels at each call.
+fn installed_language(
+    py: Python<'_>,
+    model: &Bound<'_, PyAny>,
+    language: ChartLanguage,
+) -> PyResult<serde_json::Value> {
+    let declaration = [
+        model.clone(),
+        model.getattr(pyo3::intern!(py, "__pydantic_validator__"))?,
+        model.getattr(pyo3::intern!(py, "__init__"))?,
+    ];
+    let current = |labels: &InstalledLabels| {
+        labels
+            .declaration
+            .iter()
+            .zip(&declaration)
+            .all(|(known, actual)| known.bind(py).is(actual))
+    };
+    // The lock is never held while Python code runs or an object is released.
+    if let Some(labels) = INSTALLED_LABELS
+        .lock()
+        .expect("installed chart labels")
+        .as_ref()
+        .filter(|labels| current(labels))
+        .and_then(|labels| labels.languages.get(&language))
+    {
+        return Ok(labels.clone());
+    }
+    let fields = crate::settings_bridge::builtin_language(py, language)?;
+    let labels: serde_json::Value = extract_model(&model.call((), Some(&fields))?)?;
+    if !crate::convert::models::is_installed_model(
+        model,
+        "kerykeion.schemas.settings_models",
+        "KerykeionLanguageModel",
+    )? {
+        return Ok(labels);
+    }
+    let mut installed = INSTALLED_LABELS.lock().expect("installed chart labels");
+    let replaced = if installed.as_ref().is_some_and(current) {
+        None
+    } else {
+        installed.replace(InstalledLabels {
+            declaration: declaration.map(Bound::unbind),
+            languages: HashMap::new(),
+        })
+    };
+    if let Some(installed) = installed.as_mut() {
+        installed.languages.insert(language, labels.clone());
+    }
+    drop(installed);
+    drop(replaced);
+    Ok(labels)
+}
+
 /// Validate the installed labels and explicit overrides with the public model.
 fn validated_language(
     py: Python<'_>,
@@ -179,6 +248,9 @@ fn validated_language(
 ) -> PyResult<serde_json::Value> {
     let selected = ChartLanguage::from_code(language);
     let fallback = selected.unwrap_or(ChartLanguage::En);
+    let model = |py| {
+        PyModule::import(py, "kerykeion.schemas.settings_models")?.getattr("KerykeionLanguageModel")
+    };
     let fields = match overrides {
         Some(serde_json::Value::Object(overrides))
             if selected.is_none() && !overrides.is_empty() =>
@@ -193,13 +265,9 @@ fn validated_language(
             );
             pythonize(py, &merged)?.cast_into::<PyDict>()?
         }
-        None => crate::settings_bridge::builtin_language(py, fallback)?,
+        None => return installed_language(py, &model(py)?, fallback),
     };
-    let model = py
-        .import("kerykeion.schemas.settings_models")?
-        .getattr("KerykeionLanguageModel")?
-        .call((), Some(&fields))?;
-    extract_model(&model)
+    extract_model(&model(py)?.call((), Some(&fields))?)
 }
 
 /// Typed rendering options and the public rows that retain caller metadata.

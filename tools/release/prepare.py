@@ -120,6 +120,17 @@ def verify_sdist_sources(source: Path, archive: Path, kind: str) -> int:
     return len(required)
 
 
+def require_published_dependencies(source_lock: bytes) -> None:
+    """Refuse a release whose graph still names an unreleased Git revision."""
+    unreleased = sorted(
+        f"{row['name']} {row['version']} ({row['source']})"
+        for row in tomllib.loads(source_lock.decode())["package"]
+        if row.get("source", "registry+").partition("+")[0] != "registry"
+    )
+    if unreleased:
+        raise ValueError("release requires published dependencies: " + ", ".join(unreleased))
+
+
 def verify_cli_lock(source_lock: bytes, cli_lock: bytes) -> None:
     """Admit only the removal of package records from the frozen workspace lock."""
     source = tomllib.loads(source_lock.decode())
@@ -352,6 +363,10 @@ def main() -> int:
             f"kerykeion-cli=={python_version(version)}"
         ]:
             parser.error("the Python cli extra must pin the corresponding CLI distribution")
+    try:
+        require_published_dependencies((SOURCE / "Cargo.lock").read_bytes())
+    except ValueError as error:
+        parser.error(str(error))
     output.mkdir()
     environment = os.environ | {
         "CARGO_BUILD_JOBS": str(args.jobs),

@@ -2,6 +2,7 @@
 
 pub(crate) mod cartography;
 pub(crate) mod eclipses;
+mod geocentric;
 pub(crate) mod heliacal;
 pub(crate) mod ingresses;
 pub(crate) mod lunations;

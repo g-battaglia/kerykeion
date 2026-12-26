@@ -68,6 +68,7 @@
 //!   multiple of 30 anyway).
 
 mod edges;
+mod estimated;
 mod periods;
 mod search;
 
@@ -284,6 +285,15 @@ pub trait IngressEphemeris {
         jd_to_iso_utc(julian_day)
     }
 
+    /// Whether longitudes follow the real sky in the apparent geocentric frame.
+    ///
+    /// The search then proves most sampled signs from earlier reads and the
+    /// largest speed of the body. Defaults to `false`, which reads every sample
+    /// in the original order.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
+
     /// Whether a failed outside-bound probe is an ordinary recoverable error.
     /// Native engines default to true; cancellation-like callback failures
     /// must propagate rather than being absorbed by the edge-sliver policy.
@@ -330,6 +340,10 @@ impl<B: PositionService + ?Sized> BackendLongitudes<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> IngressEphemeris for BackendLongitudes<'_, B> {
+    fn follows_physical_motion(&self) -> bool {
+        self.backend.follows_physical_motion()
+    }
+
     fn longitude(&self, julian_day: f64, body: IngressBody) -> Result<f64> {
         Ok(self
             .backend
@@ -993,7 +1007,12 @@ pub fn scan_ingresses<E: IngressEphemeris + ?Sized>(
     let mut output = Vec::new();
     if end_jd > start_jd {
         for body in bodies {
-            output.extend(scan_planet(provider, *body, start_jd, end_jd, tropical)?);
+            output.extend(estimated::with_estimates(
+                provider,
+                *body,
+                (start_jd, end_jd),
+                |provider| scan_planet(provider, *body, start_jd, end_jd, tropical),
+            )?);
         }
         output.sort_by(|a, b| {
             a.julian_day
@@ -1019,10 +1038,14 @@ pub fn scan_periods<E: IngressEphemeris + ?Sized>(
     let mut output = Vec::new();
     if end_jd > start_jd {
         for body in bodies {
-            let seed = read_sign(provider, *body, start_jd)?;
-            let mut found = scan_planet(provider, *body, start_jd, end_jd, tropical)?;
-            let edges = scan_edges(provider, *body, start_jd, end_jd, tropical, &found)?;
-            found.extend(edges);
+            let (seed, found) =
+                estimated::with_estimates(provider, *body, (start_jd, end_jd), |provider| {
+                    let seed = read_sign(provider, *body, start_jd)?;
+                    let mut found = scan_planet(provider, *body, start_jd, end_jd, tropical)?;
+                    let edges = scan_edges(provider, *body, start_jd, end_jd, tropical, &found)?;
+                    found.extend(edges);
+                    Ok((seed, found))
+                })?;
             output.extend(fold_sign_periods(
                 provider, body.name, seed, &found, start_jd, end_jd,
             )?);

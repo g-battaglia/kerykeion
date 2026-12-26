@@ -173,6 +173,15 @@ pub trait PositionService {
     /// Engine answering through this service.
     fn engine(&self) -> EngineId;
 
+    /// Whether answers follow the real sky, with speeds matching the motion.
+    ///
+    /// Searches may then rule out candidates from physical bounds instead of
+    /// refining each one. Defaults to `false`: a custom service may answer
+    /// arbitrary positions, so its complete call sequence is retained.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
+
     /// Position for `request`, or a classified error.
     ///
     /// Required-point failures must surface (never zeros); optional-point
@@ -1156,6 +1165,42 @@ pub trait RiseSetService {
         latitude: f64,
         longitude: f64,
     ) -> Result<RiseSetEvents>;
+
+    /// Whether a caller may leave out events of the Sun that it never uses,
+    /// searched between the two Julian days (UT) of `searched`.
+    ///
+    /// Defaults to `false`: a custom service keeps its complete call sequence.
+    /// A service that returns `true` answers [`Self::next_rise`] and
+    /// [`Self::next_set`] with the same values as [`Self::rise_set`], and can
+    /// serve every search of the interval: an omitted one would not fail.
+    fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        let _ = searched;
+        false
+    }
+
+    /// Next rise alone, equal to the one in [`Self::rise_set`].
+    fn next_rise(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.rise_jd)
+    }
+
+    /// Next set alone, equal to the one in [`Self::rise_set`].
+    fn next_set(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.set_jd)
+    }
 
     /// Next upper-meridian transit (culmination) of `body` after
     /// `julian_day` (UT) for an observer at (`latitude`, `longitude`)

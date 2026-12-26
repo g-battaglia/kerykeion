@@ -1,13 +1,14 @@
 //! Typed solar-arc projection over the shared progression recast and aspect owners.
-use super::recast::{ProgressionSettings, aspect_settings_with_settings, gather_with_settings};
+use super::recast::{
+    ProgressionSettings, aspect_settings_with_settings, compute_sun, gather_with_settings,
+};
 use super::target_dates::{NativeCalendar, ProgressionCalendar, invalid, label_with_calendar};
 use super::{
     ANGLE_CUSP_INDEX, AstrologicalPoint, DAYS_PER_TROPICAL_YEAR, DIRECTABLE_FIELDS,
     EphemerisBackend, HashMap, HouseName, MidpointFactory, Result, SolarArcDirectedAspect,
     SolarArcDirectedPoint, SolarArcOptions, SolarArcResult, Subject, angle_is_its_cusp,
-    compute_progressed_subject, has_aspect_keyed_adjustments, normalize_degree, planet_house,
-    resolve_pair_orb_adjustment, resolve_pair_orb_adjustments_for_aspects, target_to_jd,
-    validate_point_orb_adjustments,
+    has_aspect_keyed_adjustments, normalize_degree, planet_house, resolve_pair_orb_adjustment,
+    resolve_pair_orb_adjustments_for_aspects, target_to_jd, validate_point_orb_adjustments,
 };
 use crate::foundation::enums::Sign;
 
@@ -55,7 +56,7 @@ pub(super) fn arc<B: EphemerisBackend + ?Sized>(
 ) -> Result<(f64, f64, Option<f64>)> {
     require_sun(natal, iso, year)?;
     let target = target_to_jd(iso, year)?;
-    let progressed = compute_progressed_subject(backend, natal, iso, year, None)?;
+    let progressed = compute_sun(backend, natal, iso, year)?;
     let (arc, speed) = arc_from_subjects(natal, &progressed)?;
     Ok((arc, target, speed))
 }

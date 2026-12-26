@@ -45,12 +45,18 @@ LIBEPHEMERIS4_RESTORED = frozenset({
     ("version_check", "0.9.5"),
 })
 REGISTRY_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"
+# Reviewed engine revision that no registry release contains yet. Development
+# checks accept exactly this commit; release preparation refuses it. Restore
+# REGISTRY_SOURCE here together with the published version in both manifests.
+ENGINE_REVISION = "48fa2ee344593bde0daefed621c6095a13032334"
+ENGINE_SOURCE = (
+    f"git+https://github.com/g-battaglia/libephemeris?rev={ENGINE_REVISION}#{ENGINE_REVISION}")
 LIBEPHEMERIS_PACKAGES = [
     {"name": "chrono", "version": "0.4.42", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
     {"name": "md-5", "version": "0.10.6", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
-    {"name": "libephemeris-core", "version": "2.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
-    {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
-    {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
+    {"name": "libephemeris-core", "version": "2.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
+    {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
+    {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
     {"name": "bytemuck", "version": "1.25.2", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "safe_arch", "version": "0.7.4", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "wide", "version": "0.7.33", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
@@ -220,7 +226,10 @@ def primary_sdk_license_failures(root):
     for row in rows:
         key = row["name"], row["version"]
         approved = expected.get(key, {})
-        if (row["source"] != approved.get("source")
+        # Grants are copied from the published packages. The unreleased engine
+        # revision ships the same grant and the notices recorded for the core.
+        reviewed = REGISTRY_SOURCE if approved.get("source") == ENGINE_SOURCE else approved.get("source")
+        if (row["source"] != reviewed
                 or row["declared_license"] != approved.get("license")
                 or row["standalone_grant_present"] is not True or not row["files"]):
             failures.append(f"unreviewed primary SDK grant/source: {key}")

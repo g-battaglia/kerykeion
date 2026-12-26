@@ -1062,6 +1062,66 @@ fn optional_event<T>(value: Result<T>) -> Result<Option<T>> {
     }
 }
 
+/// Sunrise of a civil day and, when it is needed, the sunset that follows it.
+///
+/// Returns the pair that [`compute_sun_events_with_reader`] would return, without
+/// its solar noon. `needs_sunset` receives the sunrise; a sunset that is not
+/// needed may be absent. A backend that allows single events searches only those
+/// used. Its remaining searches would run within the next days: near a coverage
+/// end, or on a day without an ordinary sunrise and sunset, the complete policy
+/// decides instead.
+pub(crate) fn compute_daylight_with_reader<B>(
+    [year, month, day]: [i32; 3],
+    latitude: f64,
+    longitude: f64,
+    tz: &TimezoneReader,
+    backend: &B,
+    needs_sunset: &dyn Fn(DateTime<Utc>) -> bool,
+) -> Result<[Option<DateTime<Utc>>; 2]>
+where
+    B: RiseSetService + EquatorialService + ?Sized,
+{
+    /// Longer than two consecutive searches of one day, with their samples.
+    const SEARCH_REACH_DAYS: f64 = 5.0;
+    let ordinary = || -> Result<Option<_>> {
+        let (midnight, next_midnight) = civil_day_bounds(year, month, day, tz)?;
+        // The samples of a search start before it.
+        if !backend.allows_single_events([midnight - 1.0, midnight + SEARCH_REACH_DAYS]) {
+            return Ok(None);
+        }
+        let sun = BodyId(0);
+        let Some(rise) = backend
+            .next_rise(midnight, sun, latitude, longitude)?
+            .filter(|rise| *rise < next_midnight)
+        else {
+            return Ok(None);
+        };
+        let sunrise = julian_day_to_utc(rise)?;
+        if !needs_sunset(sunrise) {
+            return Ok(Some([Some(sunrise), None]));
+        }
+        let mut set = backend.next_set(midnight, sun, latitude, longitude)?;
+        if set.is_some_and(|set| set <= rise || set >= next_midnight) {
+            // The daylight that starts today ends with the following sunset.
+            set = backend
+                .next_set(rise + 1e-6, sun, latitude, longitude)?
+                .filter(|paired| *paired > rise);
+        }
+        let Some(set) = set else {
+            return Ok(None);
+        };
+        Ok(Some([Some(sunrise), Some(julian_day_to_utc(set)?)]))
+    };
+    match ordinary() {
+        Ok(Some(daylight)) => return Ok(daylight),
+        Err(error) if error.is_interruption() => return Err(error),
+        Ok(None) | Err(_) => {}
+    }
+    let events =
+        compute_sun_events_with_reader(year, month, day, latitude, longitude, tz, backend)?;
+    Ok([events.sunrise, events.sunset])
+}
+
 /// Execute the existing solar-event policy through one retained native reader.
 /// Civil bounds, backend call/error order and UTC output projection are shared
 /// with the public Tz utility. No clock, key lookup or event algorithm is added;

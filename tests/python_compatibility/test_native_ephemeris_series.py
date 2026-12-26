@@ -178,6 +178,30 @@ class NativeEphemerisSeries(unittest.TestCase):
             self.assertEqual(empty.get_ephemeris_data(), [])
             self.assertEqual(empty.get_ephemeris_data_as_astrological_subjects(), [])
 
+    def test_projection_failure_waits_for_every_calculation(self):
+        """A provider refusal in a later sample still precedes a model failure in the first."""
+        projection = ValueError('sample model refused')
+        for model, name in ((KerykeionPointModel, 'get_ephemeris_data'),
+                            (AstrologicalSubjectModel, 'get_ephemeris_data_as_astrological_subjects')):
+            with self.subTest(route=name), series_provider(SeriesEphe()):
+                original = backend.ephe.calc_ut
+                counts = []
+
+                def calculate(*args, **kwargs):
+                    counts[-1] += 1
+                    return original(*args, **kwargs)
+
+                with patch.object(backend.ephe, 'calc_ut', side_effect=calculate):
+                    counts.append(0)
+                    getattr(self.make(), name)()
+                    with patch.object(model, 'model_validate', side_effect=projection):
+                        counts.append(0)
+                        with self.assertRaises(ValueError) as raised:
+                            getattr(self.make(), name)()
+                self.assertIs(raised.exception, projection)
+                self.assertGreater(counts[0], 0)
+                self.assertEqual(counts[0], counts[1])
+
     def test_public_signatures_and_docstrings_match_source(self):
         source = ast.parse(subprocess.check_output([
             'git', '-C', SOURCE_REPOSITORY, 'show',

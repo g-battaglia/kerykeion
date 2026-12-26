@@ -141,24 +141,52 @@ impl RiseSetService for LibEphemerisBackend {
         latitude: f64,
         longitude: f64,
     ) -> Result<RiseSetEvents> {
-        let point = diagnostic_body(body);
-        let native = leb_body(point, julian_day, body.raw())?;
         Ok(RiseSetEvents {
-            rise_jd: self.horizon_event(
-                julian_day,
-                native,
-                [longitude, latitude, 0.0],
-                CALC_RISE,
-                (STANDARD_PRESSURE_HPA, STANDARD_TEMPERATURE_C),
-            )?,
-            set_jd: self.horizon_event(
-                julian_day,
-                native,
-                [longitude, latitude, 0.0],
-                CALC_SET,
-                (STANDARD_PRESSURE_HPA, STANDARD_TEMPERATURE_C),
-            )?,
+            rise_jd: self.next_rise(julian_day, body, latitude, longitude)?,
+            set_jd: self.next_set(julian_day, body, latitude, longitude)?,
         })
+    }
+
+    /// Rise and set are independent native searches, which can be absent or
+    /// fail only outside the stored positions of the Sun.
+    fn allows_single_events(&self, [start, end]: [f64; 2]) -> bool {
+        use crate::backend::CoverageService;
+        self.body_coverage(0, start)
+            .is_some_and(|stored| stored.jd_start <= start && end <= stored.jd_end)
+    }
+
+    fn next_rise(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        let native = leb_body(diagnostic_body(body), julian_day, body.raw())?;
+        self.horizon_event(
+            julian_day,
+            native,
+            [longitude, latitude, 0.0],
+            CALC_RISE,
+            (STANDARD_PRESSURE_HPA, STANDARD_TEMPERATURE_C),
+        )
+    }
+
+    fn next_set(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        let native = leb_body(diagnostic_body(body), julian_day, body.raw())?;
+        self.horizon_event(
+            julian_day,
+            native,
+            [longitude, latitude, 0.0],
+            CALC_SET,
+            (STANDARD_PRESSURE_HPA, STANDARD_TEMPERATURE_C),
+        )
     }
 
     /// Next upper-meridian transit (culmination) of `body` after

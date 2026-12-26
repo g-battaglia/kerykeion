@@ -5,9 +5,10 @@
 //! in their shared typed owners. No section interprets object operations.
 
 use crate::foundation::models::ChartPoint;
+use crate::foundation::numbers::float_text::Fixed;
 use crate::rendering::aspect_grids::AspectListError as Error;
 use crate::rendering::charts::wheel::houses;
-use crate::rendering::charts::{self, ModernAspect, ModernAspectValue, escape_svg_text, svg_num};
+use crate::rendering::charts::{self, ModernAspect, ModernAspectValue, escape_svg_text, svg_float};
 use crate::rendering::modern_planet_ring::{self as ring, DimCluster};
 use crate::rendering::modern_profiles::{
     self as profiles, ModernIndicatorConfig, ModernRowConfig, ModernScaleConfig,
@@ -160,7 +161,7 @@ pub(crate) fn cusp_ring(
         stagger.min(charts::MODERN_CUSP_MIN_SCALE.max(two / nominal))
     };
     let round = |value| crate::foundation::numbers::round_half_even(value, 4);
-    let font = svg_num(round(charts::MODERN_CUSP_FONT_SIZE * fit));
+    let font = svg_float(round(charts::MODERN_CUSP_FONT_SIZE * fit));
     let offset = charts::MODERN_CUSP_TEXT_OFFSET_DEGREES * fit;
     let glyph_scale = round(charts::MODERN_CUSP_GLYPH_SCALE * fit);
     let lanes = cusp_lanes(&angles, cusp_span(fit)?);
@@ -169,32 +170,34 @@ pub(crate) fn cusp_ring(
         let label = lane.map_or(charts::MODERN_CUSP_LABEL_Y, |lane| {
             round(charts::MODERN_CUSP_LABEL_Y + if lane { lane_offset } else { -lane_offset })
         });
-        let y = svg_num(label);
+        let y = svg_float(label);
         let degrees = integral(house.position)?;
         let minutes = integral((house.position - degrees) * 60.0)?;
         let sign = house.sign.code();
         let upright = 90.0 + a;
-        writeln!(out, "  <g kr:node=\"Cusp\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:sign=\"{sign}\" kr:slug=\"{}\"{owner} transform=\"rotate(-{a:.6} 50.0 50.0)\">", svg_num(house.abs_pos), svg_num(house.position), escape_svg_text(&house.name)).expect("String write");
+        let angle_text = Fixed(*a);
+        writeln!(out, "  <g kr:node=\"Cusp\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:sign=\"{sign}\" kr:slug=\"{}\"{owner} transform=\"rotate(-{angle_text:.6} 50.0 50.0)\">", svg_float(house.abs_pos), svg_float(house.position), escape_svg_text(&house.name)).expect("String write");
         let direction = if *a >= 0.0 && *a < 180.0 { -1.0 } else { 1.0 };
         let minutes_offset = direction * offset;
         let degrees_offset = -minutes_offset;
         append_cusp_text(
             &mut out,
             &format!("{}'", integer_text(minutes)),
-            &y,
-            &font,
+            y.as_str(),
+            font.as_str(),
             minutes_offset,
             upright - minutes_offset,
         );
-        let scale = svg_num(round(
+        let scale = svg_float(round(
             glyph_scale * profiles::modern_zodiac_cluster_scale(sign),
         ));
-        write!(out, "    <g transform=\"translate(50.0 {y}) rotate({upright:.6}) scale({scale}) translate(-16 -16)\">\n      <use xlink:href=\"#{sign}\" fill=\"{}\" />\n    </g>\n", ring::MODERN_COLOR_TEXT).expect("String write");
+        let upright_text = Fixed(upright);
+        write!(out, "    <g transform=\"translate(50.0 {y}) rotate({upright_text:.6}) scale({scale}) translate(-16 -16)\">\n      <use xlink:href=\"#{sign}\" fill=\"{}\" />\n    </g>\n", ring::MODERN_COLOR_TEXT).expect("String write");
         append_cusp_text(
             &mut out,
             &format!("{}º", integer_text(degrees)),
-            &y,
-            &font,
+            y.as_str(),
+            font.as_str(),
             degrees_offset,
             upright - degrees_offset,
         );
@@ -206,11 +209,12 @@ pub(crate) fn cusp_ring(
                 continue;
             }
             let a = angle(i as f64 * 30.0 + 15.0, seventh);
-            let upright = 90.0 + a;
-            let scale = svg_num(round(
+            let upright = Fixed(90.0 + a);
+            let angle_text = Fixed(a);
+            let scale = svg_float(round(
                 glyph_scale * profiles::modern_zodiac_cluster_scale(sign),
             ));
-            write!(out, "<g transform=\"rotate(-{a:.6} 50.0 50.0) translate(50.0 2.75) rotate({upright:.6}) scale({scale}) translate(-16 -16)\">\n  <use xlink:href=\"#{sign}\" fill=\"{}\"/>\n</g>\n", ring::MODERN_COLOR_TEXT).expect("String write");
+            write!(out, "<g transform=\"rotate(-{angle_text:.6} 50.0 50.0) translate(50.0 2.75) rotate({upright:.6}) scale({scale}) translate(-16 -16)\">\n  <use xlink:href=\"#{sign}\" fill=\"{}\"/>\n</g>\n", ring::MODERN_COLOR_TEXT).expect("String write");
         }
     }
     out.push_str("</g>\n");
@@ -233,6 +237,7 @@ fn integer_text(value: f64) -> String {
     }
 }
 fn append_cusp_text(out: &mut String, text: &str, y: &str, font: &str, offset: f64, upright: f64) {
+    let [offset, upright] = [offset, upright].map(Fixed);
     writeln!(out, "    <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"{y}\" font-size=\"{font}\" fill=\"{}\" font-weight=\"500\" transform=\"rotate({offset:.6} 50.0 50.0) rotate({upright:.6} 50.0 {y})\">{text}</text>", ring::MODERN_COLOR_TEXT).expect("String write");
 }
 
@@ -247,13 +252,15 @@ pub(crate) fn gauquelin_cusp_ring(seventh: f64, cusps: Option<&[f64]>) -> Result
         ring::MODERN_COLOR_STROKE
     );
     let offsets = wheel_cusps(cusps, seventh);
-    let y = svg_num(charts::MODERN_CENTER - (outer + inner) / 2.0);
+    let y = svg_float(charts::MODERN_CENTER - (outer + inner) / 2.0);
     for i in 0..36 {
         let a = at(&offsets, i)?;
+        let angle_text = Fixed(*a);
         let angular = i % 9 == 0;
-        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{}\" transform=\"rotate(-{a:.6} 50.0 50.0)\"/>", svg_num(50.0 - outer), svg_num(50.0 - inner), ring::MODERN_COLOR_CUSP, if angular { "0.6" } else { "0.3" }).expect("String write");
+        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{}\" transform=\"rotate(-{angle_text:.6} 50.0 50.0)\"/>", svg_float(50.0 - outer), svg_float(50.0 - inner), ring::MODERN_COLOR_CUSP, if angular { "0.6" } else { "0.3" }).expect("String write");
         let mid = houses::midpoint(&offsets, i)?;
-        writeln!(out, "<text x=\"50.0\" y=\"{y}\" font-size=\"{}\" fill=\"{}\" font-weight=\"{}\" text-anchor=\"middle\" dominant-baseline=\"central\" transform=\"rotate(-{mid:.6} 50.0 50.0) rotate({:.6} 50.0 {y})\">{}</text>", if angular { "2.5" } else { "1.8" }, ring::MODERN_COLOR_TEXT, if angular { "bold" } else { "normal" }, 90.0 + mid, i+1).expect("String write");
+        let mid_text = Fixed(mid);
+        writeln!(out, "<text x=\"50.0\" y=\"{y}\" font-size=\"{}\" fill=\"{}\" font-weight=\"{}\" text-anchor=\"middle\" dominant-baseline=\"central\" transform=\"rotate(-{mid_text:.6} 50.0 50.0) rotate({:.6} 50.0 {y})\">{}</text>", if angular { "2.5" } else { "1.8" }, ring::MODERN_COLOR_TEXT, if angular { "bold" } else { "normal" }, Fixed(90.0 + mid), i+1).expect("String write");
     }
     Ok(out)
 }
@@ -270,7 +277,8 @@ pub(crate) fn gauquelin_house_ring(seventh: f64, cusps: Option<&[f64]>) -> Resul
         let a = cusps.map_or(Ok((360.0 - i as f64 * 10.0).rem_euclid(360.0)), |c| {
             Ok(angle(*at(c, i)?, seventh))
         })?;
-        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{}\" transform=\"rotate(-{a:.6} 50.0 50.0)\"/>", svg_num(50.0 - charts::MODERN_R_HOUSE_OUTER), svg_num(50.0 - charts::MODERN_R_HOUSE_INNER), ring::MODERN_COLOR_CUSP, if i % 9 == 0 { "0.5" } else { "0.15" }).expect("String write");
+        let angle_text = Fixed(a);
+        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{}\" transform=\"rotate(-{angle_text:.6} 50.0 50.0)\"/>", svg_float(50.0 - charts::MODERN_R_HOUSE_OUTER), svg_float(50.0 - charts::MODERN_R_HOUSE_INNER), ring::MODERN_COLOR_CUSP, if i % 9 == 0 { "0.5" } else { "0.15" }).expect("String write");
     }
     Ok(out)
 }
@@ -329,15 +337,16 @@ pub(crate) fn house_ring(input: HouseRing<'_>) -> Result<String, Error> {
     for (i, cusp) in cusps.iter().enumerate() {
         let a = angle(*cusp, seventh);
         let mid = at(&placed, i)?;
+        let [angle_text, mid_text] = [a, *mid].map(Fixed);
         let stroke = if matches!(i + 1, 1 | 4 | 7 | 10) {
             "0.6"
         } else {
             "0.07"
         };
-        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{stroke}\" transform=\"rotate(-{a:.6} 50.0 50.0)\"/>", svg_num(50.0-outer), svg_num(50.0-line_inner), ring::MODERN_COLOR_CUSP).expect("String write");
+        writeln!(out, "<line x1=\"50.0\" y1=\"{}\" x2=\"50.0\" y2=\"{}\" stroke=\"{}\" stroke-width=\"{stroke}\" transform=\"rotate(-{angle_text:.6} 50.0 50.0)\"/>", svg_float(50.0-outer), svg_float(50.0-line_inner), ring::MODERN_COLOR_CUSP).expect("String write");
         if numbers {
-            let y = svg_num(text_y);
-            writeln!(out, "<g kr:node=\"HouseNumber\" kr:house=\"{}\"{owner}><text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"{y}\" font-size=\"1.5\" fill=\"{}\" font-weight=\"500\" transform=\"rotate(-{mid:.6} 50.0 50.0) rotate({:.6} 50.0 {y})\">{}</text></g>", i+1, ring::MODERN_COLOR_TEXT, 90.0+mid, i+1).expect("String write");
+            let y = svg_float(text_y);
+            writeln!(out, "<g kr:node=\"HouseNumber\" kr:house=\"{}\"{owner}><text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"50.0\" y=\"{y}\" font-size=\"1.5\" fill=\"{}\" font-weight=\"500\" transform=\"rotate(-{mid_text:.6} 50.0 50.0) rotate({:.6} 50.0 {y})\">{}</text></g>", i+1, ring::MODERN_COLOR_TEXT, Fixed(90.0+mid), i+1).expect("String write");
         }
     }
     out.push_str("</g>\n");
@@ -357,17 +366,17 @@ fn sector_path(
     let large = u8::from(span > 180.0);
     let outer_sweep = u8::from(reversed);
     let inner_sweep = u8::from(!reversed);
-    let (r, q) = (svg_num(outer), svg_num(inner));
+    let (r, q) = (svg_float(outer), svg_float(inner));
     Ok(format!(
         "M {:.6},{:.6} A {r},{r} 0 {large},{outer_sweep} {:.6},{:.6} L {:.6},{:.6} A {q},{q} 0 {large},{inner_sweep} {:.6},{:.6} Z",
-        50.0 + outer * cs,
-        50.0 + outer * ss,
-        50.0 + outer * ce,
-        50.0 + outer * se,
-        50.0 + inner * ce,
-        50.0 + inner * se,
-        50.0 + inner * cs,
-        50.0 + inner * ss
+        Fixed(50.0 + outer * cs),
+        Fixed(50.0 + outer * ss),
+        Fixed(50.0 + outer * ce),
+        Fixed(50.0 + outer * se),
+        Fixed(50.0 + inner * ce),
+        Fixed(50.0 + inner * se),
+        Fixed(50.0 + inner * cs),
+        Fixed(50.0 + inner * ss)
     ))
 }
 /// Clickable house sectors; crossing wedges retain widest-first paint order.
@@ -529,32 +538,37 @@ pub(crate) fn cusp_line(
             .transpose()?
             .flatten()
     };
-    let line = |y1: String, y2: String, ink: &str| {
+    let angle_text = Fixed(a);
+    let line = |y1: &dyn std::fmt::Display, y2: &dyn std::fmt::Display, ink: &str| {
         format!(
-            "<line x1=\"50.0\" y1=\"{y1}\" x2=\"50.0\" y2=\"{y2}\" stroke=\"{ink}\" stroke-width=\"{}\" transform=\"rotate(-{a:.6} 50.0 50.0)\"/>\n",
-            svg_num(width)
+            "<line x1=\"50.0\" y1=\"{y1}\" x2=\"50.0\" y2=\"{y2}\" stroke=\"{ink}\" stroke-width=\"{}\" transform=\"rotate(-{angle_text:.6} 50.0 50.0)\"/>\n",
+            svg_float(width)
         )
     };
     let Some((lo, hi)) = span else {
         return Ok(line(
-            svg_num(outer_y),
-            svg_num(inner_y),
+            &svg_float(outer_y),
+            &svg_float(inner_y),
             ring::MODERN_COLOR_CUSP,
         ));
     };
     let mut out = String::new();
     if lo > top + 0.05 {
         out.push_str(&line(
-            format!("{top:.3}"),
-            format!("{lo:.3}"),
+            &format_args!("{:.3}", Fixed(top)),
+            &format_args!("{:.3}", Fixed(lo)),
             ring::MODERN_COLOR_CUSP,
         ));
     }
-    out.push_str(&line(format!("{lo:.3}"), format!("{hi:.3}"), dim));
+    out.push_str(&line(
+        &format_args!("{:.3}", Fixed(lo)),
+        &format_args!("{:.3}", Fixed(hi)),
+        dim,
+    ));
     if hi < bottom - 0.05 {
         out.push_str(&line(
-            format!("{hi:.3}"),
-            format!("{bottom:.3}"),
+            &format_args!("{:.3}", Fixed(hi)),
+            &format_args!("{:.3}", Fixed(bottom)),
             ring::MODERN_COLOR_CUSP,
         ));
     }
@@ -786,7 +800,7 @@ struct AspectFields<'a> {
 fn metadata(v: &ModernAspectValue) -> String {
     match v {
         ModernAspectValue::Integer(v) => v.to_string(),
-        ModernAspectValue::Float(v) => svg_num(*v),
+        ModernAspectValue::Float(v) => charts::svg_num(*v),
         ModernAspectValue::Text(v) => v.clone(),
         ModernAspectValue::Boolean(v) => if *v { "True" } else { "False" }.to_owned(),
         ModernAspectValue::None => "None".to_owned(),
@@ -813,13 +827,13 @@ impl<'a> AspectRef<'a> {
                 name: &v.aspect,
                 p1: v.p1_abs_pos,
                 p2: v.p2_abs_pos,
-                p1_text: svg_num(v.p1_abs_pos),
-                p2_text: svg_num(v.p2_abs_pos),
+                p1_text: charts::svg_num(v.p1_abs_pos),
+                p2_text: charts::svg_num(v.p2_abs_pos),
                 to: &v.p1_name,
                 from: &v.p2_name,
-                orb: svg_num(v.orbit),
+                orb: charts::svg_num(v.orbit),
                 degrees: v.aspect_degrees.to_string(),
-                diff: svg_num(v.diff),
+                diff: charts::svg_num(v.diff),
                 movement: v.aspect_movement.as_str(),
             },
             Self::Supplied(v) => AspectFields {
@@ -878,6 +892,7 @@ pub(crate) fn aspect_core(
         } else {
             String::new()
         };
+        let [sx1, sy1, sx2, sy2] = [sx1, sy1, sx2, sy2].map(Fixed);
         writeln!(out,"  <line x1=\"{sx1:.6}\" y1=\"{sy1:.6}\" x2=\"{sx2:.6}\" y2=\"{sy2:.6}\" stroke=\"{color}\" stroke-width=\"0.32\"{dash}/>").expect("String write");
         if let Some(degrees) = charts::modern_aspect_symbol_degrees(a.name)
             && !icons.iter().any(|(x, y, d)| {
@@ -886,7 +901,7 @@ pub(crate) fn aspect_core(
                         < charts::MODERN_ASPECT_ICON_COLLISION
             })
         {
-            write!(out,"  <g transform=\"translate({mx:.6} {my:.6}) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb{degrees}\" fill=\"{color}\"/>\n  </g>\n").expect("String write");
+            write!(out,"  <g transform=\"translate({:.6} {:.6}) rotate(90) scale(0.58) translate(-5 -5)\">\n    <use xlink:href=\"#orb{degrees}\" fill=\"{color}\"/>\n  </g>\n", Fixed(mx), Fixed(my)).expect("String write");
             icons.push((mx, my, degrees));
         }
         out.push_str("</g>\n");

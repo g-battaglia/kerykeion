@@ -11,7 +11,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "AGPL-3.0-only"
 license-files = ["LICENSE", "assets/NOTICE", "assets/LOCAL-NOTICE.txt", "assets/PLATFORM-TIME-NOTICE.txt", "assets/licenses/*", "assets/licenses/rust/**/*", "docs/upstream-NOTICE.txt"]
-dependencies = ["pydantic>=2.5", "simple-ascii-tables>=1.0.0", "typing-extensions>=4.12.2", "numpy>=2.0,<3"]
+dependencies = ["pydantic>=2.5", "simple-ascii-tables>=1.0.0", "typing-extensions>=4.12.2"]
 authors = [{ name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -48,4 +48,5 @@ include = [{ path = "LICENSE", format = "sdist" }, "assets/NOTICE", "assets/LOCA
 
 [dependency-groups]
 # Validation watchdog/testing only; never a shipped runtime dependency.
-dev = ["psutil>=7.2.2", "pytest>=8"]
+# NumPy only supplies scalar inputs to the numeric admission tests.
+dev = ["numpy>=2.0,<3", "psutil>=7.2.2", "pytest>=8"]

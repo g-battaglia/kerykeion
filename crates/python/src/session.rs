@@ -1033,7 +1033,7 @@ impl LebSession {
 
     /// Bind every required LEB2 group from one explicitly selected precision tier.
     ///
-    /// Use the existing owned adapter constructor: core, asteroids, exotics,
+    /// Use the existing safe adapter constructor: core, asteroids, exotics,
     /// apogee, in registry order. Exact tier names are base/medium/extended;
     /// every required local container must open under compatible admission.
     /// Optional cache bytes apply per image, with at most sixteen decoded
@@ -1041,7 +1041,7 @@ impl LebSession {
     /// raise native errors; no partial setup, download, hash or engine retry.
     /// This is single-tier, not cumulative discovery/default-product parity.
     /// Close/reopen preserves the directory/tier/cache selection. No mmap
-    /// safety promise is imposed: constructors retain owned byte snapshots.
+    /// safety promise is imposed: Unix reads blocks through the open files.
     #[staticmethod]
     #[pyo3(signature = (directory, precision_tier="base", cache_bytes=None))]
     fn from_directory(

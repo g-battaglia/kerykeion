@@ -6,6 +6,7 @@ use super::{
     MundaneAspectsCollection, MundaneBody, MundaneEphemeris, MundaneSearchOptions, Result,
     STEP_DAYS, Sign, ZodiacConfig, aspect_degrees, mundane_body, round_half_even, validate_zodiac,
 };
+use crate::sky::smooth_motion::{Estimate, MotionBounds, SmoothReads};
 use crate::techniques::progressions::{NativeProgressionCalendar, ProgressionCalendar};
 use std::collections::{BTreeSet, HashMap, HashSet};
 
@@ -23,6 +24,32 @@ fn residual<E: MundaneEphemeris + ?Sized>(
     ephemeris.difference(ephemeris.difference(a, b)?, target)
 }
 
+/// Residual at `day`, or an estimate certain to lie on the same side of zero.
+///
+/// A bisection uses only that side, so both answers lead to the same midpoints.
+/// `reads` collects the real values; `None` always reads.
+pub(super) fn residual_side<E: MundaneEphemeris + ?Sized>(
+    ephemeris: &E,
+    day: f64,
+    [a, b]: [i32; 2],
+    target: f64,
+    reads: Option<&mut SmoothReads>,
+    interpolated: Option<Estimate>,
+) -> Result<f64> {
+    let Some(reads) = reads else {
+        return residual(ephemeris, day, a, b, target);
+    };
+    for estimate in [interpolated, reads.estimate(day)].into_iter().flatten() {
+        let side = crate::foundation::utilities::wrap_180(estimate.value);
+        if side.abs().min(180.0 - side.abs()) > estimate.error {
+            return Ok(side);
+        }
+    }
+    let value = residual(ephemeris, day, a, b, target)?;
+    reads.record(day, value);
+    Ok(value)
+}
+
 fn bisect_ids<E: MundaneEphemeris + ?Sized>(
     ephemeris: &E,
     a: i32,
@@ -30,11 +57,16 @@ fn bisect_ids<E: MundaneEphemeris + ?Sized>(
     mut left: f64,
     mut right: f64,
     target: f64,
+    smooth: Option<[MotionBounds; 2]>,
 ) -> Result<f64> {
+    let mut reads = smooth.map(|[a, b]| SmoothReads::separations(a, b));
     let mut fa = residual(ephemeris, left, a, b, target)?;
+    if let Some(reads) = &mut reads {
+        reads.record(left, fa);
+    }
     for _ in 0..BISECTION_ITERS {
         let middle = (left + right) / 2.0;
-        let fm = residual(ephemeris, middle, a, b, target)?;
+        let fm = residual_side(ephemeris, middle, [a, b], target, reads.as_mut(), None)?;
         if fm == 0.0 {
             return Ok(middle);
         }
@@ -59,6 +91,8 @@ pub(super) struct AspectSample {
 pub(super) struct AspectPair<'a> {
     pub(super) names: [&'a str; 2],
     pub(super) ids: [i32; 2],
+    /// Bounds of both motions, unless every sample must be read.
+    pub(super) smooth: Option<[MotionBounds; 2]>,
 }
 
 pub(super) fn segment<E: MundaneEphemeris + ?Sized>(
@@ -111,7 +145,7 @@ pub(super) fn segment<E: MundaneEphemeris + ?Sized>(
             } else if h1 == 0.0 {
                 Some(t1)
             } else if (h0 < 0.0) != (h1 < 0.0) && h0.abs() + h1.abs() < 180.0 {
-                Some(bisect_ids(ephemeris, a, b, t0, t1, *target)?)
+                Some(bisect_ids(ephemeris, a, b, t0, t1, *target, pair.smooth)?)
             } else {
                 None
             };
@@ -151,6 +185,32 @@ pub(super) fn scan_raw<E: MundaneEphemeris + ?Sized>(
     if grid.last().is_some_and(|last| *last < end) {
         grid.push(end);
     }
+    let mut events = match super::estimated::scan(ephemeris, &grid, bodies, aspects) {
+        Some(Ok(events)) => events,
+        Some(Err(error)) if error.is_interruption() => return Err(error),
+        // A failed read repeats the scan below, which reports its own error.
+        Some(Err(_)) | None => scan_grid(ephemeris, &grid, bodies, aspects)?,
+    };
+    let mut keys = HashSet::new();
+    events.retain(|event| {
+        keys.insert((
+            event.point_a.clone(),
+            event.point_b.clone(),
+            event.aspect.clone(),
+            (event.julian_day * 86400.0).round_ties_even() as i128,
+        ))
+    });
+    events.sort_by(|a, b| a.julian_day.total_cmp(&b.julian_day));
+    Ok(events)
+}
+
+/// Read every body over the complete grid, then test every pair in every cell.
+fn scan_grid<E: MundaneEphemeris + ?Sized>(
+    ephemeris: &E,
+    grid: &[f64],
+    bodies: &[(String, i32)],
+    aspects: &[(String, f64)],
+) -> Result<Vec<MundaneAspectEvent>> {
     // The public utility accepts caller names, including duplicate keys. As in
     // the source dictionaries, their final sample array supplies every pair.
     let mut samples = HashMap::new();
@@ -169,6 +229,7 @@ pub(super) fn scan_raw<E: MundaneEphemeris + ?Sized>(
             let pair = AspectPair {
                 names: [na, nb],
                 ids: [*a, *b],
+                smooth: None,
             };
             for k in 0..grid.len().saturating_sub(1) {
                 let left_separation = ephemeris.difference(aa[k].0, bb[k].0)?;
@@ -193,16 +254,6 @@ pub(super) fn scan_raw<E: MundaneEphemeris + ?Sized>(
             }
         }
     }
-    let mut keys = HashSet::new();
-    events.retain(|event| {
-        keys.insert((
-            event.point_a.clone(),
-            event.point_b.clone(),
-            event.aspect.clone(),
-            (event.julian_day * 86400.0).round_ties_even() as i128,
-        ))
-    });
-    events.sort_by(|a, b| a.julian_day.total_cmp(&b.julian_day));
     Ok(events)
 }
 
@@ -381,5 +432,5 @@ pub(super) fn bisect<E: MundaneEphemeris + ?Sized>(
     right: f64,
     target: f64,
 ) -> Result<f64> {
-    bisect_ids(ephemeris, a.id.0, b.id.0, left, right, target)
+    bisect_ids(ephemeris, a.id.0, b.id.0, left, right, target, None)
 }

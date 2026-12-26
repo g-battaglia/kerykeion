@@ -15,4 +15,6 @@ pub(crate) mod subject;
 
 pub(crate) use civil::civil_fields;
 pub(crate) use errors::{callback_error, core_error};
-pub(crate) use models::{construct_model, extract_model, validate_fields, validate_model};
+pub(crate) use models::{
+    ModelValidator, construct_model, extract_model, validate_fields, validate_model,
+};

@@ -72,6 +72,7 @@ use crate::foundation::numbers::round_half_even;
 use crate::foundation::points::AstrologicalPoint;
 use crate::foundation::systems::{Perspective, SiderealMode};
 
+mod estimated;
 mod search;
 
 // ---------------------------------------------------------------------------
@@ -274,6 +275,14 @@ pub trait MundaneEphemeris {
         })
     }
 
+    /// Whether longitudes follow the real sky in the apparent geocentric frame.
+    ///
+    /// The scan then reads only the instants at which an aspect may be exact.
+    /// Defaults to `false`, which reads every sample in the original order.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
+
     /// Signed difference in degrees, shared by grid and bisection stages.
     ///
     /// # Errors
@@ -323,6 +332,10 @@ impl<B: PositionService + ?Sized> BackendPairSpeeds<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> MundaneEphemeris for BackendPairSpeeds<'_, B> {
+    fn follows_physical_motion(&self) -> bool {
+        self.backend.follows_physical_motion()
+    }
+
     fn lon_speed(&self, julian_day: f64, body: MundaneBody) -> Result<(f64, f64)> {
         self.backend.ecliptic_longitude_speed(&PositionRequest {
             julian_day,
@@ -911,6 +924,7 @@ mod tests {
             search::AspectPair {
                 names: ["Mercury", "Venus"],
                 ids: [MERCURY.id.0, VENUS.id.0],
+                smooth: None,
             },
             search::AspectSample {
                 day: 2461000.5,

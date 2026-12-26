@@ -782,18 +782,20 @@ impl LibEphemerisBackend {
             })
             .transpose()?
             .flatten();
-        let mut context = self.context_for(sidereal)?;
-        if flags & FLG_TOPOCTR != 0 {
-            context.set_observer(
-                libephemeris_core::context::Observer::new(geopos[0], geopos[1], geopos[2])
-                    .map_err(|error| map_leb_error("Gauquelin observer", julian_day, error))?,
-            );
-        }
+        // An unavailable owner is reported before an invalid site.
+        self.service_session(sidereal, None)?;
+        let request_site = if flags & FLG_TOPOCTR != 0 {
+            libephemeris_core::context::Observer::new(geopos[0], geopos[1], geopos[2])
+                .map_err(|error| map_leb_error("Gauquelin observer", julian_day, error))?;
+            Some((geopos[0], geopos[1], geopos[2]))
+        } else {
+            None
+        };
         let target = match star_name {
             Some(name) => libephemeris_core::api::Target::Star(name.to_owned()),
             None => libephemeris_core::api::Target::Body(body),
         };
-        crate::backend::libephemeris::primary_session(context)?
+        self.service_session(sidereal, request_site)?
             .gauquelin_sector(
                 julian_day,
                 &target,
@@ -849,7 +851,6 @@ impl LibEphemerisBackend {
             request.custom_ayanamsa_t0,
             request.custom_ayanamsa_ayan_t0,
         )?;
-        let mut ctx = self.context_for(sidereal)?;
         let observer = request
             .observer
             .filter(|_| request.perspective == Perspective::Topocentric);
@@ -861,12 +862,7 @@ impl LibEphemerisBackend {
         if sidereal.is_some() {
             flags |= FLG_SIDEREAL;
         }
-        if let Some(observer) = Self::topo_observer(observer)? {
-            ctx.set_observer(observer);
-        }
-        let session = libephemeris_core::native::SessionBuilder::from_context(ctx)
-            .build()
-            .map_err(|error| KerykeionError::InvalidConfiguration(error.to_string()))?;
+        let session = self.star_session(sidereal, observer)?;
         crate::backend::libephemeris::metadata::with_star_records(&[star_id], || {
             let read = |flags| {
                 session
@@ -998,7 +994,7 @@ impl LibEphemerisBackend {
         angles: [f64; 2],
         operation: &str,
     ) -> Result<[f64; 3]> {
-        crate::backend::libephemeris::primary_session(self.context_for(None)?)?
+        self.service_session(None, None)?
             .azalt(
                 julian_day,
                 flag,
@@ -1010,6 +1006,50 @@ impl LibEphemerisBackend {
             )
             .map(crate::backend::libephemeris::mapping::horizontal_angles)
             .map_err(|error| map_leb_error(operation, julian_day, error))
+    }
+}
+
+impl LibEphemerisBackend {
+    /// The sealed tropical Sun, read through the session of the chart's own Sun.
+    ///
+    /// Auto first makes the same attempt on the same stored images as a sealed
+    /// session. When that attempt served the read, its words are the sealed
+    /// ones, and the chart's Sun at this instant reuses the apparent state.
+    /// `None` leaves the sealed session to answer, or to fail: near or outside
+    /// the ends of the stored span, with registered SPK images, or without the Auto chain.
+    ///
+    /// # Errors
+    ///
+    /// Only admission failures, which the sealed session reports identically.
+    fn stored_sun_longitude(&self, julian_day: f64) -> Result<Option<f64>> {
+        /// More than Delta-T, light time and rate sampling move a stored read.
+        const MARGIN_DAYS: f64 = 2.0;
+        if !julian_day.is_finite() || !self.lifecycle.uses_auto_position(SUN) {
+            return Ok(None);
+        }
+        let session = self.planetary_session(None, None)?;
+        let context = session.context();
+        let well_inside = |file: &libephemeris_core::leb::LebFile| {
+            file.body_coverage(SUN).is_ok_and(|span| {
+                span.is_some_and(|(start, end)| {
+                    start + MARGIN_DAYS <= julian_day && julian_day <= end - MARGIN_DAYS
+                })
+            })
+        };
+        if !context.spk_registry().is_empty() || !context.leb_files().iter().any(well_inside) {
+            return Ok(None);
+        }
+        let _scope = if libephemeris_core::trace::is_active() {
+            None
+        } else {
+            self.owned_trace_scope()
+        };
+        let Ok(sun) = session.calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED) else {
+            return Ok(None);
+        };
+        let served_from_images = super::horizons::successful_source(SUN)
+            .is_ok_and(|(_, source, _)| source == crate::backend::EphemerisSource::Leb);
+        Ok(served_from_images.then_some(sun.values[0]))
     }
 }
 
@@ -1034,15 +1074,21 @@ impl ObserverService for LibEphemerisBackend {
         altitude_m: f64,
     ) -> Result<SunAltitude> {
         // Tropical geocentric Sun, independent of chart settings.
-        let sun = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
-            .calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED)
-            .map_err(|error| map_leb_error("position", julian_day, error))?;
+        let longitude_of_sun = match self.stored_sun_longitude(julian_day)? {
+            Some(longitude) => longitude,
+            None => {
+                self.service_session(None, None)?
+                    .calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED)
+                    .map_err(|error| map_leb_error("position", julian_day, error))?
+                    .values[0]
+            }
+        };
         let [_, altitude, _] = self.horizontal_projection(
             julian_day,
             ECL2HOR,
             [longitude, latitude, altitude_m],
             [0.0, 0.0],
-            [sun.values[0], 0.0],
+            [longitude_of_sun, 0.0],
             "horizon projection",
         )?;
         Ok(SunAltitude { altitude })
@@ -1128,6 +1174,7 @@ impl ObserverService for LibEphemerisBackend {
             self,
             &ctx,
             topo_observer,
+            super::HouseRates::Unread,
             crate::backend::houses::polar::Request {
                 day: request.julian_day,
                 latitude: request.latitude,
@@ -1234,7 +1281,8 @@ impl NodesService for LibEphemerisBackend {
         };
         let nodes = self.with_event_session(|session| {
             session
-                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH | FLG_SPEED)
+                // Only the four longitudes are returned; rates cost four more epochs.
+                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH)
                 .map_err(|error| map_leb_error("nodes/apsides", julian_day, error))
         })?;
         Ok(NodesApsidesData {
@@ -1868,6 +1916,76 @@ mod tests {
                     );
                 }
             }
+        }
+    }
+
+    /// The sect Sun shares the chart's session but keeps the sealed words,
+    /// errors and trace, inside, at the ends of and outside the stored span.
+    #[test]
+    fn sect_sun_altitude_keeps_the_sealed_result_and_trace() {
+        let backend = LibEphemerisBackend::with_native_sources(
+            libephemeris_core::config::ConfigurationSources::load(
+                std::collections::BTreeMap::new(),
+                None,
+                None,
+            ),
+            "auto",
+        )
+        .unwrap();
+        let context = backend.context_for(None).unwrap();
+        let coverage = libephemeris_core::config::data::stored_body_coverage(
+            context.leb_files(),
+            SUN,
+            Some(2_451_545.0),
+        )
+        .unwrap()
+        .unwrap();
+        let mut days = vec![
+            2_451_545.0,
+            2_460_111.25,
+            2_415_020.75,
+            1_000_000.5,
+            f64::NAN,
+        ];
+        for end in [coverage.jd_start, coverage.jd_end] {
+            days.extend([-400.0, -3.0, -1.0, -0.01, 0.0, 0.01, 1.0, 3.0, 400.0].map(|d| end + d));
+        }
+        let traced = |read: &dyn Fn() -> Result<f64>| {
+            let _scope = backend.owned_trace_scope();
+            let value = read().map(f64::to_bits).map_err(|error| error.to_string());
+            (value, libephemeris_core::trace::get_trace_results())
+        };
+        for day in days {
+            for (latitude, longitude, height) in [(41.9, 12.5, 50.0), (-78.0, -170.25, 0.0)] {
+                let sealed = traced(&|| {
+                    let session = crate::backend::libephemeris::primary_session(context.clone())?;
+                    let sun = session
+                        .calc_ut(day, SUN, FLG_SWIEPH | FLG_SPEED)
+                        .map_err(|error| map_leb_error("position", day, error))?;
+                    session
+                        .azalt(
+                            day,
+                            ECL2HOR,
+                            [longitude, latitude, height],
+                            0.0,
+                            0.0,
+                            sun.values[0],
+                            0.0,
+                        )
+                        .map(crate::backend::libephemeris::mapping::horizontal_angles)
+                        .map(|angles| angles[1])
+                        .map_err(|error| map_leb_error("horizon projection", day, error))
+                });
+                let actual = traced(&|| {
+                    backend
+                        .sun_altitude(day, latitude, longitude, height)
+                        .map(|sun| sun.altitude)
+                });
+                assert_eq!(actual, sealed, "day {day}");
+            }
+            let inside = coverage.jd_start + 2.0 <= day && day <= coverage.jd_end - 2.0;
+            let shared = backend.stored_sun_longitude(day).unwrap().is_some();
+            assert_eq!(shared, inside, "day {day}");
         }
     }
 

@@ -12,7 +12,7 @@ The application reference is Kerykeion 6.1.1 at
 `6ed3438f9ac9bb5b3bef1d3e1386923b3caef292`. Numerical comparisons use the same
 selected engine and configuration on both sides. The default adapter pins
 `libephemeris-core` 2.0.0 at packaged revision
-`ecb69ef1a37cee908719e66de5c341dfdb60ea6d`. The default build enables `bundled-data`,
+`48fa2ee344593bde0daefed621c6095a13032334`. The default build enables `bundled-data`,
 `nbody` and `analytical`. With no mode override, supported planetary positions
 try LEB, local JPL and then DE441-H1. Other calculations, including fixed-star
 and planetocentric places, keep the sealed LEB path. Explicitly setting
@@ -184,7 +184,7 @@ takes a `BTreeMap<PathBuf, String>` of SHA-256 digests instead of an optional
 validation policy. It requires the exact path of every selected image and
 streams each digest through the same file descriptor used for positional
 reads. No complete image buffer or mapping is retained. Each file has its
-own 1 MiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
+own 3 MiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
 budget. The SDK limits compressed reads to 4 MiB and decoded frames and
 windows to 8 MiB. These limits are not reservations or a process RAM cap.
 
@@ -202,8 +202,10 @@ this lifetime requirement.
 SDK discovery defaults to `indexed` on Unix and `owned` on Windows. Set
 `LIBEPHEMERIS_LEB_READER=owned` for mutable sources or `indexed` for positional
 reads of immutable files. Neither reader requires POSIX `mmap`. The bundled Base
-image uses static bytes; single-file `KERYKEION_LEB_FILE` and CLI `--leb-file` selections
-use owned storage. The separately opt-in immutable mapping API delegates to
+image uses static bytes. On Unix, files selected with `KERYKEION_LEB_FILE`, the CLI
+`--leb-file` option or an explicit directory are also read by blocks and never
+copied whole to memory; `LIBEPHEMERIS_LEB_READER=owned`, a strict manifest and
+Windows keep the whole-file copy. The separately opt-in immutable mapping API delegates to
 the SDK and does not fall back to owned storage after a mapping failure.
 Neither storage choice changes the selected engine or the available coverage.
 

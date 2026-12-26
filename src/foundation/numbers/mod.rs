@@ -229,6 +229,9 @@ mod tests {
     }
 }
 
+/// Allocation-free decimal text of binary64 values.
+pub(crate) mod float_text;
+
 /// Decimal number text used by model JSON and command-line inputs.
 pub mod number_text;
 
@@ -238,25 +241,5 @@ pub mod number_text;
 /// exponent with an explicit sign and at least two digits. Nonfinite values
 /// use `nan`, `inf` and `-inf`.
 pub fn python_float_repr(value: f64) -> String {
-    if value.is_nan() {
-        return "nan".to_owned();
-    }
-    if value.is_infinite() {
-        return if value.is_sign_positive() {
-            "inf".to_owned()
-        } else {
-            "-inf".to_owned()
-        };
-    }
-    let magnitude = value.abs();
-    if magnitude != 0.0 && !(1e-4..1e16).contains(&magnitude) {
-        let scientific = format!("{value:e}");
-        let (digits, exponent) = scientific.split_once('e').expect("scientific float format");
-        let exponent: i32 = exponent.parse().expect("binary64 decimal exponent");
-        format!("{digits}e{exponent:+03}")
-    } else if value.fract() == 0.0 {
-        format!("{value:.1}")
-    } else {
-        format!("{value}")
-    }
+    float_text::FloatText::new(value).as_str().to_owned()
 }

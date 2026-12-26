@@ -114,7 +114,7 @@ Use `kerykeion_core::LibEphemerisBackend::with_default_leb_file()`
 for the default native discovery path. It captures SDK configuration without
 opening coefficient files; the operation needing data acquires a native Session.
 Explicit file/directory constructors retain their own admission contracts.
-The adapter pins `libephemeris-core` 2.0.0 at `ecb69ef1`; its Rust crate name is
+The adapter pins `libephemeris-core` 2.0.0 at `48fa2ee3`; its Rust crate name is
 `libephemeris_core`. Use native Runtime/Session interfaces, not retired replay
 or continuation protocols. Core remains independent of SDK/Python types.
 Paired coordinate reads use its call-scoped `prepare_positions_ut` handle while

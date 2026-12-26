@@ -31,6 +31,10 @@ impl PositionService for LibEphemerisBackend {
         EngineId::LibEphemeris
     }
 
+    fn follows_physical_motion(&self) -> bool {
+        true
+    }
+
     /// Geocentric LEB longitude without an unrequested speed/equatorial read.
     /// Other providers and perspectives retain complete-position admission.
     fn ecliptic_longitude(&self, request: &PositionRequest) -> Result<f64> {
@@ -129,20 +133,20 @@ impl LibEphemerisBackend {
                 .transpose()
                 .map_err(super::runtime::ContextAdmissionError::into_domain)?
         };
-        let disposable;
+        let shared;
         let session = if let Some(session) = retained.as_deref() {
             session
         } else {
-            let mut context = self.context_for(sidereal)?;
-            if !lunar
+            let request_site = if !lunar
                 && request.planetocentric_center.is_none()
                 && request.perspective == Perspective::Topocentric
-                && let Some(observer) = Self::topo_observer(self.effective_topo(request.observer))?
             {
-                context.set_observer(observer);
-            }
-            disposable = crate::backend::libephemeris::primary_session(context)?;
-            &disposable
+                self.effective_topo(request.observer)
+            } else {
+                None
+            };
+            shared = self.service_session(sidereal, request_site)?;
+            shared.as_ref()
         };
         let base = FLG_SWIEPH | FLG_SPEED;
         let flags = base | if sidereal.is_some() { FLG_SIDEREAL } else { 0 };
@@ -258,6 +262,7 @@ impl HouseService for LibEphemerisBackend {
                     letter,
                     flags,
                     topo_observer: None,
+                    rates: super::HouseRates::Read,
                 },
             )
             .map_err(|error| match error {
@@ -427,20 +432,20 @@ impl EquatorialService for LibEphemerisBackend {
         } else {
             None
         };
-        let disposable;
+        let shared;
         let session = if let Some(session) = retained.as_deref() {
             session
         } else {
-            let mut context = self.context_for(None)?;
-            if !lunar
+            let request_site = if !lunar
                 && request.planetocentric_center.is_none()
                 && request.perspective == Perspective::Topocentric
-                && let Some(observer) = Self::topo_observer(self.effective_topo(request.observer))?
             {
-                context.set_observer(observer);
-            }
-            disposable = crate::backend::libephemeris::primary_session(context)?;
-            &disposable
+                self.effective_topo(request.observer)
+            } else {
+                None
+            };
+            shared = self.service_session(None, request_site)?;
+            shared.as_ref()
         };
         let result = if let Some(center_id) = request.planetocentric_center {
             let center = map_body(center_id.raw())
@@ -650,8 +655,14 @@ impl LibEphemerisBackend {
             mode.custom_t0,
             mode.custom_ayan_t0,
         )?;
-        let ctx = self.ayanamsa_context(sidereal)?;
-        crate::backend::libephemeris::primary_session(ctx)?
+        let session = if self.lifecycle.requested_mode() == LebCalculationMode::Horizons {
+            std::sync::Arc::new(crate::backend::libephemeris::primary_session(
+                self.ayanamsa_context(sidereal)?,
+            )?)
+        } else {
+            self.service_session(sidereal, None)?
+        };
+        session
             .get_ayanamsa_ex_ut(julian_day, flags)
             .map(|a| a.value)
             .map_err(|e| map_leb_error("ayanamsa", julian_day, e))

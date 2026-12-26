@@ -5,8 +5,9 @@
 //! upright labels and preserve overlapping-sector paint order.
 
 use crate::foundation::models::ChartPoint;
+use crate::foundation::numbers::float_text::Fixed;
 use crate::rendering::aspect_grids::AspectListError as Error;
-use crate::rendering::charts::{StateNumber, escape_svg_text, svg_num};
+use crate::rendering::charts::{StateNumber, escape_svg_text, svg_float};
 use crate::subjects::chart_data::ChartType;
 use std::fmt::Write;
 
@@ -156,7 +157,7 @@ pub(crate) struct CuspInput<'a> {
     pub seventh: Option<f64>,
 }
 fn cusp_header(output: &mut String, house: &ChartPoint, owner: u8) {
-    write!(output,"<g kr:node=\"Cusp\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:sign=\"{}\" kr:slug=\"{}\" kr:horoscope=\"{owner}\">", svg_num(house.abs_pos), svg_num(house.position), house.sign.code(), escape_svg_text(&house.name)).expect("writing into an owned string cannot fail");
+    write!(output,"<g kr:node=\"Cusp\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:sign=\"{}\" kr:slug=\"{}\" kr:horoscope=\"{owner}\">", svg_float(house.abs_pos), svg_float(house.position), house.sign.code(), escape_svg_text(&house.name)).expect("writing into an owned string cannot fail");
 }
 
 /// Draw the same twelve primary cusps, with optional outer-wheel cusps.
@@ -240,19 +241,19 @@ pub(crate) fn cusps(input: CuspInput<'_>) -> Result<String, Error> {
             } else {
                 ".4"
             };
-            write!(output,"<g kr:node=\"HouseNumber\" kr:house=\"{number}\" kr:horoscope=\"1\"><text style=\"fill: var(--kerykeion-chart-color-house-number); fill-opacity: {opacity}; font-size: 14px\"><tspan x=\"{}\" y=\"{}\">{number}</tspan></text></g>",svg_num(xt-3.0),svg_num(yt+3.0)).expect("writing into an owned string cannot fail");
+            write!(output,"<g kr:node=\"HouseNumber\" kr:house=\"{number}\" kr:horoscope=\"1\"><text style=\"fill: var(--kerykeion-chart-color-house-number); fill-opacity: {opacity}; font-size: 14px\"><tspan x=\"{}\" y=\"{}\">{number}</tspan></text></g>",svg_float(xt-3.0),svg_float(yt+3.0)).expect("writing into an owned string cannot fail");
             let opacity = if kind == ChartType::Transit {
                 "0"
             } else {
                 ".3"
             };
             cusp_header(&mut output, index(second, i)?, 1);
-            write!(output,"<line x1='{}' y1='{}' x2='{}' y2='{}' style='stroke: {t_color}; stroke-width: 1px; stroke-opacity:{opacity};'/></g>",svg_num(tx1),svg_num(ty1),svg_num(tx2),svg_num(ty2)).expect("writing into an owned string cannot fail");
+            write!(output,"<line x1='{}' y1='{}' x2='{}' y2='{}' style='stroke: {t_color}; stroke-width: 1px; stroke-opacity:{opacity};'/></g>",svg_float(tx1),svg_float(ty1),svg_float(tx2),svg_float(ty2)).expect("writing into an owned string cannot fail");
         }
         let xt = wheel(false, r, number_drop, text_offset)?;
         let yt = wheel(true, r, number_drop, text_offset)?;
         cusp_header(&mut output, index(first, i)?, 0);
-        write!(output,"<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {color}; stroke-width: 1px; stroke-dasharray:3,2; stroke-opacity:.4;\"/></g><g kr:node=\"HouseNumber\" kr:house=\"{number}\" kr:horoscope=\"0\"><text style=\"fill: var(--kerykeion-chart-color-house-number); fill-opacity: .6; font-size: 14px\"><tspan x=\"{}\" y=\"{}\">{number}</tspan></text></g>",svg_num(x1),svg_num(y1),svg_num(x2),svg_num(y2),svg_num(xt-3.0),svg_num(yt+3.0)).expect("writing into an owned string cannot fail");
+        write!(output,"<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {color}; stroke-width: 1px; stroke-dasharray:3,2; stroke-opacity:.4;\"/></g><g kr:node=\"HouseNumber\" kr:house=\"{number}\" kr:horoscope=\"0\"><text style=\"fill: var(--kerykeion-chart-color-house-number); fill-opacity: .6; font-size: 14px\"><tspan x=\"{}\" y=\"{}\">{number}</tspan></text></g>",svg_float(x1),svg_float(y1),svg_float(x2),svg_float(y2),svg_float(xt-3.0),svg_float(yt+3.0)).expect("writing into an owned string cannot fail");
     }
     Ok(output)
 }
@@ -367,7 +368,7 @@ fn path(
     inner_sweep: u8,
     coords: [f64; 8],
 ) -> String {
-    let [x0, y0, x1, y1, x2, y2, x3, y3] = coords.map(svg_num);
+    let [x0, y0, x1, y1, x2, y2, x3, y3] = coords.map(svg_float);
     let outer = outer.text();
     let inner = inner.text();
     format!(
@@ -393,8 +394,9 @@ pub(crate) fn gauquelin(
         let x2 = wheel(false, radius, inner, offset)?;
         let y2 = wheel(true, radius, inner, offset)?;
         let quadrant = i % 9 == 0;
-        let width = svg_num(if quadrant { 1.8 } else { 0.6 });
-        let opacity = svg_num(if quadrant { 1.0 } else { 0.7 });
+        let width = svg_float(if quadrant { 1.8 } else { 0.6 });
+        let opacity = svg_float(if quadrant { 1.0 } else { 0.7 });
+        let [x1, y1, x2, y2] = [x1, y1, x2, y2].map(Fixed);
         writeln!(output,"<line x1=\"{x1:.2}\" y1=\"{y1:.2}\" x2=\"{x2:.2}\" y2=\"{y2:.2}\" style=\"stroke:{color}; stroke-width:{width}px; stroke-opacity:{opacity}; pointer-events:none;\" />").expect("writing into an owned string cannot fail");
         let middle = midpoint(&offsets, i)?;
         let text_radius = (radius - inner) + (inner - outer) * 0.5;
@@ -402,6 +404,7 @@ pub(crate) fn gauquelin(
         let y = coordinate(true, text_radius, middle)? + (radius - text_radius);
         let font = if quadrant { 8 } else { 6 };
         let weight = if quadrant { "bold" } else { "normal" };
+        let [x, y] = [x, y].map(Fixed);
         writeln!(output,"<text x=\"{x:.2}\" y=\"{y:.2}\" style=\"fill:{color}; font-size:{font}px; font-weight:{weight}; opacity:0.9; text-anchor:middle; dominant-baseline:central; pointer-events:none;\">{}</text>",i+1).expect("writing into an owned string cannot fail");
     }
     Ok(output)

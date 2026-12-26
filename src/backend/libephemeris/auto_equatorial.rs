@@ -33,13 +33,11 @@ impl LibEphemerisBackend {
         body: i32,
         lunar: bool,
     ) -> Result<EquatorialFullPosition> {
-        let mut context = self.raw_position_context()?;
-        if !lunar
-            && request.perspective == crate::foundation::systems::Perspective::Topocentric
-            && let Some(observer) = Self::topo_observer(self.effective_topo(request.observer))?
-        {
-            context.set_observer(observer);
-        }
+        let request_site = (!lunar
+            && request.perspective == crate::foundation::systems::Perspective::Topocentric)
+            .then(|| self.effective_topo(request.observer))
+            .flatten();
+        let session = self.planetary_session(None, request_site)?;
         let _scope = if libephemeris_core::trace::is_active() {
             None
         } else {
@@ -47,7 +45,6 @@ impl LibEphemerisBackend {
         };
         let flags =
             FLG_SWIEPH | FLG_SPEED | FLG_EQUATORIAL | Self::center_flags(request.perspective);
-        let session = libephemeris_core::native::Session::from_context(context);
         let values = super::auto::position(&session, request.julian_day, body, flags)
             .map_err(|error| map_leb_error("equatorial", request.julian_day, error))?;
         let (_, source, _) = super::horizons::successful_source(body)

@@ -5,7 +5,7 @@
 
 use super::aspect_primitives::ArithmeticError as Error;
 use crate::analysis::aspects::{Aspect, AspectMovement};
-use crate::rendering::charts::{escape_svg_text, svg_num, wheel_x, wheel_y};
+use crate::rendering::charts::{escape_svg_text, svg_float, wheel_x, wheel_y};
 use bigdecimal::{BigDecimal, FromPrimitive, RoundingMode, ToPrimitive, num_bigint::BigInt};
 
 fn truncated(value: f64) -> Result<BigInt, Error> {
@@ -20,6 +20,17 @@ fn truncated(value: f64) -> Result<BigInt, Error> {
         .with_scale_round(0, RoundingMode::Down)
         .into_bigint_and_exponent()
         .0)
+}
+/// Whole degrees from the wheel origin to a position, both truncated first.
+///
+/// Truncated values up to `2^52` and their difference are exact in `i64` and
+/// in binary64; larger ones use arbitrary integers.
+fn truncated_difference(origin: f64, position: f64) -> Result<f64, Error> {
+    const EXACT_LIMIT: f64 = 4_503_599_627_370_496.0;
+    if origin.abs() < EXACT_LIMIT && position.abs() < EXACT_LIMIT {
+        return Ok((position as i64 - origin as i64) as f64);
+    }
+    float(&(-truncated(origin)? + truncated(position)?))
 }
 fn float(value: &BigInt) -> Result<f64, Error> {
     value
@@ -96,10 +107,9 @@ pub(in crate::rendering::charts) fn typed_render(
         show_aspect_icons: icons,
         show_aspect_movement: movement,
     } = layout;
-    let origin = truncated(seventh)?;
-    let first_offset = float(&(-&origin + truncated(aspect.p1_abs_pos)?))?;
+    let first_offset = truncated_difference(seventh, aspect.p1_abs_pos)?;
     let (x1, y1) = wheel(radius, ring, first_offset)?;
-    let second_offset = float(&(-&origin + truncated(aspect.p2_abs_pos)?))?;
+    let second_offset = truncated_difference(seventh, aspect.p2_abs_pos)?;
     let (x2, y2) = wheel(radius, ring, second_offset)?;
     let mut icon = String::new();
     if icons {
@@ -117,7 +127,7 @@ pub(in crate::rendering::charts) fn typed_render(
             } else if average.is_sign_negative() {
                 average += 360.0;
             }
-            let offset = float(&(-&origin))? + average;
+            let offset = truncated_difference(seventh, 0.0)? + average;
             wheel(radius, ring + 4.0, offset)?
         } else {
             ((x1 + x2) / 2.0, (y1 + y2) / 2.0)
@@ -135,8 +145,8 @@ pub(in crate::rendering::charts) fn typed_render(
         if render {
             icon = format!(
                 "<use x=\"{}\" y=\"{}\" xlink:href=\"#orb{}\" />",
-                svg_num(mid_x - 6.0),
-                svg_num(mid_y - 6.0),
+                svg_float(mid_x - 6.0),
+                svg_float(mid_y - 6.0),
                 aspect.aspect_degrees
             );
             positions.push((mid_x, mid_y, aspect.aspect_degrees));
@@ -154,16 +164,38 @@ pub(in crate::rendering::charts) fn typed_render(
         "<g kr:node=\"Aspect\" kr:aspectname=\"{}\" kr:to=\"{}\" kr:tooriginaldegrees=\"{}\" kr:from=\"{}\" kr:fromoriginaldegrees=\"{}\" kr:orb=\"{}\" kr:aspectdegrees=\"{}\" kr:planetsdiff=\"{}\" kr:aspectmovement=\"{}\"><line class=\"aspect\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {color}; stroke-width: 1; stroke-opacity: .9;{dash}\"/>{icon}</g>",
         escape_svg_text(&aspect.aspect),
         escape_svg_text(&aspect.p1_name),
-        svg_num(aspect.p1_abs_pos),
+        svg_float(aspect.p1_abs_pos),
         escape_svg_text(&aspect.p2_name),
-        svg_num(aspect.p2_abs_pos),
-        svg_num(aspect.orbit),
+        svg_float(aspect.p2_abs_pos),
+        svg_float(aspect.orbit),
         aspect.aspect_degrees,
-        svg_num(aspect.diff),
+        svg_float(aspect.diff),
         aspect.aspect_movement.as_str(),
-        svg_num(x1),
-        svg_num(y1),
-        svg_num(x2),
-        svg_num(y2),
+        svg_float(x1),
+        svg_float(y1),
+        svg_float(x2),
+        svg_float(y2),
     ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{float, truncated, truncated_difference};
+
+    #[test]
+    fn machine_differences_match_arbitrary_integers() {
+        let positions = [
+            -0.0, 0.9, -0.9, 359.999, -721.5, 4.4e15, 4.6e15, -1e18, 1e300,
+        ];
+        for origin in positions {
+            for position in positions {
+                let expected =
+                    float(&(-truncated(origin).unwrap() + truncated(position).unwrap())).unwrap();
+                let actual = truncated_difference(origin, position).unwrap();
+                assert_eq!(actual.to_bits(), expected.to_bits());
+            }
+        }
+        assert!(truncated_difference(f64::NAN, 1.0).is_err());
+        assert!(truncated_difference(1.0, f64::INFINITY).is_err());
+    }
 }

@@ -222,6 +222,14 @@ pub trait StationEphemeris {
     fn iso_utc(&self, julian_day: f64) -> Result<String> {
         crate::techniques::predictive::jd_to_iso_utc(julian_day)
     }
+    /// Whether speeds follow the real sky in the apparent geocentric frame.
+    ///
+    /// The bisection then proves most directions from earlier reads and the
+    /// largest acceleration of the body. Defaults to `false`, which reads every
+    /// sample in the original order.
+    fn follows_physical_motion(&self) -> bool {
+        false
+    }
     /// Whether an optional outside-bound probe may be unavailable.
     fn edge_error_recoverable(&self) -> bool {
         true
@@ -285,6 +293,10 @@ impl<B: PositionService + ?Sized> BackendSpeeds<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> StationEphemeris for BackendSpeeds<'_, B> {
+    fn follows_physical_motion(&self) -> bool {
+        self.backend.follows_physical_motion()
+    }
+
     fn speed_tropical(&self, julian_day: f64, body: StationBody) -> Result<f64> {
         Ok(self
             .backend

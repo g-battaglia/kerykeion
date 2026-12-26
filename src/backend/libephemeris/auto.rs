@@ -14,6 +14,30 @@ pub(super) fn position(session: &Session, jd: f64, body: i32, flags: i32) -> Res
 }
 
 impl LibEphemerisBackend {
+    /// Read only the ecliptic place of an apparent geocentric Auto request.
+    ///
+    /// Longitude searches use neither the declination nor the source label of
+    /// [`Self::auto_typed_position`]. The session, flags and native call are the
+    /// same, so coordinates, rates and failures are the same too.
+    pub(super) fn auto_ecliptic_position(
+        &self,
+        request: &PositionRequest,
+        body: i32,
+        sidereal: Option<(i32, f64, f64)>,
+    ) -> crate::foundation::error::Result<[f64; 6]> {
+        let session = self.planetary_session(sidereal, None)?;
+        let flags = libephemeris_core::constants::FLG_SWIEPH
+            | libephemeris_core::constants::FLG_SPEED
+            | Self::center_flags(request.perspective)
+            | if sidereal.is_some() {
+                libephemeris_core::constants::FLG_SIDEREAL
+            } else {
+                0
+            };
+        position(&session, request.julian_day, body, flags)
+            .map_err(|error| map_leb_error("position", request.julian_day, error))
+    }
+
     /// Project a center-free typed Auto position through its actual native legs.
     ///
     /// Existing request/body/center admission precedes this opt-in. Configure the
@@ -38,20 +62,11 @@ impl LibEphemerisBackend {
         lunar: bool,
         sidereal: Option<(i32, f64, f64)>,
     ) -> crate::foundation::error::Result<EclipticPosition> {
-        let mut context = self.configure_context(self.base_context()?, sidereal)?;
-        if self.runtime.is_none() {
-            context = context.with_jpl_data_dir(
-                self.lifecycle
-                    .auto_local_directory()
-                    .map(std::path::PathBuf::from),
-            );
-        }
-        if !lunar
-            && request.perspective == crate::foundation::systems::Perspective::Topocentric
-            && let Some(observer) = Self::topo_observer(self.effective_topo(request.observer))?
-        {
-            context.set_observer(observer);
-        }
+        let request_site = (!lunar
+            && request.perspective == crate::foundation::systems::Perspective::Topocentric)
+            .then(|| self.effective_topo(request.observer))
+            .flatten();
+        let session = self.planetary_session(sidereal, request_site)?;
         let _scope = if libephemeris_core::trace::is_active() {
             None
         } else {
@@ -66,7 +81,6 @@ impl LibEphemerisBackend {
             } else {
                 0
             };
-        let session = Session::from_context(context);
         let ecliptic = position(&session, request.julian_day, body, flags)
             .map_err(|error| map_leb_error("position", request.julian_day, error))?;
         let (label, source, _) = super::horizons::successful_source(body)

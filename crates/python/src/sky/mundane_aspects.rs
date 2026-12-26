@@ -2,6 +2,7 @@
 
 use std::cell::{Cell, RefCell};
 
+use super::geocentric::is_geocentric_motion;
 use crate::convert::ephe::{CapturedEphe, CapturedPositions};
 use crate::convert::{callback_error, core_error};
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
@@ -113,6 +114,13 @@ impl<'a, 'py> Provider<'a, 'py> {
 }
 
 impl MundaneEphemeris for Provider<'_, '_> {
+    /// Only the unchanged native service, read as geocentric ecliptic longitudes.
+    /// The public scan accepts any flags, so other frames keep every read.
+    fn follows_physical_motion(&self) -> bool {
+        self.captured.original("calc_ut")
+            && self.captured.original("difdeg2n")
+            && is_geocentric_motion(self.flags.get())
+    }
     fn lon_speed(&self, jd: f64, body: MundaneBody) -> Result<(f64, f64)> {
         self.read(jd, body.id.0)
     }

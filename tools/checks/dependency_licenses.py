@@ -48,6 +48,7 @@ DIRECT_DEPS: list[tuple[str, str, str, str, str, str]] = [
 # together; generated metadata is separate from the human policy.
 from dependency_policy import (
     APPROVED_COPYLEFT,
+    ENGINE_REVISION,
     LICENSES,
     LOCKED,
     PERMISSIVE_LICENSES,
@@ -211,6 +212,10 @@ def main() -> int:
     live_sources = {(pkg["name"], pkg["version"]): pkg["source"] for pkg in meta["packages"]
                     if (pkg["name"], pkg["version"]) in LICENSES}
     check("immutable dependency sources match the reviewed snapshot", live_sources == SOURCES)
+    backend = (WORKSPACE / "src/backend/libephemeris/mod.rs").read_text(encoding="utf-8")
+    check("engine identity names the reviewed revision",
+          f'"libephemeris-core/{locked_map["libephemeris-core"]}@{ENGINE_REVISION}"' in backend,
+          ENGINE_REVISION)
 
     for rel, fragment, role in PACKAGE_META:
         text = (WORKSPACE / rel).read_text(encoding="utf-8")

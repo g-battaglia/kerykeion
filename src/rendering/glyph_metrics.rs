@@ -219,6 +219,18 @@ pub fn block_ceiling(code_point: u32) -> f64 {
 /// Owned accessor over [`MEASURED_EM`], the same lookup the source spells as
 /// the derived `_MEASURED_EM_BY_CHAR` dictionary (no separate pin symbol).
 pub fn measured_em(ch: char) -> Option<f64> {
+    // Labels are mostly basic Latin, so that block is resolved once.
+    static BASIC_LATIN: std::sync::LazyLock<[Option<f64>; 128]> = std::sync::LazyLock::new(|| {
+        std::array::from_fn(|code| find_measured_em(char::from(code as u8)))
+    });
+    match BASIC_LATIN.get(ch as usize) {
+        Some(em) => *em,
+        None => find_measured_em(ch),
+    }
+}
+
+/// Search the table in declaration order; the first match wins.
+fn find_measured_em(ch: char) -> Option<f64> {
     for &(em, chars) in MEASURED_EM {
         if chars.contains(ch) {
             return Some(em);

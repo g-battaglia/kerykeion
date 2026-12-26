@@ -55,7 +55,10 @@ percent-encoding = "2.3"
 # Upstream blocking HTTP client with rustls; no local HTTP engine fork.
 ureq = { version = "2.12", default-features = false, features = ["tls"] }
 libc = "0.2"
-libephemeris-core = { version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
+# Unreleased engine revision, named here so path and Git consumers resolve it
+# too. Replace it with the published version before a release: the release
+# preparation refuses a Git source.
+libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "48fa2ee344593bde0daefed621c6095a13032334", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
 sha2 = { version = "0.11", optional = true }
 tz-rs = "0.7"
 bigdecimal = "=0.4.11"

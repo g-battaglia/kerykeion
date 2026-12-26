@@ -1,6 +1,7 @@
 //! Public transit input snapshots and canonical result construction.
 use crate::convert::{
-    callback_error, core_error, ephe::CapturedEphe, extract_model, validate_fields,
+    ModelValidator, callback_error, core_error, ephe::CapturedEphe, extract_model, models::project,
+    validate_fields,
 };
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::{
@@ -50,10 +51,11 @@ fn current(request: TransitInputs<'_>) -> PyResult<Input<'_>> {
     } = request;
     let samples = samples.try_iter()?.collect::<PyResult<Vec<_>>>()?;
     let natal_value = extract_model::<Subject>(&natal)?;
-    let values = samples
-        .iter()
-        .map(extract_model::<Subject>)
-        .collect::<PyResult<Vec<_>>>()?;
+    // Native subjects are large: reserve once instead of growing by doubling.
+    let mut values = Vec::with_capacity(samples.len());
+    for sample in &samples {
+        values.push(extract_model::<Subject>(sample)?);
+    }
     let factory =
         TransitsFactory::from_current(natal_value, values, points, extract_model(&aspects)?, axis);
     Ok(Input {
@@ -156,12 +158,16 @@ fn transits_initialize<'py>(
     kerykeion_core::techniques::transits::validate_axis_scalar(scalar)
         .map_err(|e| core_error(py, e))?;
     fields.set_item("axis_orb_limit", axis)?;
+    let natal = extract_model(natal)?;
+    // Only a list reports its length here, so no caller-defined method runs.
+    let mut values =
+        Vec::<Subject>::with_capacity(samples.cast::<PyList>().map_or(0, |list| list.len()));
+    for sample in samples.try_iter()? {
+        values.push(extract_model(&sample?)?);
+    }
     let factory = TransitsFactory::from_current(
-        extract_model(natal)?,
-        samples
-            .try_iter()?
-            .map(|sample| extract_model(&sample?))
-            .collect::<PyResult<Vec<Subject>>>()?,
+        natal,
+        values,
         points,
         extract_model(aspects.as_any())?,
         scalar.map(|value| value.real()),
@@ -290,6 +296,7 @@ fn transits_moments<'py>(
         .transit_moments_with(false, &runtime)
         .map_err(|e| core_error(py, e))?;
     let moments = PyList::empty(py);
+    let validator = ModelValidator::new(py, "TransitMomentModel")?;
     for (index, moment) in result.transits.iter().enumerate() {
         let fields = PyDict::new(py);
         fields.set_item("date", &moment.date)?;
@@ -305,7 +312,7 @@ fn transits_moments<'py>(
                 py.None().into_bound(py)
             },
         )?;
-        moments.append(validate_fields(py, "TransitMomentModel", fields.as_any())?)?;
+        moments.append(validator.validate(fields.as_any())?)?;
     }
     let fields = PyDict::new(py);
     fields.set_item("dates", result.dates)?;
@@ -351,7 +358,14 @@ fn refined(
         topo: None,
     };
     let mut positions = None;
-    let calculation = input.refine_with(
+    // Replaced callables may answer anything, so they receive every probe.
+    let refine = if ephe.original("calc_ut") && ephe.original("difdeg2n") {
+        TransitsFactory::refine_with_physical_motion
+    } else {
+        TransitsFactory::refine_with
+    };
+    let calculation = refine(
+        input,
         names,
         dates,
         iterations,
@@ -500,6 +514,7 @@ fn transits_events<'py>(
         )
         .map_err(|e| core_error(py, e))?;
     let fields = PyDict::new(py);
+    let validator = ModelValidator::new(py, "TransitEventModel")?;
     fields.set_item(
         "events",
         PyList::new(
@@ -508,13 +523,13 @@ fn transits_events<'py>(
                 .events
                 .iter()
                 .map(|event| {
-                    let fields = pythonize::pythonize(py, event)?.cast_into::<PyDict>()?;
+                    let fields = project(py, event)?.cast_into::<PyDict>()?;
                     for name in ["applying_start", "separating_end", "orb_rate"] {
                         if !fields.contains(name)? {
                             fields.set_item(name, py.None())?;
                         }
                     }
-                    validate_fields(py, "TransitEventModel", fields.as_any())
+                    validator.validate(fields.as_any())
                 })
                 .collect::<PyResult<Vec<_>>>()?,
         )?,

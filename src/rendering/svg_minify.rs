@@ -22,10 +22,10 @@
 use bigdecimal::{BigDecimal, RoundingMode};
 use quick_xml::{Reader, events::Event};
 use std::{
-    collections::{BTreeMap, BTreeSet, HashMap},
+    borrow::Cow,
+    collections::{BTreeMap, BTreeSet},
     fmt,
     str::FromStr,
-    sync::LazyLock,
 };
 
 /// An invalid document or optimizer operation outside the supported SVG grammar.
@@ -49,9 +49,11 @@ mod native_resources;
 pub use native_resources::{NativeSvgResources, SvgRasterError, SvgRasterFile, SvgRasterUrl};
 mod rasters;
 pub use rasters::{RasterIo, embed as embed_svg_raster};
+mod attributes;
 mod entities;
 mod number;
-use number::Coordinate;
+use attributes::Attributes;
+use number::{Coordinate, SmallDecimal};
 mod document;
 mod dom;
 mod gradients;
@@ -125,9 +127,9 @@ struct Element {
     /// Qualified element name retained from the input document.
     name: String,
     /// Original expanded namespace, before document repair adds declarations.
-    namespace: String,
+    namespace: Cow<'static, str>,
     /// Decoded attributes with deterministic keyed lookup.
-    attrs: BTreeMap<String, String>,
+    attrs: Attributes,
     /// Ordered mixed content, including significant text and notices.
     children: Vec<Node>,
 }
@@ -147,7 +149,11 @@ enum Node {
 impl Element {
     /// Qualified names are preserved; only the local name selects an SVG pass.
     fn local(&self) -> &str {
-        self.name.rsplit(':').next().unwrap_or(&self.name)
+        let bytes = self.name.as_bytes();
+        match bytes.iter().rposition(|byte| *byte == b':') {
+            Some(colon) => &self.name[colon + 1..],
+            None => &self.name,
+        }
     }
     /// Missing attributes use the source DOM's empty-string accessor behavior.
     fn get(&self, key: &str) -> &str {
@@ -242,10 +248,15 @@ fn read_xml_segment(
         match event {
             Event::Start(start) | Event::Empty(start) => {
                 let name = start.name().as_ref().to_owned();
-                let mut attrs = BTreeMap::new();
+                let mut attrs = Attributes::with_capacity(
+                    // One assignment sign per attribute, unless a value holds more.
+                    memchr::memchr_iter(b'=', start.attributes_raw().as_bytes())
+                        .count()
+                        .min(16),
+                );
                 for attr in start.attributes() {
                     let attr = attr.map_err(|e| SvgMinifyError(e.to_string()))?;
-                    let key = attr.key.as_ref().to_owned();
+                    let key = attributes::intern(attr.key.as_ref());
                     let val = if allow_entities {
                         let replacements = entities.attribute_values(&attr.value)?;
                         attr.normalized_value_with(quick_xml::XmlVersion::Implicit1_0, 3, |name| {
@@ -257,17 +268,25 @@ fn read_xml_segment(
                     }
                     .map_err(|e| SvgMinifyError(e.to_string()))?
                     .into_owned();
-                    attrs.insert(key.clone(), entities.normalize_attribute(&name, &key, val));
+                    let value = entities.normalize_attribute(&name, &key, val);
+                    attrs.insert(key, value);
                 }
-                let namespace_key = name
+                let namespace_key: Cow<'_, str> = name
                     .split_once(':')
-                    .map(|(prefix, _)| format!("xmlns:{prefix}"))
+                    .map(|(prefix, _)| format!("xmlns:{prefix}").into())
                     .unwrap_or_else(|| "xmlns".into());
                 let namespace = attrs
-                    .get(&namespace_key)
-                    .or_else(|| stack.iter().rev().find_map(|e| e.attrs.get(&namespace_key)))
-                    .cloned()
-                    .unwrap_or_default();
+                    .get(namespace_key.as_ref())
+                    .or_else(|| {
+                        stack
+                            .iter()
+                            .rev()
+                            .find_map(|e| e.attrs.get(namespace_key.as_ref()))
+                    })
+                    .map_or(Cow::Borrowed(""), |uri| match uri.as_str() {
+                        dom::SVG => Cow::Borrowed(dom::SVG),
+                        other => Cow::Owned(other.to_owned()),
+                    });
                 let node = Element {
                     name,
                     namespace,
@@ -384,12 +403,37 @@ fn append_node(
     Ok(())
 }
 
+/// Source-profile serialization controls, read once for the whole document.
+struct SerializeOptions {
+    strip_xml_space: bool,
+    single_quotes: bool,
+    newlines: bool,
+    /// Text added per nesting level.
+    indent: String,
+}
+
+impl SerializeOptions {
+    fn new(options: &SvgOptimizeOptions) -> Self {
+        let unit = match options.text("indent_type") {
+            "space" => " ",
+            "tab" => "\t",
+            _ => "",
+        };
+        Self {
+            strip_xml_space: options.flag("strip_xml_space_attribute"),
+            single_quotes: options.text("attr_quote") == "single",
+            newlines: options.flag("newlines"),
+            indent: (0..options.integer("indent_depth")).map(|_| unit).collect(),
+        }
+    }
+}
+
 /// Serialize qualified names and visible content without changing text spacing.
 fn serialize(
     e: &Element,
     out: &mut String,
     inherited_preserve: bool,
-    options: Option<&SvgOptimizeOptions>,
+    options: Option<&SerializeOptions>,
     depth: usize,
 ) {
     let preserve = match e.get("xml:space") {
@@ -399,20 +443,12 @@ fn serialize(
     };
     out.push('<');
     out.push_str(&e.name);
-    // BTreeMap supplies lexical order for attributes outside the reference table.
-    static RANK: LazyLock<HashMap<&str, usize>> =
-        LazyLock::new(|| ATTRIBUTE_ORDER.iter().copied().zip(0..).collect());
-    let mut attrs: Vec<_> = e
-        .attrs
-        .iter()
-        .map(|(k, v)| (RANK.get(k.as_str()).copied().unwrap_or(usize::MAX), k, v))
-        .collect();
+    // The stable sort keeps lexical order for names outside the table.
+    let mut attrs = Vec::with_capacity(e.attrs.len());
+    attrs.extend(e.attrs.iter().map(|(k, v)| (attributes::rank(k), k, v)));
     attrs.sort_by_key(|&(rank, _, _)| rank);
     for (_, k, v) in attrs {
-        if depth == 0
-            && k == "xml:space"
-            && options.is_some_and(|o| o.flag("strip_xml_space_attribute"))
-        {
+        if depth == 0 && k == "xml:space" && options.is_some_and(|o| o.strip_xml_space) {
             continue;
         }
         out.push(' ');
@@ -420,11 +456,7 @@ fn serialize(
         out.push('=');
         if let Some(options) = options {
             if !v.contains(['&', '<', '>', '\'', '"']) {
-                let quote = if options.text("attr_quote") == "single" {
-                    '\''
-                } else {
-                    '"'
-                };
+                let quote = if options.single_quotes { '\'' } else { '"' };
                 out.push(quote);
                 out.push_str(v);
                 out.push(quote);
@@ -432,7 +464,7 @@ fn serialize(
             }
             let double = v.chars().filter(|c| *c == '"').count();
             let single = v.chars().filter(|c| *c == '\'').count();
-            let quote = if options.text("attr_quote") == "single" {
+            let quote = if options.single_quotes {
                 if single <= double { '\'' } else { '"' }
             } else if double <= single {
                 '"'
@@ -456,7 +488,7 @@ fn serialize(
     }
     out.push('>');
     let layout = options.filter(|o| {
-        o.flag("newlines")
+        o.newlines
             && !preserve
             && !TEXT_CONTENT.contains(&e.local())
             && !e
@@ -538,17 +570,10 @@ fn escape_content(value: &str) -> String {
 }
 
 /// Emit requested source-profile indentation without modifying mixed text.
-fn newline_indent(out: &mut String, options: &SvgOptimizeOptions, depth: usize) {
+fn newline_indent(out: &mut String, options: &SerializeOptions, depth: usize) {
     out.push('\n');
-    let unit = match options.text("indent_type") {
-        "space" => " ",
-        "tab" => "\t",
-        _ => "",
-    };
     for _ in 0..depth {
-        for _ in 0..options.integer("indent_depth") {
-            out.push_str(unit);
-        }
+        out.push_str(&options.indent);
     }
 }
 
@@ -559,6 +584,13 @@ fn decimal(value: &str) -> Result<BigDecimal, SvgMinifyError> {
 /// Decimal zero without introducing binary floating-point intermediates.
 fn zero() -> BigDecimal {
     BigDecimal::from(0)
+}
+/// Whether a decimal token has value zero; malformed tokens do not.
+fn is_decimal_zero(value: &str) -> bool {
+    match SmallDecimal::parse(value) {
+        Some(number) => number.is_zero(),
+        None => decimal(value).ok() == Some(zero()),
+    }
 }
 /// Decimal exponent of the most significant digit (`123.4` has exponent 2).
 fn adjusted(value: &BigDecimal) -> i64 {
@@ -620,11 +652,15 @@ fn scour_length(value: &str, options: &SvgOptimizeOptions) -> String {
     if !["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&unit) {
         return value.into();
     }
+    let digits = options.integer("digits");
+    if let Some(number) = SmallDecimal::parse(&value[..end])
+        && let Some(mut short) = number.scour(false, digits)
+    {
+        short.push_str(unit);
+        return short;
+    }
     match decimal(&value[..end]) {
-        Ok(v) => format!(
-            "{}{unit}",
-            scour_number(&v, false, options.integer("digits"))
-        ),
+        Ok(v) => format!("{}{unit}", scour_number(&v, false, digits)),
         Err(_) => value.into(),
     }
 }
@@ -690,6 +726,7 @@ fn arity(cmd: char) -> usize {
 /// Parse path tokens and validate segment arities; malformed data stays unchanged.
 fn parse_path(input: &str, options: &SvgOptimizeOptions) -> Option<Vec<Command>> {
     let bytes = input.as_bytes();
+    let float = options.text("decimal_engine") == "float";
     let mut i = 0;
     let mut commands: Vec<Command> = Vec::new();
     while i < bytes.len() {
@@ -704,8 +741,7 @@ fn parse_path(input: &str, options: &SvgOptimizeOptions) -> Option<Vec<Command>>
             continue;
         }
         let end = number_end(bytes, i)?;
-        let value =
-            Coordinate::parse(&input[i..end], options.text("decimal_engine") == "float").ok()?;
+        let value = Coordinate::parse(&input[i..end], float).ok()?;
         commands.last_mut()?.1.push(value);
         i = end;
     }
@@ -821,9 +857,9 @@ fn remove_empty_segments(path: &mut Vec<Command>, visible_caps: bool) {
         let mut filtered = data[..start].to_vec();
         for part in data[start..].chunks(n) {
             let empty = if *c == 'a' {
-                part[5] == Coordinate::from(0) && part[6] == Coordinate::from(0)
+                part[5].is_zero() && part[6].is_zero()
             } else {
-                part.iter().all(|n| n == &Coordinate::from(0))
+                part.iter().all(Coordinate::is_zero)
             };
             if !empty {
                 filtered.extend_from_slice(part);
@@ -848,7 +884,7 @@ fn remove_empty_segments(path: &mut Vec<Command>, visible_caps: bool) {
             }
             if anchored {
                 anchored = false;
-            } else if path[i].1[0] == Coordinate::from(0) && path[i].1[1] == Coordinate::from(0) {
+            } else if path[i].1[0].is_zero() && path[i].1[1].is_zero() {
                 path[i].0 = 'l';
                 path[i].1.drain(..2);
             }
@@ -867,8 +903,12 @@ fn straight_curves(path: Vec<Command>) -> Result<Vec<Command>, SvgMinifyError> {
         }
         let mut pending = Vec::new();
         for d in data.chunks(6) {
-            let straight = if d[4] == Coordinate::from(0) {
-                d[0] == Coordinate::from(0) && d[2] == Coordinate::from(0)
+            let straight = if d[4].is_zero() {
+                d[0].is_zero() && d[2].is_zero()
+            } else if number::surely_off_line(&d[4], &d[5], &d[0], &d[1])
+                || number::surely_off_line(&d[4], &d[5], &d[2], &d[3])
+            {
+                false
             } else {
                 let slope = coordinate_context(&d[5] / &d[4])?;
                 d[1] == coordinate_context(&slope * &d[0])?
@@ -920,9 +960,9 @@ fn shorthand_commands(path: Vec<Command>) -> Result<Vec<Command>, SvgMinifyError
             let start = if c == 'm' { 2 } else { 0 };
             let mut pending = data[..start].to_vec();
             for d in data[start..].chunks(2) {
-                let next = if d[0] == Coordinate::from(0) {
+                let next = if d[0].is_zero() {
                     Some(('v', d[1].clone()))
-                } else if d[1] == Coordinate::from(0) {
+                } else if d[1].is_zero() {
                     Some(('h', d[0].clone()))
                 } else {
                     None
@@ -992,12 +1032,13 @@ fn same_direction(
     d: &Coordinate,
     digits: i64,
 ) -> Result<bool, SvgMinifyError> {
-    if !same_sign(a, c)
-        || !same_sign(b, d)
-        || a == &Coordinate::from(0)
-        || c == &Coordinate::from(0)
-    {
+    if !same_sign(a, c) || !same_sign(b, d) || a.is_zero() || c.is_zero() {
         return Ok(false);
+    }
+    if digits == 5
+        && let Some(same) = number::clearly_same_slope(a, b, c, d)
+    {
+        return Ok(same);
     }
     let sum = if a.is_float() || b.is_float() || c.is_float() || d.is_float() {
         let first = coordinate_context(Coordinate::from(1) + coordinate_context(b / a)?)?;
@@ -1071,6 +1112,9 @@ fn serialize_path(
     options: &SvgOptimizeOptions,
 ) -> Result<String, SvgMinifyError> {
     let mut result = String::new();
+    let workaround = options.flag("renderer_workaround");
+    let digits = options.integer("digits");
+    let control_digits = options.integer("cdigits");
     for Command(c, data) in path {
         result.push(*c);
         let mut previous = String::new();
@@ -1080,20 +1124,12 @@ fn serialize_path(
                 's' | 'q' => i % 4 < 2,
                 _ => false,
             };
-            let current = scour_number(
-                &value.output_decimal()?,
-                options.flag("renderer_workaround"),
-                options.integer(if control { "cdigits" } else { "digits" }),
-            );
+            let current = value.scour(workaround, if control { control_digits } else { digits })?;
             if i > 0
                 && (current.as_bytes()[0].is_ascii_digit()
                     || (current.starts_with('.') && !previous.contains(['.', 'e']))
-                    || (options.flag("renderer_workaround")
-                        && current.starts_with('-')
-                        && previous.contains('e')))
-                && (options.flag("renderer_workaround")
-                    || !c.eq_ignore_ascii_case(&'a')
-                    || ![3, 4].contains(&((i - 1) % 7)))
+                    || (workaround && current.starts_with('-') && previous.contains('e')))
+                && (workaround || !c.eq_ignore_ascii_case(&'a') || ![3, 4].contains(&((i - 1) % 7)))
             {
                 result.push(' ');
             }
@@ -1231,7 +1267,44 @@ fn repair_style(
     options: &SvgOptimizeOptions,
     source_profile: bool,
 ) {
-    let mut map = styles(e);
+    let map = styles(e);
+    if map.is_empty() {
+        // Without declarations only an empty style attribute can change.
+        e.attrs.remove("style");
+    } else {
+        repair_declarations(
+            e,
+            map,
+            inherited_stroke_is_non_default,
+            root,
+            options,
+            source_profile,
+        );
+    }
+    let child_stroke_is_non_default = match e.attrs.get("stroke").map(String::as_str) {
+        None | Some("inherit") => inherited_stroke_is_non_default,
+        Some(stroke) => stroke != "none",
+    };
+    for child in e.elements_mut() {
+        repair_style(
+            child,
+            child_stroke_is_non_default,
+            false,
+            options,
+            source_profile,
+        );
+    }
+}
+
+/// Repair and promote the parsed declarations of one element, not its children.
+fn repair_declarations(
+    e: &mut Element,
+    mut map: BTreeMap<String, String>,
+    inherited_stroke_is_non_default: bool,
+    root: bool,
+    options: &SvgOptimizeOptions,
+    source_profile: bool,
+) {
     for prop in ["fill", "stroke"] {
         if let Some(value) = map.get(prop).cloned()
             && value.starts_with("url(")
@@ -1241,10 +1314,7 @@ fn repair_style(
         }
     }
     let mut remove = Vec::new();
-    if map
-        .get("opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
-    {
+    if map.get("opacity").is_some_and(|v| is_decimal_zero(v)) {
         remove.extend([
             "fill",
             "fill-opacity",
@@ -1275,15 +1345,12 @@ fn repair_style(
     if map.get("fill").is_some_and(|v| v == "none") {
         remove.extend(["fill-rule", "fill-opacity"]);
     }
-    if map
-        .get("fill-opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
-    {
+    if map.get("fill-opacity").is_some_and(|v| is_decimal_zero(v)) {
         remove.extend(["fill", "fill-rule"]);
     }
     if map
         .get("stroke-opacity")
-        .is_some_and(|v| decimal(v).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v))
     {
         remove.extend([
             "stroke",
@@ -1296,7 +1363,7 @@ fn repair_style(
     }
     if map
         .get("stroke-width")
-        .is_some_and(|v| decimal(v.trim_end_matches("px")).ok() == Some(zero()))
+        .is_some_and(|v| is_decimal_zero(v.trim_end_matches("px")))
     {
         remove.extend([
             "stroke",
@@ -1333,44 +1400,33 @@ fn repair_style(
     {
         map.remove("overflow");
     }
-    let keys: Vec<_> = map.keys().cloned().collect();
-    for key in keys {
-        if options.flag("style_to_xml") && PRESENTATION.contains(&key.as_str()) {
-            let value = map.remove(&key).expect("present style key");
-            e.attrs.insert(key, value);
+    if options.flag("style_to_xml") {
+        for (key, value) in std::mem::take(&mut map) {
+            if PRESENTATION.contains(&key.as_str()) {
+                e.attrs.insert(attributes::intern(&key), value);
+            } else {
+                map.insert(key, value);
+            }
         }
     }
     put_styles(e, map);
-    let child_stroke_is_non_default = match e.attrs.get("stroke").map(String::as_str) {
-        None | Some("inherit") => inherited_stroke_is_non_default,
-        Some(stroke) => stroke != "none",
-    };
-    for child in e.elements_mut() {
-        repair_style(
-            child,
-            child_stroke_is_non_default,
-            false,
-            options,
-            source_profile,
-        );
-    }
 }
 
 /// Shorten SVG color attributes only when the result is strictly shorter.
 fn colors(e: &mut Element) {
     let properties = match e.local() {
         "rect" | "circle" | "ellipse" | "polygon" | "line" | "polyline" | "path" | "g" | "a" => {
-            vec!["fill", "stroke"]
+            &["fill", "stroke"][..]
         }
-        "stop" => vec!["stop-color"],
-        "solidColor" => vec!["solid-color"],
-        _ => Vec::new(),
+        "stop" => &["stop-color"],
+        "solidColor" => &["solid-color"],
+        _ => &[],
     };
     for key in properties {
-        if let Some(value) = e.attrs.get(key).cloned() {
-            let short = short_color(&value);
+        if let Some(value) = e.attrs.get_mut(key) {
+            let short = short_color(value);
             if short.len() < value.len() {
-                e.attrs.insert(key.into(), short);
+                *value = short;
             }
         }
     }
@@ -1386,7 +1442,10 @@ fn colors(e: &mut Element) {
 /// server references and unrecognized strings remain unchanged; callers commit
 /// a replacement only if it shortens the original spelling.
 fn short_color(value: &str) -> String {
-    if let Some((_, hex)) = NAMED_COLORS.iter().find(|(name, _)| *name == value) {
+    // Every color name is made of lowercase ASCII letters only.
+    if value.bytes().all(|byte| byte.is_ascii_lowercase())
+        && let Some((_, hex)) = NAMED_COLORS.iter().find(|(name, _)| *name == value)
+    {
         return (*hex).into();
     }
     let mut color = value.to_string();
@@ -1427,10 +1486,16 @@ fn references(e: &Element, out: &mut BTreeSet<String>) {
         out.insert(id.into());
     });
 }
+/// First `url(` in the text. Most values have no parenthesis at all.
+fn find_url(text: &str) -> Option<usize> {
+    memchr::memchr_iter(b'(', text.as_bytes())
+        .find(|open| text.as_bytes()[..*open].ends_with(b"url"))
+        .map(|open| open - 3)
+}
 /// Collect CSS url(#fragment) forms, including quoted fragments.
 fn collect_url_references(value: &str, found: &mut impl FnMut(&str)) {
     let mut rest = value;
-    while let Some(start) = rest.find("url(") {
+    while let Some(start) = find_url(rest) {
         rest = &rest[start + 4..];
         let Some(end) = rest.find(')') else {
             break;
@@ -1588,7 +1653,7 @@ fn hoist_attributes(
         .attrs
         .iter()
         .filter(|(k, v)| {
-            INHERITABLE.contains(&k.as_str())
+            INHERITABLE.contains(k)
                 && children.iter().skip(1).all(|c| {
                     matches!(
                         c.local(),
@@ -1596,7 +1661,7 @@ fn hoist_attributes(
                     ) || c.get(k) == v.as_str()
                 })
         })
-        .map(|(k, v)| (k.clone(), v.clone()))
+        .map(|(k, v)| (k.to_owned(), v.clone()))
         .collect();
     for (key, value) in common {
         for c in e.elements_mut() {
@@ -1610,7 +1675,7 @@ fn hoist_attributes(
                 }
             }
         }
-        e.attrs.insert(key, value);
+        e.attrs.insert(attributes::intern(&key), value);
     }
     Ok(())
 }
@@ -1627,12 +1692,12 @@ fn remove_unused_parent_attributes(e: &mut Element) {
         .attrs
         .keys()
         .filter(|k| {
-            INHERITABLE.contains(&k.as_str())
+            INHERITABLE.contains(k)
                 && children
                     .iter()
                     .all(|c| !c.get(k).is_empty() && c.get(k) != "inherit")
         })
-        .cloned()
+        .map(str::to_owned)
         .collect();
     for key in unused {
         e.attrs.remove(&key);
@@ -1658,6 +1723,28 @@ fn collapse_groups(e: &mut Element) -> bool {
     }
     e.children = children;
     changed
+}
+
+/// Position and size attributes holding one SVG length.
+fn is_length_attribute(name: &str) -> bool {
+    matches!(
+        name,
+        "x" | "y"
+            | "width"
+            | "height"
+            | "cx"
+            | "cy"
+            | "r"
+            | "rx"
+            | "ry"
+            | "x1"
+            | "y1"
+            | "x2"
+            | "y2"
+            | "fx"
+            | "fy"
+            | "offset"
+    )
 }
 
 /// Scour shape lengths, polygons, paths and numeric presentation values.
@@ -1712,26 +1799,27 @@ fn geometry(
     if e.local() == "path" {
         optimize_path(e, options)?;
     }
-    if [
-        "svg",
-        "image",
-        "rect",
-        "circle",
-        "ellipse",
-        "line",
-        "linearGradient",
-        "radialGradient",
-        "stop",
-        "filter",
-    ]
-    .contains(&e.local())
-    {
-        for key in [
-            "x", "y", "width", "height", "cx", "cy", "r", "rx", "ry", "x1", "y1", "x2", "y2", "fx",
-            "fy", "offset",
-        ] {
-            if let Some(value) = e.attrs.get(key).cloned() {
-                e.attrs.insert(key.into(), scour_length(&value, options));
+    let has_lengths = matches!(
+        e.local(),
+        "svg"
+            | "image"
+            | "rect"
+            | "circle"
+            | "ellipse"
+            | "line"
+            | "linearGradient"
+            | "radialGradient"
+            | "stop"
+            | "filter"
+    );
+    // Each attribute is shortened on its own, so one pass covers both groups.
+    for (key, value) in e.attrs.iter_mut() {
+        if has_lengths && is_length_attribute(key) {
+            *value = scour_length(value, options);
+        } else if NUMERIC_PROPERTIES.contains(&key) {
+            let short = scour_length(value, options);
+            if short.len() < value.len() {
+                *value = short;
             }
         }
     }
@@ -1752,14 +1840,6 @@ fn geometry(
             );
         }
     }
-    for key in NUMERIC_PROPERTIES {
-        if let Some(value) = e.attrs.get(*key).cloned() {
-            let short = scour_length(&value, options);
-            if short.len() < value.len() {
-                e.attrs.insert((*key).into(), short);
-            }
-        }
-    }
     for c in e.elements_mut() {
         geometry(c, false, options)?;
     }
@@ -1776,11 +1856,7 @@ fn geometry(
 /// descendants then retain even an explicit default, preserving their override.
 /// Marker shorthand/longhand taint is coupled. Each child receives the same
 /// parent snapshot, preventing one sibling's overrides from tainting another.
-fn defaults(
-    e: &mut Element,
-    inherited: &BTreeSet<String>,
-    source_profile: bool,
-) -> Result<(), SvgMinifyError> {
+fn defaults(e: &mut Element, inherited: u128, source_profile: bool) -> Result<(), SvgMinifyError> {
     if source_profile {
         gradients::defaults(e)?;
         document::defaults(e)?;
@@ -1789,18 +1865,18 @@ fn defaults(
     if e.get("externalResourcesRequired") == "false" {
         e.attrs.remove("externalResourcesRequired");
     }
-    let coordinates = match local.as_str() {
-        "svg" | "rect" | "use" | "text" => vec!["x", "y"],
-        "circle" | "ellipse" => vec!["cx", "cy"],
-        "line" => vec!["x1", "y1", "x2", "y2"],
-        _ => Vec::new(),
+    let coordinates: &[&str] = match local.as_str() {
+        "svg" | "rect" | "use" | "text" => &["x", "y"],
+        "circle" | "ellipse" => &["cx", "cy"],
+        "line" => &["x1", "y1", "x2", "y2"],
+        _ => &[],
     };
     for key in coordinates {
         if let Some(value) = e.attrs.get(key) {
             let end = number_end(value.as_bytes(), 0);
             if end.is_some_and(|end| {
                 ["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&&value[end..])
-                    && decimal(&value[..end]).ok() == Some(zero())
+                    && is_decimal_zero(&value[..end])
             }) {
                 e.attrs.remove(key);
             }
@@ -1826,28 +1902,37 @@ fn defaults(
     if local == "text" && e.get("lengthAdjust") == "spacing" {
         e.attrs.remove("lengthAdjust");
     }
-    let mut tainted = inherited.clone();
-    let keys: Vec<_> = e.attrs.keys().cloned().collect();
-    for key in keys {
-        if tainted.contains(&key) {
-            continue;
+    // Only names from the default table can taint a property, so one bit per
+    // table entry represents the inherited set.
+    const { assert!(DEFAULT_PROPERTIES.len() <= u128::BITS as usize) };
+    let position = |name: &str| {
+        DEFAULT_PROPERTIES
+            .iter()
+            .position(|(property, _)| *property == name)
+    };
+    let bit = |name: &str| position(name).map_or(0, |index| 1u128 << index);
+    let mut tainted = inherited;
+    e.attrs.retain(|key, value| {
+        let Some(index) = position(key) else {
+            return true;
+        };
+        if tainted & (1 << index) != 0 {
+            return true;
         }
-        if let Some((_, default)) = DEFAULT_PROPERTIES.iter().find(|(name, _)| *name == key) {
-            if e.get(&key) == *default {
-                e.attrs.remove(&key);
-            } else {
-                tainted.insert(key.clone());
-                if key == "marker" {
-                    tainted.extend(["marker-start", "marker-mid", "marker-end"].map(String::from));
-                }
-                if matches!(key.as_str(), "marker-start" | "marker-mid" | "marker-end") {
-                    tainted.insert("marker".into());
-                }
-            }
+        if value == DEFAULT_PROPERTIES[index].1 {
+            return false;
         }
-    }
+        tainted |= 1 << index;
+        if key == "marker" {
+            tainted |= bit("marker-start") | bit("marker-mid") | bit("marker-end");
+        }
+        if matches!(key, "marker-start" | "marker-mid" | "marker-end") {
+            tainted |= bit("marker");
+        }
+        true
+    });
     for c in e.elements_mut() {
-        defaults(c, &tainted, source_profile)?;
+        defaults(c, tainted, source_profile)?;
     }
     Ok(())
 }
@@ -1856,12 +1941,21 @@ fn defaults(
 fn parse_transforms(
     value: &str,
     options: &SvgOptimizeOptions,
-) -> Option<Vec<(String, Vec<Coordinate>)>> {
+) -> Option<Vec<(&'static str, Vec<Coordinate>)>> {
     let mut remaining = value.trim();
+    let float = options.text("decimal_engine") == "float";
     let mut out = Vec::new();
     while !remaining.is_empty() {
         let open = remaining.find('(')?;
-        let name = remaining[..open].trim();
+        let name = match remaining[..open].trim() {
+            "translate" => "translate",
+            "scale" => "scale",
+            "rotate" => "rotate",
+            "skewX" => "skewX",
+            "skewY" => "skewY",
+            "matrix" => "matrix",
+            _ => "",
+        };
         let close = remaining.find(')')?;
         let mut data = Vec::new();
         let mut i = open + 1;
@@ -1875,13 +1969,7 @@ fn parse_transforms(
             if end > close {
                 return None;
             }
-            data.push(
-                Coordinate::parse(
-                    &remaining[i..end],
-                    options.text("decimal_engine") == "float",
-                )
-                .ok()?,
-            );
+            data.push(Coordinate::parse(&remaining[i..end], float).ok()?);
             i = end;
         }
         let valid = match name {
@@ -1894,7 +1982,7 @@ fn parse_transforms(
         if !valid {
             return None;
         }
-        out.push((name.into(), data));
+        out.push((name, data));
         remaining = remaining[close + 1..]
             .trim_start_matches(|c: char| c.is_ascii_whitespace() || c == ',');
     }
@@ -1921,7 +2009,7 @@ fn angle(value: &Coordinate) -> Result<Coordinate, SvgMinifyError> {
 }
 /// Recover elementary matrix forms, reduce defaults, combine same-type transforms.
 fn simplify_transforms(
-    data: &mut Vec<(String, Vec<Coordinate>)>,
+    data: &mut Vec<(&'static str, Vec<Coordinate>)>,
     source_profile: bool,
 ) -> Result<(), SvgMinifyError> {
     let one = Coordinate::from(1);
@@ -1941,13 +2029,13 @@ fn simplify_transforms(
             && m[2] == Coordinate::from(0)
             && m[3] == one
         {
-            data[0] = ("translate".into(), m[4..].to_vec());
+            data[0] = ("translate", m[4..].to_vec());
         } else if m[1] == Coordinate::from(0)
             && m[2] == Coordinate::from(0)
             && m[4] == Coordinate::from(0)
             && m[5] == Coordinate::from(0)
         {
-            data[0] = ("scale".into(), vec![m[0].clone(), m[3].clone()]);
+            data[0] = ("scale", vec![m[0].clone(), m[3].clone()]);
         } else if source_profile
             && m[0] == m[3]
             && m[0] >= Coordinate::from(-1)
@@ -1975,7 +2063,7 @@ fn simplify_transforms(
                     coordinate_context(Coordinate::from(180) - rotation)?
                 };
             }
-            data[0] = ("rotate".into(), vec![rotation]);
+            data[0] = ("rotate", vec![rotation]);
         } else if !source_profile
             && m[0] == m[3]
             && m[2] == -&m[1]
@@ -1990,7 +2078,7 @@ fn simplify_transforms(
         }
     }
     for (name, args) in data.iter_mut() {
-        match name.as_str() {
+        match *name {
             "translate" => {
                 if args.len() == 2 && args[1] == Coordinate::from(0) {
                     args.pop();
@@ -2062,7 +2150,7 @@ fn simplify_transforms(
         }
     }
     data.retain(|(name, args)| {
-        !(matches!(name.as_str(), "rotate" | "skewX" | "skewY")
+        !(matches!(*name, "rotate" | "skewX" | "skewY")
             && args.len() == 1
             && args[0] == Coordinate::from(0))
     });
@@ -2078,29 +2166,30 @@ fn transforms(
     source_profile: bool,
 ) -> Result<(), SvgMinifyError> {
     for key in ["transform", "patternTransform", "gradientTransform"] {
-        if let Some(old) = e.attrs.get(key).cloned()
-            && let Some(mut data) = parse_transforms(&old, options)
+        if let Some(old) = e.attrs.get(key)
+            && let Some(mut data) = parse_transforms(old, options)
         {
             simplify_transforms(&mut data, source_profile)?;
-            let optimized = data
-                .iter()
-                .map(|(name, args)| {
-                    Ok(format!(
-                        "{name}({})",
-                        args.iter()
-                            .map(|v| if v.is_negative_zero() {
-                                Ok("-0".to_owned())
-                            } else {
-                                v.output_decimal().map(|value| {
-                                    scour_number(&value, false, options.integer("digits"))
-                                })
-                            })
-                            .collect::<Result<Vec<_>, SvgMinifyError>>()?
-                            .join(" ")
-                    ))
-                })
-                .collect::<Result<Vec<_>, SvgMinifyError>>()?
-                .join(" ");
+            let digits = options.integer("digits");
+            let mut optimized = String::with_capacity(old.len());
+            for (index, (name, args)) in data.iter().enumerate() {
+                if index > 0 {
+                    optimized.push(' ');
+                }
+                optimized.push_str(name);
+                optimized.push('(');
+                for (position, value) in args.iter().enumerate() {
+                    if position > 0 {
+                        optimized.push(' ');
+                    }
+                    if value.is_negative_zero() {
+                        optimized.push_str("-0");
+                    } else {
+                        optimized.push_str(&value.scour(false, digits)?);
+                    }
+                }
+                optimized.push(')');
+            }
             if optimized.len() < old.len() {
                 if optimized.is_empty() {
                     e.attrs.remove(key);
@@ -2251,9 +2340,10 @@ fn optimize_pipeline<R: SvgResources>(
     if source_format && !options.flag("keep_editor_data") {
         dom::editor_data(&mut root);
     }
-    root.attrs
-        .entry("xmlns".into())
-        .or_insert_with(|| "http://www.w3.org/2000/svg".into());
+    if !root.attrs.contains_key("xmlns") {
+        root.attrs
+            .insert("xmlns".into(), "http://www.w3.org/2000/svg".into());
+    }
     repair_style(&mut root, false, true, options, source_format);
     if options.flag("simple_colors") {
         colors(&mut root);
@@ -2292,7 +2382,7 @@ fn optimize_pipeline<R: SvgResources>(
         dom::shorten_ids(&mut root, options);
     }
     geometry(&mut root, true, options)?;
-    defaults(&mut root, &BTreeSet::new(), source_format)?;
+    defaults(&mut root, 0, source_format)?;
     transforms(&mut root, options, source_format)?;
     if source_format && options.flag("embed_rasters") {
         for path in dom::named_descendants(&root, "image") {
@@ -2305,19 +2395,16 @@ fn optimize_pipeline<R: SvgResources>(
     if source_format && options.flag("enable_viewboxing") {
         dom::viewboxing(&mut root, options)?;
     }
-    let mut output = String::new();
+    let serialize_options = source_format.then(|| SerializeOptions::new(options));
+    let mut output = String::with_capacity(input.len());
     if source_format && !options.flag("strip_xml_prolog") {
         output.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     }
     for node in document_nodes {
         match node {
-            DocumentNode::Root => serialize(
-                &root,
-                &mut output,
-                false,
-                source_format.then_some(options),
-                0,
-            ),
+            DocumentNode::Root => {
+                serialize(&root, &mut output, false, serialize_options.as_ref(), 0)
+            }
             DocumentNode::Comment(text) => {
                 if options.flag("strip_comments") {
                     continue;
@@ -2330,12 +2417,27 @@ fn optimize_pipeline<R: SvgResources>(
             output.push('\n');
         }
     }
+    // The result is normally much shorter than the input it was sized for.
+    // Release the document first, so that the copy never adds to the peak.
+    drop(root);
+    output.shrink_to_fit();
     Ok(output)
 }
 
 /// Remove explicitly selected descriptive/comment nodes before other passes.
 /// Unsupported flow text failures use their original count-based message.
 fn document_controls(e: &mut Element, options: &SvgOptimizeOptions) -> Result<(), SvgMinifyError> {
+    const CONTROLS: [&str; 6] = [
+        "error_on_flowtext",
+        "strip_comments",
+        "remove_titles",
+        "remove_descriptions",
+        "remove_metadata",
+        "remove_descriptive_elements",
+    ];
+    if !CONTROLS.iter().any(|name| options.flag(name)) {
+        return Ok(());
+    }
     if options.flag("error_on_flowtext") {
         fn count(e: &Element) -> usize {
             usize::from(e.local() == "flowRoot") + e.elements().map(count).sum::<usize>()
