@@ -22,6 +22,7 @@
 use bigdecimal::{BigDecimal, RoundingMode};
 use quick_xml::{Reader, events::Event};
 use std::{
+    borrow::Cow,
     collections::{BTreeMap, BTreeSet, HashMap},
     fmt,
     str::FromStr,
@@ -147,7 +148,11 @@ enum Node {
 impl Element {
     /// Qualified names are preserved; only the local name selects an SVG pass.
     fn local(&self) -> &str {
-        self.name.rsplit(':').next().unwrap_or(&self.name)
+        let bytes = self.name.as_bytes();
+        match bytes.iter().rposition(|byte| *byte == b':') {
+            Some(colon) => &self.name[colon + 1..],
+            None => &self.name,
+        }
     }
     /// Missing attributes use the source DOM's empty-string accessor behavior.
     fn get(&self, key: &str) -> &str {
@@ -259,13 +264,18 @@ fn read_xml_segment(
                     .into_owned();
                     attrs.insert(key.clone(), entities.normalize_attribute(&name, &key, val));
                 }
-                let namespace_key = name
+                let namespace_key: Cow<'_, str> = name
                     .split_once(':')
-                    .map(|(prefix, _)| format!("xmlns:{prefix}"))
+                    .map(|(prefix, _)| format!("xmlns:{prefix}").into())
                     .unwrap_or_else(|| "xmlns".into());
                 let namespace = attrs
-                    .get(&namespace_key)
-                    .or_else(|| stack.iter().rev().find_map(|e| e.attrs.get(&namespace_key)))
+                    .get(namespace_key.as_ref())
+                    .or_else(|| {
+                        stack
+                            .iter()
+                            .rev()
+                            .find_map(|e| e.attrs.get(namespace_key.as_ref()))
+                    })
                     .cloned()
                     .unwrap_or_default();
                 let node = Element {
@@ -384,12 +394,37 @@ fn append_node(
     Ok(())
 }
 
+/// Source-profile serialization controls, read once for the whole document.
+struct SerializeOptions {
+    strip_xml_space: bool,
+    single_quotes: bool,
+    newlines: bool,
+    /// Text added per nesting level.
+    indent: String,
+}
+
+impl SerializeOptions {
+    fn new(options: &SvgOptimizeOptions) -> Self {
+        let unit = match options.text("indent_type") {
+            "space" => " ",
+            "tab" => "\t",
+            _ => "",
+        };
+        Self {
+            strip_xml_space: options.flag("strip_xml_space_attribute"),
+            single_quotes: options.text("attr_quote") == "single",
+            newlines: options.flag("newlines"),
+            indent: (0..options.integer("indent_depth")).map(|_| unit).collect(),
+        }
+    }
+}
+
 /// Serialize qualified names and visible content without changing text spacing.
 fn serialize(
     e: &Element,
     out: &mut String,
     inherited_preserve: bool,
-    options: Option<&SvgOptimizeOptions>,
+    options: Option<&SerializeOptions>,
     depth: usize,
 ) {
     let preserve = match e.get("xml:space") {
@@ -411,7 +446,7 @@ fn serialize(
     for (_, k, v) in attrs {
         if depth == 0
             && k == "xml:space"
-            && options.is_some_and(|o| o.flag("strip_xml_space_attribute"))
+            && options.is_some_and(|o| o.strip_xml_space)
         {
             continue;
         }
@@ -420,11 +455,7 @@ fn serialize(
         out.push('=');
         if let Some(options) = options {
             if !v.contains(['&', '<', '>', '\'', '"']) {
-                let quote = if options.text("attr_quote") == "single" {
-                    '\''
-                } else {
-                    '"'
-                };
+                let quote = if options.single_quotes { '\'' } else { '"' };
                 out.push(quote);
                 out.push_str(v);
                 out.push(quote);
@@ -432,7 +463,7 @@ fn serialize(
             }
             let double = v.chars().filter(|c| *c == '"').count();
             let single = v.chars().filter(|c| *c == '\'').count();
-            let quote = if options.text("attr_quote") == "single" {
+            let quote = if options.single_quotes {
                 if single <= double { '\'' } else { '"' }
             } else if double <= single {
                 '"'
@@ -456,7 +487,7 @@ fn serialize(
     }
     out.push('>');
     let layout = options.filter(|o| {
-        o.flag("newlines")
+        o.newlines
             && !preserve
             && !TEXT_CONTENT.contains(&e.local())
             && !e
@@ -538,17 +569,10 @@ fn escape_content(value: &str) -> String {
 }
 
 /// Emit requested source-profile indentation without modifying mixed text.
-fn newline_indent(out: &mut String, options: &SvgOptimizeOptions, depth: usize) {
+fn newline_indent(out: &mut String, options: &SerializeOptions, depth: usize) {
     out.push('\n');
-    let unit = match options.text("indent_type") {
-        "space" => " ",
-        "tab" => "\t",
-        _ => "",
-    };
     for _ in 0..depth {
-        for _ in 0..options.integer("indent_depth") {
-            out.push_str(unit);
-        }
+        out.push_str(&options.indent);
     }
 }
 
@@ -1244,7 +1268,44 @@ fn repair_style(
     options: &SvgOptimizeOptions,
     source_profile: bool,
 ) {
-    let mut map = styles(e);
+    let map = styles(e);
+    if map.is_empty() {
+        // Without declarations only an empty style attribute can change.
+        e.attrs.remove("style");
+    } else {
+        repair_declarations(
+            e,
+            map,
+            inherited_stroke_is_non_default,
+            root,
+            options,
+            source_profile,
+        );
+    }
+    let child_stroke_is_non_default = match e.attrs.get("stroke").map(String::as_str) {
+        None | Some("inherit") => inherited_stroke_is_non_default,
+        Some(stroke) => stroke != "none",
+    };
+    for child in e.elements_mut() {
+        repair_style(
+            child,
+            child_stroke_is_non_default,
+            false,
+            options,
+            source_profile,
+        );
+    }
+}
+
+/// Repair and promote the parsed declarations of one element, not its children.
+fn repair_declarations(
+    e: &mut Element,
+    mut map: BTreeMap<String, String>,
+    inherited_stroke_is_non_default: bool,
+    root: bool,
+    options: &SvgOptimizeOptions,
+    source_profile: bool,
+) {
     for prop in ["fill", "stroke"] {
         if let Some(value) = map.get(prop).cloned()
             && value.starts_with("url(")
@@ -1346,44 +1407,33 @@ fn repair_style(
     {
         map.remove("overflow");
     }
-    let keys: Vec<_> = map.keys().cloned().collect();
-    for key in keys {
-        if options.flag("style_to_xml") && PRESENTATION.contains(&key.as_str()) {
-            let value = map.remove(&key).expect("present style key");
-            e.attrs.insert(key, value);
+    if options.flag("style_to_xml") {
+        for (key, value) in std::mem::take(&mut map) {
+            if PRESENTATION.contains(&key.as_str()) {
+                e.attrs.insert(key, value);
+            } else {
+                map.insert(key, value);
+            }
         }
     }
     put_styles(e, map);
-    let child_stroke_is_non_default = match e.attrs.get("stroke").map(String::as_str) {
-        None | Some("inherit") => inherited_stroke_is_non_default,
-        Some(stroke) => stroke != "none",
-    };
-    for child in e.elements_mut() {
-        repair_style(
-            child,
-            child_stroke_is_non_default,
-            false,
-            options,
-            source_profile,
-        );
-    }
 }
 
 /// Shorten SVG color attributes only when the result is strictly shorter.
 fn colors(e: &mut Element) {
     let properties = match e.local() {
         "rect" | "circle" | "ellipse" | "polygon" | "line" | "polyline" | "path" | "g" | "a" => {
-            vec!["fill", "stroke"]
+            &["fill", "stroke"][..]
         }
-        "stop" => vec!["stop-color"],
-        "solidColor" => vec!["solid-color"],
-        _ => Vec::new(),
+        "stop" => &["stop-color"],
+        "solidColor" => &["solid-color"],
+        _ => &[],
     };
     for key in properties {
-        if let Some(value) = e.attrs.get(key).cloned() {
-            let short = short_color(&value);
+        if let Some(value) = e.attrs.get_mut(*key) {
+            let short = short_color(value);
             if short.len() < value.len() {
-                e.attrs.insert(key.into(), short);
+                *value = short;
             }
         }
     }
@@ -1399,7 +1449,10 @@ fn colors(e: &mut Element) {
 /// server references and unrecognized strings remain unchanged; callers commit
 /// a replacement only if it shortens the original spelling.
 fn short_color(value: &str) -> String {
-    if let Some((_, hex)) = NAMED_COLORS.iter().find(|(name, _)| *name == value) {
+    // Every color name is made of lowercase ASCII letters only.
+    if value.bytes().all(|byte| byte.is_ascii_lowercase())
+        && let Some((_, hex)) = NAMED_COLORS.iter().find(|(name, _)| *name == value)
+    {
         return (*hex).into();
     }
     let mut color = value.to_string();
@@ -1442,8 +1495,10 @@ fn references(e: &Element, out: &mut BTreeSet<String>) {
 }
 /// Collect CSS url(#fragment) forms, including quoted fragments.
 fn collect_url_references(value: &str, found: &mut impl FnMut(&str)) {
+    static URL: LazyLock<memchr::memmem::Finder<'static>> =
+        LazyLock::new(|| memchr::memmem::Finder::new("url("));
     let mut rest = value;
-    while let Some(start) = rest.find("url(") {
+    while let Some(start) = URL.find(rest.as_bytes()) {
         rest = &rest[start + 4..];
         let Some(end) = rest.find(')') else {
             break;
@@ -1791,7 +1846,7 @@ fn geometry(
 /// parent snapshot, preventing one sibling's overrides from tainting another.
 fn defaults(
     e: &mut Element,
-    inherited: &BTreeSet<String>,
+    inherited: u128,
     source_profile: bool,
 ) -> Result<(), SvgMinifyError> {
     if source_profile {
@@ -1802,20 +1857,20 @@ fn defaults(
     if e.get("externalResourcesRequired") == "false" {
         e.attrs.remove("externalResourcesRequired");
     }
-    let coordinates = match local.as_str() {
-        "svg" | "rect" | "use" | "text" => vec!["x", "y"],
-        "circle" | "ellipse" => vec!["cx", "cy"],
-        "line" => vec!["x1", "y1", "x2", "y2"],
-        _ => Vec::new(),
+    let coordinates: &[&str] = match local.as_str() {
+        "svg" | "rect" | "use" | "text" => &["x", "y"],
+        "circle" | "ellipse" => &["cx", "cy"],
+        "line" => &["x1", "y1", "x2", "y2"],
+        _ => &[],
     };
     for key in coordinates {
-        if let Some(value) = e.attrs.get(key) {
+        if let Some(value) = e.attrs.get(*key) {
             let end = number_end(value.as_bytes(), 0);
             if end.is_some_and(|end| {
                 ["", "%", "px", "pt", "pc", "mm", "cm", "in", "em", "ex"].contains(&&value[end..])
                     && is_decimal_zero(&value[..end])
             }) {
-                e.attrs.remove(key);
+                e.attrs.remove(*key);
             }
         }
     }
@@ -1839,28 +1894,37 @@ fn defaults(
     if local == "text" && e.get("lengthAdjust") == "spacing" {
         e.attrs.remove("lengthAdjust");
     }
-    let mut tainted = inherited.clone();
-    let keys: Vec<_> = e.attrs.keys().cloned().collect();
-    for key in keys {
-        if tainted.contains(&key) {
-            continue;
+    // Only names from the default table can taint a property, so one bit per
+    // table entry represents the inherited set.
+    const { assert!(DEFAULT_PROPERTIES.len() <= u128::BITS as usize) };
+    let position = |name: &str| {
+        DEFAULT_PROPERTIES
+            .iter()
+            .position(|(property, _)| *property == name)
+    };
+    let bit = |name: &str| position(name).map_or(0, |index| 1u128 << index);
+    let mut tainted = inherited;
+    e.attrs.retain(|key, value| {
+        let Some(index) = position(key) else {
+            return true;
+        };
+        if tainted & (1 << index) != 0 {
+            return true;
         }
-        if let Some((_, default)) = DEFAULT_PROPERTIES.iter().find(|(name, _)| *name == key) {
-            if e.get(&key) == *default {
-                e.attrs.remove(&key);
-            } else {
-                tainted.insert(key.clone());
-                if key == "marker" {
-                    tainted.extend(["marker-start", "marker-mid", "marker-end"].map(String::from));
-                }
-                if matches!(key.as_str(), "marker-start" | "marker-mid" | "marker-end") {
-                    tainted.insert("marker".into());
-                }
-            }
+        if value == DEFAULT_PROPERTIES[index].1 {
+            return false;
         }
-    }
+        tainted |= 1 << index;
+        if key == "marker" {
+            tainted |= bit("marker-start") | bit("marker-mid") | bit("marker-end");
+        }
+        if matches!(key.as_str(), "marker-start" | "marker-mid" | "marker-end") {
+            tainted |= bit("marker");
+        }
+        true
+    });
     for c in e.elements_mut() {
-        defaults(c, &tainted, source_profile)?;
+        defaults(c, tainted, source_profile)?;
     }
     Ok(())
 }
@@ -2299,7 +2363,7 @@ fn optimize_pipeline<R: SvgResources>(
         dom::shorten_ids(&mut root, options);
     }
     geometry(&mut root, true, options)?;
-    defaults(&mut root, &BTreeSet::new(), source_format)?;
+    defaults(&mut root, 0, source_format)?;
     transforms(&mut root, options, source_format)?;
     if source_format && options.flag("embed_rasters") {
         for path in dom::named_descendants(&root, "image") {
@@ -2312,7 +2376,8 @@ fn optimize_pipeline<R: SvgResources>(
     if source_format && options.flag("enable_viewboxing") {
         dom::viewboxing(&mut root, options)?;
     }
-    let mut output = String::new();
+    let serialize_options = source_format.then(|| SerializeOptions::new(options));
+    let mut output = String::with_capacity(input.len());
     if source_format && !options.flag("strip_xml_prolog") {
         output.push_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
     }
@@ -2322,7 +2387,7 @@ fn optimize_pipeline<R: SvgResources>(
                 &root,
                 &mut output,
                 false,
-                source_format.then_some(options),
+                serialize_options.as_ref(),
                 0,
             ),
             DocumentNode::Comment(text) => {

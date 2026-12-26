@@ -7,6 +7,7 @@
 
 use super::{Element, INHERITABLE, Node, SvgMinifyError, SvgOptimizeOptions, number_end};
 use bigdecimal::{BigDecimal, num_traits::FromPrimitive};
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 const SVG: &str = "http://www.w3.org/2000/svg";
@@ -33,7 +34,11 @@ pub(super) type NodePath = Vec<usize>;
 pub(super) type ReferenceNodes = BTreeMap<String, BTreeSet<NodePath>>;
 
 /// Extend an inherited namespace scope before changing any declarations.
-fn namespace_scope(e: &Element, inherited: &Namespaces) -> Namespaces {
+/// Elements without declarations, nearly all of them, borrow the parent scope.
+fn namespace_scope<'a>(e: &Element, inherited: &'a Namespaces) -> Cow<'a, Namespaces> {
+    if !e.attrs.keys().any(|key| key.starts_with("xmlns")) {
+        return Cow::Borrowed(inherited);
+    }
     let mut scope = inherited.clone();
     for (key, value) in &e.attrs {
         if key == "xmlns" {
@@ -42,7 +47,7 @@ fn namespace_scope(e: &Element, inherited: &Namespaces) -> Namespaces {
             scope.insert(prefix.into(), value.clone());
         }
     }
-    scope
+    Cow::Owned(scope)
 }
 
 /// Resolve a qualified name; default namespaces apply to elements, not attrs.
@@ -436,13 +441,15 @@ pub(super) fn named_descendants(root: &Element, name: &str) -> Vec<NodePath> {
 
 /// Resolve a captured node's scope before changing its attributes.
 fn scope_at(root: &Element, path: &[usize]) -> Namespaces {
-    let mut scope = namespace_scope(root, &Namespaces::new());
+    let mut scope = namespace_scope(root, &Namespaces::new()).into_owned();
     let mut current = root;
     for index in path {
         let Node::Element(child) = &current.children[*index] else {
             unreachable!("captured element path");
         };
-        scope = namespace_scope(child, &scope);
+        if let Cow::Owned(extended) = namespace_scope(child, &scope) {
+            scope = extended;
+        }
         current = child;
     }
     scope

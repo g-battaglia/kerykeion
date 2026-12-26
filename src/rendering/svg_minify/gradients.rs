@@ -264,10 +264,20 @@ fn duplicate_gradients(root: &mut Element) -> Result<bool, SvgMinifyError> {
     Ok(changed)
 }
 
+/// Whether any descendant is a gradient by the qualified name the stages use.
+fn contains_gradient(e: &Element) -> bool {
+    e.elements()
+        .any(|child| TYPES.contains(&child.name.as_str()) || contains_gradient(child))
+}
+
 /// Run the three gradient stages after styles/colors/unused definitions and ID
 /// stripping, before groups/paths/ID shortening/lengths. Each fixed-point loop
 /// removes elements; the existing tree and reference owners supply all state.
 pub(super) fn optimize(root: &mut Element) -> Result<(), SvgMinifyError> {
+    // Every stage starts from a gradient element; most charts have none.
+    if !contains_gradient(root) {
+        return Ok(());
+    }
     duplicate_stops(root)?;
     while collapse_one(root) {}
     while duplicate_gradients(root)? {}
