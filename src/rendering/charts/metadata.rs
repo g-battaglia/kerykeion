@@ -24,7 +24,7 @@ use std::sync::LazyLock;
 ///
 /// Only double-quoted attributes are rewritten: single-quoted lookalikes pass
 /// through untouched, exactly like the source pattern. Rewritten values
-/// render through [`svg_num`], the source `{value}` (Python `str(float)`)
+/// render through `svg_num`, the source `{value}` (Python `str(float)`)
 /// interpolation.
 ///
 /// Documented adaptation: the source lets `float()` raise `ValueError` on an

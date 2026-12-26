@@ -2,6 +2,7 @@
 
 use crate::convert::ephe::{CapturedEphe, CapturedPositions};
 use crate::convert::{callback_error, core_error};
+use crate::sky::geocentric::{MOON, is_geocentric_motion};
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use kerykeion_core::Result;
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
@@ -81,8 +82,12 @@ impl<'a, 'py> Provider<'a, 'py> {
     }
 }
 impl LongitudeProvider for Provider<'_, '_> {
+    /// The public scan accepts any flags, so other frames keep every read.
     fn follows_physical_motion(&self) -> bool {
-        self.native_positions && self.native_difference
+        self.native_positions
+            && self.native_difference
+            && self.moon == MOON
+            && is_geocentric_motion(self.flags)
     }
 
     fn lon_speed(&self, jd: f64, body: VocBody) -> Result<(f64, f64)> {

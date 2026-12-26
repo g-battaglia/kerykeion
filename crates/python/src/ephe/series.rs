@@ -4,7 +4,7 @@ use crate::convert::{
     birth::BirthArguments,
     callback_error, core_error,
     ephe::CapturedEphe,
-    models::project,
+    models::{is_installed_model, is_installed_output, project},
     subject::{point_fields, subject_model},
     validate_model,
 };
@@ -278,14 +278,16 @@ impl SeriesSettings {
     }
 }
 
-/// Calculate every configured sample and project each one before the next.
+/// Calculate every configured sample, then project them in order.
 ///
-/// Only one native subject is alive at a time; the returned list retains the
-/// projected Python values. All dates are still resolved before the first
-/// calculation. A projection failure is reported after the remaining samples
-/// have been calculated, so provider calls and their errors keep precedence.
+/// All dates are resolved before the first calculation. With the unchanged
+/// native service and installed models, each sample is projected before the
+/// next one and only one native subject is alive at a time: nothing can observe
+/// that order. A replaced provider or model keeps every calculation before the
+/// first projection. Calculation errors precede projection errors in both.
 fn project_samples<'py>(
     factory: &Bound<'py, PyAny>,
+    installed_models: bool,
     mut project: impl FnMut(SampleInstant, &Subject, bool) -> PyResult<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let py = factory.py();
@@ -321,6 +323,8 @@ fn project_samples<'py>(
     let captured = CapturedEphe::capture(py)?;
     let template = options.location_data();
     let include_stars = settings.include_stars();
+    let one_at_a_time = installed_models && captured.is_original();
+    let mut waiting = Vec::new();
     let mut samples = Vec::with_capacity(dates.len());
     let mut projection_error = None;
     for instant in dates {
@@ -331,17 +335,22 @@ fn project_samples<'py>(
                     .map_err(callback_error)
             })
             .map_err(|error| core_error(py, error))?;
-        if projection_error.is_none() {
+        if !one_at_a_time {
+            waiting.push((instant, subject));
+        } else if projection_error.is_none() {
             match project(instant, &subject, include_stars) {
                 Ok(sample) => samples.push(sample),
                 Err(error) => projection_error = Some(error),
             }
         }
     }
-    match projection_error {
-        Some(error) => Err(error),
-        None => PyList::new(py, samples),
+    if let Some(error) = projection_error {
+        return Err(error);
     }
+    for (instant, subject) in waiting {
+        samples.push(project(instant, &subject, include_stars)?);
+    }
+    PyList::new(py, samples)
 }
 
 fn points<'py, 'point>(
@@ -368,7 +377,22 @@ fn ephemeris_series_data<'py>(
     result_type: Option<Bound<'py, PyType>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let result_type = output_model(as_model, result_type)?;
-    project_samples(factory, |instant, subject, include_stars| {
+    let mut installed = true;
+    for name in [
+        "KerykeionPointModel",
+        "EphemerisWarningModel",
+        "PolarHouseFallbackModel",
+    ] {
+        installed &= is_installed_output(py, name)?;
+    }
+    if let Some(model) = &result_type {
+        installed &= is_installed_model(
+            model.as_any(),
+            "kerykeion.schemas.models",
+            "EphemerisDictModel",
+        )?;
+    }
+    project_samples(factory, installed, |instant, subject, include_stars| {
         sample_output(
             py,
             instant.date,
@@ -580,7 +604,10 @@ fn ephemeris_series_subjects<'py>(
     py: Python<'py>,
     factory: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyList>> {
-    project_samples(factory, |_, subject, _| subject_model(py, subject, false))
+    let installed = is_installed_output(py, "AstrologicalSubjectModel")?;
+    project_samples(factory, installed, |_, subject, _| {
+        subject_model(py, subject, false)
+    })
 }
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ephemeris_series_initialize, module)?)?;

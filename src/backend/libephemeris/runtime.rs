@@ -1191,9 +1191,13 @@ mod tests {
         assert!(actual.horizons_client().is_none());
         assert_eq!(actual.leb_files().len(), expected.leb_files().len());
         for (actual, expected) in actual.leb_files().iter().zip(expected.leb_files()) {
-            // An indexed image retains no bytes to compare, but both handles
-            // must own the same coefficient cache.
-            assert!(actual.bytes().is_err() && expected.bytes().is_err());
+            // Both handles must own the same image. An indexed one retains no
+            // bytes to compare, so its shared coefficient cache proves it.
+            match (actual.bytes(), expected.bytes()) {
+                (Ok(actual), Ok(expected)) => assert_eq!(actual.as_ptr(), expected.as_ptr()),
+                (Err(_), Err(_)) => {}
+                _ => panic!("one handle retains bytes and the other does not"),
+            }
             let (_, original_limit) = expected.chunk_cache_memory().unwrap();
             actual.set_chunk_cache_byte_budget(12_345).unwrap();
             assert_eq!(expected.chunk_cache_memory().unwrap().1, 12_345);

@@ -129,21 +129,28 @@ impl StorageMode {
     }
 }
 
+/// Whether the platform or the environment asks for whole-file copies.
+pub(super) fn copies_selected_files() -> bool {
+    !cfg!(unix)
+        || std::env::var("LIBEPHEMERIS_LEB_READER").is_ok_and(|reader| reader.trim() == "owned")
+}
+
 /// Open a selected file without copying it to memory, or `None` when the
 /// original whole-file read must decide the result.
 ///
-/// Three cases keep that read: `LIBEPHEMERIS_LEB_READER=owned`, for files that
+/// Four cases keep that read: `LIBEPHEMERIS_LEB_READER=owned`, for files that
 /// may be rewritten in place; a strict manifest, which authenticates the exact
-/// bytes it retains; and any failure to open, so its original error is kept.
+/// bytes it retains; a valid file with frames above the reader's limits, which
+/// the caller never asked for; and any failure to open, so its original error is
+/// kept. The rejected image is dropped: the whole read decides on its own bytes.
 /// Windows cannot replace a file that is open, so it always copies.
 fn bounded_memory_image(path: &Path, validation: &LebValidationPolicy) -> Option<LebFile> {
-    let copies_whole_files = !cfg!(unix)
-        || matches!(validation, LebValidationPolicy::StrictManifest(_))
-        || std::env::var("LIBEPHEMERIS_LEB_READER").is_ok_and(|reader| reader.trim() == "owned");
-    if copies_whole_files {
+    if copies_selected_files() || matches!(validation, LebValidationPolicy::StrictManifest(_)) {
         return None;
     }
-    LebFile::open_indexed(path, IndexedLimits::default()).ok()
+    LebFile::open_indexed(path, IndexedLimits::default())
+        .ok()
+        .filter(|image| image.frames_fit_limits().unwrap_or(false))
 }
 
 /// Open and authenticate one positional image without allocating a whole-file buffer.
@@ -252,5 +259,94 @@ impl LibEphemerisBackend {
                 )
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A valid LEB2 v1 image of zero coefficients, with one frame per body.
+    fn zero_image(segments: u32) -> Vec<u8> {
+        const BODIES: [i32; 3] = [0, 2, 14];
+        const HEADER_AND_SECTIONS: usize = 64 + 2 * 24;
+        const ENTRY_BYTES: usize = 68;
+        const LARGEST_BLOCK: u32 = 128 * 1024;
+        let decoded = segments * 16 * 3 * 8;
+        // One zstd segment whose blocks repeat a zero byte.
+        let mut frame = vec![0x28, 0xb5, 0x2f, 0xfd, 0xa0];
+        frame.extend(decoded.to_le_bytes());
+        let mut remaining = decoded;
+        while remaining > 0 {
+            let size = remaining.min(LARGEST_BLOCK);
+            remaining -= size;
+            let header = u32::from(remaining == 0) | 1 << 1 | size << 3;
+            frame.extend(&header.to_le_bytes()[..3]);
+            frame.push(0);
+        }
+        let entries = BODIES.len() * ENTRY_BYTES;
+        let blocks = HEADER_AND_SECTIONS + entries;
+        let mut image = b"LEB2".to_vec();
+        let words = |image: &mut Vec<u8>, values: &[u32]| {
+            for value in values {
+                image.extend(value.to_le_bytes());
+            }
+        };
+        let days = |image: &mut Vec<u8>, values: &[f64]| {
+            for value in values {
+                image.extend(value.to_le_bytes());
+            }
+        };
+        let sizes = |image: &mut Vec<u8>, values: &[usize]| {
+            for value in values {
+                image.extend((*value as u64).to_le_bytes());
+            }
+        };
+        words(&mut image, &[1, 2, BODIES.len() as u32]);
+        days(&mut image, &[0.0, f64::from(segments), 0.0]);
+        words(&mut image, &[1]);
+        image.resize(64, 0);
+        words(&mut image, &[0, 0]);
+        sizes(&mut image, &[HEADER_AND_SECTIONS, entries]);
+        words(&mut image, &[6, 0]);
+        sizes(&mut image, &[blocks, BODIES.len() * frame.len()]);
+        for (index, body) in BODIES.iter().enumerate() {
+            words(&mut image, &[*body as u32, 0, segments]);
+            days(&mut image, &[0.0, f64::from(segments), 1.0]);
+            words(&mut image, &[15, 3]);
+            sizes(
+                &mut image,
+                &[blocks + index * frame.len(), frame.len(), decoded as usize],
+            );
+        }
+        for _ in BODIES {
+            image.extend(&frame);
+        }
+        image
+    }
+
+    #[test]
+    fn selected_file_with_large_frames_is_read_whole() {
+        let directory =
+            std::env::temp_dir().join(format!("kerykeion-large-frames-{}", std::process::id()));
+        std::fs::create_dir_all(&directory).unwrap();
+        // The indexed reader admits 8 MiB; the second file has frames of 9 MiB.
+        for (segments, admitted) in [(8, true), (24_576, false)] {
+            let path = directory.join(format!("{segments}.leb2"));
+            std::fs::write(&path, zero_image(segments)).unwrap();
+            let (image, _) = StorageMode::Owned
+                .load(&path, &LebValidationPolicy::default())
+                .unwrap();
+            let read_whole = copies_selected_files() || !admitted;
+            assert_eq!(image.bytes().is_ok(), read_whole);
+            assert_eq!(
+                image.eval_body_any(2, 1.25).unwrap(),
+                (vec![0.0; 3], vec![0.0; 3])
+            );
+            // The immutable release mode keeps its limits.
+            let indexed = LebFile::open_indexed(&path, IndexedLimits::default()).unwrap();
+            assert_eq!(indexed.eval_body_any(2, 1.25).is_ok(), admitted);
+        }
+        std::fs::remove_dir_all(directory).unwrap();
     }
 }

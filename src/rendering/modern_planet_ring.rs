@@ -26,7 +26,7 @@
 //! this module draws house division lines only.
 //!
 //! Numeric fidelity: operation order follows the source line by line, in
-//! `f64`. Python `str(float)` renders through [`crate::rendering::charts::svg_float`],
+//! `f64`. Python `str(float)` renders through `svg_float`,
 //! fixed-decimal fields (`:.6f`, `:.10f`, `:.4f`, `:.3f`) through Rust fixed
 //! precision formatting, and the source `round(..., 4)` bankers rounding
 //! through the internal `round_half_even` helper.

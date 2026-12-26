@@ -297,6 +297,37 @@ pub(crate) fn validate_registered_model<'py>(
     class.call_method1(pyo3::intern!(class.py(), "model_validate"), (fields,))
 }
 
+/// Whether `class` is the installed declaration `module.name`, built and
+/// validated by Pydantic alone. A subclass, another class published under the
+/// same name, or a replaced constructor or validator can run caller code.
+pub(crate) fn is_installed_model(
+    class: &Bound<'_, PyAny>,
+    module: &str,
+    name: &str,
+) -> PyResult<bool> {
+    let py = class.py();
+    let Ok(class) = class.cast::<PyType>() else {
+        return Ok(false);
+    };
+    if class.module()? != module || class.qualname()? != name {
+        return Ok(false);
+    }
+    let base = py.import("pydantic")?.getattr("BaseModel")?;
+    let object = py.get_type::<PyAny>();
+    let validation = class
+        .getattr("model_validate")
+        .and_then(|method| method.getattr("__func__"));
+    let installed = base.getattr("model_validate")?.getattr("__func__")?;
+    Ok(validation.is_ok_and(|function| function.is(&installed))
+        && class.getattr("__init__")?.is(&base.getattr("__init__")?)
+        && class.getattr("__new__")?.is(&object.getattr("__new__")?))
+}
+
+/// The same rule for one of the output models that results are built with.
+pub(crate) fn is_installed_output(py: Python<'_>, name: &str) -> PyResult<bool> {
+    is_installed_model(&model_class(py, name)?, "kerykeion.schemas.models", name)
+}
+
 /// One public model's `model_validate` method, looked up once for a result list.
 pub(crate) struct ModelValidator<'py>(Bound<'py, PyAny>);
 

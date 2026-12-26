@@ -223,6 +223,15 @@ impl<'py> CapturedEphe<'py> {
                 .any(|(key, _, original)| *key == name && *original)
     }
 
+    /// Whether every captured operation is the unchanged native service.
+    pub(crate) fn is_original(&self) -> bool {
+        self.owner.is_some()
+            && self
+                .operations
+                .iter()
+                .all(|(_, operation, original)| *original || operation.is_none())
+    }
+
     /// Read an optional documented public attribute once at the call boundary.
     /// The native handle has no Python resolver on its unchanged built-in path.
     pub(crate) fn public_optional(&self, name: &str) -> PyResult<Option<Bound<'py, PyAny>>> {

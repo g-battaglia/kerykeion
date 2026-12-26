@@ -10,6 +10,7 @@ use super::{
     has_aspect_keyed_adjustments, progressed_jd, resolve_pair_orb_adjustment,
     resolve_pair_orb_adjustments_for_aspects, target_to_jd, validate_point_orb_adjustments,
 };
+use crate::foundation::systems::SiderealMode;
 use crate::subjects::subject::{BirthData, IsoUtcData, create_subject_from_iso_utc};
 
 /// Public settings captured once at a predictive entry point.
@@ -60,7 +61,10 @@ impl PreparedProgression {
     /// houses stay in the request, so their admission and errors do not change.
     /// Omitted points could only add diagnostics, and only where the natal ones
     /// did not already fail: outside their recorded coverage, or for the angles
-    /// near the poles. The complete request is kept in both cases.
+    /// near the poles. The complete request is kept in both cases, for a natal
+    /// point or star that was requested but never calculated, and for a
+    /// nakshatra definition that the complete request refuses. Callers also need
+    /// native services: a custom one can refuse any omitted calculation.
     #[must_use]
     pub fn reading_only_the_sun(mut self, natal: &Subject) -> Self {
         /// Wider than the light time and the samples around the instant.
@@ -79,7 +83,24 @@ impl PreparedProgression {
                         .ephemeris_coverage_end_jd
                         .is_none_or(|end| self.progressed_jd + COVERAGE_MARGIN_DAYS <= end)
             });
+        let every_point_known = natal
+            .active_points
+            .iter()
+            .all(|name| natal.point(*name).is_some());
+        let every_star_known = self.birth.active_fixed_stars.iter().flatten().all(|star| {
+            natal
+                .fixed_stars
+                .iter()
+                .any(|known| known.name.eq_ignore_ascii_case(star))
+        });
+        let undefined_nakshatra = self.birth.calculate_nakshatra
+            && self.birth.nakshatra_ayanamsa == Some(SiderealMode::User)
+            && (self.birth.custom_ayanamsa_t0.is_none()
+                || self.birth.custom_ayanamsa_ayan_t0.is_none());
         if !well_covered
+            || !every_point_known
+            || !every_star_known
+            || undefined_nakshatra
             || natal.lat.abs() > ORDINARY_LATITUDE_DEG
             || !natal.active_points.contains(&AstrologicalPoint::Sun)
         {
@@ -256,6 +277,7 @@ pub(super) fn compute<B: EphemerisBackend + ?Sized>(
     )
 }
 /// Recast the natal subject for a caller that reads only the progressed Sun.
+/// A custom backend keeps its complete call sequence.
 pub(super) fn compute_sun<B: EphemerisBackend + ?Sized>(
     backend: &B,
     natal: &Subject,
@@ -271,7 +293,12 @@ pub(super) fn compute_sun<B: EphemerisBackend + ?Sized>(
         &NativeCalendar,
         &warning,
     )?;
-    recast(backend, prepared.reading_only_the_sun(natal))
+    let request = if backend.follows_physical_motion() {
+        prepared.reading_only_the_sun(natal)
+    } else {
+        prepared
+    };
+    recast(backend, request)
 }
 pub(super) fn full<B: EphemerisBackend + ?Sized>(
     backend: &B,

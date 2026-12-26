@@ -12,6 +12,7 @@ use super::{
     VoidOfCourseMoonFactory, VoidOfCourseSettings, VoidOfCourseState, VoidWindow, VoidWindows,
     ZodiacType, format_utc_iso, julian_day_from_utc, validate_zodiac,
 };
+use crate::sky::smooth_motion::motion_bounds;
 use std::collections::HashSet;
 
 #[cfg(test)]
@@ -94,13 +95,22 @@ pub(super) fn perfection(
 /// Whether every seed that a distance skip would drop is served by `p`.
 ///
 /// Near a coverage end the original search fails on such seeds, so the caller
-/// keeps the complete sequence there and reports the same error.
+/// keeps the complete sequence there and reports the same error. The distance
+/// is proved only for the measured motions, dates and Ptolemaic angles.
 fn distant_seeds_are_served(
     p: &dyn LongitudeProvider,
     jd: f64,
     settings: &VoidOfCourseSettings,
 ) -> bool {
+    let reach = [jd - SKIPPED_SEED_REACH_DAYS, jd + SKIPPED_SEED_REACH_DAYS];
+    let measured = |body: VocBody| motion_bounds(body.body_id(), reach).is_some();
     p.follows_physical_motion()
+        && measured(VocBody::Moon)
+        && settings.bodies.iter().all(|planet| measured(body(*planet)))
+        && settings
+            .aspects
+            .iter()
+            .all(|(_, degrees)| (0.0..=180.0).contains(degrees))
         && [-SKIPPED_SEED_REACH_DAYS, SKIPPED_SEED_REACH_DAYS]
             .into_iter()
             .all(|offset| {

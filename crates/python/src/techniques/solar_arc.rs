@@ -263,13 +263,14 @@ fn capture_public_field<'py>(
     Ok(result)
 }
 
-/// Replaced `ephe` functions keep their complete original call sequence.
+/// Any replaced `ephe` function keeps the complete original call sequence: an
+/// omitted star, angle or trace call could have failed or been observed.
 fn sun_request(
     natal: &Subject,
     prepared: progressions::PreparedProgression,
     captured: &CapturedEphe<'_>,
 ) -> progressions::PreparedProgression {
-    if captured.original("calc_ut") {
+    if captured.is_original() {
         prepared.reading_only_the_sun(natal)
     } else {
         prepared

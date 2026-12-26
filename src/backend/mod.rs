@@ -1166,12 +1166,15 @@ pub trait RiseSetService {
         longitude: f64,
     ) -> Result<RiseSetEvents>;
 
-    /// Whether a caller may leave out horizon events that it never uses.
+    /// Whether a caller may leave out events of the Sun that it never uses,
+    /// searched between the two Julian days (UT) of `searched`.
     ///
     /// Defaults to `false`: a custom service keeps its complete call sequence.
     /// A service that returns `true` answers [`Self::next_rise`] and
-    /// [`Self::next_set`] with the same values as [`Self::rise_set`].
-    fn allows_single_events(&self) -> bool {
+    /// [`Self::next_set`] with the same values as [`Self::rise_set`], and can
+    /// serve every search of the interval: an omitted one would not fail.
+    fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        let _ = searched;
         false
     }
 

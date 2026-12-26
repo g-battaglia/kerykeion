@@ -2,6 +2,7 @@
 
 use std::cell::{Cell, RefCell};
 
+use super::geocentric::is_geocentric_motion;
 use crate::convert::ephe::{CapturedEphe, CapturedPositions};
 use crate::convert::{callback_error, core_error};
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
@@ -15,13 +16,6 @@ use kerykeion_core::{KerykeionError, Result};
 use pyo3::exceptions::PyIndexError;
 use pyo3::prelude::*;
 use pyo3::types::{PyDict, PyList, PyType};
-
-/// Selection of the ephemeris source, as in the public calculation flags.
-const FLG_SWIEPH: i32 = 2;
-/// Request for speeds along with positions.
-const FLG_SPEED: i32 = 256;
-/// Sidereal longitudes.
-const FLG_SIDEREAL: i32 = 65_536;
 
 struct Provider<'a, 'py> {
     captured: &'a CapturedEphe<'py>,
@@ -125,7 +119,7 @@ impl MundaneEphemeris for Provider<'_, '_> {
     fn follows_physical_motion(&self) -> bool {
         self.captured.original("calc_ut")
             && self.captured.original("difdeg2n")
-            && self.flags.get() & !FLG_SIDEREAL == (FLG_SWIEPH | FLG_SPEED)
+            && is_geocentric_motion(self.flags.get())
     }
     fn lon_speed(&self, jd: f64, body: MundaneBody) -> Result<(f64, f64)> {
         self.read(jd, body.id.0)

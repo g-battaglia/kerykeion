@@ -233,7 +233,7 @@ fn owned_equatorial_reuses_only_the_retained_matching_frame() {
     // An explicitly selected file is read by blocks wherever the SDK allows it.
     verify_frames(
         LibEphemerisBackend::with_leb_file(path).unwrap(),
-        cfg!(unix),
+        !crate::backend::libephemeris::storage::copies_selected_files(),
     );
 }
 

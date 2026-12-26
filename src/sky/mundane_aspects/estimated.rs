@@ -268,7 +268,8 @@ fn bisect<E: MundaneEphemeris + ?Sized>(
 
 /// Every event of the complete grid scan, in its order, before deduplication.
 ///
-/// `None` when the provider, a body or repeated names need the complete scan.
+/// `None` when the provider, a body, repeated names or an undefined angle need
+/// the complete scan.
 /// An error means that a read failed; the caller then repeats the complete scan.
 pub(super) fn scan<E: MundaneEphemeris + ?Sized>(
     ephemeris: &E,
@@ -277,7 +278,11 @@ pub(super) fn scan<E: MundaneEphemeris + ?Sized>(
     aspects: &[(String, f64)],
 ) -> Option<Result<Vec<MundaneAspectEvent>>> {
     let names = bodies.iter().map(|(name, _)| name).collect::<HashSet<_>>();
-    if !ephemeris.follows_physical_motion() || names.len() != bodies.len() || grid.len() < 2 {
+    if !ephemeris.follows_physical_motion()
+        || names.len() != bodies.len()
+        || grid.len() < 2
+        || !aspects.iter().all(|(_, degrees)| degrees.is_finite())
+    {
         return None;
     }
     let bounds = bodies
@@ -386,7 +391,7 @@ fn scan_pair<E: MundaneEphemeris + ?Sized>(
         // Whole cells crossed before the fastest relative motion reaches a target.
         let distant_cells = ((nearest - left.angle.error) / fastest_change) as usize;
         if distant_cells > 0 {
-            cell += distant_cells;
+            cell = cell.saturating_add(distant_cells);
             continue;
         }
         let right = separation(first, second, bounds, cell, grid[cell + 1])?;

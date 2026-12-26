@@ -161,8 +161,9 @@ fn compatible_metadata_reset_reopen_never_hash_and_contexts_share_bytes() {
     }
     backend.reset_session().unwrap();
     backend.reset_session().unwrap();
-    // Unix reads blocks from the open file; elsewhere the image is a copy.
-    assert_eq!(backend.memory_usage().0 == 0, cfg!(unix));
+    // Blocks are read from the open file unless whole copies were requested.
+    let copies = super::storage::copies_selected_files();
+    assert_eq!(backend.memory_usage().0 > 0, copies);
     backend.close();
     backend.close();
     assert_eq!(backend.memory_usage(), (0, 0, 0));
@@ -266,7 +267,10 @@ fn real_requests_reuse_bounded_cache_across_contexts() {
         .map(|image| {
             if image.indexed_resource_usage().is_some() {
                 libephemeris_core::leb::IndexedLimits::default().cache_bytes
+            } else if image.allocated_image_bytes() > 0 {
+                libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES
             } else {
+                // The bundled image retains less than a copied file.
                 512 * 1024
             }
         })

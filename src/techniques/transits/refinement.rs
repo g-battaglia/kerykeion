@@ -609,6 +609,10 @@ pub fn refine_using(
                 } else {
                     left = one
                 }
+                // The interval no longer shrinks: more rounds repeat these dates.
+                if third == 0 {
+                    break;
+                }
             }
             let middle = add(left, divide_delta(delta(left, right)?, 2)?)?;
             let day = julian_day(middle)?;

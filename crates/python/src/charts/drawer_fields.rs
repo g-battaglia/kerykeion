@@ -185,7 +185,8 @@ static INSTALLED_LABELS: Mutex<Option<InstalledLabels>> = Mutex::new(None);
 /// Return the validated labels of one installed language.
 ///
 /// Both the labels and the model are fixed, so their validation is repeated
-/// only if the model, its validator or its constructor has been replaced.
+/// only if the model, its validator or its constructor has been replaced. A
+/// class that is not the installed one may return other labels at each call.
 fn installed_language(
     py: Python<'_>,
     model: &Bound<'_, PyAny>,
@@ -215,6 +216,13 @@ fn installed_language(
     }
     let fields = crate::settings_bridge::builtin_language(py, language)?;
     let labels: serde_json::Value = extract_model(&model.call((), Some(&fields))?)?;
+    if !crate::convert::models::is_installed_model(
+        model,
+        "kerykeion.schemas.settings_models",
+        "KerykeionLanguageModel",
+    )? {
+        return Ok(labels);
+    }
     let mut installed = INSTALLED_LABELS.lock().expect("installed chart labels");
     let replaced = if installed.as_ref().is_some_and(current) {
         None

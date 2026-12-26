@@ -182,9 +182,11 @@ fn strict_mapping_rejects_digest_mismatch_and_strict_copy_stays_a_snapshot() {
 
 /// An explicitly selected file is read by blocks, with the values and the
 /// errors of the whole-file copy that a strict manifest still makes.
-#[cfg(unix)]
 #[test]
 fn explicit_file_is_not_copied_and_keeps_values_and_errors() {
+    if crate::backend::libephemeris::storage::copies_selected_files() {
+        return;
+    }
     let dir = Scratch::new();
     let path = dir.0.join("base_core.leb2");
     std::fs::write(&path, synthetic_image(1.0)).unwrap();
