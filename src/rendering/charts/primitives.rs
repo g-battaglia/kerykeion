@@ -62,6 +62,12 @@ pub(crate) fn svg_float(value: f64) -> crate::foundation::numbers::float_text::F
 /// assert_eq!(escape_svg_text("var(--x)"), "var&#40;--x)");
 /// ```
 pub fn escape_svg_text(value: &str) -> String {
+    // Names, codes and numbers rarely contain a character that changes.
+    let changes =
+        |byte: u8| byte < 0x20 || matches!(byte, b'&' | b'<' | b'>' | b'"' | b'\'' | b'(');
+    if !value.bytes().any(changes) {
+        return value.to_owned();
+    }
     let clean: String = value
         .chars()
         .filter(|c| {
@@ -398,13 +404,19 @@ pub fn substitute_template(
 ) -> std::result::Result<String, crate::rendering::aspect_grids::AspectListError> {
     use super::wheel::template::{Part, native_invalid_location, utf8_parts};
     use crate::rendering::aspect_grids::AspectListError;
-    // Every key is normally placed once, so this holds the whole document.
-    let inserted: usize = values.values().map(String::len).sum();
-    let mut output = String::with_capacity(template.len() + inserted);
+    let parts = utf8_parts(template);
+    // Reserve the finished length once: fragments are often larger than the
+    // template, and growing would copy the document several times.
+    let length = parts.iter().map(|part| match part {
+        Part::Literal(span) => span.len(),
+        Part::Value { name, .. } => values.get(&template[name.clone()]).map_or(0, String::len),
+        Part::Dollar | Part::Invalid(_) => 1,
+    });
+    let mut output = String::with_capacity(length.sum());
     // The shared scanner admits ASCII placeholders. Copy borrowed UTF-8 spans
     // directly into the final document, including values containing `$` syntax;
     // inserted text is never interpreted as a second template.
-    for part in utf8_parts(template) {
+    for part in parts {
         match part {
             Part::Literal(span) => output.push_str(&template[span]),
             Part::Dollar => output.push('$'),
@@ -577,7 +589,13 @@ fn postprocess_report<E: std::fmt::Display>(
         Cow::Borrowed(svg)
     };
     if !minify {
-        return (svg.replace('"', "'"), None);
+        // One byte replaces another, so the text length and boundaries stay.
+        let mut bytes = svg.into_owned().into_bytes();
+        for byte in &mut bytes {
+            *byte = if *byte == b'"' { b'\'' } else { *byte };
+        }
+        let quoted = String::from_utf8(bytes).expect("replacing ASCII quotes keeps UTF-8 valid");
+        return (quoted, None);
     }
     match optimize(svg.as_ref()) {
         Ok(optimized) => (optimized, None),

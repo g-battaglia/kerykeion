@@ -41,7 +41,9 @@ impl<'a> ChartDrawer<'a> {
                 wheel_ty,
             ),
         };
-        svg = self.inject_projected_house_metadata(&svg);
+        if self.data.chart_type().is_dual() {
+            svg = self.inject_projected_house_metadata(&svg);
+        }
         svg = self.inject_analysis_metadata(&svg);
         Ok(RenderedChart {
             svg,
