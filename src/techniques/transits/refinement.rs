@@ -424,9 +424,12 @@ impl EstimatedProbes<'_> {
         (self.orb_of)(longitude)
     }
 
-    fn estimate(&self, julian_day: f64) -> Result<Option<Estimate>> {
+    /// The orb estimated from earlier reads. An instant without an estimate, as
+    /// for Mercury and Venus next to the Sun, is read.
+    fn estimate(&mut self, julian_day: f64) -> Result<Option<Estimate>> {
         let Some(longitude) = self.reads.estimate(julian_day) else {
-            return Ok(None);
+            let orb = self.read(julian_day)?;
+            return Ok(orb.map(|value| Estimate { value, error: 0.0 }));
         };
         Ok((self.orb_of)(longitude.value)?.map(|value| Estimate {
             value,
@@ -832,5 +835,87 @@ mod tests {
                 assert!(reads <= (2 * iterations + 3).min(24), "{reads}");
             }
         }
+    }
+    /// Every planet over two years, so that Mercury and Venus also pass behind
+    /// and in front of the Sun, where no estimate exists.
+    #[cfg(feature = "libephemeris")]
+    #[test]
+    fn proved_refinement_of_the_native_sky_equals_the_complete_one() {
+        let backend = crate::backend::libephemeris::LibEphemerisBackend::with_default_leb_file_in(
+            None,
+            Some("leb"),
+            "/synthetic-only/bundled-data".into(),
+        )
+        .unwrap();
+        let mut natal: crate::foundation::models::Subject =
+            serde_json::from_str(include_str!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/validation/references/reference-ephemeris-series-transits/natal.json"
+            )))
+            .unwrap();
+        natal.zodiac_type = crate::foundation::enums::ZodiacType::Tropical;
+        let first = chrono::NaiveDate::from_ymd_opt(2020, 1, 1).unwrap();
+        let day = |offset| (first + Duration::days(offset)).to_string();
+        let (mut complete_reads, mut proved_reads) = (0, 0);
+        for (body, name) in [
+            "Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune",
+            "Pluto",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            for start in (0..730).step_by(5) {
+                let request = PositionRequest {
+                    julian_day: 2_458_850.5 + start as f64,
+                    point: crate::foundation::points::AstrologicalPoint::Sun,
+                    body: crate::configuration::settings::BodyId(body as i32),
+                    zodiac: natal.zodiac_type,
+                    sidereal: None,
+                    custom_ayanamsa_t0: None,
+                    custom_ayanamsa_ayan_t0: None,
+                    perspective: crate::foundation::systems::Perspective::ApparentGeocentric,
+                    observer: None,
+                    planetocentric_center: None,
+                };
+                // The exact moment falls inside the bracket.
+                natal.sun.as_mut().unwrap().abs_pos = backend.ecliptic_longitude(&request).unwrap();
+                let factory =
+                    TransitsFactory::new(natal.clone(), vec![], Default::default()).unwrap();
+                let dates = [day(start - 1), day(start + 1)];
+                let search = |motion: &MotionProof<'_>, reads: &mut usize| {
+                    refine_using(
+                        &factory,
+                        [name, "Sun", "conjunction"],
+                        [&dates[0], &dates[1]],
+                        21,
+                        motion,
+                        &Default::default(),
+                        &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
+                        &mut |julian_day, point, body| {
+                            *reads += 1;
+                            let request = PositionRequest {
+                                julian_day,
+                                point,
+                                body,
+                                ..request.clone()
+                            };
+                            backend.ecliptic_longitude(&request).map(Some)
+                        },
+                    )
+                    .unwrap()
+                };
+                let complete = search(&|_, _| None, &mut complete_reads);
+                let proved = search(
+                    &|range, reads| backend.continuous_motion(range, reads),
+                    &mut proved_reads,
+                );
+                assert!(complete.is_some());
+                assert_eq!(proved, complete, "{name} {}", dates[0]);
+            }
+        }
+        assert!(
+            proved_reads * 3 < complete_reads,
+            "{proved_reads} {complete_reads}"
+        );
     }
 }

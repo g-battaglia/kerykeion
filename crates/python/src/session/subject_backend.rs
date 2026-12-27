@@ -13,13 +13,13 @@ use kerykeion_core::backend::diagnostics::{
 };
 use kerykeion_core::backend::libephemeris::LibEphemerisBackend;
 use kerykeion_core::backend::{
-    DataIdentity, DataIdentityService, EclipticPosition, EngineId, EquatorialFullPosition,
-    EquatorialPosition, EquatorialRequest, EquatorialService, GauquelinRing, GauquelinRingRequest,
-    GauquelinSectorRequest, HorizontalPosition, HorizontalRequest, HouseCalculation,
-    HouseCalculationRequest, HouseRequest, HouseRing, HouseService, LunarNodeCrossing,
-    ObserverService, PositionRequest, PositionService, ReturnCrossingRequest,
-    ReturnCrossingService, SiderealModeWithParams, SiderealService, StarEclipticPosition,
-    StarPosition, StarService, SunAltitude, TimeAngleService,
+    ContinuousMotion, DataIdentity, DataIdentityService, EclipticPosition, EngineId,
+    EquatorialFullPosition, EquatorialPosition, EquatorialRequest, EquatorialService,
+    GauquelinRing, GauquelinRingRequest, GauquelinSectorRequest, HorizontalPosition,
+    HorizontalRequest, HouseCalculation, HouseCalculationRequest, HouseRequest, HouseRing,
+    HouseService, LunarNodeCrossing, ObserverService, PositionRequest, PositionService,
+    ReturnCrossingRequest, ReturnCrossingService, SiderealModeWithParams, SiderealService,
+    StarEclipticPosition, StarPosition, StarService, SunAltitude, TimeAngleService,
 };
 use kerykeion_core::configuration::settings::BodyId;
 use kerykeion_core::foundation::models::NutationObliquity;
@@ -103,6 +103,7 @@ services!(PositionService {
     fn ecliptic_longitude(request: &PositionRequest) -> Result<f64>;
     fn ecliptic_longitude_speed(request: &PositionRequest) -> Result<(f64, f64)>;
     fn speed_at(request: &PositionRequest, delta_days: f64) -> Option<f64>;
+    fn continuous_motion(range: [f64; 2], complete_reads: usize) -> Option<ContinuousMotion>;
 });
 services!(HouseService {
     fn begin_preparation_scope() -> Option<Box<dyn kerykeion_core::backend::PreparationScope>>;

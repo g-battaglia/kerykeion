@@ -420,6 +420,13 @@ impl PositionService for CliBackend {
     fn engine(&self) -> EngineId {
         dispatch_engine!(PositionService, self)
     }
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        dispatch!(self, continuous_motion(range, complete_reads))
+    }
     fn position(&self, request: &PositionRequest) -> Result<EclipticPosition> {
         dispatch!(self, position(request))
     }
@@ -609,6 +616,27 @@ impl ReturnCrossingService for CliBackend {
 impl RiseSetService for CliBackend {
     fn engine(&self) -> EngineId {
         dispatch_engine!(RiseSetService, self)
+    }
+    fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        dispatch!(self, allows_single_events(searched))
+    }
+    fn next_rise(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        dispatch!(self, next_rise(julian_day, body, latitude, longitude))
+    }
+    fn next_set(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        dispatch!(self, next_set(julian_day, body, latitude, longitude))
     }
     fn rise_set(
         &self,
@@ -827,6 +855,33 @@ impl LebInventoryService for CliBackend {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Searches from the command line run on the same proofs as the library.
+    #[test]
+    fn the_selected_backend_forwards_the_proof_of_continuous_motion() {
+        let owner = || {
+            LibEphemerisBackend::with_default_leb_file_in(
+                None,
+                Some("auto"),
+                "/synthetic-only/bundled-data".into(),
+            )
+            .unwrap()
+        };
+        let year = [2_451_545.0, 2_451_910.0];
+        for backend in [
+            CliBackend::LibEphemeris(owner()),
+            CliBackend::RetainedLibEphemeris(Rc::new(owner())),
+        ] {
+            assert!(backend.continuous_motion(year, 0).is_some());
+            assert!(backend.allows_single_events(year));
+            let single = (
+                backend.next_rise(year[0], BodyId(0), 41.9, 12.5).unwrap(),
+                backend.next_set(year[0], BodyId(0), 41.9, 12.5).unwrap(),
+            );
+            let pair = backend.rise_set(year[0], BodyId(0), 41.9, 12.5).unwrap();
+            assert_eq!(single, (pair.rise_jd, pair.set_jd));
+        }
+    }
 
     #[test]
     fn leb_data_dir_override_uses_the_native_directory_setter() {
