@@ -272,18 +272,17 @@ impl<'a, 'py> MoonBackend<'a, 'py> {
         .map_err(callback_error)
     }
     /// Whether horizon events and positions come from the unchanged native service,
-    /// and every search between the two days is served by its stored positions.
+    /// and it proves that no search between the two days can fail.
     pub(crate) fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        /// Positions read by the searches of an ordinary day.
+        const SEARCH_READS: usize = 64;
         self.captured.original("rise_trans")
             && self.captured.original("calc_ut")
             && self.config.sun == SUN
             && self
                 .captured
-                .with_native(|native| native.body_coverage(SUN, searched[0]))
-                .flatten()
-                .is_some_and(|stored| {
-                    stored.jd_start <= searched[0] && searched[1] <= stored.jd_end
-                })
+                .continuous_motion(searched, SEARCH_READS)
+                .is_some()
     }
     /// Read one half of [`Self::rise_pair`]. The caller repeats a failed search
     /// through the pair, which reports the failure.
@@ -589,13 +588,17 @@ impl MoonBackend<'_, '_> {
 impl LunationEphemeris for MoonBackend<'_, '_> {
     /// The unchanged native service reports real positions; a replaced one may
     /// not, and neither do other bodies or flags in the public constants.
-    fn follows_physical_motion(&self) -> bool {
-        self.captured.original("calc_ut")
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut")
             && [self.config.sun, self.config.moon] == [SUN, MOON]
-            && is_geocentric_longitude(self.config.flags)
-    }
-    fn sun_moon_attempt(&self, jd: f64) -> Result<(f64, f64)> {
-        self.sun_moon_pair(jd).map_err(callback_error)
+            && is_geocentric_longitude(self.config.flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
     }
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
         match self

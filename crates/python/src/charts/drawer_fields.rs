@@ -192,6 +192,17 @@ fn installed_language(
     model: &Bound<'_, PyAny>,
     language: ChartLanguage,
 ) -> PyResult<serde_json::Value> {
+    let calculate = || -> PyResult<serde_json::Value> {
+        let fields = crate::settings_bridge::builtin_language(py, language)?;
+        extract_model(&model.call((), Some(&fields))?)
+    };
+    if !crate::convert::models::is_installed_model(
+        model,
+        "kerykeion.schemas.settings_models",
+        "KerykeionLanguageModel",
+    )? {
+        return calculate();
+    }
     let declaration = [
         model.clone(),
         model.getattr(pyo3::intern!(py, "__pydantic_validator__"))?,
@@ -214,15 +225,7 @@ fn installed_language(
     {
         return Ok(labels.clone());
     }
-    let fields = crate::settings_bridge::builtin_language(py, language)?;
-    let labels: serde_json::Value = extract_model(&model.call((), Some(&fields))?)?;
-    if !crate::convert::models::is_installed_model(
-        model,
-        "kerykeion.schemas.settings_models",
-        "KerykeionLanguageModel",
-    )? {
-        return Ok(labels);
-    }
+    let labels = calculate()?;
     let mut installed = INSTALLED_LABELS.lock().expect("installed chart labels");
     let replaced = if installed.as_ref().is_some_and(current) {
         None

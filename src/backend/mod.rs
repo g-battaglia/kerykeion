@@ -168,18 +168,54 @@ pub struct PositionRequest {
     pub planetocentric_center: Option<BodyId>,
 }
 
+/// Proof that no omitted read of a search over a range could be noticed.
+///
+/// Only a native backend creates one, for a range in which it guarantees that:
+///
+/// - the apparent geocentric positions of the Sun, the Moon and the planets come
+///   from published data, whose motion was measured;
+/// - every read succeeds, and repeating it gives the same answer;
+/// - nothing records the reads.
+///
+/// A service that forwards the proof of another one declares that it adds no
+/// failure, position, geometry or record of its own. Any other wrapper must keep
+/// the default `None`. With a proof, a failed read is an unexpected device
+/// error: the search returns it at once and never repeats the read.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ContinuousMotion {
+    range: [f64; 2],
+}
+
+impl ContinuousMotion {
+    /// Declare the guarantees above over `range`, in Julian days (UT).
+    #[cfg(any(feature = "libephemeris", test))]
+    pub(crate) const fn over(range: [f64; 2]) -> Self {
+        Self { range }
+    }
+
+    /// Proved Julian days (UT), first and last.
+    pub(crate) const fn range(self) -> [f64; 2] {
+        self.range
+    }
+}
+
 /// Capability: ecliptic positions with speeds and both frames.
 pub trait PositionService {
     /// Engine answering through this service.
     fn engine(&self) -> EngineId;
 
-    /// Whether answers follow the real sky, with speeds matching the motion.
+    /// Proof that a search over `range` may skip reads; see [`ContinuousMotion`].
     ///
-    /// Searches may then rule out candidates from physical bounds instead of
-    /// refining each one. Defaults to `false`: a custom service may answer
-    /// arbitrary positions, so its complete call sequence is retained.
-    fn follows_physical_motion(&self) -> bool {
-        false
+    /// `complete_reads` is about how many positions the search reads without the
+    /// proof. A service may decline when obtaining it would cost more. Defaults
+    /// to `None`, which keeps the complete call sequence.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
     }
 
     /// Position for `request`, or a classified error.

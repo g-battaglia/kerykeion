@@ -285,6 +285,17 @@ impl<'py> CapturedEphe<'py> {
         crate::session::with_subject_backend(owner, call)
     }
 
+    /// Proof of the native owner that a search may skip reads over `range`.
+    /// The caller has checked that it uses only unchanged native operations.
+    pub(crate) fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        self.with_native(|backend| backend.continuous_motion(range, complete_reads))
+            .flatten()
+    }
+
     /// Borrow the same captured LibEphemeris owner for a typed native service.
     /// The borrow ends before callbacks or public result/error construction.
     pub(crate) fn with_native_leb<T>(

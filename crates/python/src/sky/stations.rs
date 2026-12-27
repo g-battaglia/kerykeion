@@ -72,8 +72,15 @@ impl<'a, 'py> Search<'a, 'py> {
 impl StationEphemeris for Search<'_, '_> {
     /// The unchanged native service reports real positions; a replaced one may
     /// not, and neither do other flags in the public constants.
-    fn follows_physical_motion(&self) -> bool {
-        self.captured.original("calc_ut") && is_geocentric_motion(self.speed_flags)
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut") && is_geocentric_motion(self.speed_flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
     }
     fn speed_tropical(&self, jd: f64, body: StationBody) -> Result<f64> {
         self.coordinate(jd, body, 3, true)

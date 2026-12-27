@@ -16,70 +16,58 @@ use std::cell::RefCell;
 
 pub(super) type Configure<'a> = dyn Fn(ZodiacConfig) -> Result<()> + 'a;
 
-/// Find the crossing with real reads only where the side of the target is in doubt.
+/// Find the crossing, reading only where the side of the target is in doubt.
 ///
 /// The solver uses the sign of the wrapped elongation and nothing else of its
-/// value, so a proved sign keeps the same days, midpoints and result. A physical
-/// search that fails or finds nothing is repeated with all of its reads, which
-/// keeps the original error or absence.
+/// value, so a proved sign keeps the same days, midpoints and result. Without a
+/// proof of continuous motion every sample is read.
 pub(super) fn search<E: LunationEphemeris + ?Sized>(
     provider: &E,
     start: f64,
     target: f64,
     forward: bool,
 ) -> Result<Option<f64>> {
+    /// Samples of the Sun and Moon over half a month of days and one bisection.
+    const USUAL_READS: usize = 64;
     let target = target.rem_euclid(360.0);
-    let elongation = |(sun, moon): (f64, f64)| (moon - sun).rem_euclid(360.0);
     let from_target = |angle: f64| crate::foundation::utilities::wrap_180(angle - target);
+    let read = |jd| -> Result<f64> {
+        let (sun, moon) = provider.sun_moon_tropical(jd)?;
+        Ok((moon - sun).rem_euclid(360.0))
+    };
     let reach = super::SOLVER_SEARCH_RANGE_DAYS + 1.0;
-    let searched = [start - reach, start + reach];
-    if provider.follows_physical_motion()
-        && let (Some(moon), Some(sun)) = (
-            motion_bounds(BodyId(1), searched),
-            motion_bounds(BodyId(0), searched),
-        )
-    {
-        let reads = RefCell::new(SmoothReads::separations(moon, sun));
-        let read = |jd| -> Result<f64> {
-            let known = reads.borrow().known(jd);
-            let angle = match known {
-                Some(angle) => angle,
-                None => {
-                    let angle = elongation(provider.sun_moon_attempt(jd)?);
-                    reads.borrow_mut().record(jd, angle);
-                    angle
-                }
-            };
-            Ok(from_target(angle))
-        };
-        let difference = |jd| -> Result<f64> {
-            if let Some(estimate) = reads.borrow().estimate(jd) {
-                let distance = from_target(estimate.value);
-                // The sign also changes at the opposite side of the circle.
-                if distance.abs().min(180.0 - distance.abs()) > estimate.error {
-                    return Ok(distance);
-                }
+    let bounds = provider
+        .continuous_motion([start - reach, start + reach], USUAL_READS)
+        .and_then(|motion| motion_bounds(BodyId(1), motion).zip(motion_bounds(BodyId(0), motion)));
+    let Some((moon, sun)) = bounds else {
+        return solve(&|jd| Ok(from_target(read(jd)?)), start, forward);
+    };
+    let reads = RefCell::new(SmoothReads::separations(moon, sun));
+    let difference = |jd| -> Result<f64> {
+        if let Some(estimate) = reads.borrow().estimate(jd) {
+            let distance = from_target(estimate.value);
+            // The sign also changes at the opposite side of the circle.
+            if distance.abs().min(180.0 - distance.abs()) > estimate.error {
+                return Ok(distance);
             }
-            read(jd)
-        };
-        // Reading both ends of the bracket proves that every day before it is
-        // served, as the complete search requires.
-        match solve(&difference, &read, start, forward) {
-            Ok(Some(hit)) => return Ok(Some(hit)),
-            Err(error) if error.is_interruption() => return Err(error),
-            Ok(None) | Err(_) => {}
         }
-    }
-    let difference =
-        |jd| -> Result<f64> { Ok(from_target(elongation(provider.sun_moon_tropical(jd)?))) };
-    solve(&difference, &|_| Ok(0.0), start, forward)
+        let known = reads.borrow().known(jd);
+        let angle = match known {
+            Some(angle) => angle,
+            None => {
+                let angle = read(jd)?;
+                reads.borrow_mut().record(jd, angle);
+                angle
+            }
+        };
+        Ok(from_target(angle))
+    };
+    solve(&difference, start, forward)
 }
 
 /// Bracket the first rising crossing on daily samples, then halve the bracket.
-/// `confirm` receives both ends of the bracket before the first halving.
 fn solve(
     difference: &dyn Fn(f64) -> Result<f64>,
-    confirm: &dyn Fn(f64) -> Result<f64>,
     start: f64,
     forward: bool,
 ) -> Result<Option<f64>> {
@@ -105,8 +93,6 @@ fn solve(
     let Some((mut left, mut right)) = bracket else {
         return Ok(None);
     };
-    confirm(left)?;
-    confirm(right)?;
     for _ in 0..super::SOLVER_MAX_ITERATIONS {
         let middle = (left + right) / 2.0;
         if difference(middle)? < 0.0 {

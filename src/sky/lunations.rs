@@ -177,25 +177,21 @@ pub trait LunationEphemeris {
         crate::sky::moon_phase::solve_phase(self, julian_day, target, forward)
     }
 
-    /// Whether longitudes follow the real sky in the apparent geocentric frame.
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
     ///
     /// The phase solver then proves most signs from earlier reads and the speeds
-    /// of the Sun and Moon. Defaults to `false`, which reads every sample in the
+    /// of the Sun and Moon. Defaults to `None`, which reads every sample in the
     /// original order.
-    fn follows_physical_motion(&self) -> bool {
-        false
-    }
-
-    /// Read the tropical pair during an attempt that is repeated if it fails.
-    ///
-    /// An adapter that reports failures from [`Self::sun_moon_tropical`] must
-    /// return them here without reporting, since the repeated search does so.
-    ///
-    /// # Errors
-    ///
-    /// Returns the same failures as [`Self::sun_moon_tropical`].
-    fn sun_moon_attempt(&self, julian_day: f64) -> Result<(f64, f64)> {
-        self.sun_moon_tropical(julian_day)
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
     }
 
     /// Tropical geocentric `(sun_longitude, moon_longitude)` at a Julian Day.
@@ -284,8 +280,12 @@ impl<B: PositionService + ?Sized> BackendSunMoon<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> LunationEphemeris for BackendSunMoon<'_, B> {
-    fn follows_physical_motion(&self) -> bool {
-        self.backend.follows_physical_motion()
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
     }
 
     fn sun_moon_tropical(&self, julian_day: f64) -> Result<(f64, f64)> {
@@ -706,8 +706,12 @@ impl<B: PositionService + ?Sized> DeferredBackend<'_, B> {
     }
 }
 impl<B: PositionService + ?Sized> LunationEphemeris for DeferredBackend<'_, B> {
-    fn follows_physical_motion(&self) -> bool {
-        self.backend.follows_physical_motion()
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
     }
 
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {

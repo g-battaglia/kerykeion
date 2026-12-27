@@ -12,7 +12,7 @@ The application reference is Kerykeion 6.1.1 at
 `6ed3438f9ac9bb5b3bef1d3e1386923b3caef292`. Numerical comparisons use the same
 selected engine and configuration on both sides. The default adapter pins
 `libephemeris-core` 2.0.0 at packaged revision
-`48fa2ee344593bde0daefed621c6095a13032334`. The default build enables `bundled-data`,
+`e199a7eff02c3bd0f2e8c354a39b7e99b7824b57`. The default build enables `bundled-data`,
 `nbody` and `analytical`. With no mode override, supported planetary positions
 try LEB, local JPL and then DE441-H1. Other calculations, including fixed-star
 and planetocentric places, keep the sealed LEB path. Explicitly setting
@@ -204,8 +204,12 @@ SDK discovery defaults to `indexed` on Unix and `owned` on Windows. Set
 reads of immutable files. Neither reader requires POSIX `mmap`. The bundled Base
 image uses static bytes. On Unix, files selected with `KERYKEION_LEB_FILE`, the CLI
 `--leb-file` option or an explicit directory are also read by blocks and never
-copied whole to memory; `LIBEPHEMERIS_LEB_READER=owned`, a strict manifest and
-Windows keep the whole-file copy. The separately opt-in immutable mapping API delegates to
+copied whole to memory. Four cases keep the whole-file copy: Windows,
+`LIBEPHEMERIS_LEB_READER=owned`, a strict manifest, and a file that cannot be
+opened by blocks or whose rows, frames or directories exceed the reader's limits.
+The reader is chosen when the backend is created and `reopen` keeps it, whatever
+the environment says by then. A file read by blocks must not be rewritten in
+place; replace it with a new file, or select `owned`. The separately opt-in immutable mapping API delegates to
 the SDK and does not fall back to owned storage after a mapping failure.
 Neither storage choice changes the selected engine or the available coverage.
 

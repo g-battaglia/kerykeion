@@ -74,8 +74,6 @@ replacement without executing the original Python application implementation.
 The native core and standalone command service do not depend on Python. The
 Python distribution still consumes these specific compatibility surfaces:
 
-- `pyerfa`: `gd2gc` is retained as ufunc metadata inside the canonical NumPy
-  casting error. The observer-height bridge does not invoke it for geometry.
 - `simple-ascii-tables`: the canonical `AsciiTable` class, descriptors and
   mutable defaults support the public report protocol and caller replacements.
   `report_table_admission` selects the existing native `table::initialize` and
@@ -92,9 +90,8 @@ Python distribution still consumes these specific compatibility surfaces:
 These uses justify retaining the current dependency declarations. They do not
 allow arbitrary third-party application bodies or establish complete SDK,
 mutable-default, error, IO, formatting or installed-runtime parity. Unknown
-profiles and the existing route-map proof obligations remain open. The three
-NumPy/ERFA import factories contain only fixed imports and returned primitive
-objects, with no calendar, geometry or other Kerykeion executor.
+profiles and the existing route-map proof obligations remain open. NumPy and
+`pyerfa` are not runtime dependencies: no import of either remains in the package.
 
 ## Host TZif reader dependency amendment
 

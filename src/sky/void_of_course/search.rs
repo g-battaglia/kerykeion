@@ -28,8 +28,8 @@ const SIGN_EDGE_ALLOWANCE_DAYS: f64 = 1e-6;
 /// inside the searched sign. The Moon covers at most 30 degrees there and the
 /// fastest retrograde body adds under 4, so about 34 would already suffice.
 const REACHABLE_SEPARATION_DEG: f64 = 45.0;
-/// Days read on both sides before skipping. Discarded candidates start up to
-/// about 53 days away, and a coverage failure there must still be reported.
+/// Days on both sides whose motion must be proved before skipping. Discarded
+/// candidates start up to about 53 days away, where a read must not fail.
 const SKIPPED_SEED_REACH_DAYS: f64 = 60.0;
 
 fn body(planet: VocPlanet) -> VocBody {
@@ -92,31 +92,28 @@ pub(super) fn perfection(
     Ok(None)
 }
 
-/// Whether every seed that a distance skip would drop is served by `p`.
+/// Whether candidates may be skipped for their distance alone.
 ///
-/// Near a coverage end the original search fails on such seeds, so the caller
-/// keeps the complete sequence there and reports the same error. The distance
-/// is proved only for the measured motions, dates and Ptolemaic angles.
-fn distant_seeds_are_served(
+/// The proof covers every seed that a skip drops. The distance is proved only
+/// for the measured motions, dates and Ptolemaic angles.
+fn may_skip_distant_seeds(
     p: &dyn LongitudeProvider,
     jd: f64,
     settings: &VoidOfCourseSettings,
 ) -> bool {
+    /// Usual reads of the refinements of one body and aspect.
+    const READS_PER_ASPECT: usize = 24;
+    let complete_reads = READS_PER_ASPECT * settings.bodies.len() * settings.aspects.len();
     let reach = [jd - SKIPPED_SEED_REACH_DAYS, jd + SKIPPED_SEED_REACH_DAYS];
-    let measured = |body: VocBody| motion_bounds(body.body_id(), reach).is_some();
-    p.follows_physical_motion()
-        && measured(VocBody::Moon)
-        && settings.bodies.iter().all(|planet| measured(body(*planet)))
-        && settings
-            .aspects
-            .iter()
-            .all(|(_, degrees)| (0.0..=180.0).contains(degrees))
-        && [-SKIPPED_SEED_REACH_DAYS, SKIPPED_SEED_REACH_DAYS]
-            .into_iter()
-            .all(|offset| {
+    settings
+        .aspects
+        .iter()
+        .all(|(_, degrees)| (0.0..=180.0).contains(degrees))
+        && p.continuous_motion(reach, complete_reads)
+            .is_some_and(|motion| {
                 std::iter::once(VocBody::Moon)
                     .chain(settings.bodies.iter().map(|planet| body(*planet)))
-                    .all(|body| p.lon_speed(jd + offset, body).is_ok())
+                    .all(|body| motion_bounds(body.body_id(), motion).is_some())
             })
 }
 
@@ -126,7 +123,7 @@ fn distant_seeds_are_served(
 /// angular precision. A nonpositive coarse Moon speed uses the inherited mean
 /// only for estimates; every refinement still reads the original provider.
 /// Candidates beyond `REACHABLE_SEPARATION_DEG` cannot be accepted for a
-/// physical sky and are not refined when their seeds are known to be served.
+/// proved motion and are then not refined.
 pub(super) fn aspects_raw(
     p: &dyn LongitudeProvider,
     jd: f64,
@@ -140,7 +137,7 @@ pub(super) fn aspects_raw(
     if moon_speed <= 0.0 {
         moon_speed = MEAN_LUNAR_SPEED;
     }
-    let skip_unreachable = distant_seeds_are_served(p, jd, settings);
+    let skip_unreachable = may_skip_distant_seeds(p, jd, settings);
     let mut events = Vec::new();
     for planet in &settings.bodies {
         let body = body(*planet);

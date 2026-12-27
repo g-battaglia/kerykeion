@@ -222,13 +222,21 @@ pub trait StationEphemeris {
     fn iso_utc(&self, julian_day: f64) -> Result<String> {
         crate::techniques::predictive::jd_to_iso_utc(julian_day)
     }
-    /// Whether speeds follow the real sky in the apparent geocentric frame.
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
     ///
     /// The bisection then proves most directions from earlier reads and the
-    /// largest acceleration of the body. Defaults to `false`, which reads every
+    /// largest acceleration of the body. Defaults to `None`, which reads every
     /// sample in the original order.
-    fn follows_physical_motion(&self) -> bool {
-        false
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
     }
     /// Whether an optional outside-bound probe may be unavailable.
     fn edge_error_recoverable(&self) -> bool {
@@ -293,8 +301,12 @@ impl<B: PositionService + ?Sized> BackendSpeeds<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> StationEphemeris for BackendSpeeds<'_, B> {
-    fn follows_physical_motion(&self) -> bool {
-        self.backend.follows_physical_motion()
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
     }
 
     fn speed_tropical(&self, julian_day: f64, body: StationBody) -> Result<f64> {

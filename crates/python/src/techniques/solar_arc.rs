@@ -270,7 +270,11 @@ fn sun_request(
     prepared: progressions::PreparedProgression,
     captured: &CapturedEphe<'_>,
 ) -> progressions::PreparedProgression {
-    if captured.is_original() {
+    let is_unobservable = captured.is_original()
+        && captured
+            .with_native(|backend| prepared.may_read_only_the_sun(backend))
+            .unwrap_or(false);
+    if is_unobservable {
         prepared.reading_only_the_sun(natal)
     } else {
         prepared

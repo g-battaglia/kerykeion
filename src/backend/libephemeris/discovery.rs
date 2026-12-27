@@ -369,7 +369,7 @@ impl LibEphemerisBackend {
         mode: Option<&str>,
         home: PathBuf,
     ) -> Result<Self> {
-        Self::with_default_leb_file_in_storage(file, mode, home, StorageMode::Owned)
+        Self::with_default_leb_file_in_storage(file, mode, home, StorageMode::selected())
     }
 
     /// Default-path and mode resolution is independent of storage admission.
@@ -492,7 +492,7 @@ impl LibEphemerisBackend {
         env: &LebDiscoveryEnv,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_discovered_setup_in_storage(options, env, validation, StorageMode::Owned)
+        Self::with_discovered_setup_in_storage(options, env, validation, StorageMode::selected())
     }
 
     /// Resolve preserved discovery inputs, then bind one admitted local owner.
@@ -629,7 +629,7 @@ impl LibEphemerisBackend {
             options,
             env,
             validation,
-            StorageMode::Owned,
+            StorageMode::selected(),
         )
     }
 

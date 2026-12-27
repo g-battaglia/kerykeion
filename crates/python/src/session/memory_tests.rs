@@ -1,5 +1,11 @@
 //! Checked private-session memory controls, without installing a Python wheel.
 
+/// Whether a selected file stays on disk instead of being copied to memory.
+fn reads_by_blocks() -> bool {
+    cfg!(unix)
+        && std::env::var("LIBEPHEMERIS_LEB_READER").map_or(true, |reader| reader.trim() != "owned")
+}
+
 #[test]
 fn immutable_release_session_keeps_mapping_mode_across_reopen() {
     let path = std::env::var_os("KERYKEION_LEB_FILE")
@@ -63,7 +69,7 @@ fn grouped_native_session_keeps_owned_selection_and_per_image_budget() {
         Some(directory.to_string_lossy().into_owned())
     );
     assert_eq!(session.mapped_file_bytes(), 0);
-    assert_eq!(session.memory_usage().0 == 0, cfg!(unix));
+    assert_eq!(session.memory_usage().0 == 0, reads_by_blocks());
     assert_eq!(session.memory_usage().2, 0);
     session.set_decoded_cache_budget(65536).unwrap();
     assert_eq!(session.memory_usage().2, 4 * 65536);
@@ -110,7 +116,7 @@ fn native_session_cache_budget_is_bounded_and_survives_reopen() {
                 .join(".libephemeris/leb/base_core.leb2")
         });
     let mut session = LebSession::new(path, Some(0)).unwrap();
-    assert_eq!(session.memory_usage().0 == 0, cfg!(unix));
+    assert_eq!(session.memory_usage().0 == 0, reads_by_blocks());
     assert_eq!(session.memory_usage().2, 0);
     assert_eq!(session.retained_chunk_index_bytes(), 0);
     let birth = kerykeion_core::subjects::subject::BirthData {

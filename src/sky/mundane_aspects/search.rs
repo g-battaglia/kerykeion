@@ -186,10 +186,8 @@ pub(super) fn scan_raw<E: MundaneEphemeris + ?Sized>(
         grid.push(end);
     }
     let mut events = match super::estimated::scan(ephemeris, &grid, bodies, aspects) {
-        Some(Ok(events)) => events,
-        Some(Err(error)) if error.is_interruption() => return Err(error),
-        // A failed read repeats the scan below, which reports its own error.
-        Some(Err(_)) | None => scan_grid(ephemeris, &grid, bodies, aspects)?,
+        Some(events) => events?,
+        None => scan_grid(ephemeris, &grid, bodies, aspects)?,
     };
     let mut keys = HashSet::new();
     events.retain(|event| {

@@ -26,65 +26,85 @@ const MAX_CELLS_BETWEEN_READS: usize = 32;
 const JUPITER: i32 = 5;
 const SATURN: i32 = 6;
 
+/// Angles of the ordinary aspects, in degrees. The rounding of larger ones is not
+/// covered by the noise of the motion bounds.
+const ORDINARY_DEGREES: std::ops::RangeInclusive<f64> = -360.0..=360.0;
+
+/// Longitude and speed of a grid instant that was not read yet.
+const UNREAD: (f64, f64) = (f64::NAN, f64::NAN);
+
 /// Real and interpolated samples of one body on the grid.
 struct Track<'a, E: ?Sized> {
     ephemeris: &'a E,
     grid: &'a [f64],
     body: i32,
-    /// Absent for a body that must be read at every grid instant.
-    bounds: Option<MotionBounds>,
+    bounds: MotionBounds,
     solar: SolarRegion,
     /// Grid cells between two sparse reads.
     spacing: usize,
-    /// Real reads, by grid index.
-    reads: Vec<Option<MotionSample>>,
+    /// Reads at the multiples of `spacing`, then at the last grid instant.
+    ///
+    /// The other reads are not kept: a track never holds more than the two
+    /// numbers for each instant that the complete scan stores.
+    reads: Vec<(f64, f64)>,
+    /// Latest reads between two multiples, by grid index: both ends of one cell.
+    cell_reads: [(usize, (f64, f64)); 2],
 }
 
 impl<'a, E: MundaneEphemeris + ?Sized> Track<'a, E> {
-    /// Prepare one body and read both ends of the grid.
-    ///
-    /// With both ends served, every sample that the complete scan would read
-    /// between them is served too.
     fn new(
         ephemeris: &'a E,
         grid: &'a [f64],
         body: i32,
-        bounds: Option<MotionBounds>,
+        bounds: MotionBounds,
         solar: SolarRegion,
-    ) -> Result<Self> {
-        let spacing = bounds.map_or(1, |bounds| {
-            let fastest = bounds.speed[0].abs().max(bounds.speed[1].abs());
-            let accepted_error = ERROR_PER_CELL_MOTION * fastest * STEP_DAYS;
-            let gap_days = (20.0 * accepted_error / bounds.jerk).cbrt();
-            ((gap_days / STEP_DAYS) as usize).clamp(1, MAX_CELLS_BETWEEN_READS)
-        });
-        let mut track = Self {
+    ) -> Self {
+        let fastest = bounds.speed[0].abs().max(bounds.speed[1].abs());
+        let accepted_error = ERROR_PER_CELL_MOTION * fastest * STEP_DAYS;
+        let gap_days = (20.0 * accepted_error / bounds.jerk).cbrt();
+        let spacing = ((gap_days / STEP_DAYS) as usize).clamp(1, MAX_CELLS_BETWEEN_READS);
+        let last = grid.len() - 1;
+        Self {
             ephemeris,
             grid,
             body,
             bounds,
             solar,
             spacing,
-            reads: vec![None; grid.len()],
-        };
-        track.read(0)?;
-        track.read(grid.len() - 1)?;
-        Ok(track)
+            reads: vec![UNREAD; last.div_ceil(spacing) + 1],
+            cell_reads: [(usize::MAX, UNREAD); 2],
+        }
     }
 
     fn read(&mut self, index: usize) -> Result<MotionSample> {
-        if let Some(sample) = self.reads[index] {
-            return Ok(sample);
-        }
         let julian_day = self.grid[index];
-        let (longitude, speed) = self.ephemeris.lon_speed_id(julian_day, self.body)?;
-        let sample = MotionSample {
+        let is_sparse = index.is_multiple_of(self.spacing) || index == self.grid.len() - 1;
+        let slot = index.div_ceil(self.spacing);
+        let known = if is_sparse {
+            Some(self.reads[slot])
+        } else {
+            self.cell_reads
+                .iter()
+                .find(|(known, _)| *known == index)
+                .map(|(_, read)| *read)
+        };
+        let (longitude, speed) = match known {
+            Some(read) if !read.0.is_nan() => read,
+            _ => {
+                let read = self.ephemeris.lon_speed_id(julian_day, self.body)?;
+                if is_sparse {
+                    self.reads[slot] = read;
+                } else {
+                    self.cell_reads = [self.cell_reads[1], (index, read)];
+                }
+                read
+            }
+        };
+        Ok(MotionSample {
             julian_day,
             longitude,
             speed,
-        };
-        self.reads[index] = Some(sample);
-        Ok(sample)
+        })
     }
 
     /// Longitude and speed at `julian_day`, inside the cell that starts at `cell`.
@@ -268,9 +288,8 @@ fn bisect<E: MundaneEphemeris + ?Sized>(
 
 /// Every event of the complete grid scan, in its order, before deduplication.
 ///
-/// `None` when the provider, a body, repeated names or an undefined angle need
-/// the complete scan.
-/// An error means that a read failed; the caller then repeats the complete scan.
+/// `None` when the provider, a body, repeated names or an unusual angle need the
+/// complete scan.
 pub(super) fn scan<E: MundaneEphemeris + ?Sized>(
     ephemeris: &E,
     grid: &[f64],
@@ -278,18 +297,23 @@ pub(super) fn scan<E: MundaneEphemeris + ?Sized>(
     aspects: &[(String, f64)],
 ) -> Option<Result<Vec<MundaneAspectEvent>>> {
     let names = bodies.iter().map(|(name, _)| name).collect::<HashSet<_>>();
-    if !ephemeris.follows_physical_motion()
-        || names.len() != bodies.len()
+    if names.len() != bodies.len()
         || grid.len() < 2
-        || !aspects.iter().all(|(_, degrees)| degrees.is_finite())
+        || !aspects
+            .iter()
+            .all(|(_, degrees)| ORDINARY_DEGREES.contains(degrees))
     {
         return None;
     }
+    let motion = ephemeris.continuous_motion(
+        [grid[0], grid[grid.len() - 1]],
+        grid.len().saturating_mul(bodies.len()),
+    )?;
     let bounds = bodies
         .iter()
-        .map(|(_, body)| motion_bounds(BodyId(*body), [grid[0], grid[grid.len() - 1]]))
-        .collect::<Vec<_>>();
-    if bounds.iter().flatten().count() < 2 {
+        .map(|(_, body)| motion_bounds(BodyId(*body), motion))
+        .collect::<Option<Vec<_>>>()?;
+    if bounds.len() < 2 {
         return None;
     }
     Some(scan_tracks(ephemeris, grid, bodies, &bounds, aspects))
@@ -299,7 +323,7 @@ fn scan_tracks<E: MundaneEphemeris + ?Sized>(
     ephemeris: &E,
     grid: &[f64],
     bodies: &[(String, i32)],
-    bounds: &[Option<MotionBounds>],
+    bounds: &[MotionBounds],
     aspects: &[(String, f64)],
 ) -> Result<Vec<MundaneAspectEvent>> {
     let targets = aspects
@@ -319,7 +343,7 @@ fn scan_tracks<E: MundaneEphemeris + ?Sized>(
         .iter()
         .zip(bounds)
         .map(|((_, body), bounds)| Track::new(ephemeris, grid, *body, *bounds, solar))
-        .collect::<Result<Vec<_>>>()?;
+        .collect::<Vec<_>>();
     let mut events = Vec::new();
     for first_index in 0..bodies.len() - 1 {
         let (earlier, later) = tracks.split_at_mut(first_index + 1);
@@ -371,13 +395,7 @@ fn scan_pair<E: MundaneEphemeris + ?Sized>(
     events: &mut Vec<MundaneAspectEvent>,
 ) -> Result<()> {
     let grid = first.grid;
-    let Some((one, two)) = first.bounds.zip(second.bounds) else {
-        for cell in 0..grid.len() - 1 {
-            scan_cell(first, second, names, aspects, None, cell, events)?;
-        }
-        return Ok(());
-    };
-    let bounds = [one, two];
+    let bounds @ [one, two] = [first.bounds, second.bounds];
     let fastest_change = (one.speed[1] - two.speed[0]).max(two.speed[1] - one.speed[0]) * STEP_DAYS;
     // Largest departure from a chord inside one cell.
     let turning = 0.125 * (one.acceleration + two.acceleration) * STEP_DAYS * STEP_DAYS;
@@ -420,4 +438,74 @@ fn scan_pair<E: MundaneEphemeris + ?Sized>(
         cell += 1;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::backend::ContinuousMotion;
+    use crate::sky::mundane_aspects::MundaneBody;
+
+    /// Steady bodies, one degree and one hundredth of a degree a day.
+    struct Steady;
+    impl MundaneEphemeris for Steady {
+        fn continuous_motion(&self, range: [f64; 2], _: usize) -> Option<ContinuousMotion> {
+            Some(ContinuousMotion::over(range))
+        }
+        fn lon_speed(&self, _: f64, _: MundaneBody) -> Result<(f64, f64)> {
+            unreachable!("the scan reads raw identifiers")
+        }
+        fn lon_speed_id(&self, julian_day: f64, body: i32) -> Result<(f64, f64)> {
+            let speed = if body == 0 { 1.0 } else { 0.01 };
+            Ok((
+                (speed * (julian_day - 2_451_545.0)).rem_euclid(360.0),
+                speed,
+            ))
+        }
+    }
+
+    fn grid(cells: usize) -> Vec<f64> {
+        (0..=cells)
+            .map(|cell| 2_451_545.0 + cell as f64 * STEP_DAYS)
+            .collect()
+    }
+
+    #[test]
+    fn a_track_keeps_no_more_than_the_complete_samples() {
+        for cells in [1, 2, 31, 32, 33, 1461, 40_000] {
+            let grid = grid(cells);
+            let motion = ContinuousMotion::over([grid[0], grid[cells]]);
+            for body in 0..=9 {
+                let bounds = motion_bounds(BodyId(body), motion).unwrap();
+                let solar = SolarRegion::from_sun(grid[0], 0.0);
+                let mut track = Track::new(&Steady, &grid, body, bounds, solar);
+                assert!(track.reads.capacity() <= grid.len());
+                for index in [0, 1, cells / 2, cells - 1, cells] {
+                    let sample = track.read(index).unwrap();
+                    assert_eq!(sample.julian_day, grid[index]);
+                    assert_eq!(
+                        (sample.longitude, sample.speed),
+                        Steady.lon_speed_id(grid[index], body).unwrap()
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn unusual_angles_keep_the_complete_scan() {
+        let grid = grid(400);
+        let bodies = [("Sun".to_owned(), 0), ("Pluto".to_owned(), 9)];
+        for (degrees, estimated) in [
+            (0.0, true),
+            (360.0, true),
+            (-90.0, true),
+            (720.0, false),
+            (360.0 * 2f64.powi(48), false),
+            (f64::NAN, false),
+        ] {
+            let aspects = [("angle".to_owned(), degrees)];
+            assert_eq!(scan(&Steady, &grid, &bodies, &aspects).is_some(), estimated);
+        }
+    }
 }

@@ -70,6 +70,7 @@
 //! ```
 
 mod construction;
+mod continuous_motion;
 mod facade;
 mod mapping;
 mod position_diagnostics;
@@ -224,7 +225,7 @@ impl LebPreparation {
 }
 
 /// Identifies the pinned dependency; this is not a numerical certification.
-pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@48fa2ee344593bde0daefed621c6095a13032334";
+pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@e199a7eff02c3bd0f2e8c354a39b7e99b7824b57";
 
 /// Live fixed-star catalog over the pinned engine table (no bound image needed).
 pub use catalog::{
@@ -367,6 +368,8 @@ pub struct LibEphemerisBackend {
     /// Explicit per-image cap, retained across reopen. Native discovery
     /// otherwise keeps the SDK reader's configured budget.
     decoded_cache_budget: Option<usize>,
+    /// Complete reads of searches that found no proof of continuous motion yet.
+    unproved_reads: std::sync::atomic::AtomicUsize,
     /// Private capability: mapped mode is only admitted by an unsafe constructor.
     /// Includes all selected files and every later reopen generation.
     storage: StorageMode,
@@ -1651,6 +1654,7 @@ impl LibEphemerisBackend {
             }
         }
         let positions_suffice = rates == HouseRates::Unread
+            && !libephemeris_core::trace::records_operations()
             && neighbours_cannot_refuse(&ctx, julian_day, latitude, letter, flags);
         let session = ctx
             .primary_session_builder()

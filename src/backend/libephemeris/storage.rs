@@ -57,16 +57,28 @@ impl std::error::Error for LebFileLoadError {
 /// passing/copying this capability internally preserves its lifetime contract.
 #[derive(Clone, Copy)]
 pub(super) enum StorageMode {
+    /// Copy the whole selected file, which may then be rewritten in place.
+    Owned,
     /// Safe default for any selected path. Unix reads blocks through the opened
     /// descriptor, as native discovery does; see [`bounded_memory_image`] for
     /// the cases that still copy the whole file.
-    Owned,
+    Automatic,
     /// Read immutable cumulative release images through retained file descriptors.
     Indexed,
     ImmutableMapped,
 }
 
 impl StorageMode {
+    /// Policy of a new owner. It is resolved once: a later change of the
+    /// environment does not reach the reopening of the same selection.
+    pub(super) fn selected() -> Self {
+        if copies_selected_files() {
+            Self::Owned
+        } else {
+            Self::Automatic
+        }
+    }
+
     /// Bind one selected image; strict validation reads the actual bound bytes.
     pub(super) fn load(
         self,
@@ -86,8 +98,10 @@ impl StorageMode {
     ) -> std::result::Result<(LebFile, bool), LebFileLoadError> {
         let label = path.to_string_lossy().into_owned();
         match self {
-            Self::Owned => {
-                if let Some(image) = bounded_memory_image(path, validation) {
+            Self::Owned | Self::Automatic => {
+                if matches!(self, Self::Automatic)
+                    && let Some(image) = bounded_memory_image(path, validation)
+                {
                     return Ok((image, false));
                 }
                 let bytes = std::fs::read(path).map_err(|error| LebFileLoadError::Io {
@@ -130,6 +144,9 @@ impl StorageMode {
 }
 
 /// Whether the platform or the environment asks for whole-file copies.
+///
+/// `LIBEPHEMERIS_LEB_READER=owned` serves files that may be rewritten in place.
+/// Windows cannot replace a file that is open, so it always copies.
 pub(super) fn copies_selected_files() -> bool {
     !cfg!(unix)
         || std::env::var("LIBEPHEMERIS_LEB_READER").is_ok_and(|reader| reader.trim() == "owned")
@@ -138,14 +155,12 @@ pub(super) fn copies_selected_files() -> bool {
 /// Open a selected file without copying it to memory, or `None` when the
 /// original whole-file read must decide the result.
 ///
-/// Four cases keep that read: `LIBEPHEMERIS_LEB_READER=owned`, for files that
-/// may be rewritten in place; a strict manifest, which authenticates the exact
+/// Three cases keep that read: a strict manifest, which authenticates the exact
 /// bytes it retains; a valid file with frames above the reader's limits, which
 /// the caller never asked for; and any failure to open, so its original error is
 /// kept. The rejected image is dropped: the whole read decides on its own bytes.
-/// Windows cannot replace a file that is open, so it always copies.
 fn bounded_memory_image(path: &Path, validation: &LebValidationPolicy) -> Option<LebFile> {
-    if copies_selected_files() || matches!(validation, LebValidationPolicy::StrictManifest(_)) {
+    if matches!(validation, LebValidationPolicy::StrictManifest(_)) {
         return None;
     }
     LebFile::open_indexed(path, IndexedLimits::default())
@@ -334,11 +349,10 @@ mod tests {
         for (segments, admitted) in [(8, true), (24_576, false)] {
             let path = directory.join(format!("{segments}.leb2"));
             std::fs::write(&path, zero_image(segments)).unwrap();
-            let (image, _) = StorageMode::Owned
+            let (image, _) = StorageMode::Automatic
                 .load(&path, &LebValidationPolicy::default())
                 .unwrap();
-            let read_whole = copies_selected_files() || !admitted;
-            assert_eq!(image.bytes().is_ok(), read_whole);
+            assert_eq!(image.bytes().is_ok(), !admitted);
             assert_eq!(
                 image.eval_body_any(2, 1.25).unwrap(),
                 (vec![0.0; 3], vec![0.0; 3])
@@ -346,6 +360,35 @@ mod tests {
             // The immutable release mode keeps its limits.
             let indexed = LebFile::open_indexed(&path, IndexedLimits::default()).unwrap();
             assert_eq!(indexed.eval_body_any(2, 1.25).is_ok(), admitted);
+        }
+        std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn reopening_keeps_the_reader_of_the_first_selection() {
+        let directory =
+            std::env::temp_dir().join(format!("kerykeion-reopen-{}", std::process::id()));
+        std::fs::create_dir_all(&directory).unwrap();
+        let path = directory.join("selected.leb2");
+        for storage in [StorageMode::Owned, StorageMode::Automatic] {
+            let copies = matches!(storage, StorageMode::Owned);
+            std::fs::write(&path, zero_image(8)).unwrap();
+            let mut backend = LibEphemerisBackend::from_selection(
+                LebSourceSelection::File(path.clone()),
+                LebValidationPolicy::default(),
+                storage,
+            )
+            .unwrap();
+            for _ in 0..2 {
+                assert_eq!(backend.memory_usage().0 > 0, copies);
+                backend.close();
+                // An atomic replacement is a new file at the same path.
+                let replacement = directory.join("replacement");
+                std::fs::write(&replacement, zero_image(8)).unwrap();
+                std::fs::rename(&replacement, &path).unwrap();
+                backend.reopen().unwrap();
+            }
+            assert_eq!(backend.memory_usage().0 > 0, copies);
         }
         std::fs::remove_dir_all(directory).unwrap();
     }

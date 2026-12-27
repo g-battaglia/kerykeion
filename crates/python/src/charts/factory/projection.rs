@@ -12,10 +12,10 @@ use crate::convert::{ModelValidator, construct_model, validate_model};
 /// Validate each calculated row against its public declaration in calculation order.
 fn models<'py, T: Serialize>(
     py: Python<'py>,
-    name: &str,
+    name: &'static str,
     values: &[T],
 ) -> PyResult<Bound<'py, PyList>> {
-    ModelValidator::new(py, name)?.list(values)
+    ModelValidator::new(py, name).list(values)
 }
 
 /// Attach live subjects for V1 and independent snapshots with original field sets for V2.

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+import subprocess
 import sys
 import unittest
 from datetime import datetime
@@ -12,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_differential_ephemeris_data import SeriesEphe, series_provider
 
 from kerykeion import (
+    AspectsFactory,
     AstrologicalSubjectFactory,
     ChartDataFactory,
     ChartDrawer,
@@ -20,11 +23,11 @@ from kerykeion import (
     SignIngressFactory,
     SolarArcFactory,
 )
-from kerykeion.ephemeris_backend.backend import ephe
+from kerykeion.ephemeris_backend.backend import ephe, ephemeris_trace
 from kerykeion.moon_phase_details.utils import compute_lunar_phase_jd
 from kerykeion.mundane_aspects.utils import scan_mundane_aspects
 from kerykeion.schemas import KerykeionException, settings_models
-from kerykeion.schemas.models import KerykeionPointModel
+from kerykeion.schemas.models import AspectModel, KerykeionPointModel
 from kerykeion.void_of_course_moon.utils import compute_void_windows
 
 APPARENT_WITH_SPEED = 258
@@ -85,6 +88,84 @@ class ReplacedServiceTests(unittest.TestCase):
             for title in ("First", "Second"):
                 labels.append(ChartDrawer(chart).language_settings["info"])
         self.assertEqual(labels, ["First", "Second"])
+
+    def test_a_replaced_label_constructor_runs_after_the_labels_were_used(self):
+        chart = ChartDataFactory.create_natal_chart_data(natal())
+        installed = settings_models.KerykeionLanguageModel
+        self.assertEqual(ChartDrawer(chart).language_settings["info"], "Info")
+
+        # A class does not recover from a replaced `__new__`: use another process.
+        script = """
+from kerykeion import AstrologicalSubjectFactory, ChartDataFactory, ChartDrawer
+from kerykeion.schemas.settings_models import KerykeionLanguageModel
+subject = AstrologicalSubjectFactory.from_birth_data(
+    "Probe", 1990, 6, 15, 14, 30, lng=12.5, lat=41.9, tz_str="Europe/Rome",
+    online=False, active_points=["Sun"])
+chart = ChartDataFactory.create_natal_chart_data(subject)
+ChartDrawer(chart)
+def refuse(*_args, **_fields):
+    raise RuntimeError("constructor called")
+KerykeionLanguageModel.__new__ = staticmethod(refuse)
+try:
+    ChartDrawer(chart)
+except RuntimeError as error:
+    print(error)
+"""
+        done = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, check=True)
+        self.assertEqual(done.stdout.strip(), "constructor called")
+
+        def translated(**fields):
+            return installed(**{**fields, "info": "Translated"})
+
+        with patch.object(settings_models, "KerykeionLanguageModel", translated):
+            self.assertEqual(ChartDrawer(chart).language_settings["info"], "Translated")
+
+    def test_a_validator_is_looked_up_only_for_records_and_for_each_of_them(self):
+        class Refusal:
+            def __get__(self, _instance, _owner):
+                raise RuntimeError("validator requested")
+
+        subject = natal()
+        with patch.object(AspectModel, "model_validate", Refusal()):
+            none = AspectsFactory.single_chart_aspects(subject, active_aspects=[])
+            self.assertEqual(none.aspects, [])
+
+        many = AstrologicalSubjectFactory.from_birth_data(
+            "Probe", 1990, 6, 15, 14, 30, lng=12.5, lat=41.9, tz_str="Europe/Rome", online=False)
+        installed, calls = AspectModel.model_validate, []
+
+        def first(cls, *args, **options):
+            calls.append(1)
+            cls.model_validate = classmethod(second)
+            return installed(*args, **options)
+
+        def second(_cls, *_args, **_options):
+            raise RuntimeError("second validator called")
+
+        with patch.object(AspectModel, "model_validate", classmethod(first)):
+            with self.assertRaisesRegex(RuntimeError, "second validator called"):
+                AspectsFactory.single_chart_aspects(many)
+        self.assertEqual(calls, [1])
+
+    def test_solar_arc_warns_about_a_star_outside_the_catalog(self):
+        subject = natal()
+        for name, known in [("CustomStar", False), ("Sirius", True)]:
+            star = subject.sun.model_copy(update={"name": name})
+            imported = subject.model_copy(update={"fixed_stars": [star]})
+            with self.assertLogs(level="INFO") as logs:
+                logging.getLogger().info("start")
+                SolarArcFactory.compute(imported, target_year=2026, compute_aspects=False)
+            self.assertEqual("StarNotFound" in " ".join(logs.output), not known)
+
+    def test_a_traced_search_records_the_complete_sequence(self):
+        bodies, aspects = [("Venus", 3), ("Mars", 4)], [("conjunction", 0.0)]
+        start = 2451545.0
+        plain = scan_mundane_aspects(start, start + 400, bodies, aspects, APPARENT_WITH_SPEED)
+        with ephemeris_trace():
+            traced = scan_mundane_aspects(start, start + 400, bodies, aspects, APPARENT_WITH_SPEED)
+            sources = ephe.get_trace_results()
+        self.assertEqual(plain, traced)
+        self.assertEqual(sorted(sources), [3, 4])
 
     def test_a_replaced_validator_runs_after_every_calculation(self):
         provider = SeriesEphe()

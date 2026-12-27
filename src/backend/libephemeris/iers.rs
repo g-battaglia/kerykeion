@@ -77,7 +77,8 @@ impl LibEphemerisBackend {
     /// SDK streams each digest through the descriptor retained for calculations.
     /// Keep each inode unchanged from admission until the last derived context
     /// is dropped. Publish replacements as new files, never by rewriting or
-    /// truncating a live file. For mutable files, use [`Self::with_cumulative_leb_and_iers`].
+    /// truncating a live file. For mutable files, use [`Self::with_cumulative_leb_and_iers`],
+    /// whose strict manifest keeps the whole authenticated bytes in memory.
     ///
     /// Each image has a 1 MiB decoded cache ceiling, 8 MiB metadata and 64 MiB
     /// working budgets. Compressed ranges are limited to 4 MiB, decoded frames

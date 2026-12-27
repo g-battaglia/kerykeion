@@ -251,7 +251,8 @@ impl LibEphemerisBackend {
             lifecycle,
             validation: LebValidationPolicy::Compatible,
             decoded_cache_budget: None,
-            storage: StorageMode::Owned,
+            unproved_reads: Default::default(),
+            storage: StorageMode::selected(),
             raw_sidereal: None,
             raw_topo: None,
         })

@@ -147,12 +147,12 @@ impl RiseSetService for LibEphemerisBackend {
         })
     }
 
-    /// Rise and set are independent native searches, which can be absent or
-    /// fail only outside the stored positions of the Sun.
-    fn allows_single_events(&self, [start, end]: [f64; 2]) -> bool {
-        use crate::backend::CoverageService;
-        self.body_coverage(0, start)
-            .is_some_and(|stored| stored.jd_start <= start && end <= stored.jd_end)
+    /// Rise and set are independent native searches. An event that is not used
+    /// may be left out only where its search cannot fail.
+    fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        /// Positions read by the searches of an ordinary day.
+        const SEARCH_READS: usize = 64;
+        super::continuous_motion::prove(self, searched, SEARCH_READS).is_some()
     }
 
     fn next_rise(

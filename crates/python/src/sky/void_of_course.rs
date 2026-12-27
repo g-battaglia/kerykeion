@@ -83,11 +83,18 @@ impl<'a, 'py> Provider<'a, 'py> {
 }
 impl LongitudeProvider for Provider<'_, '_> {
     /// The public scan accepts any flags, so other frames keep every read.
-    fn follows_physical_motion(&self) -> bool {
-        self.native_positions
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.native_positions
             && self.native_difference
             && self.moon == MOON
-            && is_geocentric_motion(self.flags)
+            && is_geocentric_motion(self.flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
     }
 
     fn lon_speed(&self, jd: f64, body: VocBody) -> Result<(f64, f64)> {

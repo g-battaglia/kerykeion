@@ -296,7 +296,7 @@ fn transits_moments<'py>(
         .transit_moments_with(false, &runtime)
         .map_err(|e| core_error(py, e))?;
     let moments = PyList::empty(py);
-    let validator = ModelValidator::new(py, "TransitMomentModel")?;
+    let validator = ModelValidator::new(py, "TransitMomentModel");
     for (index, moment) in result.transits.iter().enumerate() {
         let fields = PyDict::new(py);
         fields.set_item("date", &moment.date)?;
@@ -359,13 +359,13 @@ fn refined(
     };
     let mut positions = None;
     // Replaced callables may answer anything, so they receive every probe.
-    let refine = if ephe.original("calc_ut") && ephe.original("difdeg2n") {
-        TransitsFactory::refine_with_physical_motion
-    } else {
-        TransitsFactory::refine_with
-    };
-    let calculation = refine(
-        input,
+    let is_native = ephe.original("calc_ut") && ephe.original("difdeg2n");
+    let calculation = input.refine_with_motion(
+        &|range, complete_reads| {
+            is_native
+                .then(|| ephe.continuous_motion(range, complete_reads))
+                .flatten()
+        },
         names,
         dates,
         iterations,
@@ -514,7 +514,7 @@ fn transits_events<'py>(
         )
         .map_err(|e| core_error(py, e))?;
     let fields = PyDict::new(py);
-    let validator = ModelValidator::new(py, "TransitEventModel")?;
+    let validator = ModelValidator::new(py, "TransitEventModel");
     fields.set_item(
         "events",
         PyList::new(

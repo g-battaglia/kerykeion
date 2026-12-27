@@ -782,9 +782,9 @@ impl LibEphemerisBackend {
             })
             .transpose()?
             .flatten();
-        // An unavailable owner is reported before an invalid site.
-        self.service_session(sidereal, None)?;
         let request_site = if flags & FLG_TOPOCTR != 0 {
+            // An unavailable owner is reported before an invalid site.
+            self.context_for(sidereal)?;
             libephemeris_core::context::Observer::new(geopos[0], geopos[1], geopos[2])
                 .map_err(|error| map_leb_error("Gauquelin observer", julian_day, error))?;
             Some((geopos[0], geopos[1], geopos[2]))
@@ -795,7 +795,14 @@ impl LibEphemerisBackend {
             Some(name) => libephemeris_core::api::Target::Star(name.to_owned()),
             None => libephemeris_core::api::Target::Body(body),
         };
-        self.service_session(sidereal, request_site)?
+        let open_session = || self.service_session(sidereal, request_site);
+        // The site above already opened the data, and reported what it met.
+        let session = if request_site.is_some() {
+            libephemeris_core::config::inspect_available_data(open_session)
+        } else {
+            open_session()
+        }?;
+        session
             .gauquelin_sector(
                 julian_day,
                 &target,
@@ -1020,14 +1027,22 @@ impl LibEphemerisBackend {
     ///
     /// # Errors
     ///
-    /// Only admission failures, which the sealed session reports identically.
+    /// Admission failures, which the sealed session reports identically, and the
+    /// failure of the only read: it is never repeated through the other session.
     fn stored_sun_longitude(&self, julian_day: f64) -> Result<Option<f64>> {
         /// More than Delta-T, light time and rate sampling move a stored read.
         const MARGIN_DAYS: f64 = 2.0;
-        if !julian_day.is_finite() || !self.lifecycle.uses_auto_position(SUN) {
+        // A record of the reads must show the complete sequence.
+        if !julian_day.is_finite()
+            || !self.lifecycle.uses_auto_position(SUN)
+            || libephemeris_core::trace::records_operations()
+        {
             return Ok(None);
         }
-        let session = self.planetary_session(None, None)?;
+        // Without images the sealed session below opens, and reports, them again.
+        let session = libephemeris_core::config::inspect_available_data(|| {
+            self.planetary_session(None, None)
+        })?;
         let context = session.context();
         let well_inside = |file: &libephemeris_core::leb::LebFile| {
             file.body_coverage(SUN).is_ok_and(|span| {
@@ -1039,14 +1054,10 @@ impl LibEphemerisBackend {
         if !context.spk_registry().is_empty() || !context.leb_files().iter().any(well_inside) {
             return Ok(None);
         }
-        let _scope = if libephemeris_core::trace::is_active() {
-            None
-        } else {
-            self.owned_trace_scope()
-        };
-        let Ok(sun) = session.calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED) else {
-            return Ok(None);
-        };
+        let _scope = self.owned_trace_scope();
+        let sun = session
+            .calc_ut(julian_day, SUN, FLG_SWIEPH | FLG_SPEED)
+            .map_err(|error| map_leb_error("position", julian_day, error))?;
         let served_from_images = super::horizons::successful_source(SUN)
             .is_ok_and(|(_, source, _)| source == crate::backend::EphemerisSource::Leb);
         Ok(served_from_images.then_some(sun.values[0]))
@@ -1279,10 +1290,18 @@ impl NodesService for LibEphemerisBackend {
             NodesMethod::Mean => NODBIT_MEAN,
             NodesMethod::Osculating => NODBIT_OSCU,
         };
+        /// Positions read for the rates of one request.
+        const RATE_READS: usize = 8;
+        // Only the four longitudes are returned. Rates cost four more epochs, left
+        // out only where those can neither fail nor be recorded.
+        let is_stored = (SUN..=libephemeris_core::constants::PLUTO).contains(&native);
+        let day = [julian_day; 2];
+        let rates_cannot_fail =
+            is_stored && super::continuous_motion::prove(self, day, RATE_READS).is_some();
+        let rates = if rates_cannot_fail { 0 } else { FLG_SPEED };
         let nodes = self.with_event_session(|session| {
             session
-                // Only the four longitudes are returned; rates cost four more epochs.
-                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH)
+                .nod_aps_ut(julian_day, native, native_method, FLG_SWIEPH | rates)
                 .map_err(|error| map_leb_error("nodes/apsides", julian_day, error))
         })?;
         Ok(NodesApsidesData {

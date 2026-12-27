@@ -48,8 +48,15 @@ impl<'a, 'py> Search<'a, 'py> {
 impl IngressEphemeris for Search<'_, '_> {
     /// The unchanged native service reports real positions; a replaced one may
     /// not, and neither do other flags in the public constants.
-    fn follows_physical_motion(&self) -> bool {
-        self.captured.original("calc_ut") && is_geocentric_longitude(self.flags)
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut") && is_geocentric_longitude(self.flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
     }
     fn longitude(&self, day: f64, body: IngressBody) -> Result<f64> {
         self.recoverable.set(true);

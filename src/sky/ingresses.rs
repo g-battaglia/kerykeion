@@ -285,13 +285,21 @@ pub trait IngressEphemeris {
         jd_to_iso_utc(julian_day)
     }
 
-    /// Whether longitudes follow the real sky in the apparent geocentric frame.
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
     ///
     /// The search then proves most sampled signs from earlier reads and the
-    /// largest speed of the body. Defaults to `false`, which reads every sample
+    /// largest speed of the body. Defaults to `None`, which reads every sample
     /// in the original order.
-    fn follows_physical_motion(&self) -> bool {
-        false
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
     }
 
     /// Whether a failed outside-bound probe is an ordinary recoverable error.
@@ -340,8 +348,12 @@ impl<B: PositionService + ?Sized> BackendLongitudes<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> IngressEphemeris for BackendLongitudes<'_, B> {
-    fn follows_physical_motion(&self) -> bool {
-        self.backend.follows_physical_motion()
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
     }
 
     fn longitude(&self, julian_day: f64, body: IngressBody) -> Result<f64> {
@@ -1010,7 +1022,7 @@ pub fn scan_ingresses<E: IngressEphemeris + ?Sized>(
             output.extend(estimated::with_estimates(
                 provider,
                 *body,
-                (start_jd, end_jd),
+                [start_jd, end_jd],
                 |provider| scan_planet(provider, *body, start_jd, end_jd, tropical),
             )?);
         }
@@ -1039,7 +1051,7 @@ pub fn scan_periods<E: IngressEphemeris + ?Sized>(
     if end_jd > start_jd {
         for body in bodies {
             let (seed, found) =
-                estimated::with_estimates(provider, *body, (start_jd, end_jd), |provider| {
+                estimated::with_estimates(provider, *body, [start_jd, end_jd], |provider| {
                     let seed = read_sign(provider, *body, start_jd)?;
                     let mut found = scan_planet(provider, *body, start_jd, end_jd, tropical)?;
                     let edges = scan_edges(provider, *body, start_jd, end_jd, tropical, &found)?;

@@ -62,7 +62,12 @@ impl LibEphemerisBackend {
         precision_tier: &str,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_leb_directory_storage(directory, precision_tier, validation, StorageMode::Owned)
+        Self::with_leb_directory_storage(
+            directory,
+            precision_tier,
+            validation,
+            StorageMode::selected(),
+        )
     }
 
     /// Group selection shared by owned and explicitly admitted mapped configurations.
@@ -151,7 +156,7 @@ impl LibEphemerisBackend {
             directory,
             active_tier,
             validation,
-            StorageMode::Owned,
+            StorageMode::selected(),
         )
     }
 

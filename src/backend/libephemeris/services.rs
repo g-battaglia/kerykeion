@@ -11,10 +11,11 @@ use libephemeris_core::houses::{ASCMC_ASC, ASCMC_MC, ASCMC_VERTEX};
 
 use crate::backend::diagnostics::LebCalculationMode;
 use crate::backend::{
-    DataIdentity, DataIdentityService, EclipticPosition, EngineId, EquatorialFullPosition,
-    EquatorialPosition, EquatorialRequest, EquatorialService, HouseCalculation,
-    HouseCalculationRequest, HouseDivision, HouseRequest, HouseRing, HouseService, PositionRequest,
-    PositionService, PrecisionClass, SiderealModeWithParams, SiderealService, TimeAngleService,
+    ContinuousMotion, DataIdentity, DataIdentityService, EclipticPosition, EngineId,
+    EquatorialFullPosition, EquatorialPosition, EquatorialRequest, EquatorialService,
+    HouseCalculation, HouseCalculationRequest, HouseDivision, HouseRequest, HouseRing,
+    HouseService, PositionRequest, PositionService, PrecisionClass, SiderealModeWithParams,
+    SiderealService, TimeAngleService,
 };
 use crate::foundation::enums::ZodiacType;
 use crate::foundation::error::{KerykeionError, Result};
@@ -31,8 +32,12 @@ impl PositionService for LibEphemerisBackend {
         EngineId::LibEphemeris
     }
 
-    fn follows_physical_motion(&self) -> bool {
-        true
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<ContinuousMotion> {
+        super::continuous_motion::prove(self, range, complete_reads)
     }
 
     /// Geocentric LEB longitude without an unrequested speed/equatorial read.

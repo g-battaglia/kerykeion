@@ -35,10 +35,14 @@ impl LibEphemerisBackend {
     ///
     /// # Returns
     ///
-    /// An owner with the whole file in owned memory and
-    /// [`LebValidationPolicy::Compatible`] admission. No digest is calculated:
-    /// compatible structure is not verified byte identity or numerical accuracy.
-    /// Request contexts share the immutable bytes and bounded coefficient cache
+    /// An owner of the file with [`LebValidationPolicy::Compatible`] admission.
+    /// On Unix the file is read by blocks and must not be rewritten in place.
+    /// It is copied whole to memory instead on Windows, when
+    /// `LIBEPHEMERIS_LEB_READER=owned`, when it cannot be opened by blocks and
+    /// when its frames exceed the reader's limits. Reopening keeps the reader.
+    /// Construction calculates no digest: compatible structure is not verified
+    /// byte identity or numerical accuracy. Long searches may hash the file once.
+    /// Request contexts share the image and bounded coefficient cache
     /// (initially 1 MiB per image). Compressed blocks are decoded as needed;
     /// successful construction does not establish body/date coverage.
     ///
@@ -99,7 +103,7 @@ impl LibEphemerisBackend {
         path: PathBuf,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_leb_file_storage(path, validation, StorageMode::Owned)
+        Self::with_leb_file_storage(path, validation, StorageMode::selected())
     }
 
     /// Load `path` once through `storage`, validate that snapshot with
@@ -137,7 +141,7 @@ impl LibEphemerisBackend {
     /// existing [`KerykeionError`] category; no Python exception text is inferred.
     pub fn with_automatic_leb_file(path: PathBuf) -> std::result::Result<Self, LebFileLoadError> {
         let validation = LebValidationPolicy::Compatible;
-        let storage = StorageMode::Owned;
+        let storage = StorageMode::selected();
         let (image, reviewed) = storage.load_retained(&path, &validation)?;
         Ok(Self::with_loaded_leb_file(
             path, validation, storage, image, reviewed,
@@ -183,6 +187,7 @@ impl LibEphemerisBackend {
             validation,
             // Each image keeps the default of its own storage.
             decoded_cache_budget: None,
+            unproved_reads: Default::default(),
             storage,
             raw_sidereal: None,
             raw_topo: None,
@@ -226,7 +231,7 @@ impl LibEphemerisBackend {
     /// `BackendFailure`. Lazy data acquisition errors belong to the operation
     /// requiring those resources. No alternative engine is substituted.
     pub fn with_default_leb_file() -> Result<Self> {
-        Self::default_file_storage(StorageMode::Owned)
+        Self::default_file_storage(StorageMode::selected())
     }
 
     /// Capture adapter environment legs and home, then apply default selection.

@@ -300,6 +300,9 @@ pub(crate) fn validate_registered_model<'py>(
 /// Whether `class` is the installed declaration `module.name`, built and
 /// validated by Pydantic alone. A subclass, another class published under the
 /// same name, or a replaced constructor or validator can run caller code.
+///
+/// Only the namespaces of the classes are read, so that a replaced attribute is
+/// recognized without running it.
 pub(crate) fn is_installed_model(
     class: &Bound<'_, PyAny>,
     module: &str,
@@ -314,13 +317,38 @@ pub(crate) fn is_installed_model(
     }
     let base = py.import("pydantic")?.getattr("BaseModel")?;
     let object = py.get_type::<PyAny>();
-    let validation = class
-        .getattr("model_validate")
-        .and_then(|method| method.getattr("__func__"));
-    let installed = base.getattr("model_validate")?.getattr("__func__")?;
-    Ok(validation.is_ok_and(|function| function.is(&installed))
-        && class.getattr("__init__")?.is(&base.getattr("__init__")?)
-        && class.getattr("__new__")?.is(&object.getattr("__new__")?))
+    for (attribute, owner) in [
+        ("model_validate", &base),
+        ("__init__", &base),
+        ("__new__", object.as_any()),
+    ] {
+        for ancestor in class.mro() {
+            let namespace = ancestor.getattr(pyo3::intern!(py, "__dict__"))?;
+            if !namespace.contains(attribute)? {
+                continue;
+            }
+            if !ancestor.is(owner) || !is_library_attribute(&namespace.get_item(attribute)?)? {
+                return Ok(false);
+            }
+            break;
+        }
+    }
+    Ok(true)
+}
+
+/// Whether a namespace entry of `BaseModel` or `object` is the library's own.
+fn is_library_attribute(entry: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let py = entry.py();
+    if entry.is_instance_of::<pyo3::types::PyCFunction>() {
+        return Ok(true);
+    }
+    let function = if entry.is_exact_instance(&py.import("builtins")?.getattr("classmethod")?) {
+        entry.getattr("__func__")?
+    } else {
+        entry.clone()
+    };
+    Ok(function.get_type().name()? == "function"
+        && function.getattr("__module__")?.eq("pydantic.main")?)
 }
 
 /// The same rule for one of the output models that results are built with.
@@ -328,20 +356,45 @@ pub(crate) fn is_installed_output(py: Python<'_>, name: &str) -> PyResult<bool> 
     is_installed_model(&model_class(py, name)?, "kerykeion.schemas.models", name)
 }
 
-/// One public model's `model_validate` method, looked up once for a result list.
-pub(crate) struct ModelValidator<'py>(Bound<'py, PyAny>);
+/// Validates a list of records with one public model.
+///
+/// The model is looked up for the first record, so an empty list reads nothing.
+/// The method of the installed declaration is then reused. Another declaration
+/// can change itself while it validates, so it is looked up for every record.
+pub(crate) struct ModelValidator<'py> {
+    py: Python<'py>,
+    name: &'static str,
+    /// Method of the installed model, once the first record was requested.
+    installed: std::cell::OnceCell<Option<Bound<'py, PyAny>>>,
+}
 
 impl<'py> ModelValidator<'py> {
-    /// Resolve the same method that `validate_fields` calls for each value.
-    pub(crate) fn new(py: Python<'py>, name: &str) -> PyResult<Self> {
-        model_class(py, name)?
-            .getattr(pyo3::intern!(py, "model_validate"))
-            .map(Self)
+    pub(crate) fn new(py: Python<'py>, name: &'static str) -> Self {
+        Self {
+            py,
+            name,
+            installed: std::cell::OnceCell::new(),
+        }
     }
 
     /// Validate already converted fields with the canonical declaration.
     pub(crate) fn validate(&self, fields: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
-        self.0.call1((fields,))
+        let installed = match self.installed.get() {
+            Some(installed) => installed,
+            None => {
+                let method = if is_installed_output(self.py, self.name)? {
+                    let class = model_class(self.py, self.name)?;
+                    Some(class.getattr(pyo3::intern!(self.py, "model_validate"))?)
+                } else {
+                    None
+                };
+                self.installed.get_or_init(|| method)
+            }
+        };
+        match installed {
+            Some(method) => method.call1((fields,)),
+            None => validate_fields(self.py, self.name, fields),
+        }
     }
 
     /// Convert and validate every record in its native order.
@@ -349,12 +402,11 @@ impl<'py> ModelValidator<'py> {
         &self,
         values: impl IntoIterator<Item = &'value T>,
     ) -> PyResult<Bound<'py, PyList>> {
-        let py = self.0.py();
         let models = values
             .into_iter()
-            .map(|value| self.validate(&project(py, value)?))
+            .map(|value| self.validate(&project(self.py, value)?))
             .collect::<PyResult<Vec<_>>>()?;
-        PyList::new(py, models)
+        PyList::new(self.py, models)
     }
 }
 

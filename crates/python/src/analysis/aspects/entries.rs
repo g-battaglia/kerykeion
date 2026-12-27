@@ -147,7 +147,7 @@ pub(crate) fn aspect_models<'py>(
     py: Python<'py>,
     aspects: &[Aspect],
 ) -> PyResult<Bound<'py, PyList>> {
-    ModelValidator::new(py, "AspectModel")?.list(aspects)
+    ModelValidator::new(py, "AspectModel").list(aspects)
 }
 
 #[derive(pyo3::FromPyObject)]

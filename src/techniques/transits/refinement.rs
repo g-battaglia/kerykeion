@@ -454,19 +454,23 @@ impl EstimatedProbes<'_> {
     }
 }
 
+/// Source of a [`ContinuousMotion`](crate::backend::ContinuousMotion) over a range,
+/// for a search with about that many complete reads.
+pub type MotionProof<'a> = dyn Fn([f64; 2], usize) -> Option<crate::backend::ContinuousMotion> + 'a;
+
 /// Refine one bracket with the same calendar arithmetic and three probes per step.
 /// A missing probe keeps the coarse event; extension exceptions can propagate.
 ///
-/// `physical_motion` states that `position` follows the real sky and `geometry` is
-/// the ordinary signed difference. Probes that cannot decide a comparison or be
-/// the best one are then estimated from earlier reads instead of being read.
+/// `motion` proves the motion of `position` over a range; it may do so only while
+/// `geometry` is the ordinary signed difference. Probes that cannot decide a
+/// comparison or be the best one are then estimated from earlier reads.
 #[allow(clippy::too_many_arguments)]
 pub fn refine_using(
     factory: &TransitsFactory,
     names: [&str; 3],
     dates: [&str; 2],
     iterations: usize,
-    physical_motion: bool,
+    motion: &MotionProof<'_>,
     settings: &crate::analysis::aspects::AspectRuntimeSettings,
     geometry: &dyn Fn(f64, f64) -> Result<Option<f64>>,
     position: &mut dyn FnMut(
@@ -565,7 +569,8 @@ pub fn refine_using(
             .map(|angle| (angle.abs() - f64::from(setting.degree)).abs()))
     };
     let bracket = [julian_day(left)?, julian_day(right)?];
-    if physical_motion && let Some(bounds) = motion_bounds(body, bracket) {
+    let proof = motion(bracket, 2 * iterations + 1).and_then(|motion| motion_bounds(body, motion));
+    if let Some(bounds) = proof {
         let (mut left, mut right) = (left, right);
         let mut search = || -> Result<Option<(_, f64)>> {
             let solar = if bounds.bent_by_sun {
@@ -587,7 +592,7 @@ pub fn refine_using(
                 longitude: &mut |jd| position(jd, point, body),
                 orb_of: &orb_of,
             };
-            // With both ends served, every estimated probe would be served too.
+            // Both ends are the basis of the first estimates.
             for end in bracket {
                 if probes.read(end)?.is_none() {
                     return Ok(None);
@@ -639,17 +644,12 @@ pub fn refine_using(
             }
             Ok(best)
         };
-        match search() {
-            Ok(Some((best, orb))) => {
-                return Ok(Some((
-                    super::assembly::display_date(best),
-                    crate::foundation::numbers::round_half_even(orb, 6),
-                )));
-            }
-            Err(error) if error.is_interruption() => return Err(error),
-            // The complete search below reports its own failure or absence.
-            Ok(None) | Err(_) => {}
-        }
+        return Ok(search()?.map(|(best, orb)| {
+            (
+                super::assembly::display_date(best),
+                crate::foundation::numbers::round_half_even(orb, 6),
+            )
+        }));
     }
     let mut orb_at = |date: crate::foundation::time::IsoDisplayMoment| -> Result<Option<f64>> {
         let Some(longitude) = position(julian_day(date)?, point, body)? else {
@@ -708,7 +708,7 @@ pub(super) fn refine(
         names,
         dates,
         iterations,
-        backend.follows_physical_motion(),
+        &|range, complete_reads| backend.continuous_motion(range, complete_reads),
         &crate::analysis::aspects::AspectRuntimeSettings::default(),
         &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
         &mut |jd, point, body| {
@@ -753,8 +753,13 @@ mod tests {
     fn typed_refinement_uses_source_three_probes_and_naive_microsecond_dates() {
         struct Curve(RefCell<Vec<crate::backend::PositionRequest>>, bool);
         impl PositionService for Curve {
-            fn follows_physical_motion(&self) -> bool {
+            fn continuous_motion(
+                &self,
+                range: [f64; 2],
+                _: usize,
+            ) -> Option<crate::backend::ContinuousMotion> {
                 self.1
+                    .then(|| crate::backend::ContinuousMotion::over(range))
             }
             fn engine(&self) -> crate::backend::EngineId {
                 crate::backend::EngineId::Swiss

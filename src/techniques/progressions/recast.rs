@@ -57,14 +57,27 @@ pub struct PreparedProgression {
 impl PreparedProgression {
     /// Drop every point but the Sun when the caller reads nothing else.
     ///
+    /// Whether `backend` proves that no omitted calculation could be noticed.
+    pub fn may_read_only_the_sun<B: crate::backend::PositionService + ?Sized>(
+        &self,
+        backend: &B,
+    ) -> bool {
+        /// Wider than the light time and the samples around the instant.
+        const MARGIN_DAYS: f64 = 2.0;
+        // Position and declination of every point.
+        let complete_reads = 2 * self.birth.active_points.as_ref().map_or(0, Vec::len);
+        let range = [-MARGIN_DAYS, MARGIN_DAYS].map(|margin| self.progressed_jd + margin);
+        backend.continuous_motion(range, complete_reads).is_some()
+    }
+
     /// A solar arc needs one progressed longitude. Place, instant, zodiac and
     /// houses stay in the request, so their admission and errors do not change.
     /// Omitted points could only add diagnostics, and only where the natal ones
     /// did not already fail: outside their recorded coverage, or for the angles
     /// near the poles. The complete request is kept in both cases, for a natal
-    /// point or star that was requested but never calculated, and for a
-    /// nakshatra definition that the complete request refuses. Callers also need
-    /// native services: a custom one can refuse any omitted calculation.
+    /// point that was requested but never calculated, for any fixed star and for
+    /// a nakshatra definition that the complete request refuses. Callers also need
+    /// [`Self::may_read_only_the_sun`] or an equivalent proof.
     #[must_use]
     pub fn reading_only_the_sun(mut self, natal: &Subject) -> Self {
         /// Wider than the light time and the samples around the instant.
@@ -87,19 +100,21 @@ impl PreparedProgression {
             .active_points
             .iter()
             .all(|name| natal.point(*name).is_some());
-        let every_star_known = self.birth.active_fixed_stars.iter().flatten().all(|star| {
-            natal
-                .fixed_stars
-                .iter()
-                .any(|known| known.name.eq_ignore_ascii_case(star))
-        });
+        // The catalog may refuse a star that an imported natal chart contains.
+        let has_stars = self
+            .birth
+            .active_fixed_stars
+            .iter()
+            .flatten()
+            .next()
+            .is_some();
         let undefined_nakshatra = self.birth.calculate_nakshatra
             && self.birth.nakshatra_ayanamsa == Some(SiderealMode::User)
             && (self.birth.custom_ayanamsa_t0.is_none()
                 || self.birth.custom_ayanamsa_ayan_t0.is_none());
         if !well_covered
             || !every_point_known
-            || !every_star_known
+            || has_stars
             || undefined_nakshatra
             || natal.lat.abs() > ORDINARY_LATITUDE_DEG
             || !natal.active_points.contains(&AstrologicalPoint::Sun)
@@ -293,7 +308,7 @@ pub(super) fn compute_sun<B: EphemerisBackend + ?Sized>(
         &NativeCalendar,
         &warning,
     )?;
-    let request = if backend.follows_physical_motion() {
+    let request = if prepared.may_read_only_the_sun(backend) {
         prepared.reading_only_the_sun(natal)
     } else {
         prepared

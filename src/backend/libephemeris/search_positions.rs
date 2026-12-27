@@ -71,7 +71,8 @@ fn read(
 
 /// Longitude and speed of a geocentric Auto request, without its declination.
 ///
-/// `None` keeps the complete position for every other mode and perspective.
+/// `None` keeps the complete position for every other mode and perspective, and
+/// while the declination read would be recorded.
 fn auto_read(
     backend: &LibEphemerisBackend,
     request: &PositionRequest,
@@ -81,6 +82,7 @@ fn auto_read(
         || !backend.lifecycle.uses_auto_position(body)
         || request.perspective != Perspective::ApparentGeocentric
         || request.planetocentric_center.is_some()
+        || libephemeris_core::trace::records_operations()
     {
         return None;
     }

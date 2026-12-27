@@ -107,6 +107,7 @@ impl LibEphemerisBackend {
             lifecycle: LebLifecycle::bound(LebCalculationMode::Skyfield, source, label),
             validation,
             decoded_cache_budget: Some(libephemeris_core::leb::DEFAULT_CHUNK_CACHE_BYTES),
+            unproved_reads: Default::default(),
             storage,
             raw_sidereal: None,
             raw_topo: None,

@@ -9,7 +9,7 @@
 //! An estimate replaces a read only when its error cannot change the side. The
 //! grid, the midpoints and the returned instants are therefore those of the
 //! complete search. Bounds describe apparent geocentric positions, tropical or
-//! sidereal, and apply only to providers that report physical motion.
+//! sidereal, and apply only with a proof of [`ContinuousMotion`].
 //!
 //! The Sun bends the light of a planet behind it. Close to a conjunction this
 //! moves the longitude by some thousandths of a degree within hours, which no
@@ -17,6 +17,7 @@
 //! days: nothing is estimated from their reads, and estimates of them carry an
 //! error far larger than the bending.
 
+use crate::backend::ContinuousMotion;
 use crate::configuration::settings::BodyId;
 
 /// Largest rates of one body's apparent geocentric ecliptic longitude.
@@ -45,13 +46,13 @@ const MEASURED_DAYS: std::ops::RangeInclusive<f64> = 2_400_002.0..=2_499_998.0;
 /// Largest rounding and joins of served longitudes, in degrees.
 const PLAIN_LONGITUDE_NOISE: f64 = 1e-7;
 
-/// Bounds for searches over `range`, for the bodies whose motion was measured.
+/// Bounds over the range of `motion`, for the bodies whose motion was measured.
 ///
 /// They exceed the largest values found four times a day over [`MEASURED_DAYS`],
 /// away from the solar region. Other bodies and epochs return `None` and keep the
 /// complete search.
-pub(crate) fn motion_bounds(body: BodyId, range: [f64; 2]) -> Option<MotionBounds> {
-    if !range.iter().all(|day| MEASURED_DAYS.contains(day)) {
+pub(crate) fn motion_bounds(body: BodyId, motion: ContinuousMotion) -> Option<MotionBounds> {
+    if !motion.range().iter().all(|day| MEASURED_DAYS.contains(day)) {
         return None;
     }
     let (speed, acceleration, jerk) = match body.raw() {
@@ -438,8 +439,8 @@ mod tests {
         fn engine(&self) -> EngineId {
             EngineId::External("smooth sky")
         }
-        fn follows_physical_motion(&self) -> bool {
-            self.physical
+        fn continuous_motion(&self, range: [f64; 2], _: usize) -> Option<ContinuousMotion> {
+            (self.physical && range[1] <= self.end).then(|| ContinuousMotion::over(range))
         }
         fn position(&self, request: &PositionRequest) -> Result<EclipticPosition> {
             self.reads.set(self.reads.get() + 1);
@@ -502,20 +503,21 @@ mod tests {
     #[test]
     fn synthetic_orbits_respect_the_published_bounds() {
         for (index, (_, rate, amplitude, period)) in ORBITS.into_iter().enumerate() {
-            let bounds = motion_bounds(BodyId(index as i32), [EPOCH; 2]).unwrap();
+            let bounds =
+                motion_bounds(BodyId(index as i32), ContinuousMotion::over([EPOCH; 2])).unwrap();
             let frequency = std::f64::consts::TAU / period;
             let swing = amplitude * frequency;
             assert!(rate - swing > bounds.speed[0] && rate + swing < bounds.speed[1]);
             assert!(swing * frequency < bounds.acceleration);
             assert!(swing * frequency * frequency < bounds.jerk);
         }
-        assert!(motion_bounds(BodyId(15), [EPOCH; 2]).is_none());
-        assert!(motion_bounds(BodyId(0), [EPOCH, 2_600_000.0]).is_none());
+        assert!(motion_bounds(BodyId(15), ContinuousMotion::over([EPOCH; 2])).is_none());
+        assert!(motion_bounds(BodyId(0), ContinuousMotion::over([EPOCH, 2_600_000.0])).is_none());
     }
 
     #[test]
     fn estimates_contain_the_true_value() {
-        let bounds = motion_bounds(BodyId(2), [EPOCH; 2]).unwrap();
+        let bounds = motion_bounds(BodyId(2), ContinuousMotion::over([EPOCH; 2])).unwrap();
         let sky = |day: f64| {
             let (mean, rate, amplitude, period) = ORBITS[2];
             let angle = std::f64::consts::TAU / period * day;
@@ -549,12 +551,82 @@ mod tests {
 
     #[test]
     fn a_station_needs_opposite_and_near_speeds() {
-        let bounds = motion_bounds(BodyId(4), [EPOCH; 2]).unwrap();
+        let bounds = motion_bounds(BodyId(4), ContinuousMotion::over([EPOCH; 2])).unwrap();
         let around = |second| SmoothReads::around_station(bounds, [(0.0, -0.05), (7.0, second)]);
         assert!(around(0.04).unwrap().estimate(3.0).is_some());
         // The same direction, then the jump of a planet behind the Sun.
         assert!(around(-0.01).is_none());
         assert!(around(0.6).is_none());
+    }
+
+    /// A sky that refuses one instant, and only the first time.
+    struct RefusesOnce {
+        sky: Sky,
+        day: f64,
+        attempts: Cell<usize>,
+    }
+    impl PositionService for RefusesOnce {
+        fn engine(&self) -> EngineId {
+            self.sky.engine()
+        }
+        fn continuous_motion(&self, range: [f64; 2], reads: usize) -> Option<ContinuousMotion> {
+            self.sky.continuous_motion(range, reads)
+        }
+        fn position(&self, request: &PositionRequest) -> Result<EclipticPosition> {
+            if request.julian_day == self.day {
+                self.attempts.set(self.attempts.get() + 1);
+                if self.attempts.get() == 1 {
+                    return Err(KerykeionError::BackendFailure("refused once".into()));
+                }
+            }
+            self.sky.position(request)
+        }
+    }
+
+    #[test]
+    fn a_failed_read_is_reported_and_never_repeated() {
+        let frame = ZodiacType::Tropical;
+        let end = EPOCH + 30.0;
+        for physical in [false, true] {
+            let refuse = |search: &dyn Fn(&RefusesOnce) -> Result<usize>| {
+                let sky = RefusesOnce {
+                    sky: Sky {
+                        physical,
+                        reads: Cell::new(0),
+                        end: f64::INFINITY,
+                    },
+                    day: EPOCH,
+                    attempts: Cell::new(0),
+                };
+                let error = search(&sky).unwrap_err().to_string();
+                assert!(error.contains("refused once"), "{error}");
+                assert_eq!(sky.attempts.get(), 1);
+            };
+            refuse(&|sky| {
+                ingresses::SignIngressFactory::from_julian_day(sky, EPOCH, end, None, frame, None)
+                    .map(|found| found.ingresses.len())
+            });
+            refuse(&|sky| {
+                let provider = lunations::BackendSunMoon::new(sky, frame, None);
+                lunations::try_compute_lunar_phase_jd(&provider, EPOCH, 0.0, true)
+                    .map(|found| found.iter().count())
+            });
+            refuse(&|sky| {
+                stations::RetrogradeStationFactory::from_julian_day(
+                    sky, EPOCH, end, None, frame, None,
+                )
+                .map(|found| found.stations.len())
+            });
+            refuse(&|sky| {
+                mundane_aspects::MundaneAspectFactory::from_julian_day_backend(
+                    sky,
+                    EPOCH,
+                    end,
+                    mundane_aspects::MundaneSearchOptions::default(),
+                )
+                .map(|found| found.aspects.len())
+            });
+        }
     }
 
     #[test]

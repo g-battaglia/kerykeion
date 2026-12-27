@@ -275,12 +275,20 @@ pub trait MundaneEphemeris {
         })
     }
 
-    /// Whether longitudes follow the real sky in the apparent geocentric frame.
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
     ///
     /// The scan then reads only the instants at which an aspect may be exact.
-    /// Defaults to `false`, which reads every sample in the original order.
-    fn follows_physical_motion(&self) -> bool {
-        false
+    /// Defaults to `None`, which reads every sample in the original order.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
     }
 
     /// Signed difference in degrees, shared by grid and bisection stages.
@@ -332,8 +340,12 @@ impl<B: PositionService + ?Sized> BackendPairSpeeds<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> MundaneEphemeris for BackendPairSpeeds<'_, B> {
-    fn follows_physical_motion(&self) -> bool {
-        self.backend.follows_physical_motion()
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
     }
 
     fn lon_speed(&self, julian_day: f64, body: MundaneBody) -> Result<(f64, f64)> {

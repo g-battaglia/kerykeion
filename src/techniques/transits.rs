@@ -412,17 +412,26 @@ impl TransitsFactory {
         ) -> Result<Option<f64>>,
     ) -> Result<Option<(String, f64)>> {
         refinement::refine_using(
-            self, names, dates, iterations, false, settings, geometry, position,
+            self,
+            names,
+            dates,
+            iterations,
+            &|_, _| None,
+            settings,
+            geometry,
+            position,
         )
     }
 
     /// Refine like [`Self::refine_with`] over real positions.
     ///
-    /// `position` must follow the real sky and `geometry` must be the ordinary
-    /// signed difference. The result is the same; probes that known positions
-    /// already decide are not read.
-    pub fn refine_with_physical_motion(
+    /// `motion` may prove the motion of `position` only while `geometry` is the
+    /// ordinary signed difference. The result is the same; probes that known
+    /// positions already decide are not read.
+    #[allow(clippy::too_many_arguments)]
+    pub fn refine_with_motion(
         &self,
+        motion: &refinement::MotionProof<'_>,
         names: [&str; 3],
         dates: [&str; 2],
         iterations: usize,
@@ -435,7 +444,7 @@ impl TransitsFactory {
         ) -> Result<Option<f64>>,
     ) -> Result<Option<(String, f64)>> {
         refinement::refine_using(
-            self, names, dates, iterations, true, settings, geometry, position,
+            self, names, dates, iterations, motion, settings, geometry, position,
         )
     }
 

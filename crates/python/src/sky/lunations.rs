@@ -133,12 +133,19 @@ impl<'a, 'py> Provider<'a, 'py> {
 impl LunationEphemeris for Provider<'_, '_> {
     /// The unchanged native service reports real positions; a replaced one may
     /// not, and neither do other bodies or flags in the public constants.
-    fn follows_physical_motion(&self) -> bool {
-        self.captured.original("calc_ut")
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut")
             && self.parameters.get().is_some_and(|parameters| {
                 [parameters.sun, parameters.moon] == [SUN, MOON]
                     && is_geocentric_longitude(parameters.base_flags)
-            })
+            });
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
     }
 
     /// Return the tropical longitudes used to solve for phase crossings.

@@ -287,7 +287,7 @@ impl SeriesSettings {
 /// first projection. Calculation errors precede projection errors in both.
 fn project_samples<'py>(
     factory: &Bound<'py, PyAny>,
-    installed_models: bool,
+    uses_installed_models: impl FnOnce() -> PyResult<bool>,
     mut project: impl FnMut(SampleInstant, &Subject, bool) -> PyResult<Bound<'py, PyAny>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let py = factory.py();
@@ -323,7 +323,8 @@ fn project_samples<'py>(
     let captured = CapturedEphe::capture(py)?;
     let template = options.location_data();
     let include_stars = settings.include_stars();
-    let one_at_a_time = installed_models && captured.is_original();
+    // A model that cannot even be looked up reports it when it is used.
+    let one_at_a_time = captured.is_original() && uses_installed_models().unwrap_or(false);
     let mut waiting = Vec::new();
     let mut samples = Vec::with_capacity(dates.len());
     let mut projection_error = None;
@@ -357,7 +358,7 @@ fn points<'py, 'point>(
     py: Python<'py>,
     values: impl IntoIterator<Item = &'point ChartPoint>,
 ) -> PyResult<Bound<'py, PyList>> {
-    let validator = ModelValidator::new(py, "KerykeionPointModel")?;
+    let validator = ModelValidator::new(py, "KerykeionPointModel");
     let models = values
         .into_iter()
         .map(|value| {
@@ -377,30 +378,38 @@ fn ephemeris_series_data<'py>(
     result_type: Option<Bound<'py, PyType>>,
 ) -> PyResult<Bound<'py, PyList>> {
     let result_type = output_model(as_model, result_type)?;
-    let mut installed = true;
-    for name in [
-        "KerykeionPointModel",
-        "EphemerisWarningModel",
-        "PolarHouseFallbackModel",
-    ] {
-        installed &= is_installed_output(py, name)?;
-    }
-    if let Some(model) = &result_type {
-        installed &= is_installed_model(
-            model.as_any(),
-            "kerykeion.schemas.models",
-            "EphemerisDictModel",
-        )?;
-    }
-    project_samples(factory, installed, |instant, subject, include_stars| {
-        sample_output(
-            py,
-            instant.date,
-            subject,
-            include_stars,
-            result_type.as_ref(),
-        )
-    })
+    let uses_installed_models = || -> PyResult<bool> {
+        for name in [
+            "KerykeionPointModel",
+            "EphemerisWarningModel",
+            "PolarHouseFallbackModel",
+        ] {
+            if !is_installed_output(py, name)? {
+                return Ok(false);
+            }
+        }
+        match &result_type {
+            Some(model) => is_installed_model(
+                model.as_any(),
+                "kerykeion.schemas.models",
+                "EphemerisDictModel",
+            ),
+            None => Ok(true),
+        }
+    };
+    project_samples(
+        factory,
+        uses_installed_models,
+        |instant, subject, include_stars| {
+            sample_output(
+                py,
+                instant.date,
+                subject,
+                include_stars,
+                result_type.as_ref(),
+            )
+        },
+    )
 }
 
 fn sample_output<'py>(
@@ -604,10 +613,11 @@ fn ephemeris_series_subjects<'py>(
     py: Python<'py>,
     factory: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyList>> {
-    let installed = is_installed_output(py, "AstrologicalSubjectModel")?;
-    project_samples(factory, installed, |_, subject, _| {
-        subject_model(py, subject, false)
-    })
+    project_samples(
+        factory,
+        || is_installed_output(py, "AstrologicalSubjectModel"),
+        |_, subject, _| subject_model(py, subject, false),
+    )
 }
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(ephemeris_series_initialize, module)?)?;
