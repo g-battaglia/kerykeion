@@ -20,23 +20,22 @@
   <img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/main/docs/charts/modern_default_natal.svg" width="540" alt="Kerykeion modern natal chart">
 </p>
 
-Kerykeion is a Python library for astrology. It computes planetary and house positions, detects aspects, and generates SVG charts, including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
+Kerykeion is a high-precision astrology library for Python and Rust powered by NASA/JPL ephemerides.
 
-Kerykeion is powered by LibEphemeris, an astronomical calculation engine based on NASA/JPL ephemerides.
-
-The main goal of this project is to provide high-precision astrological calculations through a clean, data-driven approach, making them accessible and programmable.
-
-Kerykeion also serves as the engine behind the hosted [Astrologer API](https://www.kerykeion.net/astrologer-api), and it integrates seamlessly with LLM and AI applications.
+Calculate planetary positions, houses and aspects, generate SVG birth, synastry, transit and composite charts, and integrate astrology into AI and LLM applications.
 
 ## Hosted API
 
-If you are building a commercial application, a SaaS, or prefer to keep the codebase closed-source, consider the hosted **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)** on RapidAPI.
+👉 **[Add astrology to your app in minutes with the Astrologer API.](https://www.kerykeion.net/astrologer-api/subscribe)**
 
-Your app consumes Kerykeion as an external service rather than importing the AGPL library directly — no server setup, no copyleft concerns. Subscribing directly supports the ongoing development of this open-source project.
+- No infrastructure to manage.
+- No AGPL obligations for your application through API use.
+- No Swiss Ephemeris license required.
 
-No Swiss Ephemeris license needed for hosted API use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+Every subscription directly supports Kerykeion’s open-source development.
+Ideal for commercial and closed-source applications.
 
-**[Full API Documentation](https://www.kerykeion.net/astrologer-api)**
+**[API Documentation](https://www.kerykeion.net/astrologer-api)** · **[Licensing](https://kerykeion.net/astrologer-api/licensing)**
 
 ## Chart styles and themes
 
