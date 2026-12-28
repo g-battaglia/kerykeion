@@ -3,12 +3,12 @@
 ## Unreleased
 
 - Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged. A replaced `ephe` function, output model or custom backend keeps its complete call sequence.
-- Searches leave out a read only when LibEphemeris proves that it cannot fail: over published LEB files, inside their coverage, with reader limits at least as wide as the defaults and while no trace records the calls. Transit refinement does so only for apparent geocentric positions. Other files, tighter limits, custom backends and recorded calls keep the complete search, so a failed read is always reported and never repeated.
+- Searches leave out a read only when LibEphemeris proves that it cannot fail: over published LEB files, inside their coverage, with reader limits at least as wide as the defaults and while no trace records the calls. Transit refinement does so only for apparent geocentric positions, and reads complete positions wherever nothing is proved. Other files, tighter limits, custom backends and recorded calls keep the complete search, so a failed read is always reported and never repeated.
 - Reuse the opened ephemeris files between requests in `auto` mode. SPK files in the current directory are no longer loaded implicitly: select them explicitly.
 - Build SVG charts, text reports and AI context with fewer passes and copies. The output is byte-identical.
-- Lower peak memory: installed LEB files keep at most 3 MiB of decoded coefficients per file, bundled data 512 KiB, and Python series hold one native sample at a time.
+- Lower peak memory: installed LEB files keep at most 3 MiB of decoded coefficients per file, bundled data 512 KiB, and Python series hold one native sample at a time below 60 degrees of latitude.
 - Drop NumPy from the runtime dependencies.
-- On Unix, read explicitly selected LEB files by blocks instead of loading them whole, as automatic discovery already does. Files with frames above the indexed limits, or made of several zstd frames, are still read whole. Set `LIBEPHEMERIS_LEB_READER=owned` for files rewritten in place. That choice is made when a backend is created and kept by `reopen`, which checks the limits of the new file again.
+- On Unix, read explicitly selected LEB files by blocks instead of loading them whole, as automatic discovery already does. Files with frames above the indexed limits, or made of several zstd frames, are still read whole. Changing such a file in place, even only its modification time, makes later reads fail until `reopen`: set `LIBEPHEMERIS_LEB_READER=owned` for files that change. An injected `LebDiscoveryEnv` selects the reader through its new `leb_reader` field. That choice is made when a backend is created and kept by `reopen`, which checks the limits of the new file again.
 - Pin the unreleased LibEphemeris revision in both manifests, so path and Git consumers build the same engine. Release preparation refuses it until a published version replaces it.
 
 ## 7.0.0b1 — Beta

@@ -281,9 +281,12 @@ impl SeriesSettings {
 ///
 /// All dates are resolved before the first calculation. With the unchanged
 /// native service and installed models, each sample is projected before the
-/// next one and only one native subject is alive at a time: nothing can observe
-/// that order. A replaced provider or model keeps every calculation before the
-/// first projection. Calculation errors precede projection errors in both.
+/// next one and only one native subject is alive at a time. A replaced provider or
+/// model, and a site where each sample may log a house fallback, keep every
+/// calculation before the first projection: Python code could observe the order.
+/// Elsewhere only the handler of an occasional diagnostic runs between samples. A
+/// model that it replaces applies from the sample being calculated.
+/// Calculation errors precede projection errors in both.
 fn project_samples<'py>(
     factory: &Bound<'py, PyAny>,
     uses_installed_models: impl FnOnce() -> PyResult<bool>,
@@ -322,8 +325,14 @@ fn project_samples<'py>(
     let captured = CapturedEphe::capture(py)?;
     let template = options.location_data();
     let include_stars = settings.include_stars();
+    // Below the polar circles, with a wide margin, every house system is defined.
+    const TEMPERATE_LATITUDE_DEG: f64 = 60.0;
+    let is_temperate = options
+        .lat
+        .is_some_and(|latitude| latitude.abs() < TEMPERATE_LATITUDE_DEG);
     // A model that cannot even be looked up reports it when it is used.
-    let one_at_a_time = captured.is_original() && uses_installed_models().unwrap_or(false);
+    let one_at_a_time =
+        is_temperate && captured.is_original() && uses_installed_models().unwrap_or(false);
     let mut waiting = Vec::new();
     let mut samples = Vec::with_capacity(dates.len());
     let mut projection_error = None;

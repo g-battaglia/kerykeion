@@ -419,11 +419,18 @@ impl SerializeOptions {
             "tab" => "\t",
             _ => "",
         };
+        let newlines = options.flag("newlines");
+        // Without line breaks no indentation is written, whatever its depth.
+        let depth = if newlines {
+            options.integer("indent_depth")
+        } else {
+            0
+        };
         Self {
             strip_xml_space: options.flag("strip_xml_space_attribute"),
             single_quotes: options.text("attr_quote") == "single",
-            newlines: options.flag("newlines"),
-            indent: (0..options.integer("indent_depth")).map(|_| unit).collect(),
+            newlines,
+            indent: (0..depth).map(|_| unit).collect(),
         }
     }
 }

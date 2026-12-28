@@ -51,7 +51,7 @@ use libephemeris_core::context::{TIER_ENV_VAR, TIER_TOML_KEY};
 
 use super::{
     DEFAULT_LEB_DIR, DEFAULT_LEB_FILE, LEB_MODE_ENV, LebValidationPolicy, LibEphemerisBackend,
-    StorageMode, dirs_home,
+    StorageMode, dirs_home, storage::LEB_READER_ENV,
 };
 use crate::backend::libephemeris::lifecycle::{
     LebLifecycle, LebSourceSelection, cumulative_group_paths, resolve_discovered_tier_and_directory,
@@ -125,6 +125,8 @@ pub struct LebDiscoveryEnv {
     pub mode: Option<String>,
     /// `HOME` value (default-directory leg).
     pub home: Option<PathBuf>,
+    /// `LIBEPHEMERIS_LEB_READER` value: `owned` copies whole files to memory.
+    pub leb_reader: Option<String>,
 }
 
 mod canonical_precision;
@@ -165,6 +167,7 @@ impl LebDiscoveryEnv {
             config_file: std::env::var(LEB_CONFIG_ENV).ok().map(PathBuf::from),
             mode: std::env::var(LEB_MODE_ENV).ok(),
             home: std::env::var("HOME").ok().map(PathBuf::from),
+            leb_reader: std::env::var(LEB_READER_ENV).ok(),
         }
     }
 }
@@ -349,7 +352,8 @@ impl LibEphemerisBackend {
     /// captures `LIBEPHEMERIS_*` and project/user settings once and owns tier,
     /// cumulative file and bundled-data selection. No default path is invented.
     /// Mode admission precedes image acquisition. Explicit files retain their
-    /// existing read/validation errors; native discovery remains lazy.
+    /// existing read/validation errors; native discovery remains lazy. The
+    /// process value of `LIBEPHEMERIS_LEB_READER` still selects the file reader.
     ///
     /// # Errors
     ///
@@ -492,7 +496,8 @@ impl LibEphemerisBackend {
         env: &LebDiscoveryEnv,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_discovered_setup_in_storage(options, env, validation, StorageMode::selected())
+        let storage = StorageMode::for_reader(env.leb_reader.as_deref());
+        Self::with_discovered_setup_in_storage(options, env, validation, storage)
     }
 
     /// Resolve preserved discovery inputs, then bind one admitted local owner.
@@ -625,12 +630,8 @@ impl LibEphemerisBackend {
         env: &LebDiscoveryEnv,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_discovered_cumulative_setup_in_storage(
-            options,
-            env,
-            validation,
-            StorageMode::selected(),
-        )
+        let storage = StorageMode::for_reader(env.leb_reader.as_deref());
+        Self::with_discovered_cumulative_setup_in_storage(options, env, validation, storage)
     }
 
     /// Resolve cumulative LEB discovery or the one selected local Skyfield SPK.

@@ -302,6 +302,16 @@ class Run:
             env=self.runtime,
         )
 
+    def install_test_packages(self, constraints=None):
+        """Add NumPy for the numeric admission tests, after the checks of the bare wheels."""
+        if constraints:
+            packages = ["numpy", "--constraint", constraints]
+        else:
+            locked = tomllib.loads((ROOT / "uv.lock").read_text(encoding="utf-8"))["package"]
+            (version,) = {package["version"] for package in locked if package["name"] == "numpy"}
+            packages = [f"numpy=={version}"]
+        self.command("uv", "pip", "install", "--offline", "--python", self.python, *packages)
+
     def pyo3_tests(self, image):
         """Run the Rust binding tests against the verified wheel and four Base groups."""
         if self.dry_run:
@@ -563,11 +573,13 @@ def main(argv=None):
                 run.rust_tests(scope)
         if args.scope in ("core", "cli"):
             return 0
-        run.build(constraints.resolve(strict=not args.dry_run) if constraints else None)
+        constraints = constraints.resolve(strict=not args.dry_run) if constraints else None
+        run.build(constraints)
         if args.scope == "pyo3":
             run.pyo3_tests(args.leb_data_dir.resolve() / "leb/base_core.leb2")
             return 0
         if command in ("verify", "test"):
+            run.install_test_packages(constraints)
             run.python_tests(args.file or "test_relationship_score_v2.py")
             if command == "verify":
                 for test in (

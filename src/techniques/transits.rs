@@ -419,7 +419,7 @@ impl TransitsFactory {
             &|_, _| None,
             settings,
             geometry,
-            position,
+            &mut |julian_day, point, body, _| position(julian_day, point, body),
         )
     }
 
@@ -444,7 +444,14 @@ impl TransitsFactory {
         ) -> Result<Option<f64>>,
     ) -> Result<Option<(String, f64)>> {
         refinement::refine_using(
-            self, names, dates, iterations, motion, settings, geometry, position,
+            self,
+            names,
+            dates,
+            iterations,
+            motion,
+            settings,
+            geometry,
+            &mut |julian_day, point, body, _| position(julian_day, point, body),
         )
     }
 

@@ -247,6 +247,7 @@ impl CliBackend {
                     .map(PathBuf::from)
                     .unwrap_or_else(|_| PathBuf::from(".")),
             ),
+            leb_reader: crate::invocation_services::var("LIBEPHEMERIS_LEB_READER").ok(),
         })
     }
 

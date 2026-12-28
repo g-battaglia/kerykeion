@@ -260,6 +260,45 @@ except RuntimeError as error:
         self.assertEqual(plain, traced)
         self.assertEqual(sorted(sources), [3, 4])
 
+    def test_a_model_replaced_by_a_polar_warning_applies_to_every_sample(self):
+        """Every polar sample logs a house fallback before the first is projected."""
+        seen = []
+        original = KerykeionPointModel.model_validate
+
+        def replacement(*args, **kwargs):
+            seen.append(args)
+            return original(*args, **kwargs)
+
+        class ReplaceAtSecondWarning(logging.Handler):
+            fallbacks = 0
+
+            def emit(self, record):
+                if "polar" in record.getMessage().lower():
+                    self.fallbacks += 1
+                    if self.fallbacks == 2:
+                        KerykeionPointModel.model_validate = replacement
+
+        handler = ReplaceAtSecondWarning()
+        logger = logging.getLogger("kerykeion.ephemeris_backend.backend")
+        logger.addHandler(handler)
+        try:
+            samples = EphemerisDataFactory(
+                datetime(2020, 1, 1),
+                datetime(2020, 1, 2),
+                lat=78.2232,
+                lng=15.6267,
+                tz_str="UTC",
+                houses_system_identifier="P",
+                active_points=["Sun", "Moon"],
+            ).get_ephemeris_data()
+        finally:
+            logger.removeHandler(handler)
+            KerykeionPointModel.model_validate = original
+        self.assertGreaterEqual(handler.fallbacks, 2)
+        # Both samples, each with two bodies and twelve houses.
+        self.assertEqual(len(samples), 2)
+        self.assertEqual(len(seen), 28)
+
     def test_a_replaced_validator_runs_after_every_calculation(self):
         provider = SeriesEphe()
         validate = KerykeionPointModel.model_validate

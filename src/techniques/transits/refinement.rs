@@ -461,6 +461,15 @@ impl EstimatedProbes<'_> {
 /// for a search with about that many complete reads.
 pub type MotionProof<'a> = dyn Fn([f64; 2], usize) -> Option<crate::backend::ContinuousMotion> + 'a;
 
+/// What one probe reads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Probe {
+    /// The complete position, any part of which may fail.
+    Position,
+    /// Only the longitude: the proof covers every read left out.
+    Longitude,
+}
+
 /// Refine one bracket with the same calendar arithmetic and three probes per step.
 /// A missing probe keeps the coarse event; extension exceptions can propagate.
 ///
@@ -480,6 +489,7 @@ pub fn refine_using(
         f64,
         crate::foundation::points::AstrologicalPoint,
         crate::configuration::settings::BodyId,
+        Probe,
     ) -> Result<Option<f64>>,
 ) -> Result<Option<(String, f64)>> {
     if !matches!(
@@ -575,7 +585,7 @@ pub fn refine_using(
     // The proof covers apparent positions only; true ones keep every read.
     let proof = (factory.natal.perspective_type
         == crate::foundation::systems::Perspective::ApparentGeocentric)
-        .then(|| motion(bracket, 2 * iterations + 1))
+        .then(|| motion(bracket, iterations.saturating_mul(2).saturating_add(1)))
         .flatten()
         .and_then(|motion| motion_bounds(body, motion));
     if let Some(bounds) = proof {
@@ -587,6 +597,7 @@ pub fn refine_using(
                     bracket[0],
                     crate::foundation::points::AstrologicalPoint::Sun,
                     sun,
+                    Probe::Longitude,
                 )?
                 else {
                     return Ok(None);
@@ -597,7 +608,7 @@ pub fn refine_using(
             };
             let mut probes = EstimatedProbes {
                 reads: SmoothReads::longitudes(bounds, solar),
-                longitude: &mut |jd| position(jd, point, body),
+                longitude: &mut |jd| position(jd, point, body, Probe::Longitude),
                 orb_of: &orb_of,
             };
             // Both ends are the basis of the first estimates.
@@ -660,7 +671,7 @@ pub fn refine_using(
         }));
     }
     let mut orb_at = |date: crate::foundation::time::IsoDisplayMoment| -> Result<Option<f64>> {
-        let Some(longitude) = position(julian_day(date)?, point, body)? else {
+        let Some(longitude) = position(julian_day(date)?, point, body, Probe::Position)? else {
             return Ok(None);
         };
         orb_of(longitude)
@@ -719,21 +730,24 @@ pub(super) fn refine(
         &|range, complete_reads| backend.continuous_motion(range, complete_reads),
         &crate::analysis::aspects::AspectRuntimeSettings::default(),
         &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
-        &mut |jd, point, body| {
-            Ok(backend
-                .ecliptic_longitude(&PositionRequest {
-                    julian_day: jd,
-                    point,
-                    body,
-                    zodiac: factory.natal.zodiac_type,
-                    sidereal: factory.natal.sidereal_mode,
-                    custom_ayanamsa_t0: factory.natal.custom_ayanamsa_t0,
-                    custom_ayanamsa_ayan_t0: factory.natal.custom_ayanamsa_ayan_t0,
-                    perspective: factory.natal.perspective_type,
-                    observer: None,
-                    planetocentric_center: None,
-                })
-                .ok())
+        &mut |jd, point, body, probe| {
+            let request = PositionRequest {
+                julian_day: jd,
+                point,
+                body,
+                zodiac: factory.natal.zodiac_type,
+                sidereal: factory.natal.sidereal_mode,
+                custom_ayanamsa_t0: factory.natal.custom_ayanamsa_t0,
+                custom_ayanamsa_ayan_t0: factory.natal.custom_ayanamsa_ayan_t0,
+                perspective: factory.natal.perspective_type,
+                observer: None,
+                planetocentric_center: None,
+            };
+            let longitude = match probe {
+                Probe::Position => backend.position(&request).map(|place| place.longitude),
+                Probe::Longitude => backend.ecliptic_longitude(&request),
+            };
+            Ok(longitude.ok())
         },
     )
 }
@@ -841,6 +855,125 @@ mod tests {
             }
         }
     }
+    /// A service whose complete position fails must not be asked for less.
+    #[test]
+    fn a_probe_without_a_proof_reads_the_complete_position() {
+        #[derive(Default)]
+        struct Service {
+            proves: bool,
+            complete: std::cell::Cell<usize>,
+            narrow: std::cell::Cell<usize>,
+        }
+        impl PositionService for Service {
+            fn engine(&self) -> crate::backend::EngineId {
+                crate::backend::EngineId::Swiss
+            }
+            fn continuous_motion(
+                &self,
+                range: [f64; 2],
+                _: usize,
+            ) -> Option<crate::backend::ContinuousMotion> {
+                self.proves
+                    .then(|| crate::backend::ContinuousMotion::over(range))
+            }
+            fn position(&self, _: &PositionRequest) -> Result<crate::backend::EclipticPosition> {
+                self.complete.set(self.complete.get() + 1);
+                Err(KerykeionError::BackendFailure("no declination".into()))
+            }
+            fn ecliptic_longitude(&self, _: &PositionRequest) -> Result<f64> {
+                self.narrow.set(self.narrow.get() + 1);
+                Ok(100.0)
+            }
+        }
+        let mut natal: crate::foundation::models::Subject =
+            serde_json::from_str(include_str!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/validation/references/reference-ephemeris-series-transits/natal.json"
+            )))
+            .unwrap();
+        natal.perspective_type = crate::foundation::systems::Perspective::ApparentGeocentric;
+        natal.sun.as_mut().unwrap().abs_pos = 100.0;
+        let factory = TransitsFactory::new(natal, vec![], Default::default()).unwrap();
+        for proves in [false, true] {
+            let service = Service {
+                proves,
+                ..Default::default()
+            };
+            let names = ["Sun", "Sun", "conjunction"];
+            let refined = refine(&factory, &service, names, ["2000-01-01", "2000-01-03"], 1);
+            assert_eq!(refined.unwrap().is_some(), proves);
+            assert_eq!(service.narrow.get() > 0, proves);
+            assert_eq!(service.complete.get(), usize::from(!proves));
+        }
+
+        // The estimated work is only a hint, so it never overflows.
+        let mut calls = 0;
+        let refined = factory.refine_with(
+            ["Sun", "Sun", "conjunction"],
+            ["2000-01-01", "2000-01-03"],
+            usize::MAX,
+            &Default::default(),
+            &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
+            &mut |_, _, _| {
+                calls += 1;
+                Ok(None)
+            },
+        );
+        assert_eq!((refined.unwrap(), calls), (None, 1));
+    }
+    /// A recorded refinement performs the operations of complete positions.
+    #[cfg(feature = "libephemeris")]
+    #[test]
+    fn a_recorded_refinement_reads_complete_positions() {
+        use libephemeris_core::trace::capture_events;
+        let backend = crate::backend::libephemeris::LibEphemerisBackend::with_default_leb_file_in(
+            None,
+            Some("leb"),
+            "/synthetic-only/bundled-data".into(),
+        )
+        .unwrap();
+        let natal: crate::foundation::models::Subject =
+            serde_json::from_str(include_str!(concat!(
+                env!("CARGO_MANIFEST_DIR"),
+                "/validation/references/reference-ephemeris-series-transits/natal.json"
+            )))
+            .unwrap();
+        let factory = TransitsFactory::new(natal, vec![], Default::default()).unwrap();
+        let (names, dates) = (["Mars", "Sun", "conjunction"], ["2020-01-01", "2020-01-06"]);
+        let natal = factory.natal();
+        // Both start from the same retained resources.
+        refine(&factory, &backend, names, dates, 3).unwrap();
+        let (refined, events) = capture_events(|| refine(&factory, &backend, names, dates, 3));
+        let (expected, complete_events) = capture_events(|| {
+            factory.refine_with(
+                names,
+                dates,
+                3,
+                &Default::default(),
+                &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
+                &mut |julian_day, point, body| {
+                    let request = PositionRequest {
+                        julian_day,
+                        point,
+                        body,
+                        zodiac: natal.zodiac_type,
+                        sidereal: natal.sidereal_mode,
+                        custom_ayanamsa_t0: None,
+                        custom_ayanamsa_ayan_t0: None,
+                        perspective: natal.perspective_type,
+                        observer: None,
+                        planetocentric_center: None,
+                    };
+                    backend
+                        .position(&request)
+                        .map(|place| Some(place.longitude))
+                },
+            )
+        });
+        assert_eq!(refined.unwrap(), expected.unwrap());
+        assert!(!events.is_empty());
+        assert_eq!(events, complete_events);
+    }
     /// Every planet over two years, so that Mercury and Venus also pass behind
     /// and in front of the Sun, where no estimate exists.
     #[cfg(feature = "libephemeris")]
@@ -896,7 +1029,7 @@ mod tests {
                         motion,
                         &Default::default(),
                         &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
-                        &mut |julian_day, point, body| {
+                        &mut |julian_day, point, body, _| {
                             *reads += 1;
                             let request = PositionRequest {
                                 julian_day,
@@ -933,7 +1066,7 @@ mod tests {
             &|_, _| panic!("a true position has no proof"),
             &Default::default(),
             &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
-            &mut |_, _, _| Ok(Some(0.0)),
+            &mut |_, _, _, _| Ok(Some(0.0)),
         );
         assert!(refined.unwrap().is_some());
     }

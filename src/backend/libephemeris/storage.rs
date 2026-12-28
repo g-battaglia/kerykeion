@@ -72,7 +72,13 @@ impl StorageMode {
     /// Policy of a new owner. It is resolved once: a later change of the
     /// environment does not reach the reopening of the same selection.
     pub(super) fn selected() -> Self {
-        if copies_selected_files() {
+        Self::for_reader(std::env::var(LEB_READER_ENV).ok().as_deref())
+    }
+
+    /// The same policy for an injected value of [`LEB_READER_ENV`]. Windows
+    /// cannot replace a file that is open, so it always copies.
+    pub(super) fn for_reader(reader: Option<&str>) -> Self {
+        if !cfg!(unix) || reader.is_some_and(|reader| reader.trim() == "owned") {
             Self::Owned
         } else {
             Self::Automatic
@@ -143,13 +149,14 @@ impl StorageMode {
     }
 }
 
-/// Whether the platform or the environment asks for whole-file copies.
-///
-/// `LIBEPHEMERIS_LEB_READER=owned` serves files that may be rewritten in place.
-/// Windows cannot replace a file that is open, so it always copies.
+/// Environment variable of the file reader: `owned` serves files that may be
+/// rewritten in place.
+pub(super) const LEB_READER_ENV: &str = "LIBEPHEMERIS_LEB_READER";
+
+/// Whether the platform or the process environment asks for whole-file copies.
+#[cfg(test)]
 pub(super) fn copies_selected_files() -> bool {
-    !cfg!(unix)
-        || std::env::var("LIBEPHEMERIS_LEB_READER").is_ok_and(|reader| reader.trim() == "owned")
+    matches!(StorageMode::selected(), StorageMode::Owned)
 }
 
 /// Open a selected file without copying it to memory, or `None` when the
@@ -369,6 +376,78 @@ mod tests {
             // The immutable release mode keeps its limits.
             let indexed = LebFile::open_indexed(&path, IndexedLimits::default()).unwrap();
             assert_eq!(indexed.eval_body_any(2, 1.25).is_ok(), admitted);
+        }
+        std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    /// Touching a file is a change too: blocks read later may belong to new bytes.
+    #[cfg(unix)]
+    #[test]
+    fn a_touched_file_is_refused_until_it_is_opened_again() {
+        let path = std::env::temp_dir().join(format!("kerykeion-touched-{}", std::process::id()));
+        for storage in [StorageMode::Owned, StorageMode::Automatic] {
+            std::fs::write(&path, zero_image(8, &[])).unwrap();
+            let mut backend = LibEphemerisBackend::from_selection(
+                LebSourceSelection::File(path.clone()),
+                LebValidationPolicy::default(),
+                storage,
+            )
+            .unwrap();
+            let read = |backend: &LibEphemerisBackend| {
+                backend.retained_images()[0].eval_body_any(2, 1.25).is_ok()
+            };
+            assert!(read(&backend));
+            let touched = std::time::SystemTime::now() + std::time::Duration::from_secs(10);
+            std::fs::File::options()
+                .write(true)
+                .open(&path)
+                .and_then(|file| file.set_modified(touched))
+                .unwrap();
+            backend.release_data_cache();
+            assert_eq!(read(&backend), matches!(storage, StorageMode::Owned));
+            backend.close();
+            backend.reopen().unwrap();
+            assert!(read(&backend));
+        }
+        std::fs::remove_file(path).unwrap();
+    }
+
+    #[test]
+    fn an_injected_environment_selects_the_reader_alone() {
+        for (reader, copies) in [
+            (None, false),
+            (Some("indexed"), false),
+            (Some(" owned "), true),
+        ] {
+            let storage = StorageMode::for_reader(reader);
+            assert_eq!(
+                matches!(storage, StorageMode::Owned),
+                copies || !cfg!(unix),
+                "{reader:?}"
+            );
+        }
+        // The constructors take it from there, whatever the process has set.
+        let directory =
+            std::env::temp_dir().join(format!("kerykeion-reader-{}", std::process::id()));
+        std::fs::create_dir_all(directory.join("leb")).unwrap();
+        for group in ["core", "asteroids", "exotics", "apogee"] {
+            let file = directory.join(format!("leb/base_{group}.leb2"));
+            std::fs::write(file, zero_image(8, &[])).unwrap();
+        }
+        for (reader, copies) in [("indexed", !cfg!(unix)), ("owned", true)] {
+            let env = crate::backend::libephemeris::LebDiscoveryEnv {
+                data_dir: Some(directory.to_string_lossy().into_owned()),
+                precision: Some("base".into()),
+                leb_reader: Some(reader.into()),
+                ..Default::default()
+            };
+            for discover in [
+                LibEphemerisBackend::with_discovered_setup_in,
+                LibEphemerisBackend::with_discovered_cumulative_setup_in,
+            ] {
+                let backend = discover(Default::default(), &env).unwrap();
+                assert_eq!(backend.memory_usage().0 > 0, copies, "{reader}");
+            }
         }
         std::fs::remove_dir_all(directory).unwrap();
     }
