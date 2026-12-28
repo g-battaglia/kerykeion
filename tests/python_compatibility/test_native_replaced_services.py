@@ -13,6 +13,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_differential_ephemeris_data import SeriesEphe, series_provider
 
+from pydantic import create_model, field_validator
+
 from kerykeion import (
     AspectsFactory,
     AstrologicalSubjectFactory,
@@ -22,6 +24,7 @@ from kerykeion import (
     PlanetaryHoursFactory,
     SignIngressFactory,
     SolarArcFactory,
+    TransitsTimeRangeFactory,
 )
 from kerykeion.ephemeris_backend.backend import ephe, ephemeris_trace
 from kerykeion.moon_phase_details.utils import compute_lunar_phase_jd
@@ -119,6 +122,96 @@ except RuntimeError as error:
 
         with patch.object(settings_models, "KerykeionLanguageModel", translated):
             self.assertEqual(ChartDrawer(chart).language_settings["info"], "Translated")
+
+    def test_labels_follow_every_change_of_the_model(self):
+        chart = ChartDataFactory.create_natal_chart_data(natal())
+        installed = settings_models.KerykeionLanguageModel
+
+        def label():
+            return ChartDrawer(chart).language_settings["info"]
+
+        self.assertEqual(label(), "Info")
+        with patch.object(installed, "info", property(lambda _self: "Override"), create=True):
+            self.assertEqual(label(), "Override")
+
+        @field_validator("info", mode="before")
+        def translate(_value):
+            return title
+
+        # Same name and module as the installed model.
+        translated = create_model(
+            "KerykeionLanguageModel", __base__=installed, __module__=installed.__module__,
+            __validators__={"translate": translate})
+        labels = []
+        with patch.object(settings_models, "KerykeionLanguageModel", translated):
+            for title in ("First", "Second"):
+                labels.append(label())
+        self.assertEqual(labels, ["First", "Second"])
+
+    def test_a_validator_installed_during_validation_applies_to_the_next_record(self):
+        core_validator = AspectModel.__pydantic_validator__
+        calls = []
+
+        class Installing:
+            def validate_python(self, *args, **options):
+                calls.append(1)
+
+                def refuse(_cls, *_args, **_options):
+                    raise RuntimeError("second validator called")
+
+                AspectModel.model_validate = classmethod(refuse)
+                return core_validator.validate_python(*args, **options)
+
+        subject = AstrologicalSubjectFactory.from_birth_data(
+            "Probe", 1990, 6, 15, 14, 30, lng=12.5, lat=41.9, tz_str="Europe/Rome", online=False)
+        self.assertNotIn("model_validate", vars(AspectModel))
+        try:
+            with patch.object(AspectModel, "__pydantic_validator__", Installing()):
+                with self.assertRaisesRegex(RuntimeError, "second validator called"):
+                    AspectsFactory.single_chart_aspects(subject)
+        finally:
+            del AspectModel.model_validate
+        self.assertEqual(calls, [1])
+
+    def test_a_replaced_core_validator_runs_after_every_calculation(self):
+        provider = SeriesEphe()
+        core_validator = KerykeionPointModel.__pydantic_validator__
+
+        class Refusing:
+            def validate_python(self, *args, **options):
+                provider.fail = True
+                return core_validator.validate_python(*args, **options)
+
+        with series_provider(provider):
+            factory = EphemerisDataFactory(
+                datetime(2000, 1, 1), datetime(2000, 1, 2), active_points=["Sun", "Moon"])
+            with patch.object(KerykeionPointModel, "__pydantic_validator__", Refusing()):
+                self.assertEqual(len(factory.get_ephemeris_data()), 2)
+
+    def test_refinement_in_another_frame_reads_every_probe(self):
+        points = ["Sun", "Moon", "Mercury", "Mars"]
+        place = {"lng": 12.5, "lat": 41.9, "tz_str": "Europe/Rome", "active_points": points}
+
+        def events(perspective):
+            subject = AstrologicalSubjectFactory.from_birth_data(
+                "Probe", 1990, 6, 15, 14, 30, online=False, perspective_type=perspective, **place)
+            series = EphemerisDataFactory(
+                datetime(2026, 1, 1), datetime(2026, 1, 31), perspective_type=perspective, **place)
+            factory = TransitsTimeRangeFactory(
+                subject, series.get_ephemeris_data_as_astrological_subjects(), active_points=points)
+            return factory.get_transit_events(refine_exact_moments=True).events
+
+        for perspective, mask in [
+            ("True Geocentric", ephe.FLG_SWIEPH),
+            ("Apparent Geocentric", ephe.FLG_SWIEPH | ephe.FLG_HELCTR),
+            ("Apparent Geocentric", ephe.FLG_SWIEPH | ephe.FLG_EQUATORIAL),
+        ]:
+            with self.subTest(perspective=perspective, mask=mask):
+                with patch.object(ephe, "FLG_SWIEPH", mask):
+                    found = events(perspective)
+                    with patch.object(ephe, "calc_ut", side_effect=ephe.calc_ut):
+                        self.assertEqual(found, events(perspective))
+                self.assertGreater(len(found), 5)
 
     def test_a_validator_is_looked_up_only_for_records_and_for_each_of_them(self):
         class Refusal:

@@ -297,22 +297,28 @@ pub(crate) fn validate_registered_model<'py>(
     class.call_method1(pyo3::intern!(class.py(), "model_validate"), (fields,))
 }
 
-/// Whether `class` is the installed declaration `module.name`, built and
-/// validated by Pydantic alone. A subclass, another class published under the
-/// same name, or a replaced constructor or validator can run caller code.
+/// Whether `class` is one of the installed declarations, built and validated by
+/// Pydantic alone. A subclass, another class published under the same name, or a
+/// replaced constructor or validator can run caller code.
 ///
 /// Only the namespaces of the classes are read, so that a replaced attribute is
 /// recognized without running it.
-pub(crate) fn is_installed_model(
-    class: &Bound<'_, PyAny>,
-    module: &str,
-    name: &str,
-) -> PyResult<bool> {
+pub(crate) fn is_installed_model(class: &Bound<'_, PyAny>) -> PyResult<bool> {
     let py = class.py();
     let Ok(class) = class.cast::<PyType>() else {
         return Ok(false);
     };
-    if class.module()? != module || class.qualname()? != name {
+    if !model_schemas(py)?
+        .by_type
+        .contains_key(&(class.as_ptr() as usize))
+    {
+        return Ok(false);
+    }
+    let validator = class
+        .getattr(pyo3::intern!(py, "__dict__"))?
+        .get_item(pyo3::intern!(py, "__pydantic_validator__"))?;
+    let core = py.import("pydantic_core")?;
+    if !validator.is_exact_instance(&core.getattr("SchemaValidator")?) {
         return Ok(false);
     }
     let base = py.import("pydantic")?.getattr("BaseModel")?;
@@ -353,61 +359,23 @@ fn is_library_attribute(entry: &Bound<'_, PyAny>) -> PyResult<bool> {
 
 /// The same rule for one of the output models that results are built with.
 pub(crate) fn is_installed_output(py: Python<'_>, name: &str) -> PyResult<bool> {
-    is_installed_model(&model_class(py, name)?, "kerykeion.schemas.models", name)
+    is_installed_model(&model_class(py, name)?)
 }
 
-/// Validates a list of records with one public model.
+/// Convert and validate a list of records with one public model.
 ///
-/// The model is looked up for the first record, so an empty list reads nothing.
-/// The method of the installed declaration is then reused. Another declaration
-/// can change itself while it validates, so it is looked up for every record.
-pub(crate) struct ModelValidator<'py> {
+/// Its validator is looked up again for every record, because validating one can
+/// replace it for the next. An empty list looks up nothing.
+pub(crate) fn validate_list<'py, 'value, T: Serialize + 'value>(
     py: Python<'py>,
-    name: &'static str,
-    /// Method of the installed model, once the first record was requested.
-    installed: std::cell::OnceCell<Option<Bound<'py, PyAny>>>,
-}
-
-impl<'py> ModelValidator<'py> {
-    pub(crate) fn new(py: Python<'py>, name: &'static str) -> Self {
-        Self {
-            py,
-            name,
-            installed: std::cell::OnceCell::new(),
-        }
-    }
-
-    /// Validate already converted fields with the canonical declaration.
-    pub(crate) fn validate(&self, fields: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
-        let installed = match self.installed.get() {
-            Some(installed) => installed,
-            None => {
-                let method = if is_installed_output(self.py, self.name)? {
-                    let class = model_class(self.py, self.name)?;
-                    Some(class.getattr(pyo3::intern!(self.py, "model_validate"))?)
-                } else {
-                    None
-                };
-                self.installed.get_or_init(|| method)
-            }
-        };
-        match installed {
-            Some(method) => method.call1((fields,)),
-            None => validate_fields(self.py, self.name, fields),
-        }
-    }
-
-    /// Convert and validate every record in its native order.
-    pub(crate) fn list<'value, T: Serialize + 'value>(
-        &self,
-        values: impl IntoIterator<Item = &'value T>,
-    ) -> PyResult<Bound<'py, PyList>> {
-        let models = values
-            .into_iter()
-            .map(|value| self.validate(&project(self.py, value)?))
-            .collect::<PyResult<Vec<_>>>()?;
-        PyList::new(self.py, models)
-    }
+    name: &str,
+    records: impl IntoIterator<Item = &'value T>,
+) -> PyResult<Bound<'py, PyList>> {
+    let models = records
+        .into_iter()
+        .map(|record| validate_fields(py, name, &project(py, record)?))
+        .collect::<PyResult<Vec<_>>>()?;
+    PyList::new(py, models)
 }
 
 /// Construct a public model from already typed public field objects.

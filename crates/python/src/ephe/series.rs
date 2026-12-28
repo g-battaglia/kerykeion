@@ -1,12 +1,11 @@
 //! Typed public series configuration, shared subject execution and output models.
 use crate::convert::{
-    ModelValidator,
     birth::BirthArguments,
     callback_error, core_error,
     ephe::CapturedEphe,
     models::{is_installed_model, is_installed_output, project},
     subject::{point_fields, subject_model},
-    validate_model,
+    validate_fields, validate_model,
 };
 use chrono::{DateTime, Datelike, Timelike, Utc};
 use kerykeion_core::{
@@ -358,13 +357,12 @@ fn points<'py, 'point>(
     py: Python<'py>,
     values: impl IntoIterator<Item = &'point ChartPoint>,
 ) -> PyResult<Bound<'py, PyList>> {
-    let validator = ModelValidator::new(py, "KerykeionPointModel");
     let models = values
         .into_iter()
         .map(|value| {
             let fields = project(py, value)?.cast_into::<PyDict>()?;
             point_fields(&fields)?;
-            validator.validate(fields.as_any())
+            validate_fields(py, "KerykeionPointModel", fields.as_any())
         })
         .collect::<PyResult<Vec<_>>>()?;
     PyList::new(py, models)
@@ -389,11 +387,7 @@ fn ephemeris_series_data<'py>(
             }
         }
         match &result_type {
-            Some(model) => is_installed_model(
-                model.as_any(),
-                "kerykeion.schemas.models",
-                "EphemerisDictModel",
-            ),
+            Some(model) => is_installed_model(model.as_any()),
             None => Ok(true),
         }
     };

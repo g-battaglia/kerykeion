@@ -281,8 +281,9 @@ impl LibEphemerisBackend {
 mod tests {
     use super::*;
 
-    /// A valid LEB2 v1 image of zero coefficients, with one frame per body.
-    fn zero_image(segments: u32) -> Vec<u8> {
+    /// A valid LEB2 v1 image of zero coefficients. The compressed data of each
+    /// body is one zstd frame, then the `following` bytes.
+    fn zero_image(segments: u32, following: &[u8]) -> Vec<u8> {
         const BODIES: [i32; 3] = [0, 2, 14];
         const HEADER_AND_SECTIONS: usize = 64 + 2 * 24;
         const ENTRY_BYTES: usize = 68;
@@ -299,6 +300,7 @@ mod tests {
             frame.extend(&header.to_le_bytes()[..3]);
             frame.push(0);
         }
+        frame.extend(following);
         let entries = BODIES.len() * ENTRY_BYTES;
         let blocks = HEADER_AND_SECTIONS + entries;
         let mut image = b"LEB2".to_vec();
@@ -341,14 +343,21 @@ mod tests {
     }
 
     #[test]
-    fn selected_file_with_large_frames_is_read_whole() {
+    fn selected_file_above_the_reader_limits_is_read_whole() {
         let directory =
             std::env::temp_dir().join(format!("kerykeion-large-frames-{}", std::process::id()));
         std::fs::create_dir_all(&directory).unwrap();
-        // The indexed reader admits 8 MiB; the second file has frames of 9 MiB.
-        for (segments, admitted) in [(8, true), (24_576, false)] {
-            let path = directory.join(format!("{segments}.leb2"));
-            std::fs::write(&path, zero_image(segments)).unwrap();
+        // A second frame without output, whose window is 16 MiB.
+        const WIDE_WINDOW: [u8; 9] = [0x28, 0xb5, 0x2f, 0xfd, 0, 14 << 3, 1, 0, 0];
+        // The indexed reader admits frames and windows of 8 MiB; the last file
+        // has frames of 9 MiB.
+        for (name, segments, following, admitted) in [
+            ("ordinary", 8, &[][..], true),
+            ("wide-window", 8, &WIDE_WINDOW[..], false),
+            ("large-frames", 24_576, &[][..], false),
+        ] {
+            let path = directory.join(name);
+            std::fs::write(&path, zero_image(segments, following)).unwrap();
             let (image, _) = StorageMode::Automatic
                 .load(&path, &LebValidationPolicy::default())
                 .unwrap();
@@ -372,7 +381,7 @@ mod tests {
         let path = directory.join("selected.leb2");
         for storage in [StorageMode::Owned, StorageMode::Automatic] {
             let copies = matches!(storage, StorageMode::Owned);
-            std::fs::write(&path, zero_image(8)).unwrap();
+            std::fs::write(&path, zero_image(8, &[])).unwrap();
             let mut backend = LibEphemerisBackend::from_selection(
                 LebSourceSelection::File(path.clone()),
                 LebValidationPolicy::default(),
@@ -384,7 +393,7 @@ mod tests {
                 backend.close();
                 // An atomic replacement is a new file at the same path.
                 let replacement = directory.join("replacement");
-                std::fs::write(&replacement, zero_image(8)).unwrap();
+                std::fs::write(&replacement, zero_image(8, &[])).unwrap();
                 std::fs::rename(&replacement, &path).unwrap();
                 backend.reopen().unwrap();
             }

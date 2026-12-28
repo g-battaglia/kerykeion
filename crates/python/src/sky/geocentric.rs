@@ -16,7 +16,7 @@ const FLG_SPEED: i32 = 256;
 const FLG_SIDEREAL: i32 = 65_536;
 
 /// Whether `flags` request apparent geocentric ecliptic longitudes.
-pub(in crate::sky) fn is_geocentric_longitude(flags: i32) -> bool {
+pub(crate) fn is_geocentric_longitude(flags: i32) -> bool {
     flags & !(FLG_SIDEREAL | FLG_SPEED) == FLG_SWIEPH
 }
 

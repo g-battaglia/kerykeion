@@ -58,7 +58,7 @@ libc = "0.2"
 # Unreleased engine revision, named here so path and Git consumers resolve it
 # too. Replace it with the published version before a release: the release
 # preparation refuses a Git source.
-libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "9af3eef70700b4d42eb7541660e60c1e7e748f8e", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
+libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "22a891cb60115499a88b79748631d9d784c61bf4", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
 sha2 = { version = "0.11", optional = true }
 tz-rs = "0.7"
 bigdecimal = "=0.4.11"

@@ -1,8 +1,8 @@
 //! Public transit input snapshots and canonical result construction.
 use crate::convert::{
-    ModelValidator, callback_error, core_error, ephe::CapturedEphe, extract_model, models::project,
-    validate_fields,
+    callback_error, core_error, ephe::CapturedEphe, extract_model, models::project, validate_fields,
 };
+use crate::sky::geocentric::is_geocentric_longitude;
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::{
     Result,
@@ -14,6 +14,7 @@ use pyo3::{
     prelude::*,
     types::{PyBool, PyDict, PyFloat, PyInt, PyList},
 };
+use std::cell::RefCell;
 
 fn log(py: Python<'_>, level: TransitLogLevel, message: &str) -> PyResult<()> {
     py.import("logging")?
@@ -296,7 +297,6 @@ fn transits_moments<'py>(
         .transit_moments_with(false, &runtime)
         .map_err(|e| core_error(py, e))?;
     let moments = PyList::empty(py);
-    let validator = ModelValidator::new(py, "TransitMomentModel");
     for (index, moment) in result.transits.iter().enumerate() {
         let fields = PyDict::new(py);
         fields.set_item("date", &moment.date)?;
@@ -312,7 +312,7 @@ fn transits_moments<'py>(
                 py.None().into_bound(py)
             },
         )?;
-        moments.append(validator.validate(fields.as_any())?)?;
+        moments.append(validate_fields(py, "TransitMomentModel", fields.as_any())?)?;
     }
     let fields = PyDict::new(py);
     fields.set_item("dates", result.dates)?;
@@ -357,14 +357,33 @@ fn refined(
         perspective_type: Some(natal.perspective_type.as_str().into()),
         topo: None,
     };
-    let mut positions = None;
-    // Replaced callables may answer anything, so they receive every probe.
-    let is_native = ephe.original("calc_ut") && ephe.original("difdeg2n");
+    // Opening the scope selects the data, so the proof is requested only then.
+    let positions = RefCell::new(None);
+    let refused = RefCell::new(None);
+    let open = || -> PyResult<()> {
+        if positions.borrow().is_none() {
+            let scope = ephe.positions(flags, configuration.clone())?;
+            positions.replace(Some(scope));
+        }
+        Ok(())
+    };
+    // Replaced callables may answer anything, so they receive every probe. So do
+    // frames other than the measured one, selected through the public constants.
+    let is_native =
+        ephe.original("calc_ut") && ephe.original("difdeg2n") && is_geocentric_longitude(flags);
     let calculation = input.refine_with_motion(
         &|range, complete_reads| {
-            is_native
-                .then(|| ephe.continuous_motion(range, complete_reads))
-                .flatten()
+            if !is_native {
+                return None;
+            }
+            match open() {
+                Ok(()) => ephe.continuous_motion(range, complete_reads),
+                Err(error) => {
+                    // The first probe reports it.
+                    refused.replace(Some(error));
+                    None
+                }
+            }
         },
         names,
         dates,
@@ -382,20 +401,19 @@ fn refined(
             }
         },
         &mut |jd, _point, body| {
-            if positions.is_none() {
-                match ephe.positions(flags, configuration.clone()) {
-                    Ok(scope) => positions = Some(scope),
-                    Err(error)
-                        if error.is_instance_of::<pyo3::exceptions::PyOSError>(py)
-                            || error.is_instance_of::<pyo3::exceptions::PyValueError>(py) =>
-                    {
-                        return Ok(None);
-                    }
-                    Err(error) => return Err(callback_error(error)),
+            match refused.take().map_or_else(open, Err) {
+                Ok(()) => {}
+                Err(error)
+                    if error.is_instance_of::<pyo3::exceptions::PyOSError>(py)
+                        || error.is_instance_of::<pyo3::exceptions::PyValueError>(py) =>
+                {
+                    return Ok(None);
                 }
+                Err(error) => return Err(callback_error(error)),
             }
             let result = (|| -> PyResult<f64> {
                 let (words, _) = positions
+                    .borrow()
                     .as_ref()
                     .expect("prepared probe scope")
                     .calc_ut(jd, body.0)?;
@@ -413,7 +431,9 @@ fn refined(
     let calculation = calculation.map_err(|error| core_error(py, error));
     match (
         calculation,
-        positions.map_or(Ok(()), |positions| positions.finish()),
+        positions
+            .into_inner()
+            .map_or(Ok(()), |positions| positions.finish()),
     ) {
         (Ok(value), Ok(())) => Ok(value),
         (Err(error), Ok(())) => Err(callback_error(error)),
@@ -514,7 +534,6 @@ fn transits_events<'py>(
         )
         .map_err(|e| core_error(py, e))?;
     let fields = PyDict::new(py);
-    let validator = ModelValidator::new(py, "TransitEventModel");
     fields.set_item(
         "events",
         PyList::new(
@@ -529,7 +548,7 @@ fn transits_events<'py>(
                             fields.set_item(name, py.None())?;
                         }
                     }
-                    validator.validate(fields.as_any())
+                    validate_fields(py, "TransitEventModel", fields.as_any())
                 })
                 .collect::<PyResult<Vec<_>>>()?,
         )?,

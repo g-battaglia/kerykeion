@@ -572,7 +572,12 @@ pub fn refine_using(
             .map(|angle| (angle.abs() - f64::from(setting.degree)).abs()))
     };
     let bracket = [julian_day(left)?, julian_day(right)?];
-    let proof = motion(bracket, 2 * iterations + 1).and_then(|motion| motion_bounds(body, motion));
+    // The proof covers apparent positions only; true ones keep every read.
+    let proof = (factory.natal.perspective_type
+        == crate::foundation::systems::Perspective::ApparentGeocentric)
+        .then(|| motion(bracket, 2 * iterations + 1))
+        .flatten()
+        .and_then(|motion| motion_bounds(body, motion));
     if let Some(bounds) = proof {
         let (mut left, mut right) = (left, right);
         let mut search = || -> Result<Option<(_, f64)>> {
@@ -917,5 +922,19 @@ mod tests {
             proved_reads * 3 < complete_reads,
             "{proved_reads} {complete_reads}"
         );
+        // The proof is about apparent positions, so true ones never request it.
+        natal.perspective_type = crate::foundation::systems::Perspective::TrueGeocentric;
+        let factory = TransitsFactory::new(natal, vec![], Default::default()).unwrap();
+        let refined = refine_using(
+            &factory,
+            ["Mars", "Sun", "conjunction"],
+            ["2020-01-01", "2020-01-06"],
+            21,
+            &|_, _| panic!("a true position has no proof"),
+            &Default::default(),
+            &|one, two| Ok(Some(crate::analysis::aspects::difdeg2n(one, two))),
+            &mut |_, _, _| Ok(Some(0.0)),
+        );
+        assert!(refined.unwrap().is_some());
     }
 }

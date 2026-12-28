@@ -39,11 +39,13 @@ impl LibEphemerisBackend {
     /// On Unix the file is read by blocks and must not be rewritten in place.
     /// It is copied whole to memory instead on Windows, when
     /// `LIBEPHEMERIS_LEB_READER=owned`, when it cannot be opened by blocks and
-    /// when its frames exceed the reader's limits. Reopening keeps the reader.
+    /// when its frames exceed the reader's limits. Reopening keeps the selection
+    /// made from the platform and the environment, and checks the new file again.
     /// Construction calculates no digest: compatible structure is not verified
     /// byte identity or numerical accuracy. Long searches may hash the file once.
     /// Request contexts share the image and bounded coefficient cache
-    /// (initially 1 MiB per image). Compressed blocks are decoded as needed;
+    /// (initially 3 MiB for a file read by blocks, 1 MiB for a copied one and
+    /// 512 KiB for the bundled image). Compressed blocks are decoded as needed;
     /// successful construction does not establish body/date coverage.
     ///
     /// # Errors

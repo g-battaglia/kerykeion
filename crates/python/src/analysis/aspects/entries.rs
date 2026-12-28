@@ -1,7 +1,7 @@
 //! Typed public aspect factory boundaries and canonical result construction.
 
 use crate::convert::ephe::CapturedEphe;
-use crate::convert::{ModelValidator, callback_error, core_error, extract_model, validate_fields};
+use crate::convert::{callback_error, core_error, extract_model, validate_fields, validate_list};
 use kerykeion_core::analysis::aspects::{
     self, ActiveAspectConfig, Aspect, AspectFrame, AspectOptions, AspectPointField,
     AspectPointInput, AspectRuntimeSettings, AspectSetting, AspectSubjectInput,
@@ -147,7 +147,7 @@ pub(crate) fn aspect_models<'py>(
     py: Python<'py>,
     aspects: &[Aspect],
 ) -> PyResult<Bound<'py, PyList>> {
-    ModelValidator::new(py, "AspectModel").list(aspects)
+    validate_list(py, "AspectModel", aspects)
 }
 
 #[derive(pyo3::FromPyObject)]

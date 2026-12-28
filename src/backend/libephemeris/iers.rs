@@ -80,7 +80,7 @@ impl LibEphemerisBackend {
     /// truncating a live file. For mutable files, use [`Self::with_cumulative_leb_and_iers`],
     /// whose strict manifest keeps the whole authenticated bytes in memory.
     ///
-    /// Each image has a 1 MiB decoded cache ceiling, 8 MiB metadata and 64 MiB
+    /// Each image has a 3 MiB decoded cache ceiling, 8 MiB metadata and 64 MiB
     /// working budgets. Compressed ranges are limited to 4 MiB, decoded frames
     /// and decoder windows to 8 MiB. These are not total process memory limits.
     /// Lazy block errors surface during evaluation. Reopen repeats admission.

@@ -225,7 +225,7 @@ impl LebPreparation {
 }
 
 /// Identifies the pinned dependency; this is not a numerical certification.
-pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@9af3eef70700b4d42eb7541660e60c1e7e748f8e";
+pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@22a891cb60115499a88b79748631d9d784c61bf4";
 
 /// Live fixed-star catalog over the pinned engine table (no bound image needed).
 pub use catalog::{
@@ -981,7 +981,8 @@ impl LibEphemerisBackend {
 
     /// Set the retained decoded-coefficient cap per image.
     ///
-    /// Explicit file and directory bindings start with a 1 MiB cap per image.
+    /// An image starts with a cap of 3 MiB when it is read by blocks, 1 MiB when
+    /// it was copied to memory and 512 KiB when it is the bundled one.
     /// Native discovery uses the configured SDK reader budget until overridden.
     /// Indexed images still share the retention ceiling of their SDK domain.
     ///
