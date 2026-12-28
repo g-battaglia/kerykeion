@@ -12,7 +12,7 @@ The application reference is Kerykeion 6.1.1 at
 `6ed3438f9ac9bb5b3bef1d3e1386923b3caef292`. Numerical comparisons use the same
 selected engine and configuration on both sides. The default adapter pins
 `libephemeris-core` 2.0.0 at packaged revision
-`e199a7eff02c3bd0f2e8c354a39b7e99b7824b57`. The default build enables `bundled-data`,
+`9af3eef70700b4d42eb7541660e60c1e7e748f8e`. The default build enables `bundled-data`,
 `nbody` and `analytical`. With no mode override, supported planetary positions
 try LEB, local JPL and then DE441-H1. Other calculations, including fixed-star
 and planetocentric places, keep the sealed LEB path. Explicitly setting

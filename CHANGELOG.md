@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged. A replaced `ephe` function, output model or custom backend keeps its complete call sequence.
-- Searches leave out a read only when LibEphemeris proves that it cannot fail: over published LEB files, inside their coverage and while no trace records the calls. Other files, custom backends and recorded calls keep the complete search, so a failed read is always reported and never repeated.
+- Searches leave out a read only when LibEphemeris proves that it cannot fail: over published LEB files, inside their coverage, with reader limits at least as wide as the defaults and while no trace records the calls. Other files, tighter limits, custom backends and recorded calls keep the complete search, so a failed read is always reported and never repeated.
 - Reuse the opened ephemeris files between requests in `auto` mode. SPK files in the current directory are no longer loaded implicitly: select them explicitly.
 - Build SVG charts, text reports and AI context with fewer passes and copies. The output is byte-identical.
 - Lower peak memory: installed LEB files keep at most 3 MiB of decoded coefficients per file, bundled data 512 KiB, and Python series hold one native sample at a time.

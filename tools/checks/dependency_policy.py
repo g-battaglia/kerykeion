@@ -48,7 +48,7 @@ REGISTRY_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"
 # Reviewed engine revision that no registry release contains yet. Development
 # checks accept exactly this commit; release preparation refuses it. Restore
 # REGISTRY_SOURCE here together with the published version in both manifests.
-ENGINE_REVISION = "e199a7eff02c3bd0f2e8c354a39b7e99b7824b57"
+ENGINE_REVISION = "9af3eef70700b4d42eb7541660e60c1e7e748f8e"
 ENGINE_SOURCE = (
     f"git+https://github.com/g-battaglia/libephemeris?rev={ENGINE_REVISION}#{ENGINE_REVISION}")
 LIBEPHEMERIS_PACKAGES = [

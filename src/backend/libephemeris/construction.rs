@@ -187,7 +187,6 @@ impl LibEphemerisBackend {
             validation,
             // Each image keeps the default of its own storage.
             decoded_cache_budget: None,
-            unproved_reads: Default::default(),
             storage,
             raw_sidereal: None,
             raw_topo: None,

@@ -5,19 +5,15 @@ use crate::backend::ContinuousMotion;
 use crate::backend::diagnostics::LebCalculationMode;
 use libephemeris_core::constants::{EARTH, PLUTO, SUN};
 use libephemeris_core::leb::LebFile;
-use std::sync::atomic::Ordering;
 
 /// More than the clocks, the light time and the sampling of rates move a read.
 const MARGIN_DAYS: f64 = 2.0;
 
-/// File bytes that are hashed in less time than one complete read.
-const HASHED_BYTES_PER_READ: usize = 32 * 1024;
-
 /// Prove the motion of the Sun, the Moon and the planets over `range`.
 ///
-/// Published files are complete, so their coverage implies that every read
-/// succeeds; another file may fail at any instant. A file that was not hashed yet
-/// is hashed only once the searches of this owner asked for more work than that.
+/// The coverage of a body implies that every read succeeds only for a published
+/// file within its reader limits; see [`LebFile::serves_every_read`]. Another
+/// file may fail at any instant.
 pub(super) fn prove(
     backend: &LibEphemerisBackend,
     range: [f64; 2],
@@ -27,10 +23,6 @@ pub(super) fn prove(
     if !ordered || backend.iers.is_some() || libephemeris_core::trace::records_operations() {
         return None;
     }
-    let requested_reads = backend
-        .unproved_reads
-        .fetch_add(complete_reads, Ordering::Relaxed)
-        .saturating_add(complete_reads);
     if !matches!(
         backend.lifecycle.requested_mode(),
         LebCalculationMode::Leb | LebCalculationMode::Auto
@@ -45,16 +37,12 @@ pub(super) fn prove(
     let context = session.context();
     let proved = context.spk_registry().is_empty()
         && !context.effective_iers_delta_t()
-        && serves_published_data(context.leb_files(), range, requested_reads);
-    if !proved {
-        return None;
-    }
-    backend.unproved_reads.store(0, Ordering::Relaxed);
-    Some(ContinuousMotion::over(range))
+        && serves_every_read(context.leb_files(), range, complete_reads);
+    proved.then(|| ContinuousMotion::over(range))
 }
 
-/// Whether published files alone serve every body of an apparent position.
-fn serves_published_data(files: &[LebFile], range: [f64; 2], requested_reads: usize) -> bool {
+/// Whether every read of every body of an apparent position succeeds.
+fn serves_every_read(files: &[LebFile], range: [f64; 2], complete_reads: usize) -> bool {
     let mut covered = false;
     let mut serving = Vec::with_capacity(files.len());
     for file in files {
@@ -72,14 +60,11 @@ fn serves_published_data(files: &[LebFile], range: [f64; 2], requested_reads: us
             })
         });
     }
-    // Hashing comes last: it is the only part that reads the files.
+    // This comes last: it is the only part that may read the files.
     covered
-        && serving.into_iter().all(|file| {
-            file.known_published_data().unwrap_or_else(|| {
-                requested_reads >= file.len() / HASHED_BYTES_PER_READ
-                    && file.is_published_data().unwrap_or(false)
-            })
-        })
+        && serving
+            .into_iter()
+            .all(|file| file.serves_every_read(complete_reads))
 }
 
 #[cfg(test)]
@@ -168,7 +153,7 @@ mod tests {
             .bytes()
             .unwrap()
             .to_vec();
-        let enough = bytes.len() / HASHED_BYTES_PER_READ;
+        let enough = bytes.len() / (32 * 1024);
         let mut changed = bytes.clone();
         *changed.last_mut().unwrap() ^= 1;
         for (name, bytes, published) in [("same", bytes, true), ("changed", changed, false)] {
@@ -183,5 +168,51 @@ mod tests {
             assert_eq!(backend.continuous_motion(YEAR, 0).is_some(), published);
         }
         std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    /// Jupiter and Saturn are never opposed here, and the last frame is just
+    /// above the limit: only the complete scan reads it and reports it.
+    #[test]
+    fn a_reader_limit_that_refuses_a_frame_keeps_the_complete_scan() {
+        use crate::foundation::enums::ZodiacType;
+        use crate::sky::mundane_aspects::{BackendPairSpeeds, mundane_body, scan_mundane_aspects};
+        const RANGE: [f64; 2] = [2_458_790.0, 2_458_846.0];
+        let home = std::env::temp_dir().join(format!("kerykeion-limited-{}", std::process::id()));
+        let directory = home.join(".libephemeris/leb");
+        std::fs::create_dir_all(&directory).unwrap();
+        let bundled = libephemeris_core::leb::bundled_base_core().unwrap();
+        std::fs::write(directory.join("base_core.leb2"), bundled.bytes().unwrap()).unwrap();
+        for (limits, refuses) in [
+            ("compressed_bytes = 64900", true),
+            ("cache_bytes = 65536", false),
+        ] {
+            std::fs::write(
+                home.join(".libephemeris/config.toml"),
+                format!("[libephemeris.leb_limits]\n{limits}\n"),
+            )
+            .unwrap();
+            for mode in ["auto", "leb"] {
+                let sources =
+                    ConfigurationSources::load(Default::default(), None, Some(home.clone()));
+                let backend = LibEphemerisBackend::with_native_sources(sources, mode).unwrap();
+                let proof = backend.continuous_motion(RANGE, usize::MAX);
+                assert_eq!(proof.is_none(), refuses, "{mode} {limits}");
+                let events = scan_mundane_aspects(
+                    &BackendPairSpeeds::new(&backend, ZodiacType::Tropical, None),
+                    RANGE[0],
+                    RANGE[1],
+                    &["Jupiter", "Saturn"].map(|name| (name.into(), mundane_body(name).unwrap())),
+                    &[("opposition".into(), 180.0)],
+                );
+                match events {
+                    Ok(events) => assert!(!refuses && events.is_empty(), "{mode} {limits}"),
+                    Err(error) => assert!(
+                        refuses && error.to_string().contains("2458841.5"),
+                        "{mode} {limits}: {error}"
+                    ),
+                }
+            }
+        }
+        std::fs::remove_dir_all(home).unwrap();
     }
 }

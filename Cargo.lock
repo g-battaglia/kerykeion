@@ -643,7 +643,7 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 [[package]]
 name = "libephemeris-core"
 version = "2.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=e199a7eff02c3bd0f2e8c354a39b7e99b7824b57#e199a7eff02c3bd0f2e8c354a39b7e99b7824b57"
+source = "git+https://github.com/g-battaglia/libephemeris?rev=9af3eef70700b4d42eb7541660e60c1e7e748f8e#9af3eef70700b4d42eb7541660e60c1e7e748f8e"
 dependencies = [
  "chrono",
  "libephemeris-core-data",
@@ -664,12 +664,12 @@ dependencies = [
 [[package]]
 name = "libephemeris-core-data"
 version = "1.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=e199a7eff02c3bd0f2e8c354a39b7e99b7824b57#e199a7eff02c3bd0f2e8c354a39b7e99b7824b57"
+source = "git+https://github.com/g-battaglia/libephemeris?rev=9af3eef70700b4d42eb7541660e60c1e7e748f8e#9af3eef70700b4d42eb7541660e60c1e7e748f8e"
 
 [[package]]
 name = "libephemeris-harmonics"
 version = "1.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=e199a7eff02c3bd0f2e8c354a39b7e99b7824b57#e199a7eff02c3bd0f2e8c354a39b7e99b7824b57"
+source = "git+https://github.com/g-battaglia/libephemeris?rev=9af3eef70700b4d42eb7541660e60c1e7e748f8e#9af3eef70700b4d42eb7541660e60c1e7e748f8e"
 
 [[package]]
 name = "libm"
