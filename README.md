@@ -20,21 +20,20 @@
   <img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/main/docs/charts/modern_default_natal.svg" width="540" alt="Kerykeion modern natal chart">
 </p>
 
-👉 **[Add astrology to your app in minutes with the hosted Astrologer API.](https://www.kerykeion.net/astrologer-api/subscribe)**
-
 Kerykeion is a high-precision astrology library for Python and Rust powered by NASA/JPL ephemerides.
 
 Calculate planetary positions, houses and aspects, generate SVG birth, synastry, transit and composite charts, and integrate astrology into AI and LLM applications.
 
 ## Hosted API
 
-Building a commercial or closed-source application? Use the **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)** on RapidAPI.
+👉 **[Add astrology to your app in minutes with the Astrologer API.](https://www.kerykeion.net/astrologer-api/subscribe)**
 
 - No infrastructure to manage.
 - No AGPL obligations for your application through API use.
 - No Swiss Ephemeris license required.
 
 Every subscription directly supports Kerykeion’s open-source development.
+Ideal for commercial and closed-source applications.
 
 **[API Documentation](https://www.kerykeion.net/astrologer-api)** · **[Licensing](https://kerykeion.net/astrologer-api/licensing)**
 
