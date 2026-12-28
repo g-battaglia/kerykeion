@@ -6202,6 +6202,7 @@ class ChartDrawer:  # type: ignore[no-redef]
         style: "Union[KerykeionChartStyle, object]" = _UNSET,
         show_zodiac_background_ring: "Union[bool, object]" = _UNSET,
         glyph_size: "Union[KerykeionGlyphSize, object]" = _UNSET,
+        layout: Literal["landscape", "portrait"] = "landscape",
     ) -> str:
         """
         Render the full chart SVG as a string.
@@ -6220,6 +6221,10 @@ class ChartDrawer:  # type: ignore[no-redef]
             glyph_size (KerykeionGlyphSize): Planet-cluster size (modern only) —
                 "small", "medium" or "large". If not provided, uses the default
                 set in the constructor.
+            layout: "landscape" preserves the standard full chart. "portrait"
+                composes an independent vertical SVG with centered tables,
+                paired reciprocal comparisons and a separate aspect panel. No browser
+                or CSS breakpoint is needed to generate it.
 
         Returns:
         """
@@ -6232,14 +6237,16 @@ class ChartDrawer:  # type: ignore[no-redef]
             if show_zodiac_background_ring is not _UNSET
             else self._show_zodiac_background_ring
         )
-        effective_glyph_size = (
-            cast("KerykeionGlyphSize", glyph_size) if glyph_size is not _UNSET else self._glyph_size
-        )
+        effective_glyph_size = cast("KerykeionGlyphSize", glyph_size) if glyph_size is not _UNSET else self._glyph_size
 
+        if layout not in ("landscape", "portrait"):
+            raise KerykeionException(f"Unsupported chart layout: {layout!r}")
         self._validate_chart_style(effective_style)
         self._validate_glyph_size(effective_glyph_size)
         self._warn_classic_only_options(effective_style)
-        td = self._create_template_dictionary(custom_title=custom_title, include_classic_wheel=effective_style == "classic")
+        td = self._create_template_dictionary(
+            custom_title=custom_title, include_classic_wheel=effective_style == "classic"
+        )
 
         DATA_DIR = _MODULE_DIR
         raw_template = _load_cached_file(str(DATA_DIR / "templates" / "chart.xml"))
@@ -6285,12 +6292,33 @@ class ChartDrawer:  # type: ignore[no-redef]
         else:
             template = Template(raw_template).substitute(template_data)
             # Classic values are Full_Wheel-local; add the template's translate.
-            template = self._rebase_glyph_centers(
-                template, self._wheel_scale, 100.0, float(self._wheel_translate_y)
-            )
+            template = self._rebase_glyph_centers(template, self._wheel_scale, 100.0, float(self._wheel_translate_y))
 
         template = self._inject_projected_house_metadata(template)
         template = self._inject_analysis_metadata(template)
+
+        if layout == "portrait":
+            from .portrait import Bounds, compose_portrait
+
+            # Reserve the wheel's full circular canvas and its outward labels.
+            # Metadata already names glyph centers in the original root space.
+            import xml.etree.ElementTree as ET
+
+            parsed = ET.fromstring(template)
+            centers = [
+                (
+                    float(e.get("{https://www.kerykeion.net/}cx", "0")),
+                    float(e.get("{https://www.kerykeion.net/}cy", "0")),
+                )
+                for e in parsed.iter()
+                if e.get("{https://www.kerykeion.net/}node") == "ChartPoint"
+            ]
+            diameter = 2 * self.main_radius * self._wheel_scale
+            left = min([100.0] + [x - 36 for x, _ in centers]) - 8
+            top = min([float(self._wheel_translate_y)] + [y - 36 for _, y in centers]) - 8
+            right = max([100.0 + diameter] + [x + 36 for x, _ in centers]) + 8
+            bottom = max([float(self._wheel_translate_y) + diameter] + [y + 36 for _, y in centers]) + 8
+            template = compose_portrait(template, wheel_bounds=Bounds(left, top, right - left, bottom - top))
 
         logger.debug("Template dictionary includes %s fields", len(template_data))
 
@@ -6437,6 +6465,7 @@ class ChartDrawer:  # type: ignore[no-redef]
         style: "Union[KerykeionChartStyle, object]" = _UNSET,
         show_zodiac_background_ring: "Union[bool, object]" = _UNSET,
         glyph_size: "Union[KerykeionGlyphSize, object]" = _UNSET,
+        layout: Literal["landscape", "portrait"] = "landscape",
     ):
         """
         Generate and save the full chart SVG to disk.
@@ -6461,12 +6490,16 @@ class ChartDrawer:  # type: ignore[no-redef]
             glyph_size (KerykeionGlyphSize): Planet-cluster size (modern only) —
                 "small", "medium" or "large". If not provided, uses the default
                 set in the constructor.
+            layout: Full-chart arrangement, "landscape" (default) or "portrait".
+                Portrait exports add " - Portrait" to the default filename.
 
         Returns:
             None
         """
         effective_style = style if style is not _UNSET else self._style
         suffix = " - Modern" if effective_style == "modern" else " - Classic"
+        if layout == "portrait":
+            suffix += " - Portrait"
         self.template = self.generate_svg_string(
             minify,
             remove_css_variables,
@@ -6474,6 +6507,7 @@ class ChartDrawer:  # type: ignore[no-redef]
             style=style,
             show_zodiac_background_ring=show_zodiac_background_ring,
             glyph_size=glyph_size,
+            layout=layout,
         )
         self._write_svg_to_disk(self.template, output_path, filename, default_suffix=suffix)
 
