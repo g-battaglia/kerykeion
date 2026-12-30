@@ -1047,6 +1047,16 @@ pub(super) struct SkyFlags {
     pub(super) planets: Vec<String>,
     /// `--aspects` (repeatable + CSV, mundane names only).
     pub(super) aspects: Vec<String>,
+    /// `--source` for a longitude search.
+    pub(super) source: Option<String>,
+    /// `--target` fixed longitude or body name.
+    pub(super) target: Option<String>,
+    /// `--end-longitude` for arcs.
+    pub(super) end_longitude: Option<String>,
+    /// `--angle` for aspects.
+    pub(super) angle: Option<String>,
+    /// `--orb` for aspect windows.
+    pub(super) orb: Option<String>,
     /// `--planet` (occultations).
     pub(super) planet: Option<String>,
     /// `--periods` (ingresses, stations).

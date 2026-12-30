@@ -168,6 +168,12 @@ pub enum CliCommand {
     Stations,
     /// `sky mundane`: exact planet-to-planet aspects in a range.
     Mundane,
+    /// All passes through an absolute degree.
+    Crossings,
+    /// Periods in a directed longitude arc.
+    LongitudeWindows,
+    /// Aspect contacts and optional orb windows.
+    AspectWindows,
     /// `sky phenomena`: phase, elongation, magnitude and diameter of the planets.
     Phenomena,
     /// `sky occultations`: lunar occultations of a body from the subject's moment on.
@@ -240,6 +246,9 @@ impl CliCommand {
             CliCommand::Ingresses => "ingresses",
             CliCommand::Stations => "stations",
             CliCommand::Mundane => "mundane",
+            CliCommand::Crossings => "crossings",
+            CliCommand::LongitudeWindows => "longitude-windows",
+            CliCommand::AspectWindows => "aspect-windows",
             CliCommand::Phenomena => "phenomena",
             CliCommand::Occultations => "occultations",
             CliCommand::Ephemeris => "ephemeris",
@@ -288,6 +297,9 @@ impl CliCommand {
             | CliCommand::Ingresses
             | CliCommand::Stations
             | CliCommand::Mundane
+            | CliCommand::Crossings
+            | CliCommand::LongitudeWindows
+            | CliCommand::AspectWindows
             | CliCommand::Phenomena
             | CliCommand::Occultations => Some(CommandGroup::Sky),
             CliCommand::SubjectSave
@@ -352,6 +364,9 @@ impl CliCommand {
                 "Retrograde and direct stations in a range, or the spans with --periods."
             }
             CliCommand::Mundane => "Exact planet-to-planet aspects in a range.",
+            CliCommand::Crossings => "Find every passage through a zodiacal longitude.",
+            CliCommand::LongitudeWindows => "Find stays in an arc, including arcs through zero.",
+            CliCommand::AspectWindows => "Find exact contacts and windows inside an aspect orb.",
             CliCommand::Phenomena => "Phase, elongation, magnitude and diameter of the planets.",
             CliCommand::Occultations => {
                 "Lunar occultations of a body, from the subject's moment on."
@@ -436,8 +451,8 @@ impl CliCommand {
         }
     }
 
-    /// All 49 leaf commands in `build_parser` mount order.
-    pub const ALL: [CliCommand; 49] = [
+    /// All leaf commands in mount order.
+    pub const ALL: [CliCommand; 52] = [
         CliCommand::Natal,
         CliCommand::Now,
         CliCommand::Synastry,
@@ -471,6 +486,9 @@ impl CliCommand {
         CliCommand::Ingresses,
         CliCommand::Stations,
         CliCommand::Mundane,
+        CliCommand::Crossings,
+        CliCommand::LongitudeWindows,
+        CliCommand::AspectWindows,
         CliCommand::Phenomena,
         CliCommand::Occultations,
         CliCommand::Ephemeris,
@@ -598,7 +616,7 @@ mod tests {
 
     #[test]
     fn every_variant_is_listed_once() {
-        assert_eq!(CliCommand::ALL.len(), 49);
+        assert_eq!(CliCommand::ALL.len(), 52);
     }
 
     #[test]

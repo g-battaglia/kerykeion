@@ -50,6 +50,13 @@ from .sign_ingresses import (
     SignPeriodsCollectionModel,
     SignIngressesCollectionModel,
 )
+from .longitude_events import (
+    LongitudeArc,
+    LongitudeAspect,
+    LongitudeCrossing,
+    LongitudeEventsFactory,
+    LongitudeEventsModel,
+)
 from .mundane_aspects import (
     MundaneAspectFactory,
     MundaneAspectModel,
@@ -193,6 +200,11 @@ __all__ = [
     "SignPeriodModel",
     "SignPeriodsCollectionModel",
     "SignIngressesCollectionModel",
+    "LongitudeArc",
+    "LongitudeAspect",
+    "LongitudeCrossing",
+    "LongitudeEventsFactory",
+    "LongitudeEventsModel",
     "MundaneAspectFactory",
     "MundaneAspectModel",
     "MundaneAspectsCollectionModel",
