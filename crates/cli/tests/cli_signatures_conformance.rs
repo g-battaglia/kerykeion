@@ -11,7 +11,7 @@
 //! allowances: a dropped flag, a reordered parameter or a changed default is
 //! a port defect, not a cosmetic difference. Command paths are resolved
 //! through [`kerykeion_cli::call::cli::route_segments`], so this suite also pins that
-//! the signature table and the static registry agree on all 49 leaves.
+//! the signature table and the static registry agree on all 49 original leaves and three longitude searches.
 
 mod support;
 use support::discepolo_api_extension;
@@ -62,12 +62,14 @@ struct ReferenceRenderFlag {
     param: Option<String>,
 }
 
+/// Check historical signatures and the separately declared native extensions.
 fn load_reference() -> Reference {
     let text = include_str!("../../../validation/references/reference-cli-signatures/cases.json");
     let baseline: serde_json::Value =
         serde_json::from_str(text).expect("reference-cli-signatures/cases.json parses");
-    serde_json::from_value(discepolo_api_extension::signatures(baseline))
-        .expect("declared V2 API extension parses")
+    let scored = discepolo_api_extension::signatures(baseline);
+    serde_json::from_value(support::longitude_api_extension::commands(scored))
+        .expect("extended command signatures parse")
 }
 
 fn expected_default(default: &ReferenceDefault) -> CliParamDefault {
@@ -112,10 +114,14 @@ fn signatures_match_pin_in_mount_order() {
     let reference = load_reference();
     assert_eq!(
         reference.commands.len(),
-        49,
+        49 + 3,
         "reference command count drift"
     );
-    assert_eq!(CliCommand::ALL.len(), 49, "registry command count drift");
+    assert_eq!(
+        CliCommand::ALL.len(),
+        reference.commands.len(),
+        "registry command count drift"
+    );
     let mut seen = HashSet::new();
     for expected in &reference.commands {
         let command = command_of(&expected.path);
@@ -260,7 +266,11 @@ fn signatures_match_pin_in_mount_order() {
         );
     }
     // Every registry leaf has a reference entry (routing proved it above).
-    assert_eq!(seen.len(), 49, "signature table misses registry leaves");
+    assert_eq!(
+        seen.len(),
+        CliCommand::ALL.len(),
+        "signature table misses registry leaves"
+    );
 }
 
 #[test]

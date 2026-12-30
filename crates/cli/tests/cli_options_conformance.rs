@@ -33,12 +33,14 @@ struct ReferenceOption {
     group: Option<String>,
 }
 
+/// Apply both v7 extensions without changing the historical flag catalog.
 fn load_reference() -> Reference {
     let text = include_str!("../../../validation/references/reference-cli-options/cases.json");
     let baseline: serde_json::Value =
         serde_json::from_str(text).expect("reference-cli-options/cases.json parses");
-    serde_json::from_value(discepolo_api_extension::options(baseline))
-        .expect("declared V2 API extension parses")
+    let scored = discepolo_api_extension::options(baseline);
+    serde_json::from_value(support::longitude_api_extension::options(scored))
+        .expect("extended option catalog parses")
 }
 
 fn expected_kind(kind: &str) -> CliOptionKind {

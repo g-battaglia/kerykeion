@@ -20,7 +20,7 @@ license: AGPL-3.0
 
 # Using Kerykeion
 
-Target: **kerykeion v7**, beta 2, Python 3.12+. Check `kerykeion.__version__`
+Target: **kerykeion v7**, Python 3.12+. Check `kerykeion.__version__`
 when working in an existing environment: an unpinned install may still be v6.
 
 Calculations run in Rust. Use Python **factories** to get **Pydantic models** whose
@@ -65,7 +65,7 @@ Two rules cover most charting tasks:
 ## Setup and environment
 
 ```bash
-python -m pip install "kerykeion==7.0.0b2"
+python -m pip install "kerykeion==7.0.0"
 ```
 
 The wheel includes LibEphemeris Core 2.1.0, Base data and the DE441-H1
@@ -270,7 +270,7 @@ an empty list passed to `to_context` raises `TypeError`
 
 If the task is to run kerykeion from a **terminal** — a shell command, a
 pipeline, a Makefile, cron, CI — the library ships an optional CLI
-(`python -m pip install "kerykeion[cli]==7.0.0b2"`) that covers the same surface without any
+(`python -m pip install "kerykeion[cli]==7.0.0"`) that covers the same surface without any
 Python, and the sibling **`kerykeion-cli`** skill documents it: the command
 tree, the exit-code contract, the profile store, and the `call` dispatcher.
 Reach for that one instead of generating a script to be run once.

@@ -1,8 +1,8 @@
-# Local 7.0.0 beta 2 installation and verification
+# Kerykeion 7.0.0 installation and verification
 
-The Rust `kerykeion-core` library uses version `7.0.0-beta.2`. The Python
-`kerykeion` distribution and the independent `kerykeion-cli` binary distribution
-use the equivalent Python version `7.0.0b2`.
+The Rust `kerykeion-core` library uses its own version, `1.0.0`.
+Use `cargo add kerykeion-core@1` in a Rust project. The Python `kerykeion`
+distribution and the standalone `kerykeion-cli` distribution use `7.0.0`.
 The local packaging target is macOS arm64. The Python extension uses abi3 for
 Python 3.12 and later; the CLI executable does not use a Python interpreter.
 LibEphemeris is the default and recommended engine. Wider LEB, SPK and ASSIST
@@ -19,21 +19,19 @@ runtime is needed. The public library retains its original native linkage;
 see [native CLI resources](cli-native-resources.md) for acquisition failures,
 platform behavior and implicit host-local time.
 
-## Install the beta from PyPI
+## Install from PyPI
 
-Once the beta is published, choose one of the following. Unpinned installs
-can still select the stable 6.x release.
+Choose one of the following for Python 3.12 or later:
 
 ```sh
-python -m pip install "kerykeion==7.0.0b2"       # library only
-python -m pip install "kerykeion[cli]==7.0.0b2"  # library and command
-uv tool install "kerykeion-cli==7.0.0b2"          # command only
+python -m pip install "kerykeion==7.0.0"       # library only
+python -m pip install "kerykeion[cli]==7.0.0"  # library and command
+uv tool install "kerykeion-cli==7.0.0"         # command only
 ```
 
 The library wheel does not require NumPy or the separate Python LibEphemeris
 SDK. Check `python -c 'import kerykeion; print(kerykeion.__version__)'` for
-the library and `kerykeion --version` for the CLI. The latter prints the Rust
-version `7.0.0-beta.2`. For worked examples see the [Python skill](../skills/kerykeion/SKILL.md)
+the library and `kerykeion --version` for the CLI. Both report `7.0.0`. For worked examples see the [Python skill](../skills/kerykeion/SKILL.md)
 and [CLI skill](../skills/kerykeion-cli/SKILL.md).
 
 ## Choose a starting point
@@ -55,7 +53,7 @@ pyproject selects the native Python extension with LibEphemeris;
 `cli/pyproject.toml` selects Maturin's binary bindings. Rust is pinned by
 `rust-toolchain.toml`. Use Maturin **1.15.0 or later, below 2.0**, as required by
 both build manifests. The library wheel must contain its CycloneDX SBOM under
-`kerykeion-7.0.0b2.dist-info/sboms/`, with a valid wheel RECORD entry and the
+`kerykeion-7.0.0.dist-info/sboms/`, with a valid wheel RECORD entry and the
 immutable native SDK identity. Successful compilation alone does not verify that
 dependency evidence.
 
@@ -82,10 +80,10 @@ this guide. Select actual filenames from the build output; platform tags may
 differ. Record the source commit and artifact hashes before installing:
 
 ```sh
-ARTIFACT_LIBRARY_WHEEL=/absolute/path/kerykeion-7.0.0b2-cp312-abi3-macosx_11_0_arm64.whl
-ARTIFACT_SDIST=/absolute/path/kerykeion-7.0.0b2.tar.gz
-ARTIFACT_CLI_WHEEL=/absolute/path/kerykeion_cli-7.0.0b2-py3-none-macosx_11_0_arm64.whl
-ARTIFACT_CLI_SDIST=/absolute/path/kerykeion_cli-7.0.0b2.tar.gz
+ARTIFACT_LIBRARY_WHEEL=/absolute/path/kerykeion-7.0.0-cp312-abi3-macosx_11_0_arm64.whl
+ARTIFACT_SDIST=/absolute/path/kerykeion-7.0.0.tar.gz
+ARTIFACT_CLI_WHEEL=/absolute/path/kerykeion_cli-7.0.0-py3-none-macosx_11_0_arm64.whl
+ARTIFACT_CLI_SDIST=/absolute/path/kerykeion_cli-7.0.0.tar.gz
 git rev-parse HEAD
 git status --short
 shasum -a 256 "$ARTIFACT_LIBRARY_WHEEL" "$ARTIFACT_SDIST" "$ARTIFACT_CLI_WHEEL" "$ARTIFACT_CLI_SDIST"
@@ -106,7 +104,7 @@ wheel separate from the original one.
 ```sh
 ARTIFACT_REBUILD="$(mktemp -d /private/tmp/kerykeion7-sdist.XXXXXX)"
 tar -xzf "$ARTIFACT_SDIST" -C "$ARTIFACT_REBUILD"
-(cd "$ARTIFACT_REBUILD/kerykeion-7.0.0b2" && \
+(cd "$ARTIFACT_REBUILD/kerykeion-7.0.0" && \
   CARGO_TARGET_DIR="$ARTIFACT_REBUILD/cargo-target" maturin build \
   --release --strip --offline --out "$ARTIFACT_REBUILD/wheels")
 ```
@@ -134,7 +132,7 @@ the archive root, where the normalized `pyproject.toml` selects binary bindings:
 ```sh
 ARTIFACT_CLI_REBUILD="$(mktemp -d /private/tmp/kerykeion7-cli-sdist.XXXXXX)"
 tar -xzf "$ARTIFACT_CLI_SDIST" -C "$ARTIFACT_CLI_REBUILD"
-(cd "$ARTIFACT_CLI_REBUILD/kerykeion_cli-7.0.0b2" && \
+(cd "$ARTIFACT_CLI_REBUILD/kerykeion_cli-7.0.0" && \
   CARGO_TARGET_DIR="$ARTIFACT_CLI_REBUILD/cargo-target" maturin build \
   --bindings bin --release --strip --offline --out "$ARTIFACT_CLI_REBUILD/wheels")
 ```

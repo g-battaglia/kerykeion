@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## Kerykeion 7.0.0 and Kerykeion Core 1.0.0
+
+- Python and the standalone CLI share version 7.0.0. Install `kerykeion[cli]==7.0.0` for both. See the [migration guide](docs/migration.md) for the LibEphemeris-only engine and the default Discepolo V2 relationship score.
+- Rust starts its own stable version line. Replace any `7.0.0-beta.*` Core requirement with `kerykeion-core = "1"` in `Cargo.toml`. Existing beta requirements do not select 1.0.0.
+- Build with Serde 1.0.230 instead of the yanked 1.0.229 packages.
 
 - Find longitude crossings, directed arcs and fixed or moving aspect windows in Rust, Python and the native CLI. See [longitude events](docs/longitude-events.md).
 

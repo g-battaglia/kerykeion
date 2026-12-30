@@ -1,0 +1,29 @@
+{
+  "commands": [
+    {
+      "path": ["sky", "crossings"],
+      "func": "crossings",
+      "summary": "Find every passage through a zodiacal longitude.",
+      "geometry": []
+    },
+    {
+      "path": ["sky", "longitude-windows"],
+      "func": "longitude_windows",
+      "summary": "Find stays in an arc, including arcs through zero.",
+      "geometry": [["end_longitude", "EndLongitude"]]
+    },
+    {
+      "path": ["sky", "aspect-windows"],
+      "func": "aspect_windows",
+      "summary": "Find exact contacts and windows inside an aspect orb.",
+      "geometry": [["angle", "AspectAngle"], ["orb", "LongitudeOrb"]]
+    }
+  ],
+  "options": [
+    {"alias": "SourceBody", "names": ["--source"], "kind": "str", "group": "Sky", "help": "Moving planet name, e.g. Mars."},
+    {"alias": "LongitudeTarget", "names": ["--target"], "kind": "str", "group": "Sky", "help": "Longitude in degrees (arc start), or a body name for aspects."},
+    {"alias": "EndLongitude", "names": ["--end-longitude"], "kind": "float", "group": "Sky", "help": "Arc end in degrees, increasing through zero if needed."},
+    {"alias": "AspectAngle", "names": ["--angle"], "kind": "float", "group": "Sky", "help": "Aspect angle in degrees (0 to 180)."},
+    {"alias": "LongitudeOrb", "names": ["--orb"], "kind": "float", "group": "Sky", "help": "Tolerance in degrees (default 0, contacts only)."}
+  ]
+}

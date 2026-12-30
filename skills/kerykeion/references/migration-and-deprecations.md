@@ -1,10 +1,10 @@
 # Migration and deprecations
 
-## v6 → v7 beta 2
+## v6 → v7
 
-- Use Python 3.12+ and `kerykeion==7.0.0b2`. The wheel includes a native
+- Use Python 3.12+ and `kerykeion==7.0.0`. The wheel includes a native
   extension, Base data and LibEphemeris Core 2.1.0. The CLI is a separate
-  executable; install `kerykeion[cli]==7.0.0b2` for both products.
+  executable; install `kerykeion[cli]==7.0.0` for both products.
 - Remove Swiss backend selection. Unset `KERYKEION_LEB_MODE` for the default
   offline planetary fallback, or select `leb` to require LEB for planets.
   See `references/backends-and-provenance.md` for tier and file selection.
@@ -18,7 +18,7 @@
 
 ## Historical migration: v5 → v6
 
-v6 removed the four v5 entry-point classes, renamed the schemas module, and — separately — changed calculation defaults so that even a correctly ported call produces different numbers. This file lists the removed names and their replacements, the result-level changes, the currently deprecated methods scheduled for removal in 7.0.0, and older v4 renames. Full guide: https://www.kerykeion.net/python-library/docs/v6/migration. All snippets here show old API on purpose and are not runnable.
+v6 removed the four v5 entry-point classes, renamed the schemas module, and — separately — changed calculation defaults so that even a correctly ported call produces different numbers. This file lists the removed names and their replacements, the result-level changes, the deprecated methods retained for compatibility in 7.0.0, and older v4 renames. Full guide: https://www.kerykeion.net/python-library/docs/v6/migration. All snippets here show old API on purpose and are not runnable.
 
 ## The four removed names — ImportError, not AttributeError
 
@@ -88,7 +88,7 @@ from kerykeion.kr_types import KerykeionException, AstrologicalSubjectModel   # 
 from kerykeion.schemas import KerykeionException, AstrologicalSubjectModel    # v6
 ```
 
-## Deprecated aliases still present in the v7 beta
+## Deprecated aliases still present in v7
 
 Prefer the replacements below in new code:
 

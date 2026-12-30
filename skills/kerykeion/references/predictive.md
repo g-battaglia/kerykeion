@@ -237,7 +237,7 @@ assert back.iso_formatted_utc_datetime == this_year.iso_formatted_utc_datetime
 print(this_year.iso_formatted_utc_datetime, next_year.iso_formatted_utc_datetime)
 ```
 
-Deprecated aliases in the v7 beta (see `references/migration-and-deprecations.md`):
+Deprecated aliases in v7 (see `references/migration-and-deprecations.md`):
 `next_return_from_year(year, return_type)` and
 `next_return_from_month_and_year(year, month, return_type)` → use `next_return_from_date`.
 

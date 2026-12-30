@@ -1,6 +1,9 @@
-# Coordinated 7.0.0 beta 2 release preparation
+# Kerykeion Core 1.0.0 and Kerykeion 7.0.0 release preparation
 
-Core, Python and CLI are prepared together. Release 7.0.0 remains frozen.
+Core follows its own SemVer line. Python and the CLI share a version because
+`kerykeion[cli]` pins the corresponding executable. Check `core_version` and
+`pypi_version` separately in `artifacts.json`. For this release the proposed
+tags are `rust-core-v1.0.0` and `v7.0.0` on the same verified commit.
 Retain artifact identities, results and original failures for each run.
 Check source-archive rebuilds and installed Python and CLI packages separately
 for each supported platform.
@@ -9,9 +12,9 @@ for each supported platform.
 
 | Artifact | Destination | Required order |
 | --- | --- | --- |
-| `kerykeion-core` 7.0.0-beta.2 `.crate` | crates.io | After the frozen candidate passes the public-registry dry run and publication is authorized |
-| `kerykeion_cli` 7.0.0b2 wheel and source archive | PyPI | Before exposing the coordinated Python extra |
-| `kerykeion` 7.0.0b2 wheel and source archive | PyPI | After CLI 7.0.0b2 is available for `kerykeion[cli]` |
+| `kerykeion-core` 1.0.0 `.crate` | crates.io | After the frozen candidate passes the public-registry dry run and publication is authorized |
+| `kerykeion_cli` 7.0.0 wheel and source archive | PyPI | Before exposing the coordinated Python extra |
+| `kerykeion` 7.0.0 wheel and source archive | PyPI | After CLI 7.0.0 is available for `kerykeion[cli]` |
 
 Core includes the LibEphemeris adapter, checked host
 primitives, rendering resources, licenses and tests. Build without default Cargo

@@ -8,6 +8,8 @@
 //! of them with zero allowances: a renamed command, a reworded docstring or
 //! a reordered mount is a port defect, not a cosmetic difference.
 
+mod support;
+
 use kerykeion_cli::call::cli::{CliCommand, CliRoute, CommandGroup, route_segments};
 use serde::Deserialize;
 use std::collections::HashSet;
@@ -30,9 +32,12 @@ struct ReferenceCommand {
     summary: String,
 }
 
+/// Preserve the original mount order around the three new sky commands.
 fn load_reference() -> Reference {
     let text = include_str!("../../../validation/references/reference-cli-registry/cases.json");
-    serde_json::from_str(text).expect("reference-cli-registry/cases.json parses")
+    let baseline = serde_json::from_str(text).expect("reference-cli-registry/cases.json parses");
+    serde_json::from_value(support::longitude_api_extension::commands(baseline))
+        .expect("extended registry parses")
 }
 
 #[test]

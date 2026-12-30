@@ -1,4 +1,4 @@
-# Migrating to Kerykeion 7 beta 2
+# Migrating to Kerykeion 7
 
 Version 7 has three products: the standalone Rust `kerykeion-core` library,
 the Python `kerykeion` distribution, and the independent Rust `kerykeion`
@@ -10,6 +10,13 @@ sides; synthetic application tests retain identical providers. The
 [release guide](release-7.0.0.md) records the qualification scope.
 
 ## Changes since the first v7 beta
+
+- Python and CLI use `7.0.0`. Rust now uses its own version line, beginning
+  with `kerykeion-core` 1.0.0. Replace any `7.0.0-beta.1` or `7.0.0-beta.2`
+  requirement with `kerykeion-core = "1"` and refresh `Cargo.lock`.
+  Cargo will not automatically move a 7.x requirement to 1.x.
+- [Longitude events](longitude-events.md) are available in Rust, Python and
+  the CLI. Exact contacts are separate from stays inside an arc or orb.
 
 - The Python package no longer requires NumPy. Declare it in your application
   if you import it directly. The standalone CLI still needs no Python runtime.
@@ -121,7 +128,7 @@ typed models, builders and backend traits and depends on neither PyO3 nor
 Pydantic. Backend adapters own vendor flags and types. Use the
 workspace Rustdoc for constructors, units, validation, warnings and errors;
 Python signatures are preserved by the Python facade, not imposed on Rust
-builders. Pin `kerykeion-core = "=7.0.0-beta.2"` for this beta.
+builders. Pin `kerykeion-core = "=1.0.0"` to reproduce this exact release.
 
 Use `kerykeion_core::LibEphemerisBackend::with_default_leb_file()`
 for the default native discovery path. It captures SDK configuration without

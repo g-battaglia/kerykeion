@@ -26,7 +26,7 @@ Artifact-pair suppression (single-chart paths only, both longitudinal and declin
 
 Declination geometry: a **parallel** is two declinations of the same sign within `orb` of each other; a **contra-parallel** is opposite signs with magnitudes within `orb`. Each pair reports at most one of the two.
 
-Deprecated aliases in the v7 beta: `natal_aspects` → `single_chart_aspects`, `synastry_aspects` → `dual_chart_aspects` — see `references/migration-and-deprecations.md`.
+Deprecated aliases in v7: `natal_aspects` → `single_chart_aspects`, `synastry_aspects` → `dual_chart_aspects` — see `references/migration-and-deprecations.md`.
 
 ```python
 from kerykeion import AstrologicalSubjectFactory

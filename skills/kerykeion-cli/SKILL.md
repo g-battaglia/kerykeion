@@ -19,7 +19,7 @@ license: AGPL-3.0
 
 # Driving Kerykeion from the terminal
 
-Target: **kerykeion v7**, beta 2. The CLI is a standalone native executable.
+Target: **kerykeion v7**. The CLI is a standalone native executable.
 Use a curated command first; `kerykeion call --list` enumerates the additional
 targets exposed by the dispatcher.
 
@@ -33,14 +33,14 @@ those instead of guessing; the tables are large (48 ayanamsas, 23 house systems,
 
 ```bash
 # gate: skip
-uv tool install "kerykeion-cli==7.0.0b2"            # command only
+uv tool install "kerykeion-cli==7.0.0"            # command only
 # Or, for both products in one Python 3.12+ environment:
-python -m pip install "kerykeion[cli]==7.0.0b2"
+python -m pip install "kerykeion[cli]==7.0.0"
 ```
 
 The Python library alone does not install the command. The executable runs
-without importing Python. `kerykeion --version` prints the Rust version
-`7.0.0-beta.2`. Use `kerykeion status --check -f json` to inspect the installed
+without importing Python. `kerykeion --version` prints the CLI version
+`7.0.0`, not the underlying Rust Core version `1.0.0`. Use `kerykeion status --check -f json` to inspect the installed
 engine, configuration and available data before interpreting a failed request.
 
 ## Offline calculations and compatibility
