@@ -45,6 +45,12 @@ pub(super) fn append_attribute(output: &mut String, value: &str) {
 }
 
 fn append_escaped(output: &mut String, value: &str, quote: Option<char>) {
+    // Most values are names, numbers and signs without any special character.
+    let changes = |byte: u8| byte < 0x20 || matches!(byte, b'&' | b'<' | b'>' | b'"' | 0x7f);
+    if !value.bytes().any(changes) {
+        output.push_str(value);
+        return;
+    }
     let mut start = 0;
     for (index, byte) in value.bytes().enumerate() {
         let replacement = match byte {

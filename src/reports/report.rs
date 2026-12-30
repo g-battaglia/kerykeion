@@ -231,6 +231,10 @@ fn states_diurnality(perspective: Perspective, is_diurnal: Option<bool>) -> bool
 /// never contain escapes; control characters are stripped by [`sanitize`]
 /// before they reach the table).
 fn visible_width(cell: &str) -> usize {
+    // No ASCII character, control characters included, is two columns wide.
+    if cell.is_ascii() {
+        return cell.len();
+    }
     cell.chars()
         .map(|c| {
             if unicode_width::UnicodeWidthChar::width(c) == Some(2) {

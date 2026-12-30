@@ -19,11 +19,9 @@ license: AGPL-3.0
 
 # Driving Kerykeion from the terminal
 
-Verified against **kerykeion v6**, Python 3.12+.
-
-The CLI ships as an optional extra. Everything the library computes is reachable
-from the shell: about fifty curated commands, plus `kerykeion call` as a guarded
-dispatcher over the rest of the public API.
+Target: **kerykeion v7**, beta 2. The CLI is a standalone native executable.
+Use a curated command first; `kerykeion call --list` enumerates the additional
+targets exposed by the dispatcher.
 
 **Accuracy rule for you:** never invent a flag or a value. The CLI describes
 itself — `kerykeion info literals -f json` lists every accepted value, and
@@ -35,14 +33,30 @@ those instead of guessing; the tables are large (48 ayanamsas, 23 house systems,
 
 ```bash
 # gate: skip
-pip install "kerykeion[cli]"
-# Or: uv tool install "kerykeion-cli"
+uv tool install "kerykeion-cli==7.0.0b2"            # command only
+# Or, for both products in one Python 3.12+ environment:
+python -m pip install "kerykeion[cli]==7.0.0b2"
 ```
 
-The command lives in its own package, `kerykeion-cli`, which the extra installs;
-a plain `pip install kerykeion` has the library and no command. The interface is
-built on the standard library alone, so nothing third-party comes with it.
-`kerykeion status` is always safe to run first.
+The Python library alone does not install the command. The executable runs
+without importing Python. `kerykeion --version` prints the Rust version
+`7.0.0-beta.2`. Use `kerykeion status --check -f json` to inspect the installed
+engine, configuration and available data before interpreting a failed request.
+
+## Offline calculations and compatibility
+
+- The only shipped engine is LibEphemeris Core 2.1.0. With no mode override,
+  supported planetary positions try LEB, local JPL and then DE441-H1. Other
+  operations can require LEB even when a natal Sun is available.
+- `--offline` controls location lookup. Supply coordinates and timezone.
+  To require LEB for planets, also set `KERYKEION_LEB_MODE=leb`. Set
+  `LIBEPHEMERIS_PRECISION` to select an installed tier. Place global options
+  before the command: `kerykeion --backend libephemeris --leb-file PATH status`
+  selects one image, not all companion groups. An explicit `auto` requests
+  full SDK routing and can require a local SPK even within Base coverage.
+- `relationship-score` and `synastry` default to Discepolo V2. Request
+  `--score-version v1` to reproduce v6 scoring. Do not mix V1-only score
+  options with V2.
 
 ## The three rules that keep output usable
 
@@ -58,8 +72,8 @@ built on the standard library alone, so nothing third-party comes with it.
 3. **Exit codes are the contract.** Branch on them; do not match on messages.
 
 ```bash
-kerykeion subject save ada --name "Ada Lovelace" \
-  --date 1815-12-10 --time 18:00 \
+kerykeion subject save ada --name "Ada Example" \
+  --date 1990-12-10 --time 18:00 \
   --lat 51.5074 --lng -0.1278 --tz Europe/London --offline
 
 kerykeion natal -s ada -f json | head -3        # JSON, no ANSI, clean to pipe

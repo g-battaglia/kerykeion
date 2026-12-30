@@ -473,7 +473,7 @@ fn result<'py>(
     class: &Bound<'py, PyType>,
 ) -> PyResult<Bound<'py, PyAny>> {
     subject.name = name;
-    let fields = pythonize::pythonize(py, &subject)?.cast_into::<PyDict>()?;
+    let fields = crate::convert::models::project(py, &subject)?.cast_into::<PyDict>()?;
     fields.set_item("return_type", kind.as_str())?;
     complete_fields(py, &fields, "PlanetReturnModel")?;
     for (name, value) in fields.iter() {

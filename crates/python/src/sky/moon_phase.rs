@@ -1,6 +1,7 @@
 //! Typed Moon overview inputs, native services and canonical public construction.
 use crate::convert::ephe::CapturedEphe;
 use crate::convert::{callback_error, core_error, extract_model, validate_fields};
+use crate::sky::geocentric::{MOON, SUN, is_geocentric_longitude};
 use kerykeion_core::backend::session::RawRiseTransitQuery;
 use kerykeion_core::{
     KerykeionError, Result,
@@ -270,6 +271,45 @@ impl<'a, 'py> MoonBackend<'a, 'py> {
         })
         .map_err(callback_error)
     }
+    /// Whether horizon events and positions come from the unchanged native service,
+    /// and it proves that no search between the two days can fail.
+    pub(crate) fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        /// Positions read by the searches of an ordinary day.
+        const SEARCH_READS: usize = 64;
+        self.captured.original("rise_trans")
+            && self.captured.original("calc_ut")
+            && self.config.sun == SUN
+            && self
+                .captured
+                .continuous_motion(searched, SEARCH_READS)
+                .is_some()
+    }
+    /// Read one half of [`Self::rise_pair`]. The caller repeats a failed search
+    /// through the pair, which reports the failure.
+    pub(crate) fn single_event(
+        &self,
+        jd: f64,
+        rising: bool,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.configure_utility_path()
+            .and_then(|()| {
+                self.raw_rise(
+                    jd,
+                    self.config.sun,
+                    if rising {
+                        self.config.rise
+                    } else {
+                        self.config.set
+                    },
+                    (latitude, longitude),
+                    self.config.pressure,
+                    self.config.temperature,
+                )
+            })
+            .map_err(callback_error)
+    }
     pub(crate) fn raw_rise(
         &self,
         jd: f64,
@@ -531,22 +571,39 @@ impl EclipseSearchService for MoonBackend<'_, '_> {
             .map_err(callback_error)
     }
 }
+impl MoonBackend<'_, '_> {
+    /// Read the Sun then the Moon longitude, without reporting a failure.
+    fn sun_moon_pair(&self, jd: f64) -> PyResult<(f64, f64)> {
+        let sun = self.calculation(jd, self.config.sun, self.config.flags)?;
+        let moon = self.calculation(jd, self.config.moon, self.config.flags)?;
+        Ok((
+            *sun.first()
+                .ok_or_else(|| PyIndexError::new_err("Sun longitude is missing"))?,
+            *moon
+                .first()
+                .ok_or_else(|| PyIndexError::new_err("Moon longitude is missing"))?,
+        ))
+    }
+}
 impl LunationEphemeris for MoonBackend<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may
+    /// not, and neither do other bodies or flags in the public constants.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut")
+            && [self.config.sun, self.config.moon] == [SUN, MOON]
+            && is_geocentric_longitude(self.config.flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
+    }
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
-        let result = (|| {
-            let sun = self.calculation(jd, self.config.sun, self.config.flags)?;
-            let moon = self.calculation(jd, self.config.moon, self.config.flags)?;
-            Ok((
-                *sun.first()
-                    .ok_or_else(|| PyIndexError::new_err("Sun longitude is missing"))?,
-                *moon
-                    .first()
-                    .ok_or_else(|| PyIndexError::new_err("Moon longitude is missing"))?,
-            ))
-        })();
         match self
             .handled(
-                result,
+                self.sun_moon_pair(jd),
                 "Lunar phase calculation failed (expected): %s",
                 "Unexpected error in lunar phase calculation: %s",
                 true,

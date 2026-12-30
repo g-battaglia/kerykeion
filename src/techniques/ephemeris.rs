@@ -790,10 +790,26 @@ pub fn create_subjects_using(
     paths: &crate::foundation::host_timezone::HostTimezonePaths,
     calculate: &mut impl FnMut(BirthData) -> Result<Subject>,
 ) -> Result<Vec<Subject>> {
-    series
-        .iter()
-        .map(|instant| create_sample_subject_using(template, instant, paths, calculate))
-        .collect()
+    collect_series(
+        series
+            .iter()
+            .map(|instant| create_sample_subject_using(template, instant, paths, calculate)),
+    )
+}
+
+/// Collect a series of known length, stopping at its first error.
+///
+/// Collecting into a `Result` hides the length, so the output would grow by
+/// doubling: up to twice the memory of the finished series, and more while the
+/// rows are moved. The reservation is only a hint. When it is refused, the
+/// vector grows as usual, so a series that fails early still reports its error.
+fn collect_series<T>(rows: impl ExactSizeIterator<Item = Result<T>>) -> Result<Vec<T>> {
+    let mut series = Vec::new();
+    let _ = series.try_reserve_exact(rows.len());
+    for row in rows {
+        series.push(row?);
+    }
+    Ok(series)
 }
 
 /// Cast one series sample through the shared ISO and civil-time preparation.
@@ -1011,9 +1027,10 @@ pub fn create_series_subjects<B: EphemerisBackend + ?Sized>(
     backend: &B,
     request: &EphemerisRequest,
 ) -> Result<Vec<Subject>> {
-    iter_series_subjects(backend, request, Some(request.is_dst))?
-        .map(|row| row.map(|(_, subject)| subject))
-        .collect()
+    collect_series(
+        iter_series_subjects(backend, request, Some(request.is_dst))?
+            .map(|row| row.map(|(_, subject)| subject)),
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -1095,9 +1112,11 @@ impl EphemerisSample {
     /// let such a series report requested-system cusps that are in fact
     /// substitutions.
     pub fn from_subject(date: String, subject: &Subject, include_stars: bool) -> Self {
-        let planets = crate::foundation::utilities::ordered_available_points(subject)
-            .cloned()
-            .collect();
+        // A filtered iterator has no lower size bound. Count first, so that each
+        // retained sample holds no spare points.
+        let available = || crate::foundation::utilities::ordered_available_points(subject);
+        let mut planets = Vec::with_capacity(available().count());
+        planets.extend(available().cloned());
         let houses = crate::foundation::utilities::ordered_house_points(subject)
             .cloned()
             .collect();
@@ -1126,16 +1145,16 @@ pub fn get_ephemeris_data<B: EphemerisBackend + ?Sized>(
         .active_fixed_stars
         .as_ref()
         .is_some_and(|stars| !stars.is_empty());
-    iter_series_subjects(backend, request, Some(request.is_dst))?
-        .map(|row| {
+    collect_series(
+        iter_series_subjects(backend, request, Some(request.is_dst))?.map(|row| {
             let (instant, subject) = row?;
             Ok(EphemerisSample::from_subject(
                 instant.date,
                 &subject,
                 include_stars,
             ))
-        })
-        .collect()
+        }),
+    )
 }
 
 // ---------------------------------------------------------------------------
@@ -1146,6 +1165,25 @@ pub fn get_ephemeris_data<B: EphemerisBackend + ?Sized>(
 mod tests {
     use super::*;
     use chrono::TimeZone;
+
+    #[test]
+    fn collected_series_reserve_once_and_stop_at_the_first_error() {
+        let series = collect_series((0..33).map(Ok)).unwrap();
+        assert_eq!(series, (0..33).collect::<Vec<_>>());
+        assert_eq!(series.capacity(), 33);
+
+        let mut visited = 0;
+        let failed: Result<Vec<i32>> = collect_series((0..33).map(|row| {
+            visited += 1;
+            if row < 2 {
+                Ok(row)
+            } else {
+                Err(crate::KerykeionError::InvalidConfiguration(row.to_string()))
+            }
+        }));
+        assert!(failed.unwrap_err().to_string().contains('2'));
+        assert_eq!(visited, 3);
+    }
 
     /// Own a selected copy of host TZif data outside the checkout.
     /// The key may deliberately differ from the source file's ordinary key.

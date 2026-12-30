@@ -7,24 +7,70 @@ use super::{
     Lunation, LunationEphemeris, LunationPhase, LunationRange, LunationsCollection, SiderealMode,
     ZodiacConfig, ZodiacType, validate_zodiac,
 };
+use crate::configuration::settings::BodyId;
+use crate::sky::smooth_motion::{SmoothReads, motion_bounds};
 use crate::techniques::progressions::{NativeProgressionCalendar, ProgressionCalendar};
 use crate::{KerykeionError, Result};
 use chrono::{Datelike, Timelike};
+use std::cell::RefCell;
 
 pub(super) type Configure<'a> = dyn Fn(ZodiacConfig) -> Result<()> + 'a;
 
+/// Find the crossing, reading only where the side of the target is in doubt.
+///
+/// The solver uses the sign of the wrapped elongation and nothing else of its
+/// value, so a proved sign keeps the same days, midpoints and result. Without a
+/// proof of continuous motion every sample is read.
 pub(super) fn search<E: LunationEphemeris + ?Sized>(
     provider: &E,
     start: f64,
     target: f64,
     forward: bool,
 ) -> Result<Option<f64>> {
+    /// Samples of the Sun and Moon over half a month of days and one bisection.
+    const USUAL_READS: usize = 64;
     let target = target.rem_euclid(360.0);
-    let difference = |jd| -> Result<f64> {
+    let from_target = |angle: f64| crate::foundation::utilities::wrap_180(angle - target);
+    let read = |jd| -> Result<f64> {
         let (sun, moon) = provider.sun_moon_tropical(jd)?;
-        let angle = (moon - sun).rem_euclid(360.0);
-        Ok(crate::foundation::utilities::wrap_180(angle - target))
+        Ok((moon - sun).rem_euclid(360.0))
     };
+    let reach = super::SOLVER_SEARCH_RANGE_DAYS + 1.0;
+    let bounds = provider
+        .continuous_motion([start - reach, start + reach], USUAL_READS)
+        .and_then(|motion| motion_bounds(BodyId(1), motion).zip(motion_bounds(BodyId(0), motion)));
+    let Some((moon, sun)) = bounds else {
+        return solve(&|jd| Ok(from_target(read(jd)?)), start, forward);
+    };
+    let reads = RefCell::new(SmoothReads::separations(moon, sun));
+    let difference = |jd| -> Result<f64> {
+        if let Some(estimate) = reads.borrow().estimate(jd) {
+            let distance = from_target(estimate.value);
+            // The sign also changes at the opposite side of the circle.
+            if distance.abs().min(180.0 - distance.abs()) > estimate.error {
+                return Ok(distance);
+            }
+        }
+        let known = reads.borrow().known(jd);
+        let angle = match known {
+            Some(angle) => angle,
+            None => {
+                let angle = read(jd)?;
+                reads.borrow_mut().record(jd, angle);
+                angle
+            }
+        };
+        Ok(from_target(angle))
+    };
+    solve(&difference, start, forward)
+}
+
+/// Bracket the first rising crossing on daily samples, then halve the bracket.
+fn solve(
+    difference: &dyn Fn(f64) -> Result<f64>,
+    start: f64,
+    forward: bool,
+) -> Result<Option<f64>> {
     let step = if forward { 1.0 } else { -1.0 };
     let mut previous = start;
     let mut previous_difference = difference(previous)?;

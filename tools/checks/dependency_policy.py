@@ -45,10 +45,13 @@ LIBEPHEMERIS4_RESTORED = frozenset({
     ("version_check", "0.9.5"),
 })
 REGISTRY_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"
+# Source commit recorded by the published core's .cargo_vcs_info.json.
+# Runtime diagnostics name that commit, while all three crates use the registry.
+ENGINE_REVISION = "ba77497023a5aed7a7da2d84e1bb47c142df0de8"
 LIBEPHEMERIS_PACKAGES = [
     {"name": "chrono", "version": "0.4.42", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
     {"name": "md-5", "version": "0.10.6", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
-    {"name": "libephemeris-core", "version": "2.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
+    {"name": "libephemeris-core", "version": "2.1.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "bytemuck", "version": "1.25.2", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
@@ -78,7 +81,7 @@ SOURCES = {(entry["name"], entry["version"]): entry["source"] for entry in PACKA
 SOURCES[("ureq", "2.12.1")] = "registry+https://github.com/rust-lang/crates.io-index"
 # The common API transition replaces the retired binding and comparison crate.
 APPROVED_COPYLEFT = {
-    ("libephemeris-core", "2.0.0"): "AGPL-3.0",
+    ("libephemeris-core", "2.1.0"): "AGPL-3.0",
     ("libephemeris-core-data", "1.0.0"): "AGPL-3.0",
     ("libephemeris-harmonics", "1.0.0"): "AGPL-3.0",
 }

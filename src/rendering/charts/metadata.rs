@@ -1,6 +1,6 @@
 //! Internal charts metadata implementation.
 
-use super::svg_num;
+use super::svg_float;
 use super::{ChartPointTag, IndicatorTag};
 use crate::foundation::error::{KerykeionError, Result};
 use regex::Regex;
@@ -24,7 +24,7 @@ use std::sync::LazyLock;
 ///
 /// Only double-quoted attributes are rewritten: single-quoted lookalikes pass
 /// through untouched, exactly like the source pattern. Rewritten values
-/// render through [`svg_num`], the source `{value}` (Python `str(float)`)
+/// render through `svg_num`, the source `{value}` (Python `str(float)`)
 /// interpolation.
 ///
 /// Documented adaptation: the source lets `float()` raise `ValueError` on an
@@ -56,53 +56,62 @@ pub fn rebase_glyph_centers(svg: &str, scale: f64, tx: f64, ty: f64) -> String {
     if scale == 1.0 && tx == 0.0 && ty == 0.0 {
         return svg.to_owned();
     }
-    let mut out = String::with_capacity(svg.len());
-    let mut rest = svg;
     // Both attribute names share this ASCII prefix. A single forward search
     // skips large glyph definitions once, and avoids rescanning the remainder
     // for an absent axis. ASCII matches always end on UTF-8 string boundaries.
     static CENTER_PREFIX: std::sync::OnceLock<memchr::memmem::Finder<'static>> =
         std::sync::OnceLock::new();
     let finder = CENTER_PREFIX.get_or_init(|| memchr::memmem::Finder::new(b"kr:c"));
-    while let Some(pos) = finder.find(rest.as_bytes()) {
-        let after_prefix = pos + b"kr:c".len();
-        let offset = match rest.as_bytes().get(after_prefix..after_prefix + 3) {
+    let mut edits = Vec::new();
+    let mut position = 0;
+    while let Some(found) = finder.find(&svg.as_bytes()[position..]) {
+        let after_prefix = position + found + b"kr:c".len();
+        position = after_prefix;
+        let offset = match svg.as_bytes().get(after_prefix..after_prefix + 3) {
             Some(b"x=\"") => tx,
             Some(b"y=\"") => ty,
-            _ => {
-                out.push_str(&rest[..after_prefix]);
-                rest = &rest[after_prefix..];
-                continue;
-            }
+            _ => continue,
         };
-        let prefix_len = "kr:cx=\"".len();
-        out.push_str(&rest[..pos + prefix_len]);
-        let value_start = pos + prefix_len;
-        match rest[value_start..].find('"') {
-            Some(end) => {
-                let raw = &rest[value_start..value_start + end];
-                let parsed = raw.parse::<f64>().or_else(|_| raw.trim().parse::<f64>());
-                match parsed {
-                    Ok(value) => {
-                        out.push_str(&svg_num(value * scale + offset));
-                        out.push('"');
-                    }
-                    Err(_) => {
-                        out.push_str(raw);
-                        out.push('"');
-                    }
-                }
-                rest = &rest[value_start + end + 1..];
+        let start = after_prefix + 3;
+        position = start;
+        // An unterminated attribute stays as it is and the scan continues.
+        if let Some(length) = svg[start..].find('"') {
+            let end = start + length;
+            let raw = &svg[start..end];
+            if let Ok(value) = raw.parse::<f64>().or_else(|_| raw.trim().parse::<f64>()) {
+                edits.push((start..end, svg_float(value * scale + offset)));
             }
-            None => {
-                // Unterminated attribute: no source pattern can match here
-                // either, so copy the prefix and keep scanning.
-                rest = &rest[value_start..];
-            }
+            position = end + 1;
         }
     }
-    out.push_str(rest);
-    out
+    replace_ranges(
+        svg,
+        edits.iter().map(|(range, text)| (range, text.as_str())),
+    )
+}
+
+/// Copy a document once, replacing ordered, separate byte ranges.
+///
+/// The final length is known before the copy, so the document never grows
+/// past it and no spare capacity stays with the result.
+pub(super) fn replace_ranges<'a>(
+    svg: &str,
+    edits: impl Iterator<Item = (&'a std::ops::Range<usize>, &'a str)> + Clone,
+) -> String {
+    let (removed, added) = edits
+        .clone()
+        .fold((0, 0), |(removed, added), (range, text)| {
+            (removed + range.len(), added + text.len())
+        });
+    let mut output = String::with_capacity(svg.len() - removed + added);
+    let mut copied = 0;
+    for (range, text) in edits {
+        output.push_str(&svg[copied..range.start]);
+        output.push_str(text);
+        copied = range.end;
+    }
+    output.push_str(&svg[copied..]);
+    output
 }
 
 /// Whether a byte can end a `\b` word boundary before a `kr:` attribute name.

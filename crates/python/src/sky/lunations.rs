@@ -4,6 +4,7 @@ use std::cell::{Cell, RefCell};
 
 use crate::convert::ephe::{CapturedEphe, CapturedPositions, published_import_mode};
 use crate::convert::{callback_error, core_error};
+use crate::sky::geocentric::{MOON, SUN, is_geocentric_longitude};
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::foundation::enums::ZodiacType;
 use kerykeion_core::foundation::systems::{SiderealMode, parse_search_zodiac};
@@ -130,6 +131,23 @@ impl<'a, 'py> Provider<'a, 'py> {
 
 /// Supply separate tropical search and configured chart reads to Core.
 impl LunationEphemeris for Provider<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may
+    /// not, and neither do other bodies or flags in the public constants.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut")
+            && self.parameters.get().is_some_and(|parameters| {
+                [parameters.sun, parameters.moon] == [SUN, MOON]
+                    && is_geocentric_longitude(parameters.base_flags)
+            });
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
+    }
+
     /// Return the tropical longitudes used to solve for phase crossings.
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
         self.pair(jd, true)

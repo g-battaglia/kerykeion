@@ -1,12 +1,12 @@
-# Local 7.0.0 beta 1 installation and verification
+# Local 7.0.0 beta 2 installation and verification
 
-The Rust `kerykeion-core` library uses version `7.0.0-beta.1`. The Python
+The Rust `kerykeion-core` library uses version `7.0.0-beta.2`. The Python
 `kerykeion` distribution and the independent `kerykeion-cli` binary distribution
-use the equivalent Python version `7.0.0b1`.
+use the equivalent Python version `7.0.0b2`.
 The local packaging target is macOS arm64. The Python extension uses abi3 for
 Python 3.12 and later; the CLI executable does not use a Python interpreter.
 LibEphemeris is the default and recommended engine. Wider LEB, SPK and ASSIST
-data remain external. The adapter pins `libephemeris-core` 2.0.0 with
+data remain external. The adapter pins `libephemeris-core` 2.1.0 with
 `bundled-data` and `nbody`. Bundled Base coefficients do not imply coverage for every date, body
 or operation. No Python ephemeris package is a runtime dependency. Native
 resource/preparation/result lifecycles follow the pinned SDK contract.
@@ -18,6 +18,23 @@ resource until an operation uses it. No additional framework download or Python
 runtime is needed. The public library retains its original native linkage;
 see [native CLI resources](cli-native-resources.md) for acquisition failures,
 platform behavior and implicit host-local time.
+
+## Install the beta from PyPI
+
+Once the beta is published, choose one of the following. Unpinned installs
+can still select the stable 6.x release.
+
+```sh
+python -m pip install "kerykeion==7.0.0b2"       # library only
+python -m pip install "kerykeion[cli]==7.0.0b2"  # library and command
+uv tool install "kerykeion-cli==7.0.0b2"          # command only
+```
+
+The library wheel does not require NumPy or the separate Python LibEphemeris
+SDK. Check `python -c 'import kerykeion; print(kerykeion.__version__)'` for
+the library and `kerykeion --version` for the CLI. The latter prints the Rust
+version `7.0.0-beta.2`. For worked examples see the [Python skill](../skills/kerykeion/SKILL.md)
+and [CLI skill](../skills/kerykeion-cli/SKILL.md).
 
 ## Choose a starting point
 
@@ -38,7 +55,7 @@ pyproject selects the native Python extension with LibEphemeris;
 `cli/pyproject.toml` selects Maturin's binary bindings. Rust is pinned by
 `rust-toolchain.toml`. Use Maturin **1.15.0 or later, below 2.0**, as required by
 both build manifests. The library wheel must contain its CycloneDX SBOM under
-`kerykeion-7.0.0b1.dist-info/sboms/`, with a valid wheel RECORD entry and the
+`kerykeion-7.0.0b2.dist-info/sboms/`, with a valid wheel RECORD entry and the
 immutable native SDK identity. Successful compilation alone does not verify that
 dependency evidence.
 
@@ -65,10 +82,10 @@ this guide. Select actual filenames from the build output; platform tags may
 differ. Record the source commit and artifact hashes before installing:
 
 ```sh
-ARTIFACT_LIBRARY_WHEEL=/absolute/path/kerykeion-7.0.0b1-cp312-abi3-macosx_11_0_arm64.whl
-ARTIFACT_SDIST=/absolute/path/kerykeion-7.0.0b1.tar.gz
-ARTIFACT_CLI_WHEEL=/absolute/path/kerykeion_cli-7.0.0b1-py3-none-macosx_11_0_arm64.whl
-ARTIFACT_CLI_SDIST=/absolute/path/kerykeion_cli-7.0.0b1.tar.gz
+ARTIFACT_LIBRARY_WHEEL=/absolute/path/kerykeion-7.0.0b2-cp312-abi3-macosx_11_0_arm64.whl
+ARTIFACT_SDIST=/absolute/path/kerykeion-7.0.0b2.tar.gz
+ARTIFACT_CLI_WHEEL=/absolute/path/kerykeion_cli-7.0.0b2-py3-none-macosx_11_0_arm64.whl
+ARTIFACT_CLI_SDIST=/absolute/path/kerykeion_cli-7.0.0b2.tar.gz
 git rev-parse HEAD
 git status --short
 shasum -a 256 "$ARTIFACT_LIBRARY_WHEEL" "$ARTIFACT_SDIST" "$ARTIFACT_CLI_WHEEL" "$ARTIFACT_CLI_SDIST"
@@ -89,7 +106,7 @@ wheel separate from the original one.
 ```sh
 ARTIFACT_REBUILD="$(mktemp -d /private/tmp/kerykeion7-sdist.XXXXXX)"
 tar -xzf "$ARTIFACT_SDIST" -C "$ARTIFACT_REBUILD"
-(cd "$ARTIFACT_REBUILD/kerykeion-7.0.0b1" && \
+(cd "$ARTIFACT_REBUILD/kerykeion-7.0.0b2" && \
   CARGO_TARGET_DIR="$ARTIFACT_REBUILD/cargo-target" maturin build \
   --release --strip --offline --out "$ARTIFACT_REBUILD/wheels")
 ```
@@ -117,7 +134,7 @@ the archive root, where the normalized `pyproject.toml` selects binary bindings:
 ```sh
 ARTIFACT_CLI_REBUILD="$(mktemp -d /private/tmp/kerykeion7-cli-sdist.XXXXXX)"
 tar -xzf "$ARTIFACT_CLI_SDIST" -C "$ARTIFACT_CLI_REBUILD"
-(cd "$ARTIFACT_CLI_REBUILD/kerykeion_cli-7.0.0b1" && \
+(cd "$ARTIFACT_CLI_REBUILD/kerykeion_cli-7.0.0b2" && \
   CARGO_TARGET_DIR="$ARTIFACT_CLI_REBUILD/cargo-target" maturin build \
   --bindings bin --release --strip --offline --out "$ARTIFACT_CLI_REBUILD/wheels")
 ```
@@ -206,9 +223,12 @@ resolves configured local files/tier; use the same admitted data and configurati
 when comparing an installed artifact against its reference.
 
 For LibEphemeris, `LIBEPHEMERIS_DATA_DIR` is the root containing `leb/`.
-`LIBEPHEMERIS_PRECISION` selects its native tier. `KERYKEION_LEB_MODE` defaults
-to offline `auto` (LEB, local JPL, then DE441-H1 for supported positions).
-Set it to `leb` to require LEB for planets. Explicit `skyfield` and `horizons`
+`LIBEPHEMERIS_PRECISION` selects an installed tier; it does not download one.
+Leave `KERYKEION_LEB_MODE` **unset** for the default offline route: supported
+planetary positions try LEB, local JPL and then DE441-H1. Other calculations
+retain their LEB requirements. Explicit `auto` selects the SDK's full Auto
+routing and can require a local main SPK even within Base coverage. Set `leb`
+to require LEB for planets too. Explicit `skyfield` and `horizons`
 modes have separate native resource/network requirements. Native discovery
 captures configuration without opening coefficient files. The operation needing
 them obtains the actual SDK Session and reports missing resources then.

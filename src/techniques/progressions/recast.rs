@@ -10,6 +10,7 @@ use super::{
     has_aspect_keyed_adjustments, progressed_jd, resolve_pair_orb_adjustment,
     resolve_pair_orb_adjustments_for_aspects, target_to_jd, validate_point_orb_adjustments,
 };
+use crate::foundation::systems::SiderealMode;
 use crate::subjects::subject::{BirthData, IsoUtcData, create_subject_from_iso_utc};
 
 /// Public settings captured once at a predictive entry point.
@@ -52,6 +53,84 @@ pub struct PreparedProgression {
     pub target_jd: f64,
     /// Day-for-a-year ephemeris instant in UT Julian Days.
     pub progressed_jd: f64,
+}
+impl PreparedProgression {
+    /// Drop every point but the Sun when the caller reads nothing else.
+    ///
+    /// Whether `backend` proves that no omitted calculation could be noticed.
+    pub fn may_read_only_the_sun<B: crate::backend::PositionService + ?Sized>(
+        &self,
+        backend: &B,
+    ) -> bool {
+        /// Wider than the light time and the samples around the instant.
+        const MARGIN_DAYS: f64 = 2.0;
+        // Position and declination of every point.
+        let complete_reads = 2 * self.birth.active_points.as_ref().map_or(0, Vec::len);
+        let range = [-MARGIN_DAYS, MARGIN_DAYS].map(|margin| self.progressed_jd + margin);
+        backend.continuous_motion(range, complete_reads).is_some()
+    }
+
+    /// A solar arc needs one progressed longitude. Place, instant, zodiac and
+    /// houses stay in the request, so their admission and errors do not change.
+    /// Omitted points could only add diagnostics, and only where the natal ones
+    /// did not already fail: outside their recorded coverage, or for the angles
+    /// near the poles. The complete request is kept in both cases, for a natal
+    /// point that was requested but never calculated, for any fixed star and for
+    /// a nakshatra definition that the complete request refuses. Callers also need
+    /// [`Self::may_read_only_the_sun`] or an equivalent proof.
+    #[must_use]
+    pub fn reading_only_the_sun(mut self, natal: &Subject) -> Self {
+        /// Wider than the light time and the samples around the instant.
+        const COVERAGE_MARGIN_DAYS: f64 = 2.0;
+        /// Below both polar circles in every epoch served.
+        const ORDINARY_LATITUDE_DEG: f64 = 60.0;
+        let well_covered = natal
+            .active_points
+            .iter()
+            .filter_map(|name| natal.point(*name))
+            .all(|point| {
+                point
+                    .ephemeris_coverage_start_jd
+                    .is_none_or(|start| self.progressed_jd - COVERAGE_MARGIN_DAYS >= start)
+                    && point
+                        .ephemeris_coverage_end_jd
+                        .is_none_or(|end| self.progressed_jd + COVERAGE_MARGIN_DAYS <= end)
+            });
+        let every_point_known = natal
+            .active_points
+            .iter()
+            .all(|name| natal.point(*name).is_some());
+        // The catalog may refuse a star that an imported natal chart contains.
+        let has_stars = self
+            .birth
+            .active_fixed_stars
+            .iter()
+            .flatten()
+            .next()
+            .is_some();
+        let undefined_nakshatra = self.birth.calculate_nakshatra
+            && self.birth.nakshatra_ayanamsa == Some(SiderealMode::User)
+            && (self.birth.custom_ayanamsa_t0.is_none()
+                || self.birth.custom_ayanamsa_ayan_t0.is_none());
+        if !well_covered
+            || !every_point_known
+            || has_stars
+            || undefined_nakshatra
+            || natal.lat.abs() > ORDINARY_LATITUDE_DEG
+            || !natal.active_points.contains(&AstrologicalPoint::Sun)
+        {
+            return self;
+        }
+        self.birth.active_points = Some(vec![AstrologicalPoint::Sun]);
+        self.birth.active_fixed_stars = None;
+        self.birth.calculate_lunar_phase = false;
+        self.birth.calculate_nutation = false;
+        self.birth.calculate_gauquelin = false;
+        self.birth.calculate_dignities = false;
+        self.birth.calculate_nakshatra = false;
+        self.birth.calculate_local_space = false;
+        self
+    }
 }
 /// Prepare the ordinary natal recast through captured calendar services.
 /// The warning sink receives only the source BCE-gap Julian Day. Original
@@ -211,6 +290,30 @@ pub(super) fn compute<B: EphemerisBackend + ?Sized>(
             &warning,
         )?,
     )
+}
+/// Recast the natal subject for a caller that reads only the progressed Sun.
+/// A custom backend keeps its complete call sequence.
+pub(super) fn compute_sun<B: EphemerisBackend + ?Sized>(
+    backend: &B,
+    natal: &Subject,
+    iso: Option<&str>,
+    year: Option<i32>,
+) -> Result<Subject> {
+    let prepared = prepare_with_services(
+        natal,
+        iso,
+        year,
+        None,
+        &ProgressionSettings::default(),
+        &NativeCalendar,
+        &warning,
+    )?;
+    let request = if prepared.may_read_only_the_sun(backend) {
+        prepared.reading_only_the_sun(natal)
+    } else {
+        prepared
+    };
+    recast(backend, request)
 }
 pub(super) fn full<B: EphemerisBackend + ?Sized>(
     backend: &B,

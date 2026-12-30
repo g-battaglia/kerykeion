@@ -3,10 +3,11 @@
 //! Angles are degrees; radii and coordinates are SVG units in the existing
 //! hundred-unit wheel. Formatting and operation order match the shared renderer.
 
+use crate::foundation::numbers::float_text::Fixed;
 use crate::rendering::aspect_grids::AspectListError as Error;
 use crate::rendering::charts::{
     MODERN_CENTER as CENTER, MODERN_R_RULER_INNER, MODERN_R_RULER_OUTER, MODERN_R_ZODIAC_BG_INNER,
-    MODERN_R_ZODIAC_BG_OUTER, ZODIAC_SIGN_IDS, svg_num,
+    MODERN_R_ZODIAC_BG_OUTER, ZODIAC_SIGN_IDS, svg_float,
 };
 use crate::rendering::modern_planet_ring::{MODERN_COLOR_BACKGROUND, MODERN_COLOR_STROKE};
 use std::fmt::Write;
@@ -33,15 +34,15 @@ pub(crate) fn wheel_angle(position: f64, seventh: f64) -> f64 {
 
 /// Annulus path with an optional positive inner hole, in SVG units.
 pub(crate) fn annulus(outer: f64, inner: f64) -> String {
-    let center = svg_num(CENTER);
+    let center = svg_float(CENTER);
     let mut path = String::new();
     for radius in [Some(outer), (inner > 0.0).then_some(inner)]
         .into_iter()
         .flatten()
     {
-        let left = svg_num(CENTER - radius);
-        let right = svg_num(CENTER + radius);
-        let radius = svg_num(radius);
+        let left = svg_float(CENTER - radius);
+        let right = svg_float(CENTER + radius);
+        let radius = svg_float(radius);
         write!(path, "M {left},{center} A {radius},{radius} 0 1,1 {right},{center} A {radius},{radius} 0 1,1 {left},{center} ")
             .expect("writing into an owned string cannot fail");
     }
@@ -53,13 +54,13 @@ pub(crate) fn annulus(outer: f64, inner: f64) -> String {
 /// Nonfinite trig inputs follow the same checked scalar error path.
 pub(crate) fn zodiac(seventh: f64) -> Result<String, Error> {
     let mut svg = String::from("<g kr:node=\"ZodiacBackgrounds\">\n");
-    let center = svg_num(CENTER);
+    let center = svg_float(CENTER);
     let inner = MODERN_R_ZODIAC_BG_INNER;
     let outer = MODERN_R_ZODIAC_BG_OUTER;
     let middle = (inner + outer) / 2.0;
-    let glyph_y = svg_num(CENTER - middle);
-    let inner_text = svg_num(inner);
-    let outer_text = svg_num(outer);
+    let glyph_y = svg_float(CENTER - middle);
+    let inner_text = svg_float(inner);
+    let outer_text = svg_float(outer);
     for (number, sign) in ZODIAC_SIGN_IDS.iter().enumerate() {
         let start = number as f64 * 30.0;
         let end = start + 30.0;
@@ -85,6 +86,9 @@ pub(crate) fn zodiac(seventh: f64) -> Result<String, Error> {
         let counter = middle + 90.0;
         let negative_middle = -middle;
         let color = format!("var(--kerykeion-modern-zodiac-bg-{number})");
+        let [ox1, oy1, ox2, oy2] = [ox1, oy1, ox2, oy2].map(Fixed);
+        let [ix1, iy1, ix2, iy2] = [ix1, iy1, ix2, iy2].map(Fixed);
+        let [counter, negative_middle] = [counter, negative_middle].map(Fixed);
         writeln!(
             svg,
             "  <g kr:node=\"ZodiacSign\" kr:sign=\"{sign}\" kr:signnumber=\"{number}\">"
@@ -108,7 +112,7 @@ pub(crate) fn zodiac(seventh: f64) -> Result<String, Error> {
 /// Render the fixed white graduated annulus with 360, 72 and 36 marks.
 pub(crate) fn ruler() -> String {
     let path = annulus(MODERN_R_RULER_OUTER, MODERN_R_RULER_INNER);
-    let center = svg_num(CENTER);
+    let center = svg_float(CENTER);
     let mut svg = format!(
         "<g kr:node=\"RulerRing\">\n<path d=\"{path}\" fill=\"{MODERN_COLOR_BACKGROUND}\" fill-rule=\"evenodd\" stroke=\"{MODERN_COLOR_STROKE}\" stroke-width=\"0.2\"/>\n"
     );
@@ -120,7 +124,7 @@ pub(crate) fn ruler() -> String {
         let radius = MODERN_R_RULER_INNER + drop;
         let circumference = (2.0 * std::f64::consts::PI) * radius;
         let gap = (circumference / marks) - dash;
-        let radius = svg_num(radius);
+        let radius = svg_float(radius);
         writeln!(svg, "<circle r=\"{radius}\" cx=\"{center}\" cy=\"{center}\" fill=\"none\" stroke=\"{MODERN_COLOR_STROKE}\" stroke-dasharray=\"{dash:.4} {gap:.6}\" stroke-width=\"{width}\"/>")
             .expect("writing into an owned string cannot fail");
     }

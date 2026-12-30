@@ -577,7 +577,7 @@ impl<'a> ChartDrawer<'a> {
         custom_title: Option<&str>,
     ) -> Result<RenderedChart, crate::rendering::aspect_grids::AspectListError> {
         let (values, wheel_ty) = self.dual_template_payload(style, custom_title)?;
-        self.compose_full_payload(&values, style, 1.0, wheel_ty)
+        self.compose_full_payload(values, style, 1.0, wheel_ty)
     }
 
     /// Prepare single template text, growth ratio and wheel translation.
@@ -821,6 +821,6 @@ impl<'a> ChartDrawer<'a> {
         custom_title: Option<&str>,
     ) -> Result<RenderedChart, crate::rendering::aspect_grids::AspectListError> {
         let (values, growth, wheel_ty) = self.single_template_payload(style, custom_title)?;
-        self.compose_full_payload(&values, style, growth, wheel_ty)
+        self.compose_full_payload(values, style, growth, wheel_ty)
     }
 }

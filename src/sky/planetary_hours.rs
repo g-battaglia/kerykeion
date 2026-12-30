@@ -38,7 +38,7 @@ use crate::foundation::angles::{validate_latitude, validate_longitude_strict};
 use crate::foundation::error::{KerykeionError, Result};
 use crate::foundation::time::ModelDateTime;
 use crate::sky::sun_times::{
-    TimezoneReader, compute_sun_events_with_reader, localize_factory_moment_with_reader,
+    TimezoneReader, compute_daylight_with_reader, localize_factory_moment_with_reader,
 };
 
 // ---------------------------------------------------------------------------
@@ -642,29 +642,31 @@ impl PlanetaryHoursFactory {
 
         let polar = || KerykeionError::InvalidConfiguration(POLAR_MESSAGE.to_owned());
 
-        let today =
-            compute_sun_events_with_reader(year, month, day, latitude, longitude, &tz, backend)?;
-        let Some(today_sunrise) = today.sunrise else {
+        let daylight = |date, needs_sunset: &dyn Fn(DateTime<Utc>) -> bool| {
+            compute_daylight_with_reader(date, latitude, longitude, &tz, backend, needs_sunset)
+        };
+        let [today_sunrise, today_sunset] =
+            daylight([year, month, day], &|sunrise| moment_utc >= sunrise)?;
+        let Some(today_sunrise) = today_sunrise else {
             return Err(polar());
         };
 
         let (sunrise, sunset, next_sunrise) = if moment_utc >= today_sunrise {
             // The moment is within today's planetary day (sunrise → next
             // sunrise).
-            let Some(today_sunset) = today.sunset else {
+            let Some(today_sunset) = today_sunset else {
                 return Err(polar());
             };
             let tomorrow = civil_day_beside(year, month, day, 1)?;
-            let next_events = compute_sun_events_with_reader(
-                tomorrow.year(),
-                tomorrow.month() as i32,
-                tomorrow.day() as i32,
-                latitude,
-                longitude,
-                &tz,
-                backend,
+            let [next_sunrise, _] = daylight(
+                [
+                    tomorrow.year(),
+                    tomorrow.month() as i32,
+                    tomorrow.day() as i32,
+                ],
+                &|_| false,
             )?;
-            let Some(next_sunrise) = next_events.sunrise else {
+            let Some(next_sunrise) = next_sunrise else {
                 return Err(polar());
             };
             (today_sunrise, today_sunset, next_sunrise)
@@ -672,17 +674,16 @@ impl PlanetaryHoursFactory {
             // Before today's sunrise → still in the previous planetary
             // day's night.
             let yesterday = civil_day_beside(year, month, day, -1)?;
-            let prev_events = compute_sun_events_with_reader(
-                yesterday.year(),
-                yesterday.month() as i32,
-                yesterday.day() as i32,
-                latitude,
-                longitude,
-                &tz,
-                backend,
+            let previous = daylight(
+                [
+                    yesterday.year(),
+                    yesterday.month() as i32,
+                    yesterday.day() as i32,
+                ],
+                &|_| true,
             )?;
-            match (prev_events.sunrise, prev_events.sunset) {
-                (Some(prev_sunrise), Some(prev_sunset)) => {
+            match previous {
+                [Some(prev_sunrise), Some(prev_sunset)] => {
                     (prev_sunrise, prev_sunset, today_sunrise)
                 }
                 _ => return Err(polar()),

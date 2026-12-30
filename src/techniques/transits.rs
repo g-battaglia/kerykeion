@@ -411,7 +411,48 @@ impl TransitsFactory {
             crate::configuration::settings::BodyId,
         ) -> Result<Option<f64>>,
     ) -> Result<Option<(String, f64)>> {
-        refinement::refine_using(self, names, dates, iterations, settings, geometry, position)
+        refinement::refine_using(
+            self,
+            names,
+            dates,
+            iterations,
+            &|_, _| None,
+            settings,
+            geometry,
+            &mut |julian_day, point, body, _| position(julian_day, point, body),
+        )
+    }
+
+    /// Refine like [`Self::refine_with`] over real positions.
+    ///
+    /// `motion` may prove the motion of `position` only while `geometry` is the
+    /// ordinary signed difference. The result is the same; probes that known
+    /// positions already decide are not read.
+    #[allow(clippy::too_many_arguments)]
+    pub fn refine_with_motion(
+        &self,
+        motion: &refinement::MotionProof<'_>,
+        names: [&str; 3],
+        dates: [&str; 2],
+        iterations: usize,
+        settings: &crate::analysis::aspects::AspectRuntimeSettings,
+        geometry: &dyn Fn(f64, f64) -> Result<Option<f64>>,
+        position: &mut dyn FnMut(
+            f64,
+            AstrologicalPoint,
+            crate::configuration::settings::BodyId,
+        ) -> Result<Option<f64>>,
+    ) -> Result<Option<(String, f64)>> {
+        refinement::refine_using(
+            self,
+            names,
+            dates,
+            iterations,
+            motion,
+            settings,
+            geometry,
+            &mut |julian_day, point, body, _| position(julian_day, point, body),
+        )
     }
 
     /// Natal reference chart.

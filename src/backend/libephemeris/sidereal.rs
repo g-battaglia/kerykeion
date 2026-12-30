@@ -129,13 +129,13 @@ impl FacadePositionError {
 }
 
 #[derive(PartialEq, Eq)]
-struct RawPositionFrameKey {
+pub(super) struct RawPositionFrameKey {
     sidereal: Option<(i32, u64, u64)>,
     observer: Option<Option<[u64; 3]>>,
 }
 
 impl RawPositionFrameKey {
-    fn new(backend: &LibEphemerisBackend, sidereal: Option<(i32, f64, f64)>) -> Self {
+    pub(super) fn new(backend: &LibEphemerisBackend, sidereal: Option<(i32, f64, f64)>) -> Self {
         Self {
             sidereal: backend
                 .raw_sidereal

@@ -1485,6 +1485,15 @@ pub(crate) fn single_chart_aspects_ref<'a>(
 ) -> Result<BorrowedSingleAspects<'a>> {
     traversal::single_ref(subject, options)
 }
+/// Calculate one chart's aspects over `active_points` instead of the subject's
+/// own tracked list, without copying the subject.
+pub(crate) fn single_chart_aspects_tracking(
+    subject: SubjectRef<'_>,
+    active_points: &[crate::foundation::points::AstrologicalPoint],
+    options: &AspectOptions,
+) -> Result<Vec<Aspect>> {
+    traversal::single_tracking(subject, active_points, options)
+}
 /// Compare original owners with the same fixed/moving flags and error policy.
 /// No metadata conversion, model dump or copied subject is performed.
 pub(crate) fn dual_chart_aspects_ref<'a>(

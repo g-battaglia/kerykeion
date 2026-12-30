@@ -14,6 +14,8 @@ Use locked dependencies. Before a build, check that at least
 repository's 12 GiB watchdog. `tools/dev.py` applies these limits to builds
 and suites. Use Python 3.12+, `uv`, the pinned Rust toolchain and populated
 Cargo and `uv` caches. The commands do not fetch missing dependencies.
+The Python tests also need the NumPy version of `uv.lock` in the `uv` cache: they
+install it after the wheels have passed the checks without it.
 
 ```sh
 uv venv --offline --python 3.12 .venv  # only if you need a new environment

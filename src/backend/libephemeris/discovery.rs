@@ -349,7 +349,8 @@ impl LibEphemerisBackend {
     /// captures `LIBEPHEMERIS_*` and project/user settings once and owns tier,
     /// cumulative file and bundled-data selection. No default path is invented.
     /// Mode admission precedes image acquisition. Explicit files retain their
-    /// existing read/validation errors; native discovery remains lazy.
+    /// existing read/validation errors; native discovery remains lazy. The
+    /// process value of `LIBEPHEMERIS_LEB_READER` still selects the file reader.
     ///
     /// # Errors
     ///
@@ -369,7 +370,7 @@ impl LibEphemerisBackend {
         mode: Option<&str>,
         home: PathBuf,
     ) -> Result<Self> {
-        Self::with_default_leb_file_in_storage(file, mode, home, StorageMode::Owned)
+        Self::with_default_leb_file_in_storage(file, mode, home, StorageMode::selected())
     }
 
     /// Default-path and mode resolution is independent of storage admission.
@@ -450,7 +451,7 @@ impl LibEphemerisBackend {
         validation: LebValidationPolicy,
     ) -> Result<Self> {
         let env = LebDiscoveryEnv::for_process_setup()?;
-        Self::with_discovered_setup_in_with_validation(options, &env, validation)
+        Self::with_discovered_setup_in_storage(options, &env, validation, StorageMode::selected())
     }
 
     /// Bind one precision tier with explicitly injected environment legs.
@@ -487,12 +488,28 @@ impl LibEphemerisBackend {
     /// Injected discovery with explicit admission policy, preserved by reopen.
     /// Selection/errors follow [`Self::with_discovered_setup_in`]; strict
     /// manifests additionally require the resolved paths' loaded digests.
+    /// The process value of `LIBEPHEMERIS_LEB_READER` is not read: see
+    /// [`Self::with_discovered_setup_in_with_reader`].
     pub fn with_discovered_setup_in_with_validation(
         options: LebDiscoveryOptions,
         env: &LebDiscoveryEnv,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_discovered_setup_in_storage(options, env, validation, StorageMode::Owned)
+        Self::with_discovered_setup_in_with_reader(options, env, validation, None)
+    }
+
+    /// Injected discovery with the value of `LIBEPHEMERIS_LEB_READER` as well:
+    /// `owned` copies whole files to memory, anything else is the platform default.
+    /// The choice is preserved by reopen. Errors follow
+    /// [`Self::with_discovered_setup_in_with_validation`].
+    pub fn with_discovered_setup_in_with_reader(
+        options: LebDiscoveryOptions,
+        env: &LebDiscoveryEnv,
+        validation: LebValidationPolicy,
+        reader: Option<&str>,
+    ) -> Result<Self> {
+        let storage = StorageMode::for_reader(reader);
+        Self::with_discovered_setup_in_storage(options, env, validation, storage)
     }
 
     /// Resolve preserved discovery inputs, then bind one admitted local owner.
@@ -582,7 +599,8 @@ impl LibEphemerisBackend {
         validation: LebValidationPolicy,
     ) -> Result<Self> {
         let env = LebDiscoveryEnv::for_process_setup()?;
-        Self::with_discovered_cumulative_setup_in_with_validation(options, &env, validation)
+        let storage = StorageMode::selected();
+        Self::with_discovered_cumulative_setup_in_storage(options, &env, validation, storage)
     }
 
     /// Bind the cumulative eligible-tier set with explicitly injected legs.
@@ -620,17 +638,26 @@ impl LibEphemerisBackend {
     /// Cumulative injected discovery with explicit admission policy, preserved
     /// by reopen. Errors follow [`Self::with_discovered_cumulative_setup_in`]
     /// plus strict identity errors; no implicit partial-set admission.
+    /// The process value of `LIBEPHEMERIS_LEB_READER` is not read: see
+    /// [`Self::with_discovered_cumulative_setup_in_with_reader`].
     pub fn with_discovered_cumulative_setup_in_with_validation(
         options: LebDiscoveryOptions,
         env: &LebDiscoveryEnv,
         validation: LebValidationPolicy,
     ) -> Result<Self> {
-        Self::with_discovered_cumulative_setup_in_storage(
-            options,
-            env,
-            validation,
-            StorageMode::Owned,
-        )
+        Self::with_discovered_cumulative_setup_in_with_reader(options, env, validation, None)
+    }
+
+    /// Cumulative form of [`Self::with_discovered_setup_in_with_reader`]. Errors
+    /// follow [`Self::with_discovered_cumulative_setup_in_with_validation`].
+    pub fn with_discovered_cumulative_setup_in_with_reader(
+        options: LebDiscoveryOptions,
+        env: &LebDiscoveryEnv,
+        validation: LebValidationPolicy,
+        reader: Option<&str>,
+    ) -> Result<Self> {
+        let storage = StorageMode::for_reader(reader);
+        Self::with_discovered_cumulative_setup_in_storage(options, env, validation, storage)
     }
 
     /// Resolve cumulative LEB discovery or the one selected local Skyfield SPK.

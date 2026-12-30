@@ -169,8 +169,7 @@ factory's location. All methods return **`PlanetReturnModel`** — a full chart 
 (other values raise `KerykeionException`).
 
 The 10 active `next_*` methods (every `backwards=` defaults to `False`; `backwards=True`
-searches backward in time and requires the libephemeris backend — pyswisseph raises
-`KerykeionException`):
+searches backward in time using the native LibEphemeris engine):
 
 | method | signature | notes |
 |---|---|---|
@@ -238,7 +237,7 @@ assert back.iso_formatted_utc_datetime == this_year.iso_formatted_utc_datetime
 print(this_year.iso_formatted_utc_datetime, next_year.iso_formatted_utc_datetime)
 ```
 
-Deprecated (DeprecationWarning, removal in 7.0.0 — see `references/migration-and-deprecations.md`):
+Deprecated aliases in the v7 beta (see `references/migration-and-deprecations.md`):
 `next_return_from_year(year, return_type)` and
 `next_return_from_month_and_year(year, month, return_type)` → use `next_return_from_date`.
 

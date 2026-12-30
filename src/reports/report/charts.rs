@@ -344,9 +344,23 @@ impl<'a> ReportGenerator<'a> {
             is_destiny_sign: bool,
             aspects: Vec<crate::analysis::relationship::RelationshipScoreAspect>,
         }
+        // The typed model also carries both complete subjects, which this
+        // section never shows; project only the fields read above.
+        #[derive(serde::Serialize)]
+        struct TypedScore<'a> {
+            score_value: i64,
+            score_description: &'a crate::analysis::relationship::RelationshipScoreDescription,
+            is_destiny_sign: bool,
+            aspects: &'a [crate::analysis::relationship::RelationshipScoreAspect],
+        }
         let score: Score = match score {
             None => return Ok(String::new()),
-            Some(RelationshipScoreView::Typed(score)) => value::read(score)?,
+            Some(RelationshipScoreView::Typed(score)) => value::read(&TypedScore {
+                score_value: score.score_value,
+                score_description: &score.score_description,
+                is_destiny_sign: score.is_destiny_sign,
+                aspects: &score.aspects,
+            })?,
             Some(RelationshipScoreView::Stored(score)) => value::read_stored(score.document())?,
         };
         let mut sections = vec![ascii_table(

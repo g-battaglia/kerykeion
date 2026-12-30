@@ -328,6 +328,40 @@ impl LibEphemerisBackend {
             .map_err(|error| search_error("raw global solar eclipse", julian_day, error))?;
         Ok((value.status, value.times))
     }
+
+    /// Search only the UT maximum and type bits of a global solar eclipse.
+    ///
+    /// Selection, values and errors are those of [`Self::sol_eclipse_when_glob_raw`]; the
+    /// contact times it would also return are not calculated.
+    pub fn sol_eclipse_maximum_when_glob_raw(
+        &self,
+        julian_day: f64,
+        flags: i32,
+        ecltype: i32,
+        backward: bool,
+    ) -> std::result::Result<(i32, f64), RawEclipseError> {
+        let value = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
+            .sol_eclipse_maximum_when_glob(julian_day, flags, ecltype, backward)
+            .map_err(|error| search_error("raw global solar eclipse", julian_day, error))?;
+        Ok((value.status, value.time))
+    }
+
+    /// Search only the UT maximum and type bits of a global lunar eclipse.
+    ///
+    /// Selection, values and errors are those of [`Self::lun_eclipse_when_raw`]; the
+    /// contact times it would also return are not calculated.
+    pub fn lun_eclipse_maximum_when_raw(
+        &self,
+        julian_day: f64,
+        flags: i32,
+        ecltype: i32,
+        backward: bool,
+    ) -> std::result::Result<(i32, f64), RawEclipseError> {
+        let value = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
+            .lun_eclipse_maximum_when(julian_day, flags, ecltype, backward)
+            .map_err(|error| search_error("raw global lunar eclipse", julian_day, error))?;
+        Ok((value.status, value.time))
+    }
 }
 
 /// Read a native Saros catalog integer for a UT eclipse date and kind.
@@ -427,10 +461,10 @@ impl EclipseSearchService for LibEphemerisBackend {
     /// neutral result. All search/provider failures propagate.
     fn next_solar_eclipse(&self, julian_day: f64) -> Result<Option<GlobalSolarEclipse>> {
         let value = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
-            .sol_eclipse_when_glob(julian_day, FLG_SWIEPH, 0, false)
+            .sol_eclipse_maximum_when_glob(julian_day, FLG_SWIEPH, 0, false)
             .map_err(|error| map_leb_error("global solar eclipse", julian_day, error))?;
         Ok(Some(GlobalSolarEclipse {
-            time_maximum_jd: value.times[0],
+            time_maximum_jd: value.time,
             kind: solar_kind(value.status),
         }))
     }
@@ -443,10 +477,10 @@ impl EclipseSearchService for LibEphemerisBackend {
     /// `lunar_eclipse_magnitudes` capability. Provider/range errors propagate.
     fn next_lunar_eclipse(&self, julian_day: f64) -> Result<Option<GlobalLunarEclipse>> {
         let value = crate::backend::libephemeris::primary_session(self.context_for(None)?)?
-            .lun_eclipse_when(julian_day, FLG_SWIEPH, 0, false)
+            .lun_eclipse_maximum_when(julian_day, FLG_SWIEPH, 0, false)
             .map_err(|error| map_leb_error("global lunar eclipse", julian_day, error))?;
         Ok(Some(GlobalLunarEclipse {
-            time_maximum_jd: value.times[0],
+            time_maximum_jd: value.time,
             kind: lunar_kind(value.status),
         }))
     }

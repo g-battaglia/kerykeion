@@ -2,7 +2,7 @@
 //! Radii and offsets use SVG pixels; cusp/tick angles use degrees. Integral
 //! configuration pixels retain their spelling independently of computed floats.
 
-use crate::rendering::charts::{StateNumber, svg_num, wheel_x, wheel_y};
+use crate::rendering::charts::{StateNumber, svg_float, wheel_x, wheel_y};
 use std::fmt::Write;
 
 fn circle(radius: StateNumber, adjusted: StateNumber, style: &str) -> String {
@@ -130,7 +130,7 @@ pub(crate) fn ticks(radius: f64, seventh: f64, inner: Option<f64>, stroke: Optio
             if let Some(inset) = inner {
                 point += inset;
             }
-            svg_num(point)
+            svg_float(point)
         };
         let x1 = coordinate(false, false);
         let y1 = coordinate(false, true);

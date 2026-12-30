@@ -6,7 +6,7 @@
 
 use crate::foundation::models::ChartPoint;
 use crate::rendering::aspect_grids::AspectListError as Error;
-use crate::rendering::charts::{self, escape_svg_text, svg_num};
+use crate::rendering::charts::{self, escape_svg_text, svg_float};
 use crate::subjects::chart_data::ChartType;
 use std::fmt::Write;
 
@@ -391,7 +391,7 @@ pub fn point_svg(input: PointGlyph<'_>) -> Result<String, Error> {
         .filter(|v| !v.is_empty())
         .map_or_else(String::new, |v| format!(" kr:horoscope=\"{v}\""));
     let gauq = point.gauquelin_sector.map_or_else(String::new, |v| {
-        format!(" kr:gauquelinsector=\"{}\"", svg_num(v))
+        format!(" kr:gauquelinsector=\"{}\"", svg_float(v))
     });
     let glyph = glyph.filter(|v| !v.is_empty()).unwrap_or_else(|| {
         if point.point_type == crate::foundation::points::PointType::House {
@@ -404,17 +404,17 @@ pub fn point_svg(input: PointGlyph<'_>) -> Result<String, Error> {
         "<g kr:node=\"ChartPoint\" kr:house=\"{}\" kr:sign=\"{}\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:slug=\"{}\"{retro_attr}{owner}{gauq}{} kr:cx=\"{}\" kr:cy=\"{}\" transform=\"translate(-{},-{}) scale({})\"><use x=\"{}\" y=\"{}\" xlink:href=\"#{glyph}\" />",
         point.house.map_or("None", |h| h.as_str()),
         point.sign.code(),
-        svg_num(point.abs_pos),
-        svg_num(point.position),
+        svg_float(point.abs_pos),
+        svg_float(point.position),
         escape_svg_text(&point.name),
         charts::point_state_attributes(point),
-        svg_num(x),
-        svg_num(y),
-        svg_num(12.0 * scale),
-        svg_num(12.0 * scale),
-        svg_num(scale),
-        svg_num(x * divide(1.0, scale)?),
-        svg_num(y * divide(1.0, scale)?),
+        svg_float(x),
+        svg_float(y),
+        svg_float(12.0 * scale),
+        svg_float(12.0 * scale),
+        svg_float(scale),
+        svg_float(x * divide(1.0, scale)?),
+        svg_float(y * divide(1.0, scale)?),
         retro_attr = if retro { " kr:retrograde=\"true\"" } else { "" }
     );
     append_marker(
@@ -442,13 +442,13 @@ fn append_marker(out: &mut String, x: f64, y: f64, point: &ChartPoint, motion: b
         None
     };
     if let Some(station) = station {
-        write!(out,"<text x=\"{}\" y=\"{}\" style=\"fill: var(--kerykeion-color-warning); font-size: 11px; font-weight: bold;\">{station}</text>",svg_num(x),svg_num(y+6.0)).expect("String write");
+        write!(out,"<text x=\"{}\" y=\"{}\" style=\"fill: var(--kerykeion-color-warning); font-size: 11px; font-weight: bold;\">{station}</text>",svg_float(x),svg_float(y+6.0)).expect("String write");
     } else if retro {
         write!(
             out,
             "<g transform=\"translate({},{}) scale(0.55)\"><use xlink:href=\"#retrograde\" /></g>",
-            svg_num(x),
-            svg_num(y)
+            svg_float(x),
+            svg_float(y)
         )
         .expect("String write");
     }
@@ -515,15 +515,15 @@ pub fn external_lines(input: ExternalConnector<'_>) -> Result<String, Error> {
     Ok(format!(
         "<g kr:node=\"ConnectingLine\" kr:slug=\"{}\" kr:absoluteposition=\"{}\"><line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke-width:1px;stroke:{color};stroke-opacity:.3;\"/>\n<line x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke-width:1px;stroke:{color};stroke-opacity:.5;\"/>\n</g>",
         escape_svg_text(name),
-        svg_num(position),
-        svg_num(x1),
-        svg_num(y1),
-        svg_num(x2),
-        svg_num(y2),
-        svg_num(x2),
-        svg_num(y2),
-        svg_num(x3),
-        svg_num(y3)
+        svg_float(position),
+        svg_float(x1),
+        svg_float(y1),
+        svg_float(x2),
+        svg_float(y2),
+        svg_float(x2),
+        svg_float(y2),
+        svg_float(x3),
+        svg_float(y3)
     ))
 }
 
@@ -556,7 +556,7 @@ pub(crate) fn indicators(
         let x = wheel(false, radius, text_radius, a + adjustments[i])?;
         let y = wheel(true, radius, text_radius, a + adjustments[i])?;
         let degrees = charts::convert_decimal_to_degree_string(point.position, "1")?;
-        write!(out,"<g kr:node=\"Indicator\" kr:slug=\"{}\" kr:absoluteposition=\"{}\"{owner}><line class=\"{class}\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {}; stroke-width: 1px; stroke-opacity:.8;\"/><g transform=\"translate({},{})\"><text text-anchor=\"middle\" dominant-baseline=\"middle\" style=\"fill: {}; font-size: {font}px;\">{degrees}</text></g></g>",escape_svg_text(setting.name),svg_num(point.abs_pos),svg_num(x1),svg_num(y1),svg_num(x2),svg_num(y2),setting.color,svg_num(x),svg_num(y),setting.color,owner=if inner {" kr:horoscope=\"0\""} else {""},class=if inner {"planet-degree-line-inner"} else {"planet-degree-line"},font=if inner {8} else {10}).expect("String write");
+        write!(out,"<g kr:node=\"Indicator\" kr:slug=\"{}\" kr:absoluteposition=\"{}\"{owner}><line class=\"{class}\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {}; stroke-width: 1px; stroke-opacity:.8;\"/><g transform=\"translate({},{})\"><text text-anchor=\"middle\" dominant-baseline=\"middle\" style=\"fill: {}; font-size: {font}px;\">{degrees}</text></g></g>",escape_svg_text(setting.name),svg_float(point.abs_pos),svg_float(x1),svg_float(y1),svg_float(x2),svg_float(y2),setting.color,svg_float(x),svg_float(y),setting.color,owner=if inner {" kr:horoscope=\"0\""} else {""},class=if inner {"planet-degree-line-inner"} else {"planet-degree-line"},font=if inner {8} else {10}).expect("String write");
     }
     Ok(out)
 }
@@ -597,7 +597,7 @@ pub(crate) fn secondary_points(
                 charts::resolve_glyph_id(setting.name)
             }
         });
-        write!(out,"<g kr:node=\"ChartPoint\" kr:slug=\"{}\" kr:horoscope=\"1\" kr:house=\"{}\" kr:sign=\"{}\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\"{} kr:cx=\"{}\" kr:cy=\"{}\"{retro} class=\"transit-planet-name\" transform=\"translate(-6,-6)\"><g transform=\"scale(0.5)\"><use x=\"{}\" y=\"{}\" xlink:href=\"#{glyph}\" />",escape_svg_text(setting.name),point.house.map_or("None",|h|h.as_str()),point.sign.code(),svg_num(point.abs_pos),svg_num(point.position),charts::point_state_attributes(point),svg_num(x),svg_num(y),svg_num(x*2.0),svg_num(y*2.0),retro=if point.retrograde==Some(true) {" kr:retrograde=\"true\""} else {""}).expect("String write");
+        write!(out,"<g kr:node=\"ChartPoint\" kr:slug=\"{}\" kr:horoscope=\"1\" kr:house=\"{}\" kr:sign=\"{}\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\"{} kr:cx=\"{}\" kr:cy=\"{}\"{retro} class=\"transit-planet-name\" transform=\"translate(-6,-6)\"><g transform=\"scale(0.5)\"><use x=\"{}\" y=\"{}\" xlink:href=\"#{glyph}\" />",escape_svg_text(setting.name),point.house.map_or("None",|h|h.as_str()),point.sign.code(),svg_float(point.abs_pos),svg_float(point.position),charts::point_state_attributes(point),svg_float(x),svg_float(y),svg_float(x*2.0),svg_float(y*2.0),retro=if point.retrograde==Some(true) {" kr:retrograde=\"true\""} else {""}).expect("String write");
         append_marker(
             &mut out,
             x * 2.0 + 22.0,
@@ -615,7 +615,7 @@ pub(crate) fn secondary_points(
             let tx = wheel(false, radius, -9.0, a + adjustments[i])?;
             let ty = wheel(true, radius, -9.0, a + adjustments[i])?;
             let degrees = charts::convert_decimal_to_degree_string(point.position, "1")?;
-            write!(out,"<g kr:node=\"Indicator\" kr:slug=\"{}\" kr:absoluteposition=\"{}\" kr:horoscope=\"1\"><line class=\"transit-planet-line\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {}; stroke-width: 1px; stroke-opacity:.8;\"/><g transform=\"translate({},{})\"><text text-anchor=\"middle\" dominant-baseline=\"middle\" style=\"fill: {}; font-size: 10px;\">{degrees}</text></g></g>",escape_svg_text(setting.name),svg_num(point.abs_pos),svg_num(x1),svg_num(y1),svg_num(x2),svg_num(y2),setting.color,svg_num(tx),svg_num(ty),setting.color).expect("String write");
+            write!(out,"<g kr:node=\"Indicator\" kr:slug=\"{}\" kr:absoluteposition=\"{}\" kr:horoscope=\"1\"><line class=\"transit-planet-line\" x1=\"{}\" y1=\"{}\" x2=\"{}\" y2=\"{}\" style=\"stroke: {}; stroke-width: 1px; stroke-opacity:.8;\"/><g transform=\"translate({},{})\"><text text-anchor=\"middle\" dominant-baseline=\"middle\" style=\"fill: {}; font-size: 10px;\">{degrees}</text></g></g>",escape_svg_text(setting.name),svg_float(point.abs_pos),svg_float(x1),svg_float(y1),svg_float(x2),svg_float(y2),setting.color,svg_float(tx),svg_float(ty),setting.color).expect("String write");
         }
     }
     Ok(out)

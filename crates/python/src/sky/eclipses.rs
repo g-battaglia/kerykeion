@@ -154,12 +154,13 @@ impl<'a, 'py> Provider<'a, 'py> {
                     };
                     Ok((flags, times.to_vec(), attributes.to_vec()))
                 } else {
-                    let (flags, times) = if solar {
-                        backend.sol_eclipse_when_glob_raw(jd, self.config.base, 0, false)?
+                    // A global scan reads only the maximum and the type.
+                    let (flags, maximum) = if solar {
+                        backend.sol_eclipse_maximum_when_glob_raw(jd, self.config.base, 0, false)?
                     } else {
-                        backend.lun_eclipse_when_raw(jd, self.config.base, 0, false)?
+                        backend.lun_eclipse_maximum_when_raw(jd, self.config.base, 0, false)?
                     };
-                    Ok((flags, times.to_vec(), Vec::new()))
+                    Ok((flags, vec![maximum], Vec::new()))
                 }
             }) {
                 return result

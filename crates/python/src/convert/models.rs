@@ -2,14 +2,17 @@
 
 use pyo3::prelude::*;
 use pyo3::sync::PyOnceLock;
-use pyo3::types::{PyDict, PyModule, PySet, PyString, PyType};
+use pyo3::types::{PyDict, PyList, PyModule, PySet, PyString, PyType};
 use serde::{Serialize, de::DeserializeOwned};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
+mod field_projection;
 mod fields;
 mod model_deserializer;
 
+use field_projection::AddressMap;
+pub(crate) use field_projection::project;
 pub(crate) use model_deserializer::PublicFieldReader;
 
 /// A fixed public field name and its immutable interpreter lookup key.
@@ -20,7 +23,7 @@ type StructProjection = (&'static [ModelAttribute], Arc<[usize]>);
 
 /// Native Serde field-list identity and its immutable declared-field projection.
 /// Length distinguishes pooled static slices with a common starting address.
-type ProjectionCache = HashMap<(usize, usize), Option<Arc<[usize]>>>;
+type ProjectionCache = AddressMap<(usize, usize), Option<Arc<[usize]>>>;
 
 /// One immutable public declaration and its typed conversion field schema.
 struct ModelSchema {
@@ -33,7 +36,7 @@ struct ModelSchema {
 /// Fixed canonical owners and their exact type-identity lookup.
 struct ModelSchemas {
     declarations: Vec<ModelSchema>,
-    by_type: HashMap<usize, usize>,
+    by_type: AddressMap<usize, usize>,
     by_name: HashMap<&'static str, usize>,
 }
 
@@ -103,7 +106,7 @@ fn model_schemas(py: Python<'_>) -> PyResult<&'static ModelSchemas> {
                         .cast_into::<PyType>()?
                         .unbind(),
                     fields,
-                    projections: Mutex::new(HashMap::new()),
+                    projections: Mutex::new(ProjectionCache::default()),
                     attributes: fields
                         .iter()
                         .map(|name| (*name, PyString::intern(py, name).unbind()))
@@ -111,7 +114,7 @@ fn model_schemas(py: Python<'_>) -> PyResult<&'static ModelSchemas> {
                 })
             })
             .collect::<PyResult<Vec<_>>>()?;
-        let mut by_type = HashMap::with_capacity(declarations.len());
+        let mut by_type = AddressMap::default();
         let mut by_name = HashMap::new();
         for (index, schema) in declarations.iter().enumerate() {
             by_type
@@ -268,7 +271,7 @@ pub(crate) fn validate_model<'py, T: Serialize>(
     name: &str,
     value: &T,
 ) -> PyResult<Bound<'py, PyAny>> {
-    let fields = pythonize::pythonize(py, value)?;
+    let fields = project(py, value)?;
     validate_fields(py, name, &fields)
 }
 
@@ -291,7 +294,88 @@ pub(crate) fn validate_registered_model<'py>(
     class: &Bound<'py, PyAny>,
     fields: &Bound<'py, PyAny>,
 ) -> PyResult<Bound<'py, PyAny>> {
-    class.call_method1("model_validate", (fields,))
+    class.call_method1(pyo3::intern!(class.py(), "model_validate"), (fields,))
+}
+
+/// Whether `class` is one of the installed declarations, built and validated by
+/// Pydantic alone. A subclass, another class published under the same name, or a
+/// replaced constructor or validator can run caller code.
+///
+/// Only the namespaces of the classes are read, so that a replaced attribute is
+/// recognized without running it.
+pub(crate) fn is_installed_model(class: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let py = class.py();
+    let Ok(class) = class.cast::<PyType>() else {
+        return Ok(false);
+    };
+    if !model_schemas(py)?
+        .by_type
+        .contains_key(&(class.as_ptr() as usize))
+    {
+        return Ok(false);
+    }
+    let validator = class
+        .getattr(pyo3::intern!(py, "__dict__"))?
+        .get_item(pyo3::intern!(py, "__pydantic_validator__"))?;
+    let core = py.import("pydantic_core")?;
+    if !validator.is_exact_instance(&core.getattr("SchemaValidator")?) {
+        return Ok(false);
+    }
+    let base = py.import("pydantic")?.getattr("BaseModel")?;
+    let object = py.get_type::<PyAny>();
+    for (attribute, owner) in [
+        ("model_validate", &base),
+        ("__init__", &base),
+        ("__new__", object.as_any()),
+    ] {
+        for ancestor in class.mro() {
+            let namespace = ancestor.getattr(pyo3::intern!(py, "__dict__"))?;
+            if !namespace.contains(attribute)? {
+                continue;
+            }
+            if !ancestor.is(owner) || !is_library_attribute(&namespace.get_item(attribute)?)? {
+                return Ok(false);
+            }
+            break;
+        }
+    }
+    Ok(true)
+}
+
+/// Whether a namespace entry of `BaseModel` or `object` is the library's own.
+fn is_library_attribute(entry: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let py = entry.py();
+    if entry.is_instance_of::<pyo3::types::PyCFunction>() {
+        return Ok(true);
+    }
+    let function = if entry.is_exact_instance(&py.import("builtins")?.getattr("classmethod")?) {
+        entry.getattr("__func__")?
+    } else {
+        entry.clone()
+    };
+    Ok(function.get_type().name()? == "function"
+        && function.getattr("__module__")?.eq("pydantic.main")?)
+}
+
+/// The same rule for one of the output models that results are built with.
+pub(crate) fn is_installed_output(py: Python<'_>, name: &str) -> PyResult<bool> {
+    is_installed_model(&model_class(py, name)?)
+}
+
+/// Convert and validate a list of records with one public model.
+///
+/// Its validator is looked up again for every record, because validating one can
+/// replace it for the next. An empty list looks up nothing.
+pub(crate) fn validate_list<'py, 'value, T: Serialize + 'value>(
+    py: Python<'py>,
+    name: &str,
+    records: impl IntoIterator<Item = &'value T>,
+) -> PyResult<Bound<'py, PyList>> {
+    let models = records
+        .into_iter()
+        .map(|record| validate_fields(py, name, &project(py, record)?))
+        .collect::<PyResult<Vec<_>>>()?;
+    PyList::new(py, models)
 }
 
 /// Construct a public model from already typed public field objects.

@@ -1,9 +1,24 @@
 # Making and verifying a change
 
-Use the primary checkout. Start with the [repository rules](../AGENTS.md),
+Use the primary checkout. Start with the [documentation contract](documentation-contract.md),
 [installation instructions](install.md) and [migration guide](migration.md).
 The 7.x compatibility target is the documented workflow, not a reconstruction
 of Python internals. Keep the 6.1.1 export read-only.
+
+## Check the distributed skills
+
+For user-facing changes, review the [Python skill](../skills/kerykeion/SKILL.md),
+[CLI skill](../skills/kerykeion-cli/SKILL.md) and their linked references. Use a
+fresh environment with the candidate wheel and `pytest` installed. From the
+repository root, run:
+
+```sh
+python -m pytest --noconftest -q tests/core/test_agent_skill_contract.py
+```
+
+This isolated check covers frontmatter, release pins, licenses, reference links,
+public exports and the bundled Python scripts. It does not execute CLI examples;
+check those separately using the matching executable and a temporary profile store.
 
 ## Choose a check
 

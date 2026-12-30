@@ -223,6 +223,15 @@ impl<'py> CapturedEphe<'py> {
                 .any(|(key, _, original)| *key == name && *original)
     }
 
+    /// Whether every captured operation is the unchanged native service.
+    pub(crate) fn is_original(&self) -> bool {
+        self.owner.is_some()
+            && self
+                .operations
+                .iter()
+                .all(|(_, operation, original)| *original || operation.is_none())
+    }
+
     /// Read an optional documented public attribute once at the call boundary.
     /// The native handle has no Python resolver on its unchanged built-in path.
     pub(crate) fn public_optional(&self, name: &str) -> PyResult<Option<Bound<'py, PyAny>>> {
@@ -274,6 +283,17 @@ impl<'py> CapturedEphe<'py> {
         let owner = self.owner.as_ref()?;
 
         crate::session::with_subject_backend(owner, call)
+    }
+
+    /// Proof of the native owner that a search may skip reads over `range`.
+    /// The caller has checked that it uses only unchanged native operations.
+    pub(crate) fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        self.with_native(|backend| backend.continuous_motion(range, complete_reads))
+            .flatten()
     }
 
     /// Borrow the same captured LibEphemeris owner for a typed native service.

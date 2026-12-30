@@ -174,6 +174,7 @@ pub(crate) use layout::{
 };
 
 mod primitives;
+pub(crate) use primitives::svg_float;
 pub use primitives::{
     NativeSvgResources, RasterIo, SvgMinifyError, SvgOptimizeOptions, SvgOptionValue,
     SvgRasterError, SvgRasterFile, SvgRasterUrl, SvgResourceError, SvgResources,
@@ -242,7 +243,7 @@ use modern::{draw_modern_house_number_ring, draw_modern_ruler_ring};
 mod metadata;
 /// Shared checked SVG metadata parser stages.
 pub use metadata::rebase_glyph_centers;
-use metadata::{chart_point_attr, chart_point_tag_ranges};
+use metadata::{chart_point_attr, chart_point_tag_ranges, replace_ranges};
 
 mod annotations;
 mod assembly;

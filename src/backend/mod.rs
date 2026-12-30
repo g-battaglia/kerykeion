@@ -168,10 +168,55 @@ pub struct PositionRequest {
     pub planetocentric_center: Option<BodyId>,
 }
 
+/// Proof that no omitted read of a search over a range could be noticed.
+///
+/// Only a native backend creates one, for a range in which it guarantees that:
+///
+/// - the apparent geocentric positions of the Sun, the Moon and the planets come
+///   from published data, whose motion was measured;
+/// - every read succeeds, and repeating it gives the same answer;
+/// - nothing records the reads.
+///
+/// A service that forwards the proof of another one declares that it adds no
+/// failure, position, geometry or record of its own. Any other wrapper must keep
+/// the default `None`. With a proof, a failed read is an unexpected device
+/// error: the search returns it at once and never repeats the read.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct ContinuousMotion {
+    range: [f64; 2],
+}
+
+impl ContinuousMotion {
+    /// Declare the guarantees above over `range`, in Julian days (UT).
+    #[cfg(any(feature = "libephemeris", test))]
+    pub(crate) const fn over(range: [f64; 2]) -> Self {
+        Self { range }
+    }
+
+    /// Proved Julian days (UT), first and last.
+    pub(crate) const fn range(self) -> [f64; 2] {
+        self.range
+    }
+}
+
 /// Capability: ecliptic positions with speeds and both frames.
 pub trait PositionService {
     /// Engine answering through this service.
     fn engine(&self) -> EngineId;
+
+    /// Proof that a search over `range` may skip reads; see [`ContinuousMotion`].
+    ///
+    /// `complete_reads` is about how many positions the search reads without the
+    /// proof. A service may decline when obtaining it would cost more. Defaults
+    /// to `None`, which keeps the complete call sequence.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
+    }
 
     /// Position for `request`, or a classified error.
     ///
@@ -1156,6 +1201,42 @@ pub trait RiseSetService {
         latitude: f64,
         longitude: f64,
     ) -> Result<RiseSetEvents>;
+
+    /// Whether a caller may leave out events of the Sun that it never uses,
+    /// searched between the two Julian days (UT) of `searched`.
+    ///
+    /// Defaults to `false`: a custom service keeps its complete call sequence.
+    /// A service that returns `true` answers [`Self::next_rise`] and
+    /// [`Self::next_set`] with the same values as [`Self::rise_set`], and can
+    /// serve every search of the interval: an omitted one would not fail.
+    fn allows_single_events(&self, searched: [f64; 2]) -> bool {
+        let _ = searched;
+        false
+    }
+
+    /// Next rise alone, equal to the one in [`Self::rise_set`].
+    fn next_rise(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.rise_jd)
+    }
+
+    /// Next set alone, equal to the one in [`Self::rise_set`].
+    fn next_set(
+        &self,
+        julian_day: f64,
+        body: BodyId,
+        latitude: f64,
+        longitude: f64,
+    ) -> Result<Option<f64>> {
+        self.rise_set(julian_day, body, latitude, longitude)
+            .map(|events| events.set_jd)
+    }
 
     /// Next upper-meridian transit (culmination) of `body` after
     /// `julian_day` (UT) for an observer at (`latitude`, `longitude`)

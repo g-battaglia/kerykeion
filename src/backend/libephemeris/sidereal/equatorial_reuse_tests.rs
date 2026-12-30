@@ -16,7 +16,8 @@ use libephemeris_core::constants::{
 use libephemeris_core::trace::{self, TraceEvent};
 
 use crate::backend::libephemeris::{
-    LibEphemerisBackend, external_test_data, normalize, runtime::ContextAdmissionError,
+    LebValidationPolicy, LibEphemerisBackend, external_test_data, normalize,
+    runtime::ContextAdmissionError,
 };
 
 const J2000: f64 = 2_451_545.0;
@@ -222,7 +223,18 @@ fn owned_equatorial_reuses_only_the_retained_matching_frame() {
     let Some(path) = base_image() else {
         return;
     };
-    verify_frames(LibEphemerisBackend::with_leb_file(path).unwrap(), false);
+    let digest = libephemeris_core::download::file_sha256(&path).unwrap();
+    let whole_file_copy = LibEphemerisBackend::with_leb_file_with_validation(
+        path.clone(),
+        LebValidationPolicy::StrictManifest(BTreeMap::from([(path.clone(), digest)])),
+    )
+    .unwrap();
+    verify_frames(whole_file_copy, false);
+    // An explicitly selected file is read by blocks wherever the SDK allows it.
+    verify_frames(
+        LibEphemerisBackend::with_leb_file(path).unwrap(),
+        !crate::backend::libephemeris::storage::copies_selected_files(),
+    );
 }
 
 #[test]

@@ -9,6 +9,7 @@ use crate::analysis::aspects::{ActiveAspectConfig, Aspect, AspectOptions, dual_c
 use crate::foundation::error::{KerykeionError, Result};
 use crate::foundation::models::SubjectRef;
 use std::collections::HashSet;
+use std::sync::LazyLock;
 
 /// Scoring constants and ordered bands captured at the public call boundary.
 #[derive(Debug, Clone)]
@@ -60,6 +61,10 @@ impl Default for RelationshipScoreSettings {
         }
     }
 }
+
+/// Built-in scoring constants shared by every call that supplies none.
+static BUILT_IN_SETTINGS: LazyLock<RelationshipScoreSettings> =
+    LazyLock::new(RelationshipScoreSettings::default);
 
 /// Typed logging arguments produced in scoring order, without formatting a log.
 #[derive(Debug, Clone, Copy)]
@@ -343,7 +348,7 @@ pub(super) fn score_fields<'a>(
         second.into(),
         major,
         aspects,
-        &RelationshipScoreSettings::default(),
+        &BUILT_IN_SETTINGS,
         None,
         None,
     )
@@ -448,15 +453,16 @@ fn calculate(
         settings,
         events,
     )?;
-    let subjects = [first, second]
-        .into_iter()
-        .map(|subject| {
-            subject.dated().cloned().ok_or_else(|| {
-                failure("relationship score subjects must be AstrologicalSubjectModel")
-            })
-        })
-        .collect::<Result<Vec<_>>>()?;
-    Ok(fields.describe(settings, validate)?.with_subjects(subjects))
+    let (Some(first), Some(second)) = (first.dated(), second.dated()) else {
+        return Err(failure(
+            "relationship score subjects must be AstrologicalSubjectModel",
+        ));
+    };
+    let fields = fields.describe(settings, validate)?;
+    // A subject is several KiB inline: copy each one straight into the result.
+    let mut subjects = Vec::with_capacity(2);
+    subjects.extend([first, second].into_iter().cloned());
+    Ok(fields.with_subjects(subjects))
 }
 fn calculate_body(
     first_sun: Option<RelationshipSunInput>,
@@ -530,7 +536,7 @@ pub(super) fn evaluate(state: &mut super::ScoringState<'_>, aspect: &Aspect, kin
         aspect,
         kind,
         state.use_only_major_aspects,
-        &RelationshipScoreSettings::default(),
+        &BUILT_IN_SETTINGS,
     )
     .unwrap();
     *state.score_value = i32::try_from(score).unwrap();

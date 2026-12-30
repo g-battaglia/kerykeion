@@ -33,7 +33,12 @@ impl std::error::Error for TableError {}
 pub(super) struct Strings<W>(pub W);
 impl<W: Fn(&str) -> usize> Strings<W> {
     fn width(&self, value: &str) -> usize {
-        (self.0)(&super::without_color(value))
+        // Color sequences start with an escape; other text measures as it is.
+        if value.contains('\u{1b}') {
+            (self.0)(&super::without_color(value))
+        } else {
+            (self.0)(value)
+        }
     }
     fn ljust(&self, value: &str, width: isize) -> String {
         format!(
@@ -127,6 +132,8 @@ where
     let columns = rows.iter().map(Vec::len).max().unwrap_or(0);
     let mut widths = vec![0; columns];
     let mut heights = vec![0; rows.len()];
+    // Bytes beyond one per column: multibyte characters and color sequences.
+    let mut extra_bytes = 0;
     for (row_index, row) in rows.iter().enumerate() {
         for (column, value) in row.iter().enumerate() {
             if value.is_empty() {
@@ -134,7 +141,9 @@ where
             }
             heights[row_index] = heights[row_index].max(value.matches('\n').count() + 1);
             for line in cell_lines(value) {
-                widths[column] = widths[column].max(objects.width(line));
+                let width = objects.width(line);
+                widths[column] = widths[column].max(width);
+                extra_bytes += line.len().saturating_sub(width);
             }
         }
     }
@@ -156,8 +165,42 @@ where
         format!("+{border}+")
     };
     let plain_border = format!("+{border}+");
-    let mut output = vec![top];
+    let row_lines = heights.iter().map(|height| height.max(&1)).sum::<usize>();
+    let line_count = row_lines + 1 + usize::from(rows.len() > 1);
+    let mut output =
+        String::with_capacity(top.len() + (plain_border.len() + 1) * line_count + extra_bytes);
+    output.push_str(&top);
+    let mut single_lines = Vec::with_capacity(columns);
     for (row_index, row) in rows.iter().enumerate() {
+        // Nearly every row holds one line per cell and is written in place.
+        single_lines.clear();
+        single_lines.extend((0..columns).map_while(|column| {
+            let value = row.get(column).map(String::as_str).unwrap_or("");
+            let mut lines = cell_lines(value);
+            let line = lines.next().unwrap_or("");
+            (line.len() == value.len()).then_some(line)
+        }));
+        if columns > 0 && single_lines.len() == columns {
+            output.push_str("\n|");
+            for (column, (line, width)) in single_lines.iter().zip(&widths).enumerate() {
+                if column > 0 {
+                    output.push('|');
+                }
+                let characters = line.chars().count();
+                let target = *width as i128 + characters as i128 - objects.width(line) as i128
+                    + padding.right;
+                push_spaces(&mut output, padding.left.max(0) as usize);
+                output.push_str(line);
+                let target = (target as isize).max(0) as usize;
+                push_spaces(&mut output, target.saturating_sub(characters));
+            }
+            output.push('|');
+            if row_index == 0 && rows.len() > 1 {
+                output.push('\n');
+                output.push_str(&plain_border);
+            }
+            continue;
+        }
         let mut cells = Vec::with_capacity(columns);
         for (column, width) in widths.iter().enumerate() {
             let value = row.get(column).map(String::as_str).unwrap_or("");
@@ -194,14 +237,20 @@ where
                         .ok_or(TableError::InconsistentLines)
                 })
                 .collect::<Result<Vec<_>, _>>()?;
-            output.push(format!("|{}|", cells.join("|")));
+            output.push_str(&format!("\n|{}|", cells.join("|")));
         }
         if row_index == 0 && rows.len() > 1 {
-            output.push(plain_border.clone());
+            output.push('\n');
+            output.push_str(&plain_border);
         }
     }
-    output.push(plain_border);
-    Ok(output.join("\n"))
+    output.push('\n');
+    output.push_str(&plain_border);
+    Ok(output)
+}
+
+fn push_spaces(output: &mut String, count: usize) {
+    output.extend(std::iter::repeat_n(' ', count));
 }
 
 #[cfg(test)]
@@ -264,6 +313,31 @@ mod tests {
                     left: 1,
                     right: 1
                 }
+            )
+        );
+    }
+    #[test]
+    fn single_line_rows_share_the_multiline_cell_layout() {
+        let row = |cells: &[&str]| cells.iter().map(|cell| (*cell).to_owned()).collect();
+        let plain: Vec<Vec<String>> = vec![
+            row(&["Name", "界", "\u{1b}[31mred\u{1b}[0m"]),
+            row(&["é", "", "x"]),
+            row(&["short"]),
+        ];
+        // An extra newline sends the last row through the multiline branch.
+        let mut multiline = plain.clone();
+        multiline[2][0].push('\n');
+        let plain = crate::reports::report::ascii_table(&plain, Some("T")).unwrap();
+        let multiline = crate::reports::report::ascii_table(&multiline, Some("T")).unwrap();
+        assert_eq!(
+            plain,
+            "+T------+----+-----+\n| Name  | 界 | \u{1b}[31mred\u{1b}[0m |\n+-------+----+-----+\n| é     |    | x   |\n| short |    |     |\n+-------+----+-----+"
+        );
+        assert_eq!(
+            multiline,
+            plain.replace(
+                "| short |    |     |\n",
+                "| short |    |     |\n|       |    |     |\n"
             )
         );
     }

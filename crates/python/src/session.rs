@@ -1033,7 +1033,7 @@ impl LebSession {
 
     /// Bind every required LEB2 group from one explicitly selected precision tier.
     ///
-    /// Use the existing owned adapter constructor: core, asteroids, exotics,
+    /// Use the existing safe adapter constructor: core, asteroids, exotics,
     /// apogee, in registry order. Exact tier names are base/medium/extended;
     /// every required local container must open under compatible admission.
     /// Optional cache bytes apply per image, with at most sixteen decoded
@@ -1041,7 +1041,7 @@ impl LebSession {
     /// raise native errors; no partial setup, download, hash or engine retry.
     /// This is single-tier, not cumulative discovery/default-product parity.
     /// Close/reopen preserves the directory/tier/cache selection. No mmap
-    /// safety promise is imposed: constructors retain owned byte snapshots.
+    /// safety promise is imposed: Unix reads blocks through the open files.
     #[staticmethod]
     #[pyo3(signature = (directory, precision_tier="base", cache_bytes=None))]
     fn from_directory(
@@ -1114,12 +1114,14 @@ impl LebSession {
                 options
             }
         };
-        let mut backend = if cumulative {
-            LibEphemerisBackend::with_discovered_cumulative_setup_in(options, &env)
+        let discover = if cumulative {
+            LibEphemerisBackend::with_discovered_cumulative_setup_in_with_reader
         } else {
-            LibEphemerisBackend::with_discovered_setup_in(options, &env)
-        }
-        .map_err(|error| native_error(error, &[]))?;
+            LibEphemerisBackend::with_discovered_setup_in_with_reader
+        };
+        let reader = std::env::var("LIBEPHEMERIS_LEB_READER").ok();
+        let mut backend = discover(options, &env, Default::default(), reader.as_deref())
+            .map_err(|error| native_error(error, &[]))?;
         if let Some(bytes) = cache_bytes {
             backend
                 .set_decoded_cache_budget(bytes)

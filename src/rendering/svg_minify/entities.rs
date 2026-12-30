@@ -216,7 +216,9 @@ impl Entities {
     /// Expat's second normalization step for declared non-CDATA attributes
     /// collapses only U+0020; character-referenced tabs and Unicode spaces stay.
     pub(super) fn normalize_attribute(&self, element: &str, name: &str, text: String) -> String {
-        if self.attributes.get(&(element.into(), name.into())) == Some(&false) {
+        if !self.attributes.is_empty()
+            && self.attributes.get(&(element.into(), name.into())) == Some(&false)
+        {
             text.split(' ')
                 .filter(|part| !part.is_empty())
                 .collect::<Vec<_>>()

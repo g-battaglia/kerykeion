@@ -237,6 +237,16 @@ def test_version_pins_match_pyproject(skill_dir: Path):
         assert not stale, f"{path} pins {stale} but pyproject says {version}"
 
 
+def test_public_exports_are_indexed():
+    """Keep the skill index in step with the installed Python surface, including V2."""
+    import kerykeion
+
+    index = (REFERENCES_DIR / "api-index.md").read_text(encoding="utf-8")
+    indexed = set(re.findall(r"^\| `([^`]+)` \|", index, re.MULTILINE))
+    missing = sorted(set(kerykeion.__all__) - indexed)
+    assert not missing, f"public names missing from the skill's API index: {missing}"
+
+
 def test_subpackage_imports_are_indexed():
     """Every API a reference documents as a subpackage import must have a row
     in api-index.md. The docs:check gate only audits ``kerykeion.__all__``,

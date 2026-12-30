@@ -34,7 +34,9 @@ pub enum Part {
 /// frontend stops on the first invalid span. This performs no value lookup or
 /// caller conversion.
 pub fn parts(input: &[u32]) -> Vec<Part> {
-    parts_in(input)
+    parts_in(input, |rest| {
+        rest.iter().position(|&unit| unit == u32::from(b'$'))
+    })
 }
 
 /// Tokenize UTF-8 directly, returning byte ranges into the original string.
@@ -44,12 +46,16 @@ pub fn parts(input: &[u32]) -> Vec<Part> {
 /// always remain valid string boundaries. The native renderer can copy those
 /// borrowed spans without allocating a code-point copy of the whole template.
 pub(crate) fn utf8_parts(input: &str) -> Vec<Part> {
-    parts_in(input.as_bytes())
+    parts_in(input.as_bytes(), |rest| memchr::memchr(b'$', rest))
 }
 
 /// Scan one grammar over either Unicode code points or UTF-8 bytes.
 /// Ranges retain the input's indexing unit; non-ASCII units are opaque text.
-fn parts_in<T: Copy + Into<u32>>(input: &[T]) -> Vec<Part> {
+/// `next_dollar` finds the first dollar unit of a slice.
+fn parts_in<T: Copy + Into<u32>>(
+    input: &[T],
+    next_dollar: impl Fn(&[T]) -> Option<usize>,
+) -> Vec<Part> {
     fn start(c: u32) -> bool {
         c == u32::from(b'_')
             || (u32::from(b'a')..=u32::from(b'z')).contains(&c)
@@ -63,9 +69,8 @@ fn parts_in<T: Copy + Into<u32>>(input: &[T]) -> Vec<Part> {
     while position < input.len() {
         if input[position].into() != u32::from(b'$') {
             let beginning = position;
-            while position < input.len() && input[position].into() != u32::from(b'$') {
-                position += 1;
-            }
+            position =
+                next_dollar(&input[position..]).map_or(input.len(), |found| position + found);
             result.push(Part::Literal(beginning..position));
             continue;
         }

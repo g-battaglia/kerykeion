@@ -47,7 +47,7 @@ pub(crate) fn emit(
     let has_warnings = !warnings.is_empty();
     let escalated = crate::emission::escalates(has_warnings, opts.warnings_as_errors);
     let (mut outcome, attach_warnings) = match rendered {
-        Ok(payload) => match deliver_payload(&payload, destination) {
+        Ok(payload) => match deliver_payload(payload, destination) {
             Ok(stdout) => (Outcome::ok(stdout.unwrap_or_default(), String::new()), true),
             Err(error) => (fail_with(&error, opts.traceback), !subject),
         },
@@ -472,11 +472,12 @@ pub(super) fn configured_report(
 /// A file failure is invalid input (exit 4), mirroring the pinned `OSError`
 /// arm (unknown profile, missing input file, `-o` on a directory).
 pub(super) fn deliver_payload(
-    payload: &str,
+    payload: impl Into<String>,
     output: Option<&str>,
 ) -> Result<Option<String>, KerykeionError> {
+    let payload = payload.into();
     let Some(destination) = output.filter(|value| !value.is_empty()) else {
-        return Ok(Some(payload.to_owned()));
+        return Ok(Some(payload));
     };
     let path = std::path::Path::new(destination);
     if let Some(parent) = path.parent()

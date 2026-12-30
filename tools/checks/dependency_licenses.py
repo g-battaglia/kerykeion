@@ -34,7 +34,7 @@ DIRECT_DEPS: list[tuple[str, str, str, str, str, str]] = [
     ("Cargo.toml", "unicode-width", 'unicode-width = "0.2.2"', "0.2.2",
      "MIT OR Apache-2.0", "report table widths (core)"),
     ("Cargo.toml", "libephemeris-core",
-     'version = "=2.0.0"', "2.0.0", "AGPL-3.0", "default LibEphemeris primary API"),
+     'version = "=2.1.0"', "2.1.0", "AGPL-3.0", "default LibEphemeris primary API"),
     ("crates/cli/Cargo.toml", "chrono",
      'chrono = { version = "0.4", default-features = false, features = ["std", "now"] }',
      "0.4.42", "MIT OR Apache-2.0", "UTC clock + civil fields (CLI)"),
@@ -48,6 +48,7 @@ DIRECT_DEPS: list[tuple[str, str, str, str, str, str]] = [
 # together; generated metadata is separate from the human policy.
 from dependency_policy import (
     APPROVED_COPYLEFT,
+    ENGINE_REVISION,
     LICENSES,
     LOCKED,
     PERMISSIVE_LICENSES,
@@ -60,7 +61,7 @@ from dependency_policy import (
 # crates.io; adapters and frontend Rust composition crates remain private.
 PACKAGE_META: list[tuple[str, str, str]] = [
     ("Cargo.toml", 'name = "kerykeion-core"', "root crate name"),
-    ("Cargo.toml", 'version = "7.0.0-beta.1"', "root crate version"),
+    ("Cargo.toml", 'version = "7.0.0-beta.2"', "root crate version"),
     ("Cargo.toml", 'license = "AGPL-3.0-only"', "root crate license"),
     ("Cargo.toml", 'publish = ["crates-io"]', "root crate registry restriction"),
     ("Cargo.toml", 'repository = "https://github.com/g-battaglia/kerykeion"',
@@ -211,6 +212,10 @@ def main() -> int:
     live_sources = {(pkg["name"], pkg["version"]): pkg["source"] for pkg in meta["packages"]
                     if (pkg["name"], pkg["version"]) in LICENSES}
     check("immutable dependency sources match the reviewed snapshot", live_sources == SOURCES)
+    backend = (WORKSPACE / "src/backend/libephemeris/mod.rs").read_text(encoding="utf-8")
+    check("engine identity names the reviewed revision",
+          f'"libephemeris-core/{locked_map["libephemeris-core"]}@{ENGINE_REVISION}"' in backend,
+          ENGINE_REVISION)
 
     for rel, fragment, role in PACKAGE_META:
         text = (WORKSPACE / rel).read_text(encoding="utf-8")

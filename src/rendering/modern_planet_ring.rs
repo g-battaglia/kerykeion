@@ -26,7 +26,7 @@
 //! this module draws house division lines only.
 //!
 //! Numeric fidelity: operation order follows the source line by line, in
-//! `f64`. Python `str(float)` renders through [`crate::rendering::charts::svg_num`],
+//! `f64`. Python `str(float)` renders through `svg_float`,
 //! fixed-decimal fields (`:.6f`, `:.10f`, `:.4f`, `:.3f`) through Rust fixed
 //! precision formatting, and the source `round(..., 4)` bankers rounding
 //! through the internal `round_half_even` helper.
@@ -39,6 +39,7 @@
 //! separation-model suite.
 
 use crate::foundation::models::ChartPoint;
+use crate::foundation::numbers::float_text::Fixed;
 use crate::rendering::modern_profiles::{ModernRowConfig, ModernScaleConfig};
 use crate::rendering::modern_separation::ClusterRowRadii;
 use std::collections::HashMap;
@@ -326,7 +327,7 @@ pub fn draw_indicator_line(
         start_tick_length,
     } = layout;
     use crate::rendering::charts::{
-        MODERN_CENTER as CENTER, MODERN_R_PLANET_OUTER, escape_svg_text, svg_num,
+        MODERN_CENTER as CENTER, MODERN_R_PLANET_OUTER, escape_svg_text, svg_float,
     };
     use std::fmt::Write;
 
@@ -338,22 +339,23 @@ pub fn draw_indicator_line(
         write!(out, " kr:slug=\"{}\"", escape_svg_text(planet_slug)).expect("String write");
     }
     if let Some(position) = abs_pos {
-        write!(out, " kr:absoluteposition=\"{}\"", svg_num(position)).expect("String write");
+        write!(out, " kr:absoluteposition=\"{}\"", svg_float(position)).expect("String write");
     }
     if let Some(owner) = horoscope_id {
         write!(out, " kr:horoscope=\"{owner}\"").expect("String write");
     }
-    let center = svg_num(CENTER);
+    let center = svg_float(CENTER);
+    let real_angle_text = Fixed(real_angle);
     writeln!(
         out,
-        " transform=\"rotate(-{real_angle:.6} {center} {center})\">"
+        " transform=\"rotate(-{real_angle_text:.6} {center} {center})\">"
     )
     .expect("String write");
     let angle_diff = crate::foundation::utilities::wrap_180(display_angle - real_angle);
     if angle_diff.abs() < MODERN_STRAIGHT_TETHER_THRESHOLD {
         writeln!(out,
             "  <path d=\"M {center} {} l 0 {}\" fill=\"transparent\" stroke=\"{MODERN_COLOR_INDICATOR}\" stroke-width=\"0.1\"/>",
-            svg_num(start_y), svg_num(start_tick_length),
+            svg_float(start_y), svg_float(start_tick_length),
         ).expect("String write");
     } else {
         let sweep = if angle_diff > 0.0 { 0 } else { 1 };
@@ -382,10 +384,12 @@ pub fn draw_indicator_line(
         let tick_sign = if tick_length >= 0.0 { 1.0 } else { -1.0 };
         let end_x_inner = CENTER - (arc_radius - tick_sign * tick_length.abs()) * radians.sin();
         let end_y_inner = CENTER - (arc_radius - tick_sign * tick_length.abs()) * radians.cos();
-        let radius = svg_num(arc_radius);
+        let radius = svg_float(arc_radius);
+        let [end_x, end_y, end_x_inner, end_y_inner] =
+            [end_x, end_y, end_x_inner, end_y_inner].map(Fixed);
         writeln!(out,
             "  <path d=\"M {center} {} l 0 {} A {radius} {radius} 0 0 {sweep} {end_x:.10} {end_y:.10} L {end_x_inner:.10} {end_y_inner:.10}\" fill=\"transparent\" stroke=\"{MODERN_COLOR_INDICATOR}\" stroke-width=\"0.1\"/>",
-            svg_num(start_y), svg_num(arc_start_tick),
+            svg_float(start_y), svg_float(arc_start_tick),
         ).expect("String write");
     }
     out.push_str("</g>\n");
@@ -469,7 +473,7 @@ pub fn draw_single_planet_in_ring(
         show_motion_state,
     } = layout;
     use crate::rendering::charts::{
-        MODERN_CENTER as CENTER, MODERN_ZODIAC_BG_SCALE, escape_svg_text, svg_num,
+        MODERN_CENTER as CENTER, MODERN_ZODIAC_BG_SCALE, escape_svg_text, svg_float,
     };
     use crate::rendering::modern_profiles::{
         format_modern_degrees_text, format_modern_minutes_text, modern_glyph_size_factor,
@@ -514,12 +518,12 @@ pub fn draw_single_planet_in_ring(
     }
     let glyph_cx = CENTER + (gy - CENTER);
     let glyph_cy = CENTER - (gx - CENTER);
-    let center = svg_num(CENTER);
+    let center = svg_float(CENTER);
     let escaped_slug = escape_svg_text(slug);
     let mut out = String::with_capacity(1800);
     write!(out,
         "<g kr:node=\"ChartPoint\" kr:house=\"{}\" kr:sign=\"{sign}\" kr:absoluteposition=\"{}\" kr:signposition=\"{}\" kr:slug=\"{escaped_slug}\"",
-        point.house.map_or("None", |house| house.as_str()), svg_num(point.abs_pos), svg_num(point.position),
+        point.house.map_or("None", |house| house.as_str()), svg_float(point.abs_pos), svg_float(point.position),
     ).expect("String write");
     if retrograde {
         out.push_str(" kr:retrograde=\"true\"");
@@ -528,20 +532,22 @@ pub fn draw_single_planet_in_ring(
         write!(out, " kr:horoscope=\"{owner}\"").expect("String write");
     }
     if let Some(sector) = point.gauquelin_sector {
-        write!(out, " kr:gauquelinsector=\"{}\"", svg_num(sector)).expect("String write");
+        write!(out, " kr:gauquelinsector=\"{}\"", svg_float(sector)).expect("String write");
     }
     out.push_str(&crate::rendering::charts::point_state_attributes(point));
     writeln!(
         out,
-        " kr:cx=\"{}\" kr:cy=\"{}\" transform=\"rotate(-{display_angle:.6} {center} {center})\">",
-        svg_num(glyph_cx),
-        svg_num(glyph_cy),
+        " kr:cx=\"{}\" kr:cy=\"{}\" transform=\"rotate(-{:.6} {center} {center})\">",
+        svg_float(glyph_cx),
+        svg_float(glyph_cy),
+        Fixed(display_angle),
     )
     .expect("String write");
+    let rotation = Fixed(counter_rotation);
     let planet_scale = scales.planet_scale_base * modern_glyph_size_factor(planet_id);
     writeln!(out,
-        "  <g transform=\"translate({center} {}) rotate({counter_rotation:.6}) scale({}) translate(-12 -12)\">\n    <use xlink:href=\"#{planet_id}\" kr:slug=\"{escaped_slug}\" kr:node=\"Glyph\" fill=\"{fill_color}\" />\n  </g>",
-        svg_num(rows.glyph_y), svg_num(planet_scale),
+        "  <g transform=\"translate({center} {}) rotate({rotation:.6}) scale({}) translate(-12 -12)\">\n    <use xlink:href=\"#{planet_id}\" kr:slug=\"{escaped_slug}\" kr:node=\"Glyph\" fill=\"{fill_color}\" />\n  </g>",
+        svg_float(rows.glyph_y), svg_float(planet_scale),
     ).expect("String write");
     append_cluster_text(
         &mut out,
@@ -553,8 +559,8 @@ pub fn draw_single_planet_in_ring(
     );
     let sign_scale = scales.sign_scale_base * modern_zodiac_cluster_scale(sign);
     writeln!(out,
-        "  <g transform=\"translate({center} {}) rotate({counter_rotation:.6}) scale({}) translate(-16 -16)\">\n    <use xlink:href=\"#{sign}\" fill=\"{fill_color}\" />\n  </g>",
-        svg_num(rows.sign_y), svg_num(sign_scale),
+        "  <g transform=\"translate({center} {}) rotate({rotation:.6}) scale({}) translate(-16 -16)\">\n    <use xlink:href=\"#{sign}\" fill=\"{fill_color}\" />\n  </g>",
+        svg_float(rows.sign_y), svg_float(sign_scale),
     ).expect("String write");
     append_cluster_text(
         &mut out,
@@ -587,14 +593,17 @@ fn append_cluster_text(
     color: &str,
     rotation: f64,
 ) {
-    use crate::rendering::charts::{MODERN_CENTER, svg_num};
+    use crate::rendering::charts::{MODERN_CENTER, svg_float};
     use std::fmt::Write;
-    let center = svg_num(MODERN_CENTER);
-    let y = svg_num(y);
-    let offset = crate::rendering::glyph_ink_metrics::text_ink_offset(text, size);
+    let center = svg_float(MODERN_CENTER);
+    let y = svg_float(y);
+    let offset = Fixed(crate::rendering::glyph_ink_metrics::text_ink_offset(
+        text, size,
+    ));
+    let rotation = Fixed(rotation);
     writeln!(out,
         "  <text text-anchor=\"middle\" dominant-baseline=\"middle\" x=\"{center}\" y=\"{y}\" font-size=\"{}\" fill=\"{color}\" font-weight=\"500\" transform=\"rotate({rotation:.6} {center} {y}) translate(0 {offset:.4})\">{text}</text>",
-        svg_num(size),
+        svg_float(size),
     ).expect("String write");
 }
 

@@ -177,6 +177,23 @@ pub trait LunationEphemeris {
         crate::sky::moon_phase::solve_phase(self, julian_day, target, forward)
     }
 
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
+    ///
+    /// The phase solver then proves most signs from earlier reads and the speeds
+    /// of the Sun and Moon. Defaults to `None`, which reads every sample in the
+    /// original order.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
+    }
+
     /// Tropical geocentric `(sun_longitude, moon_longitude)` at a Julian Day.
     ///
     /// # Errors
@@ -263,6 +280,14 @@ impl<B: PositionService + ?Sized> BackendSunMoon<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> LunationEphemeris for BackendSunMoon<'_, B> {
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
+    }
+
     fn sun_moon_tropical(&self, julian_day: f64) -> Result<(f64, f64)> {
         self.pair(julian_day, ZodiacType::Tropical, None, false)
     }
@@ -681,6 +706,14 @@ impl<B: PositionService + ?Sized> DeferredBackend<'_, B> {
     }
 }
 impl<B: PositionService + ?Sized> LunationEphemeris for DeferredBackend<'_, B> {
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
+    }
+
     fn sun_moon_tropical(&self, jd: f64) -> Result<(f64, f64)> {
         BackendSunMoon::new(self.backend, ZodiacType::Tropical, None).sun_moon_tropical(jd)
     }

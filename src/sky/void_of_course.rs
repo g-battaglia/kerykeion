@@ -252,6 +252,23 @@ pub trait LongitudeProvider {
     /// Returns [`KerykeionError`] when the backend cannot serve the position
     /// (out of range, missing data, ...).
     fn lon_speed(&self, julian_day: f64, body: VocBody) -> Result<(f64, f64)>;
+
+    /// Proof that the search may skip reads whose outcome is already decided.
+    ///
+    /// See [`ContinuousMotion`](crate::backend::ContinuousMotion) before forwarding
+    /// the proof of another service.
+    ///
+    /// The search then skips aspect candidates that lie farther away than the
+    /// Moon can travel inside one sign. Defaults to `None`, which refines
+    /// every candidate in the original order.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        let _ = (range, complete_reads);
+        None
+    }
 }
 
 /// [`LongitudeProvider`] over a [`PositionService`] backend.
@@ -285,6 +302,14 @@ impl<B: PositionService + ?Sized> BackendLongitudes<'_, B> {
 }
 
 impl<B: PositionService + ?Sized> LongitudeProvider for BackendLongitudes<'_, B> {
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.backend.continuous_motion(range, complete_reads)
+    }
+
     fn lon_speed(&self, julian_day: f64, body: VocBody) -> Result<(f64, f64)> {
         self.backend.ecliptic_longitude_speed(&PositionRequest {
             julian_day,
@@ -875,6 +900,13 @@ struct BorrowedBackend<'a, B: ?Sized>(&'a B);
 impl<B: PositionService + ?Sized> PositionService for BorrowedBackend<'_, B> {
     fn engine(&self) -> crate::backend::EngineId {
         self.0.engine()
+    }
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<crate::backend::ContinuousMotion> {
+        self.0.continuous_motion(range, complete_reads)
     }
     fn position(&self, request: &PositionRequest) -> Result<crate::backend::EclipticPosition> {
         self.0.position(request)

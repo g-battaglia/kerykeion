@@ -15,6 +15,7 @@ use crate::foundation::models::ChartPoint;
 use crate::foundation::points::AstrologicalPoint;
 use std::borrow::Cow;
 use std::collections::HashSet;
+use std::sync::LazyLock;
 
 /// Mutable public chart settings captured at an aspect call boundary.
 #[derive(Debug, Clone)]
@@ -53,6 +54,10 @@ impl Default for RuntimeSettings {
         }
     }
 }
+
+/// Built-in settings shared by every call that supplies none. No caller can
+/// mutate them, so building the catalog table again would give the same value.
+static BUILT_IN_SETTINGS: LazyLock<RuntimeSettings> = LazyLock::new(RuntimeSettings::default);
 
 fn slug(name: &str) -> String {
     name.trim().to_lowercase().replace([' ', '-'], "_")
@@ -260,11 +265,29 @@ fn calculate<'a>(
         .map(|point| (point.name.as_str(), point.id))
         .collect();
     let aspect_keyed = has_aspect_keyed_adjustments(options.point_orb_adjustments.as_ref());
+    let filtered_names: Vec<String> = if aspect_keyed {
+        filtered.iter().map(|entry| entry.name.clone()).collect()
+    } else {
+        Vec::new()
+    };
+    // A pair without a table entry on either side always resolves to zero.
+    let adjusted = |point: &PointRef<'_>| {
+        options
+            .point_orb_adjustments
+            .as_ref()
+            .is_some_and(|table| table.contains_key(point.name()))
+    };
+    let others = second_points.as_deref().unwrap_or(&first_points);
+    let others_adjusted: Vec<bool> = others.iter().map(adjusted).collect();
     let mut aspects = Vec::new();
     for (i, one) in first_points.iter().enumerate() {
-        let others = second_points.as_deref().unwrap_or(&first_points);
+        let one_adjusted = adjusted(one);
         let first_star = star_names.iter().any(|name| name == one.name());
-        for two in others.iter().skip(if second.is_some() { 0 } else { i + 1 }) {
+        for (two, two_adjusted) in others
+            .iter()
+            .zip(&others_adjusted)
+            .skip(if second.is_some() { 0 } else { i + 1 })
+        {
             if second.is_none() && artifact(settings, one.name(), two.name()) {
                 continue;
             }
@@ -272,16 +295,19 @@ fn calculate<'a>(
                 continue;
             }
             let strategy = options.orb_strategy;
-            let hit = if aspect_keyed {
+            let hit = if !one_adjusted && !*two_adjusted {
+                utilities::geometry::hit(
+                    geometry(one.abs_pos(), two.abs_pos())?.abs(),
+                    &filtered,
+                    |_| 0.0,
+                )
+            } else if aspect_keyed {
                 let deltas = resolve_pair_orb_adjustments_for_aspects(
                     one.name(),
                     two.name(),
                     options.point_orb_adjustments.as_ref(),
                     strategy,
-                    &filtered
-                        .iter()
-                        .map(|entry| entry.name.clone())
-                        .collect::<Vec<_>>(),
+                    &filtered_names,
                 )?;
                 utilities::geometry::hit(
                     geometry(one.abs_pos(), two.abs_pos())?.abs(),
@@ -475,10 +501,30 @@ pub(super) fn single_ref<'a>(
     single_with_settings(
         subject,
         options,
-        &RuntimeSettings::default(),
+        &BUILT_IN_SETTINGS,
         &|one, two| Ok(difdeg2n(one, two)),
         None,
     )
+}
+/// Calculate one chart with `active_points` in place of the subject's own list.
+pub(super) fn single_tracking(
+    subject: SubjectRef<'_>,
+    active_points: &[AstrologicalPoint],
+    options: &AspectOptions,
+) -> Result<Vec<Aspect>> {
+    let (aspects, _, _) = calculate(
+        SubjectInputRef::Tracking {
+            subject,
+            active_points,
+        },
+        None,
+        options,
+        FixedAspectSubjects::default(),
+        &BUILT_IN_SETTINGS,
+        &|one, two| Ok(difdeg2n(one, two)),
+        None,
+    )?;
+    Ok(aspects)
 }
 pub(super) fn dual_ref<'a>(
     first: SubjectRef<'a>,
@@ -495,7 +541,7 @@ pub(super) fn dual_ref<'a>(
             first: first_fixed,
             second: second_fixed,
         },
-        &RuntimeSettings::default(),
+        &BUILT_IN_SETTINGS,
         &|one, two| Ok(difdeg2n(one, two)),
         None,
     )
@@ -516,7 +562,7 @@ pub(super) fn dual_ref_with_diagnostics<'a>(
             first: first_fixed,
             second: second_fixed,
         },
-        &RuntimeSettings::default(),
+        &BUILT_IN_SETTINGS,
         &|one, two| Ok(difdeg2n(one, two)),
         Some(diagnostics),
     )
@@ -697,14 +743,7 @@ pub(super) fn single_declination(
     wanted: Option<&[String]>,
     orb: f64,
 ) -> Result<Vec<Aspect>> {
-    declination_with_settings(
-        subject.into(),
-        None,
-        wanted,
-        orb,
-        &RuntimeSettings::default(),
-        None,
-    )
+    declination_with_settings(subject.into(), None, wanted, orb, &BUILT_IN_SETTINGS, None)
 }
 pub(super) fn dual_declination(
     first: &Subject,
@@ -717,7 +756,7 @@ pub(super) fn dual_declination(
         Some(second.into()),
         wanted,
         orb,
-        &RuntimeSettings::default(),
+        &BUILT_IN_SETTINGS,
         None,
     )
 }

@@ -8,7 +8,7 @@ use super::wheel::annotations::{
 };
 use super::{
     Angularity, ChartPoint, HashMap, Stellium, chart_point_attr, chart_point_tag_ranges,
-    escape_svg_text, planet_house, round_half_even, svg_num,
+    escape_svg_text, planet_house, replace_ranges, round_half_even, svg_num,
 };
 use crate::foundation::error::{KerykeionError, Result};
 use std::borrow::Cow;
@@ -344,24 +344,21 @@ fn analysis(svg: &str, rings: &[(&str, &[Angularity], &[Stellium])]) -> String {
 /// Byte/Unicode boundaries and first duplicate-attribute matching retain the
 /// legacy scanner contract; the live frontend uses the current regex primitive.
 fn splice(svg: &str, mut attributes: impl FnMut(&str) -> Option<String>) -> String {
-    let mut out = String::with_capacity(svg.len());
-    let mut cursor = 0;
+    let mut edits = Vec::new();
     for (start, end) in chart_point_tag_ranges(svg) {
         let tag = &svg[start..end];
-        out.push_str(&svg[cursor..start]);
         let value = augment_by::<_, std::convert::Infallible>(
             Cow::Borrowed(tag),
             attributes(tag).map(Cow::Owned),
             |tag, value| Ok(Cow::Owned(format!("{} {value}>", &tag[..tag.len() - 1]))),
         );
-        out.push_str(&match value {
-            Ok(value) => value,
+        match value {
+            Ok(Cow::Owned(tag)) => edits.push((start..end, tag)),
+            Ok(Cow::Borrowed(_)) => {}
             Err(never) => match never {},
-        });
-        cursor = end;
+        }
     }
-    out.push_str(&svg[cursor..]);
-    out
+    replace_ranges(svg, edits.iter().map(|(range, tag)| (range, tag.as_str())))
 }
 
 #[cfg(test)]

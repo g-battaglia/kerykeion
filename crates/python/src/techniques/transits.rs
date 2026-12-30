@@ -1,7 +1,8 @@
 //! Public transit input snapshots and canonical result construction.
 use crate::convert::{
-    callback_error, core_error, ephe::CapturedEphe, extract_model, validate_fields,
+    callback_error, core_error, ephe::CapturedEphe, extract_model, models::project, validate_fields,
 };
+use crate::sky::geocentric::is_geocentric_longitude;
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::{
     Result,
@@ -13,6 +14,7 @@ use pyo3::{
     prelude::*,
     types::{PyBool, PyDict, PyFloat, PyInt, PyList},
 };
+use std::cell::RefCell;
 
 fn log(py: Python<'_>, level: TransitLogLevel, message: &str) -> PyResult<()> {
     py.import("logging")?
@@ -50,10 +52,11 @@ fn current(request: TransitInputs<'_>) -> PyResult<Input<'_>> {
     } = request;
     let samples = samples.try_iter()?.collect::<PyResult<Vec<_>>>()?;
     let natal_value = extract_model::<Subject>(&natal)?;
-    let values = samples
-        .iter()
-        .map(extract_model::<Subject>)
-        .collect::<PyResult<Vec<_>>>()?;
+    // Native subjects are large: reserve once instead of growing by doubling.
+    let mut values = Vec::with_capacity(samples.len());
+    for sample in &samples {
+        values.push(extract_model::<Subject>(sample)?);
+    }
     let factory =
         TransitsFactory::from_current(natal_value, values, points, extract_model(&aspects)?, axis);
     Ok(Input {
@@ -156,12 +159,16 @@ fn transits_initialize<'py>(
     kerykeion_core::techniques::transits::validate_axis_scalar(scalar)
         .map_err(|e| core_error(py, e))?;
     fields.set_item("axis_orb_limit", axis)?;
+    let natal = extract_model(natal)?;
+    // Only a list reports its length here, so no caller-defined method runs.
+    let mut values =
+        Vec::<Subject>::with_capacity(samples.cast::<PyList>().map_or(0, |list| list.len()));
+    for sample in samples.try_iter()? {
+        values.push(extract_model(&sample?)?);
+    }
     let factory = TransitsFactory::from_current(
-        extract_model(natal)?,
-        samples
-            .try_iter()?
-            .map(|sample| extract_model(&sample?))
-            .collect::<PyResult<Vec<Subject>>>()?,
+        natal,
+        values,
         points,
         extract_model(aspects.as_any())?,
         scalar.map(|value| value.real()),
@@ -350,8 +357,34 @@ fn refined(
         perspective_type: Some(natal.perspective_type.as_str().into()),
         topo: None,
     };
-    let mut positions = None;
-    let calculation = input.refine_with(
+    // Opening the scope selects the data, so the proof is requested only then.
+    let positions = RefCell::new(None);
+    let refused = RefCell::new(None);
+    let open = || -> PyResult<()> {
+        if positions.borrow().is_none() {
+            let scope = ephe.positions(flags, configuration.clone())?;
+            positions.replace(Some(scope));
+        }
+        Ok(())
+    };
+    // Replaced callables may answer anything, so they receive every probe. So do
+    // frames other than the measured one, selected through the public constants.
+    let is_native =
+        ephe.original("calc_ut") && ephe.original("difdeg2n") && is_geocentric_longitude(flags);
+    let calculation = input.refine_with_motion(
+        &|range, complete_reads| {
+            if !is_native {
+                return None;
+            }
+            match open() {
+                Ok(()) => ephe.continuous_motion(range, complete_reads),
+                Err(error) => {
+                    // The first probe reports it.
+                    refused.replace(Some(error));
+                    None
+                }
+            }
+        },
         names,
         dates,
         iterations,
@@ -368,20 +401,19 @@ fn refined(
             }
         },
         &mut |jd, _point, body| {
-            if positions.is_none() {
-                match ephe.positions(flags, configuration.clone()) {
-                    Ok(scope) => positions = Some(scope),
-                    Err(error)
-                        if error.is_instance_of::<pyo3::exceptions::PyOSError>(py)
-                            || error.is_instance_of::<pyo3::exceptions::PyValueError>(py) =>
-                    {
-                        return Ok(None);
-                    }
-                    Err(error) => return Err(callback_error(error)),
+            match refused.take().map_or_else(open, Err) {
+                Ok(()) => {}
+                Err(error)
+                    if error.is_instance_of::<pyo3::exceptions::PyOSError>(py)
+                        || error.is_instance_of::<pyo3::exceptions::PyValueError>(py) =>
+                {
+                    return Ok(None);
                 }
+                Err(error) => return Err(callback_error(error)),
             }
             let result = (|| -> PyResult<f64> {
                 let (words, _) = positions
+                    .borrow()
                     .as_ref()
                     .expect("prepared probe scope")
                     .calc_ut(jd, body.0)?;
@@ -399,7 +431,9 @@ fn refined(
     let calculation = calculation.map_err(|error| core_error(py, error));
     match (
         calculation,
-        positions.map_or(Ok(()), |positions| positions.finish()),
+        positions
+            .into_inner()
+            .map_or(Ok(()), |positions| positions.finish()),
     ) {
         (Ok(value), Ok(())) => Ok(value),
         (Err(error), Ok(())) => Err(callback_error(error)),
@@ -508,7 +542,7 @@ fn transits_events<'py>(
                 .events
                 .iter()
                 .map(|event| {
-                    let fields = pythonize::pythonize(py, event)?.cast_into::<PyDict>()?;
+                    let fields = project(py, event)?.cast_into::<PyDict>()?;
                     for name in ["applying_start", "separating_end", "orb_rate"] {
                         if !fields.contains(name)? {
                             fields.set_item(name, py.None())?;

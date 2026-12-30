@@ -545,7 +545,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "chrono",
  "kerykeion-cli-accelerate-loader",
@@ -565,7 +565,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-core"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "base64 0.22.1",
  "bigdecimal",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-python"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "chrono",
  "kerykeion-core",
@@ -642,9 +642,9 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 
 [[package]]
 name = "libephemeris-core"
-version = "2.0.0"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b2d1a4ae974b158e03fce511c8a2fcb291091b73f5885a04da0c13c65502ae9c"
+checksum = "1c7275bcb8f8b5232cf4a850bbc5e6f855487ecff6abaa65b139227335c111ab"
 dependencies = [
  "chrono",
  "libephemeris-core-data",

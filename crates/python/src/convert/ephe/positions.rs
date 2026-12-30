@@ -524,22 +524,22 @@ impl<'a, 'py> CapturedEphe<'py> {
         }) {
             return Ok(None);
         }
-        let scoped_default = path.filter(|_| {
+        let scoped_default = path.filter(|path| {
             implicit_factory_scope
                 && native_positions
                 && handle.get().uses_import_discovery()
                 && matches!(
                     cleanup,
                     Some(CapturedCleanup::Native { mode: Some(mode), mode_callback: None, .. })
-                        if mode == "leb"
+                        if mode == "leb" || (mode == "auto" && path.as_os_str().is_empty())
                 )
         });
         let (original, retain) = match &previous {
             Some(original) => (original.clone(), false),
             None => self.initial_native_path(scoped_default)?,
         };
-        // The sealed SDK uses the same configured reader when an
-        // implicit empty directory leaves native discovery in place.
+        // The SDK uses the same configured readers when an implicit empty
+        // directory leaves native discovery in place.
         // A public callback can still observe the original scope.
         let use_discovery = retain
             && original.is_none()

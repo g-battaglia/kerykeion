@@ -59,6 +59,17 @@ impl<F: serde_json::ser::Formatter> serde_json::ser::Formatter for PythonFormatt
         writer: &mut W,
         value: f64,
     ) -> std::io::Result<()> {
+        // Ordinary magnitudes already have their final fixed spelling.
+        if value == 0.0 || (1e-4..1e16).contains(&value.abs()) {
+            let mut buffer = [0_u8; 40];
+            let mut remaining = &mut buffer[..];
+            self.0.write_f64(&mut remaining, value)?;
+            let length = 40 - remaining.len();
+            let text = &buffer[..length];
+            if !text.contains(&b'e') {
+                return writer.write_all(text);
+            }
+        }
         let mut bytes = Vec::new();
         self.0.write_f64(&mut bytes, value)?;
         if value != 0.0 && value.is_finite() && !bytes.contains(&b'e') {
@@ -173,6 +184,15 @@ pub(crate) fn typed_ascii_json<T: serde::Serialize>(
         &mut bytes, formatter,
     ))?;
     let text = String::from_utf8(bytes).map_err(serde::ser::Error::custom)?;
+    Ok(ascii_escaped(text))
+}
+
+/// Escape DEL and non-ASCII scalars, reusing the text when it has none.
+fn ascii_escaped(text: String) -> String {
+    let needs_escape = |byte: u8| !byte.is_ascii() || byte == 0x7f;
+    if !text.bytes().any(needs_escape) {
+        return text;
+    }
     let mut output = String::with_capacity(text.len());
     for character in text.chars() {
         if character.is_ascii() && character != '\u{7f}' {
@@ -182,7 +202,7 @@ pub(crate) fn typed_ascii_json<T: serde::Serialize>(
             output.push_str(&escaped[1..escaped.len() - 1]);
         }
     }
-    Ok(output)
+    output
 }
 
 /// Render one selected typed JSON payload with Source presentation defaults.
@@ -208,5 +228,38 @@ pub(crate) fn typed_json_output<T: serde::Serialize>(
         typed_ascii_json(value)
             .map(crate::ensure_trailing_newline)
             .map_err(crate::profiles::EnvelopeError::Serialization)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ascii_escaped, compact_model_json};
+
+    #[test]
+    fn ordinary_numbers_keep_the_general_spelling() {
+        for (value, expected) in [
+            (0.0, "0.0"),
+            (-0.0, "-0.0"),
+            (1.0, "1.0"),
+            (-123.456, "-123.456"),
+            (1e-4, "0.0001"),
+            (0.00012345678901234567, "0.00012345678901234567"),
+            (9.999e-5, "9.999e-05"),
+            (123_456_789_012_345.6, "123456789012345.6"),
+            (9_999_999_999_999_998.0, "9999999999999998.0"),
+            (1e16, "1e+16"),
+            (-2.5e-7, "-2.5e-07"),
+        ] {
+            assert_eq!(compact_model_json(&value).unwrap(), expected.as_bytes());
+        }
+    }
+
+    #[test]
+    fn only_text_beyond_printable_ascii_is_escaped() {
+        assert_eq!(ascii_escaped("plain".to_owned()), "plain");
+        assert_eq!(
+            ascii_escaped("a\u{7f}é☽".to_owned()),
+            "a\\u007f\\u00e9\\u263d"
+        );
     }
 }

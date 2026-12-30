@@ -1,7 +1,7 @@
 # API Index
 
 Map of every name this skill documents to the reference file that covers it:
-the 124 root exports, the literals and presets, the env vars, and every API
+the 127 root exports, the literals and presets, the env vars, and every API
 the references mark as a **Subpackage import**. Names are importable from
 bare `kerykeion` unless the Kind column says otherwise. Use this file to
 answer "where is X documented?"; the domain file is always the richer source.
@@ -152,7 +152,10 @@ answer "where is X documented?"; the domain file is always the richer source.
 | `jd_to_iso_datetime` | subpackage import — `kerykeion.utilities` | `references/utilities.md` |
 | `julian_to_datetime` | subpackage import — `kerykeion.utilities` | `references/utilities.md` |
 | `KERYKEION_BACKEND` | env-var | `references/backends-and-provenance.md` |
-| `KERYKEION_EPHE_PATH` | env-var | `references/backends-and-provenance.md` |
+| `KERYKEION_LEB_FILE` | env-var | `references/backends-and-provenance.md` |
+| `LIBEPHEMERIS_DATA_DIR` | env-var | `references/backends-and-provenance.md` |
+| `LIBEPHEMERIS_PRECISION` | env-var | `references/backends-and-provenance.md` |
+| `LIBEPHEMERIS_LEB_READER` | env-var | `references/backends-and-provenance.md` |
 | `KERYKEION_GEONAMES_CACHE_NAME` | env-var | `references/subjects.md` |
 | `KERYKEION_GEONAMES_USERNAME` | env-var | `references/subjects.md` |
 | `KERYKEION_LEB_MODE` | env-var | `references/backends-and-provenance.md` |
@@ -236,7 +239,10 @@ answer "where is X documented?"; the domain file is always the richer source.
 | `QualityDistributionModel` | model | `references/charts-and-drawing.md` |
 | `RelationshipScoreDescription` | literal — `kerykeion.schemas` | `references/analysis.md` |
 | `RelationshipScoreFactory` | factory | `references/analysis.md` |
-| `RelationshipScoreModel` | model | `references/analysis.md` |
+| `RelationshipScoreFactoryV1` | factory | `references/analysis.md` |
+| `RelationshipScoreFactoryV2` | factory | `references/analysis.md` |
+| `RelationshipScoreModel` | V1 model | `references/analysis.md` |
+| `RelationshipScoreV2Model` | V2 model | `references/analysis.md` |
 | `RelocatedChartFactory` | factory | `references/locational.md` |
 | `ReportGenerator` | class | `references/reports-and-ai-context.md` |
 | `require_same_frame` | subpackage import — `kerykeion.utilities` | `references/utilities.md` |

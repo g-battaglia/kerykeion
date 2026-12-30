@@ -821,7 +821,7 @@ pub fn format_degrees_below_bound(value: f64, upper_bound: f64, decimals: usize)
     } else {
         rounded
     };
-    format!("{clamped:.decimals$}")
+    crate::foundation::numbers::float_text::Fixed(clamped).with_decimals(decimals)
 }
 
 /// Format a longitude so the number never contradicts the sign beside it.

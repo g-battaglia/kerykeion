@@ -1,4 +1,4 @@
-# Migrating to Kerykeion 7 beta 1
+# Migrating to Kerykeion 7 beta 2
 
 Version 7 has three products: the standalone Rust `kerykeion-core` library,
 the Python `kerykeion` distribution, and the independent Rust `kerykeion`
@@ -8,6 +8,19 @@ The public application reference is Kerykeion 6.1.1 at the immutable pin in
 `validation/source/source-pin.json`. Compare the same selected engine on both
 sides; synthetic application tests retain identical providers. The
 [release guide](release-7.0.0.md) records the qualification scope.
+
+## Changes since the first v7 beta
+
+- The Python package no longer requires NumPy. Declare it in your application
+  if you import it directly. The standalone CLI still needs no Python runtime.
+- `auto` no longer discovers SPK files from the current directory. Configure
+  a local SPK explicitly if a previous calculation relied on that behavior.
+- On Unix, eligible external LEB files selected explicitly now use block reads.
+  Keep each open file and its timestamps unchanged. If your application rewrites
+  the data in place, select `LIBEPHEMERIS_LEB_READER=owned` before startup.
+  See [reader selection](backend-contract.md#reader-selection-and-windows-timezone-lookup).
+- A Rust logger can reenter the same backend while handling an optional LEB
+  warning. This does not change the Python session nesting rules.
 
 ## Changes from 6.x
 
@@ -54,7 +67,7 @@ signatures, models and documented callbacks. Check the following before upgradin
 These differences do not relax numerical checks. Compare equivalent score
 profiles with the same engine, data coverage, settings and inputs. For example,
 `ephe.__version__` on the native LibEphemeris backend identifies the Rust SDK
-(`2.0.0`), not the Python SDK (`4.1.0`) used by the 6.1.1 reference.
+(`2.1.0`), not the Python SDK (`4.1.0`) used by the 6.1.1 reference.
 
 Install the actual ABI3 wheel for Python 3.12 or later as described in
 [the installation guide](install.md). A successful import alone does not
@@ -108,13 +121,13 @@ typed models, builders and backend traits and depends on neither PyO3 nor
 Pydantic. Backend adapters own vendor flags and types. Use the
 workspace Rustdoc for constructors, units, validation, warnings and errors;
 Python signatures are preserved by the Python facade, not imposed on Rust
-builders. Pin `kerykeion-core = "=7.0.0-beta.1"` for this beta.
+builders. Pin `kerykeion-core = "=7.0.0-beta.2"` for this beta.
 
 Use `kerykeion_core::LibEphemerisBackend::with_default_leb_file()`
 for the default native discovery path. It captures SDK configuration without
 opening coefficient files; the operation needing data acquires a native Session.
 Explicit file/directory constructors retain their own admission contracts.
-The adapter pins `libephemeris-core` 2.0.0 at `ecb69ef1`; its Rust crate name is
+The adapter pins `libephemeris-core` 2.1.0 at `ba774970`; its Rust crate name is
 `libephemeris_core`. Use native Runtime/Session interfaces, not retired replay
 or continuation protocols. Core remains independent of SDK/Python types.
 Paired coordinate reads use its call-scoped `prepare_positions_ut` handle while
@@ -282,6 +295,12 @@ engine selections and configure the appropriate data before comparing results.
 An unsupported selection raises an error. Kerykeion cannot migrate provider
 state or search paths automatically. Check the configured paths before migrating.
 
+### SPK files in the current directory
+
+`auto` mode no longer loads the `.bsp` files of the process working directory by
+itself. A result that depended on such a file can change. Set the native JPL/SPK
+directory, for example with `set_ephe_path` or the CLI `--ephe-path` option.
+
 ### Shared application boundaries
 
 Documented replacement providers receive the discovery path and sidereal
@@ -297,6 +316,13 @@ empty discovery does not enter or reset an enclosing session.
   The CLI lists and explains the iterator in `call`. For CLI output, use
   `call EphemerisDataFactory.get_ephemeris_data` to serialize a list of samples.
   JSON and text refuse the iterator with exit code 4.
+- To save memory, `get_ephemeris_data` and
+  `get_ephemeris_data_as_astrological_subjects` may convert a sample to its models
+  before they calculate the next one. They calculate all samples first when a
+  Kerykeion service or model is replaced, when DEBUG logging is enabled, from 60
+  degrees of latitude, and when the first sample logs a warning. In any other case,
+  a model replaced by a logging handler during the series applies from the sample
+  that logged the message.
 - `ChartDrawer(show_ephemeris_notes=True)` and the CLI flag
   `--show-ephemeris-notes` add localized SVG notes from the chart's unavailable
   points and recorded approximate positions. The default omits the notes.
@@ -346,7 +372,7 @@ produced by qualification.
 
 ## Real offline LibEphemeris library paths
 
-The default adapter uses `libephemeris-core` 2.0.0 with `bundled-data`
+The default adapter uses `libephemeris-core` 2.1.0 with `bundled-data`
 and `nbody` enabled. Bundled base data does not establish coverage for every
 date, body or operation. To select existing external cumulative groups, configure
 the SDK data root and tier before launching the command or importing Python:

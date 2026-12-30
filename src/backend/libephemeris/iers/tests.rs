@@ -2,6 +2,7 @@
 
 use super::super::memory::synthetic_chunked_image;
 use super::*;
+use libephemeris_core::leb::IndexedLimits;
 use std::fs;
 use std::sync::Arc;
 
@@ -77,7 +78,10 @@ fn indexed_release_preserves_descriptors_and_rechecks_both_manifests() {
     let context = backend.base_context().unwrap();
     assert!(context.effective_iers_delta_t());
     assert_eq!(context.leb_files().len(), 4);
-    assert_eq!(backend.memory_usage(), (0, 0, 4 * 1024 * 1024));
+    assert_eq!(
+        backend.memory_usage(),
+        (0, 0, 4 * IndexedLimits::default().cache_bytes)
+    );
     assert_eq!(backend.mapped_file_bytes(), 0);
     for (_, image, reviewed) in backend.bound_images() {
         assert!(reviewed && image.indexed_resource_usage().is_some());

@@ -26,7 +26,7 @@ pub(crate) fn subject_model<'py>(
     subject: &Subject,
     calculate_nutation: bool,
 ) -> PyResult<Bound<'py, PyAny>> {
-    let fields = pythonize::pythonize(py, subject)?.cast_into::<PyDict>()?;
+    let fields = super::models::project(py, subject)?.cast_into::<PyDict>()?;
     for name in [
         "altitude",
         "sidereal_mode",

@@ -2,8 +2,8 @@
 
 **Comprehensive reference for AI agents using the Kerykeion Astrological Library**
 
-Kerykeion **7.0.0b1** requires Python 3.12+. Install the beta with
-`python -m pip install "kerykeion==7.0.0b1"`. Calculations run in Rust through the native extension.
+Kerykeion **7.0.0b2** requires Python 3.12+. Install the beta with
+`python -m pip install "kerykeion==7.0.0b2"`. Calculations run in Rust through the native extension.
 
 ## Quick Overview
 
@@ -921,19 +921,23 @@ ai_xml = to_context(chart_data)
 
 ## Dependencies
 
--   **LibEphemeris** runs inside the Rust extension.
--   **tzdata**: Fallback IANA timezone database for hosts without system zone data
+-   **LibEphemeris Core 2.1.0** runs inside the Rust extension. Neither a
+    separate Python ephemeris SDK nor NumPy is required.
+-   **tzdata**: Optional IANA timezone database for hosts without system zone data
 -   **GeoNames API**: Optional online location lookup (requires username)
 -   **Python 3.12+**: Minimum version
 
 ## Environment Variables
 
-Set these options before importing the package. The defaults below use
-local coefficients with sealed ephemeris networking.
+Leave `KERYKEION_LEB_MODE` unset for the default offline route: supported
+planetary positions try LEB, local JPL, then DE441-H1. Explicit `auto` requests
+full SDK routing and may require a local SPK. To require LEB for planets too,
+set the following **before importing** the package:
 
 ```bash
 export KERYKEION_BACKEND=libephemeris
 export KERYKEION_LEB_MODE=leb
+export LIBEPHEMERIS_NETWORK_POLICY=sealed
 ```
 
 For wider coverage, configure `LIBEPHEMERIS_DATA_DIR` and
@@ -982,6 +986,6 @@ coordinates and an IANA timezone for offline examples.
 
 ---
 
-**Version**: Kerykeion 7.0.0b1
+**Version**: Kerykeion 7.0.0b2
 **Documentation**: https://github.com/g-battaglia/kerykeion/blob/main/docs/README.md
 **License**: AGPL-3.0-only

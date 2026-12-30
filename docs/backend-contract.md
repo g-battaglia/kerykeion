@@ -11,8 +11,8 @@ LibEphemeris.
 The application reference is Kerykeion 6.1.1 at
 `6ed3438f9ac9bb5b3bef1d3e1386923b3caef292`. Numerical comparisons use the same
 selected engine and configuration on both sides. The default adapter pins
-`libephemeris-core` 2.0.0 at packaged revision
-`ecb69ef1a37cee908719e66de5c341dfdb60ea6d`. The default build enables `bundled-data`,
+`libephemeris-core` 2.1.0 at packaged revision
+`ba77497023a5aed7a7da2d84e1bb47c142df0de8`. The default build enables `bundled-data`,
 `nbody` and `analytical`. With no mode override, supported planetary positions
 try LEB, local JPL and then DE441-H1. Other calculations, including fixed-star
 and planetocentric places, keep the sealed LEB path. Explicitly setting
@@ -27,9 +27,19 @@ Complete subject calculations issue their ecliptic and tropical-equatorial
 SPEED reads through the selected adapter. Reusable provider and file handles
 are scoped by configuration as described below.
 
+A host logger can call the same backend while handling an optional-file
+warning. During session acquisition the adapter uses
+`libephemeris_core::config::with_deferred_warnings` to delay delivery until
+its preparation lock has been released, including on an error path. This
+keeps session creation synchronized with path changes without invoking host
+code under that lock. A later independent request can still report the same
+warning. This Rust callback contract does not permit nesting Python
+`ephemeris_session` contexts.
+
 Actual returned sources, flags and consumed resources are separate from software
-identity. A version string alone does not prove numerical transport. For product requirements see
-[AGENTS.md](../AGENTS.md#product-contracts).
+identity. A version string alone does not prove numerical transport. See the
+[release guide](release-7.0.0.md#backend-compositions-and-numerical-preservation)
+for the product requirements.
 
 ## Implementing a backend adapter
 
@@ -184,7 +194,7 @@ takes a `BTreeMap<PathBuf, String>` of SHA-256 digests instead of an optional
 validation policy. It requires the exact path of every selected image and
 streams each digest through the same file descriptor used for positional
 reads. No complete image buffer or mapping is retained. Each file has its
-own 1 MiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
+own 3 MiB decoded cache ceiling, 8 MiB metadata budget and 64 MiB working
 budget. The SDK limits compressed reads to 4 MiB and decoded frames and
 windows to 8 MiB. These limits are not reservations or a process RAM cap.
 
@@ -197,13 +207,28 @@ example after a volume disconnect. There is no retry with another reader.
 Use the owned constructor for mutable or removable inputs that cannot meet
 this lifetime requirement.
 
-### Windows data and timezone lookup
+### Reader selection and Windows timezone lookup
 
 SDK discovery defaults to `indexed` on Unix and `owned` on Windows. Set
 `LIBEPHEMERIS_LEB_READER=owned` for mutable sources or `indexed` for positional
 reads of immutable files. Neither reader requires POSIX `mmap`. The bundled Base
-image uses static bytes; single-file `KERYKEION_LEB_FILE` and CLI `--leb-file` selections
-use owned storage. The separately opt-in immutable mapping API delegates to
+image uses static bytes. On Unix, files selected with `KERYKEION_LEB_FILE`, the CLI
+`--leb-file` option or an explicit directory normally use block reads too.
+For explicit selections, four cases keep the whole-file copy: Windows,
+`LIBEPHEMERIS_LEB_READER=owned`, a strict manifest, and a file that cannot be
+opened by blocks or whose rows, frames or directories exceed the reader's limits.
+The platform and the environment are consulted when the backend is created, and
+`reopen` keeps that selection policy. It does not keep the reader itself: the last
+case is checked again on each opened file, so a replacement may be read by blocks
+where its predecessor was copied, or the opposite. A file read by blocks must not be rewritten in
+place; replace it with a new file, or select `owned`. Its size and modification
+time are part of the check: after a `touch`, or a copy tool that resets the time of
+the same file, the next block read fails with `immutable file changed`. To read the
+file again, call `close()` and then `reopen()`: `reopen` alone does nothing while the
+backend is open. Select `owned` for files whose metadata change.
+Discovery with an injected `LebDiscoveryEnv` does not read this variable from the
+process: pass its value to `with_discovered_setup_in_with_reader` or
+`with_discovered_cumulative_setup_in_with_reader`. The separately opt-in immutable mapping API delegates to
 the SDK and does not fall back to owned storage after a mapping failure.
 Neither storage choice changes the selected engine or the available coverage.
 

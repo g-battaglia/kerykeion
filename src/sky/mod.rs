@@ -12,6 +12,7 @@ pub mod occultations;
 pub mod phenomena;
 pub mod planetary_hours;
 pub mod planetary_nodes;
+pub(crate) mod smooth_motion;
 pub mod stations;
 pub mod sun_times;
 pub mod void_of_course;

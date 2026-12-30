@@ -3,6 +3,7 @@ use crate::convert::{
     callback_error,
     ephe::{CapturedEphe, CapturedPositions},
 };
+use crate::sky::geocentric::is_geocentric_longitude;
 use kerykeion_core::backend::session::configuration::SessionConfiguration;
 use kerykeion_core::sky::ingresses::{self, IngressBody, IngressEphemeris, ZodiacConfig};
 use kerykeion_core::{KerykeionError, Result};
@@ -12,6 +13,8 @@ use std::cell::Cell;
 pub(super) struct Search<'a, 'py> {
     captured: &'a CapturedEphe<'py>,
     positions: CapturedPositions<'a, 'py>,
+    /// Public flags of every longitude read.
+    flags: i32,
     recoverable: Cell<bool>,
 }
 impl<'a, 'py> Search<'a, 'py> {
@@ -33,6 +36,7 @@ impl<'a, 'py> Search<'a, 'py> {
         Ok(Self {
             captured,
             positions: captured.positions(flags, options)?,
+            flags,
             recoverable: Cell::new(true),
         })
     }
@@ -42,6 +46,18 @@ impl<'a, 'py> Search<'a, 'py> {
     }
 }
 impl IngressEphemeris for Search<'_, '_> {
+    /// The unchanged native service reports real positions; a replaced one may
+    /// not, and neither do other flags in the public constants.
+    fn continuous_motion(
+        &self,
+        range: [f64; 2],
+        complete_reads: usize,
+    ) -> Option<kerykeion_core::backend::ContinuousMotion> {
+        let is_native = self.captured.original("calc_ut") && is_geocentric_longitude(self.flags);
+        is_native
+            .then(|| self.captured.continuous_motion(range, complete_reads))
+            .flatten()
+    }
     fn longitude(&self, day: f64, body: IngressBody) -> Result<f64> {
         self.recoverable.set(true);
         let read = || -> PyResult<f64> {

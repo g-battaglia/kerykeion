@@ -4,6 +4,7 @@ use super::{
     SAMPLE_STEP_DAYS, STATION_PLANETS, Station, StationBody, StationEphemeris, StationKind,
     station_body,
 };
+use crate::sky::smooth_motion::{MotionBounds, SmoothReads, motion_bounds};
 use std::cmp::Ordering;
 
 pub(super) fn resolve(planets: Option<&[&str]>) -> Result<Vec<StationBody>> {
@@ -56,6 +57,9 @@ pub(super) fn bisect<E: StationEphemeris + ?Sized>(
     mut a: f64,
     mut b: f64,
 ) -> Result<f64> {
+    if let Some(day) = bisect_estimated(ephemeris, body, a, b)? {
+        return Ok(day);
+    }
     let mut sa = speed(ephemeris, body, a)?;
     for _ in 0..BISECTION_ITERS {
         let mid = (a + b) / 2.0;
@@ -72,6 +76,107 @@ pub(super) fn bisect<E: StationEphemeris + ?Sized>(
     }
     Ok((a + b) / 2.0)
 }
+/// The same bisection, reading only the speeds whose sign is in doubt.
+///
+/// `None` asks for the complete one: the motion is not proved, the body or epoch
+/// has no bounds, or the bracket is not a station.
+fn bisect_estimated<E: StationEphemeris + ?Sized>(
+    ephemeris: &E,
+    body: StationBody,
+    mut a: f64,
+    mut b: f64,
+) -> Result<Option<f64>> {
+    let Some(bounds) = ephemeris
+        .continuous_motion([a, b], BISECTION_ITERS + 1)
+        .and_then(|motion| motion_bounds(body.id, motion))
+    else {
+        return Ok(None);
+    };
+    let ends = [
+        (a, speed(ephemeris, body, a)?),
+        (b, speed(ephemeris, body, b)?),
+    ];
+    let Some(mut reads) = SmoothReads::around_station(bounds, ends) else {
+        return Ok(None);
+    };
+    let starts_retrograde = ends[0].1 < 0.0;
+    for _ in 0..BISECTION_ITERS {
+        let middle = (a + b) / 2.0;
+        let speed = match reads.estimate(middle) {
+            Some(estimate) if estimate.value.abs() > estimate.error => estimate.value,
+            _ => {
+                let speed = speed(ephemeris, body, middle)?;
+                reads.record(middle, speed);
+                speed
+            }
+        };
+        if speed == 0.0 {
+            return Ok(Some(middle));
+        }
+        if starts_retrograde != (speed < 0.0) {
+            b = middle;
+        } else {
+            a = middle;
+        }
+    }
+    Ok(Some((a + b) / 2.0))
+}
+/// Speeds on the weekly grid, read only where their sign is in doubt.
+///
+/// The scan uses the sign of each sample and nothing else of its value. Samples
+/// between two reads are interpolated; the largest error over such a gap decides
+/// whether the sign is proved.
+struct GridSpeeds<'a, E: ?Sized> {
+    ephemeris: &'a E,
+    body: StationBody,
+    end: f64,
+    /// Bounds and weekly steps between two reads ahead; absent when every sample
+    /// is read.
+    ahead: Option<(MotionBounds, usize)>,
+    /// Two reads around the next samples.
+    window: [(f64, f64); 2],
+}
+
+impl<'a, E: StationEphemeris + ?Sized> GridSpeeds<'a, E> {
+    /// Prepare the grid after its first instant, whose speed is already read.
+    fn new(ephemeris: &'a E, body: StationBody, first: (f64, f64), end: f64) -> Self {
+        let weeks = ((end - first.0) / SAMPLE_STEP_DAYS) as usize;
+        let ahead = ephemeris
+            .continuous_motion([first.0, end], weeks)
+            .and_then(|motion| motion_bounds(body.id, motion))
+            .map(|bounds| {
+                let steps = (bounds.days_between_speeds() / SAMPLE_STEP_DAYS) as usize;
+                (bounds, steps)
+            })
+            .filter(|(_, steps)| *steps > 1);
+        Self {
+            ephemeris,
+            body,
+            end,
+            ahead,
+            window: [first; 2],
+        }
+    }
+
+    /// Speed at `next`, or a value certain to have its sign.
+    fn sample(&mut self, next: f64) -> Result<f64> {
+        if let Some((bounds, steps)) = self.ahead {
+            let last = self.window[1];
+            if next > last.0 {
+                let day = (0..steps).fold(last.0, |day, _| (day + SAMPLE_STEP_DAYS).min(self.end));
+                self.window = [last, (day, speed(self.ephemeris, self.body, day)?)];
+            }
+            if self.window[1].0 == next {
+                return Ok(self.window[1].1);
+            }
+            if let Some(speed) = bounds.certain_direction(self.window, next) {
+                return Ok(speed);
+            }
+        }
+        speed(self.ephemeris, self.body, next)
+    }
+}
+
 fn build<E: StationEphemeris + ?Sized>(
     ephemeris: &E,
     body: StationBody,
@@ -122,9 +227,10 @@ pub(super) fn scan<E: StationEphemeris + ?Sized>(
             )?);
         }
     }
+    let mut grid = GridSpeeds::new(ephemeris, body, (start, previous), end);
     while jd < end {
         let next = (jd + SAMPLE_STEP_DAYS).min(end);
-        let current = speed(ephemeris, body, next)?;
+        let current = grid.sample(next)?;
         let crossed = previous * current < 0.0;
         let endpoint = current == 0.0 && previous != 0.0;
         if crossed || endpoint {

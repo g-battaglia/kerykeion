@@ -1,5 +1,9 @@
 # Test Suite Documentation
 
+> **Version scope:** The `poe` commands and optional Swiss backend below
+> describe the v6 test suite. For v7 use the [contributor checks](docs/contributing.md),
+> [test resources](docs/testing-resources.md) and [release guide](docs/release-7.0.0.md).
+
 ## Overview
 
 Kerykeion's test suite lives in `tests/core/` with **102 test files** and parallel execution via `pytest-xdist` (`-n auto`).

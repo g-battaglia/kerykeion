@@ -43,6 +43,10 @@ class DevCommands(unittest.TestCase):
         self.assertIn("--installed-native-sha256", log)
         self.assertLess(log.index("--smoke-only"), log.index("--require-native-exports"))
         self.assertLess(log.index("--require-native-exports"), log.index("--child"))
+        # The wheels are checked without NumPy, which only the later tests use.
+        numpy = log.index("numpy==")
+        self.assertLess(log.index("--require-native-exports"), numpy)
+        self.assertLess(numpy, log.index("--child"))
         self.assertIn("--native-sha256 '<installed-native-sha256>'", log)
         self.assertIn("--rss-limit-mib 12288", log)
 
@@ -233,6 +237,7 @@ class DevCommands(unittest.TestCase):
         )
         self.assertEqual(status, 0)
         self.assertIn(str(dev.ORACLE / "requirements.txt"), log)
+        self.assertIn("numpy --constraint", log)
         self.assertEqual(log.count("--leb-file"), 2)
         self.assertIn(str(Path("data/leb/base_core.leb2").resolve()), log)
         for step in (
