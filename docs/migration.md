@@ -296,6 +296,13 @@ empty discovery does not enter or reset an enclosing session.
   and order. The iterator releases the calculation session between samples.
   The CLI lists and explains the iterator in `call`. For CLI output, use
   `call EphemerisDataFactory.get_ephemeris_data` to serialize a list of samples.
+- To save memory, `get_ephemeris_data` and
+  `get_ephemeris_data_as_astrological_subjects` may convert a sample to its models
+  before they calculate the next one. They calculate all samples first when a
+  Kerykeion service or model is replaced, when DEBUG logging is enabled, from 60
+  degrees of latitude, and when the first sample logs a warning. In any other case,
+  a model replaced by a logging handler during the series applies from the sample
+  that logged the message.
   JSON and text refuse the iterator with exit code 4.
 - `ChartDrawer(show_ephemeris_notes=True)` and the CLI flag
   `--show-ephemeris-notes` add localized SVG notes from the chart's unavailable
