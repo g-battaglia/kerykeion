@@ -8,12 +8,13 @@ Calculate astrology charts, inspect results and generate SVGs from the terminal,
 
 ## Install
 
-Use Python 3.12 or later to install the beta in a virtual environment. The
-executable reports the equivalent Rust version, `7.0.0-beta.2`:
+Use Python 3.12 or later to install the CLI in a virtual environment.
+`kerykeion --version` reports the CLI version, `7.0.0`, not the underlying
+Kerykeion Core version, `1.0.0`:
 
 ```bash
 python3.14 -m venv .venv
-.venv/bin/python -m pip install "kerykeion-cli==7.0.0b2"
+.venv/bin/python -m pip install "kerykeion-cli==7.0.0"
 .venv/bin/kerykeion --version
 ```
 

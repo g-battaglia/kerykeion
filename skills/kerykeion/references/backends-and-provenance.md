@@ -1,6 +1,6 @@
 # Native ephemeris, coverage and provenance in v7
 
-Kerykeion 7 beta 2 ships **LibEphemeris Core 2.1.0** in its Python extension
+Kerykeion 7 ships **LibEphemeris Core 2.1.0** in its Python extension
 and standalone CLI. `BACKEND_NAME` is `"libephemeris"`. The Python SDK is a
 separate product, not the calculation engine imported by the wheel. Do not
 install the old Swiss extra or configure `.se1` files. Compatibility flag names

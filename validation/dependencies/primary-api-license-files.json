@@ -238,6 +238,63 @@
           "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
         }
       ]
+    },
+    {
+      "name": "serde",
+      "version": "1.0.230",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/serde-1.0.230/LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/serde-1.0.230/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "standalone_grant_present": true
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.230",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/serde_core-1.0.230/LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/serde_core-1.0.230/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "standalone_grant_present": true
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "declared_license": "MIT OR Apache-2.0",
+      "files": [
+        {
+          "upstream_file": "LICENSE-APACHE",
+          "file": "assets/licenses/rust/serde_derive-1.0.230/LICENSE-APACHE",
+          "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+        },
+        {
+          "upstream_file": "LICENSE-MIT",
+          "file": "assets/licenses/rust/serde_derive-1.0.230/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        }
+      ],
+      "standalone_grant_present": true
     }
   ]
 }

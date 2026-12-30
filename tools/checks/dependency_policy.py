@@ -1,4 +1,4 @@
-"""Reviewed exact dependency/license policy for the 7.0.0 beta artifacts.
+"""Reviewed exact dependency/license policy for the Core 1.0.0 and Kerykeion 7.0.0 artifacts.
 
 The original notice catalog remains byte-pinned, including retired dependencies.
 The active policy explicitly removes the S1-deleted packages and records the
@@ -58,13 +58,19 @@ LIBEPHEMERIS_PACKAGES = [
     {"name": "safe_arch", "version": "0.7.4", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "wide", "version": "0.7.33", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
 ]
-REPLACED_PACKAGES = frozenset({("chrono", "0.4.45"), ("libephemeris", "0.1.0"),
+REPLACED_PACKAGES = frozenset({
+    ("serde", "1.0.229"), ("serde_core", "1.0.229"), ("serde_derive", "1.0.229"),
+    ("chrono", "0.4.45"), ("libephemeris", "0.1.0"),
     ("swisseph-rs", "0.2.1"), ("rust-swisseph-bindings", "1.0.0"), ("pin-project-lite", "0.2.17")})
 HISTORICAL_SWISS_GRANT = {
     "name": "rust-swisseph-bindings", "version": "2.0.1",
     "license": "AGPL-3.0-only", "source": REGISTRY_SOURCE,
 }
 SUPPORT_PACKAGES = [
+    # The 1.0.229 releases were yanked. Retain their original grant inventory.
+    {"name": "serde", "version": "1.0.230", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
+    {"name": "serde_core", "version": "1.0.230", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
+    {"name": "serde_derive", "version": "1.0.230", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
     {"name": "pin-project-lite", "version": "0.2.19", "license": "Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "pyo3-log", "version": "0.13.4", "license": "Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "arc-swap", "version": "1.9.3", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},

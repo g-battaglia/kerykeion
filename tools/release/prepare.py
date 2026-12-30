@@ -41,12 +41,13 @@ def python_version(cargo_version: str) -> str:
     return cargo_version.replace("-beta.", "b")
 
 
-def release_artifacts(output: Path, version: str, pypi_only: bool = False) -> list[dict]:
-    """Validate each registry's filenames against the same Cargo release."""
-    cargo_version = version
-    version = python_version(cargo_version)
+def release_artifacts(
+    output: Path, core_version: str, frontend_version: str, *, pypi_only: bool = False
+) -> list[dict]:
+    """Validate the independent Core archive and the coordinated Python and CLI files."""
+    version = python_version(frontend_version)
     layouts = {
-        "cargo": {f"kerykeion-core-{cargo_version}.crate"},
+        "cargo": {f"kerykeion-core-{core_version}.crate"},
         "python-sdist": {f"kerykeion-{version}.tar.gz"},
         "cli-sdist": {f"kerykeion_cli-{version}.tar.gz"},
         "python-default": None,
@@ -351,10 +352,10 @@ def main() -> int:
         parser.error("use a new external output directory and positive job count")
     if shutil.disk_usage(output.parent).free < 20 * 2**30:
         parser.error("release builds require at least 20 GiB free")
-    version = tomllib.loads((SOURCE / "Cargo.toml").read_text())["package"]["version"]
-    for path in ("crates/python/Cargo.toml", "crates/cli/Cargo.toml"):
-        if tomllib.loads((SOURCE / path).read_text())["package"]["version"] != version:
-            parser.error(f"{path} must match Core {version}")
+    core_version = tomllib.loads((SOURCE / "Cargo.toml").read_text())["package"]["version"]
+    version = tomllib.loads((SOURCE / "crates/python/Cargo.toml").read_text())["package"]["version"]
+    if tomllib.loads((SOURCE / "crates/cli/Cargo.toml").read_text())["package"]["version"] != version:
+        parser.error(f"crates/cli/Cargo.toml must match the Python binding {version}")
     for path in ("pyproject.toml", "cli/pyproject.toml"):
         project = tomllib.loads((SOURCE / path).read_text())["project"]
         if project["version"] != python_version(version):
@@ -441,10 +442,11 @@ def main() -> int:
             run("verify-wheel-cli-default",
                 [sys.executable, str(SOURCE / "tools/checks/cli_package_contents.py"), "--wheel", str(wheel)])
 
-    artifacts = release_artifacts(output, version, pypi_only=args.pypi_only)
+    artifacts = release_artifacts(output, core_version, version, pypi_only=args.pypi_only)
     run("verify-artifact-engines", [sys.executable, str(SOURCE / "tools/checks/engine_policy.py"),
         *(str(output / entry["path"]) for entry in artifacts)])
-    manifest = {"version": version, "pypi_version": python_version(version),
+    manifest = {"version": version, "core_version": core_version,
+                "pypi_version": python_version(version),
                 "source": str(SOURCE), "artifacts": artifacts,
                 "published": False, "tag_created": False}
     (output / "artifacts.json").write_text(json.dumps(manifest, indent=2) + "\n")

@@ -200,9 +200,9 @@ class PublicRootSurfaceTests(unittest.TestCase):
     """Top-level namespace matches the pinned 6.0.3 root contract."""
 
     def test_all_matches_pin_order(self):
-        from public_api_extension_support import root_exports_with_score_versions
+        from public_api_extension_support import root_exports_v7
 
-        self.assertEqual(kerykeion.__all__, root_exports_with_score_versions(PIN_ALL))
+        self.assertEqual(kerykeion.__all__, root_exports_v7(PIN_ALL))
         self.assertEqual(len(PIN_ALL), 124)
         self.assertEqual(len(set(PIN_ALL)), len(PIN_ALL))
 
@@ -210,6 +210,13 @@ class PublicRootSurfaceTests(unittest.TestCase):
         for name in PIN_ALL:
             self.assertTrue(hasattr(kerykeion, name), name)
             self.assertIn(name, dir(kerykeion), name)
+
+    def test_longitude_exports_keep_their_native_module_identity(self):
+        from kerykeion import longitude_events
+        from public_api_extension_support import LONGITUDE_EXPORTS
+
+        for name in LONGITUDE_EXPORTS:
+            self.assertIs(getattr(kerykeion, name), getattr(longitude_events, name))
 
     def test_identity_with_canonical_providers(self):
         import importlib

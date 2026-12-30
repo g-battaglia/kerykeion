@@ -2,8 +2,8 @@
 
 **Comprehensive reference for AI agents using the Kerykeion Astrological Library**
 
-Kerykeion **7.0.0b2** requires Python 3.12+. Install the beta with
-`python -m pip install "kerykeion==7.0.0b2"`. Calculations run in Rust through the native extension.
+Kerykeion **7.0.0** requires Python 3.12+. Install with
+`python -m pip install "kerykeion==7.0.0"`. The native extension uses Kerykeion Core 1.0.0.
 
 ## Quick Overview
 
@@ -987,6 +987,6 @@ coordinates and an IANA timezone for offline examples.
 
 ---
 
-**Version**: Kerykeion 7.0.0b2
+**Version**: Kerykeion 7.0.0
 **Documentation**: https://github.com/g-battaglia/kerykeion/blob/main/docs/README.md
 **License**: AGPL-3.0-only

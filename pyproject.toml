@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "kerykeion"
-version = "7.0.0b2"
+version = "7.0.0"
 description = "Python astrology library for natal charts, synastry, planetary transits, aspects and SVG chart rendering"
 keywords = ["astrology", "natal charts", "synastry", "planetary transits", "ephemeris"]
 readme = "README.md"
@@ -29,7 +29,7 @@ Issues = "https://github.com/g-battaglia/kerykeion/issues"
 Changelog = "https://github.com/g-battaglia/kerykeion/blob/v7/CHANGELOG.md"
 
 [project.optional-dependencies]
-cli = ["kerykeion-cli==7.0.0b2"]
+cli = ["kerykeion-cli==7.0.0"]
 
 # Resolve the coordinated CLI locally during development. Published metadata
 # still pins the optional CLI distribution by its exact PyPI version above.

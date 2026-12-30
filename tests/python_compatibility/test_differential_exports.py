@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from failures import qualified_exception_class
 from compatibility_paths import real_backend, SOURCE_PYTHON, SOURCE_REPOSITORY, SOURCE_ROOT
 from documentation_additions_support import reference_docstring
-from public_api_extension_support import root_exports_with_score_versions
+from public_api_extension_support import LONGITUDE_EXPORTS, root_exports_v7
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -169,9 +169,10 @@ class ExportsDifferential(unittest.TestCase):
         source, candidate = self.compare_exports('--snapshot')
         # The versioned exports are exact and ordered. Every
         # unrelated root name and schema declaration retains its old comparator.
-        source['package/all'] = root_exports_with_score_versions(source['package/all'])
+        source['package/all'] = root_exports_v7(source['package/all'])
         source['score/all'] += ['RelationshipScoreFactoryV1', 'RelationshipScoreFactoryV2']
         source['package/public_dir'] = sorted(source['package/public_dir'] + [
+            'longitude_events', *LONGITUDE_EXPORTS,
             'RelationshipScoreFactoryV1', 'RelationshipScoreFactoryV2', 'RelationshipScoreV2Model'])
         self.assertEqual(set(source), set(candidate))
         for name in source:

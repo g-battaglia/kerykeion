@@ -30,6 +30,8 @@ def installed_products() -> Path:
     versions = {name: importlib.metadata.version(name) for name in ("kerykeion", "kerykeion-cli")}
     if len(set(versions.values())) != 1:
         raise ValueError(f"Installed product versions differ: {versions}")
+    if kerykeion.__version__ != versions["kerykeion"]:
+        raise ValueError("Python must report its distribution version, not the Rust Core version")
     if _native._build_debug_assertions is not False:
         raise ValueError("The Python wheel contains a debug extension")
     scripts = Path(sysconfig.get_path("scripts"))
@@ -87,6 +89,7 @@ def wheel_contracts(env: dict[str, str]) -> int:
         ),
         "python_compatibility": (
             "test_native_package_exports",
+            "test_public_root_surface",
             "test_native_models",
             "test_public_relationship_score",
             "test_public_score_positions",

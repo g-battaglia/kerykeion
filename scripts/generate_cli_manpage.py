@@ -97,8 +97,13 @@ def _version() -> str:
 
 
 def registry() -> dict:
-    """Read the existing offline registry used by native conformance tests."""
-    return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    """Combine the immutable v6 registry with the native longitude searches."""
+    baseline = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    extension = ROOT / "validation/manifests/longitude-cli.json"
+    commands = baseline["commands"]
+    index = next(i for i, row in enumerate(commands) if row["path"] == ["sky", "phenomena"])
+    commands[index:index] = json.loads(extension.read_text(encoding="utf-8"))["commands"]
+    return baseline
 
 
 def collect_commands() -> list[str]:

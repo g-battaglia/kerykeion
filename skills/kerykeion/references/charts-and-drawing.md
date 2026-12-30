@@ -279,4 +279,4 @@ Customization shapes (what `ChartDrawer` expects in its `*_settings` kwargs):
 - `celestial_points_settings` — sequence of dicts with required keys `id: int`, `name: str`, `color: str`, `element_points: int`, `label: str`; optional `is_active: bool`, `glyph_id: str` (fallback SVG symbol reference for dynamic points).
 - `aspects_settings` — sequence of dicts with required keys `degree: int`, `name: str`, `is_major: bool`, `color: str`; optional `orb: float`. An aspect name absent from this sequence cannot be computed or drawn (unknown `active_aspects` names are warned about and ignored).
 
-`load_settings_mapping` is importable from `kerykeion.settings.loader` but deprecated in the v7 beta and deliberately excluded from `__all__` — see `references/migration-and-deprecations.md`.
+`load_settings_mapping` is importable from `kerykeion.settings.loader` but deprecated in v7 and deliberately excluded from `__all__` — see `references/migration-and-deprecations.md`.

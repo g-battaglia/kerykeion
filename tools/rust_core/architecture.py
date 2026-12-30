@@ -672,7 +672,7 @@ expected_sha, expected_prefix = sys.argv[1], Path(sys.argv[2]).resolve()
 if Path(sys.prefix).resolve() != expected_prefix:
     raise ValueError("native interpreter prefix mismatch")
 distribution = importlib.metadata.distribution("kerykeion")
-if distribution.version != "7.0.0b2":
+if distribution.version != "7.0.0":
     raise ValueError("native distribution version mismatch")
 files = distribution.files
 if files is None:

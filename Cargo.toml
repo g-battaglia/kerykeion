@@ -7,14 +7,14 @@ resolver = "3"
 [package]
 autotests = false
 name = "kerykeion-core"
-version = "7.0.0-beta.2"
+version = "1.0.0"
 edition = "2024"
 rust-version = "1.98.1"
 license = "AGPL-3.0-only"
 description = "Astrology library for Rust to calculate natal charts, synastry, planetary transits and aspects, with SVG rendering"
 repository = "https://github.com/g-battaglia/kerykeion"
 readme = "README.md"
-documentation = "https://docs.rs/kerykeion-core/7.0.0-beta.2/kerykeion_core/"
+documentation = "https://docs.rs/kerykeion-core/1.0.0/kerykeion_core/"
 homepage = "https://www.kerykeion.net/"
 keywords = ["astrology", "astronomy", "ephemeris", "charts", "svg"]
 categories = ["science"]
@@ -69,7 +69,7 @@ memchr = "2.8"
 quick-xml = "0.42"
 # Fixed source timestamp grammar; matching only, application policy remains native.
 regex = "=1.13.1"
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.151", features = ["float_roundtrip", "raw_value"] }
 # Ordered numerical metadata uses the already-locked, already-attributed map.
 indexmap = { version = "2.14", features = ["serde"] }
