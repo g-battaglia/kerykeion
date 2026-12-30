@@ -415,6 +415,11 @@ fn take_sky_flag(
         "--start-year" => &mut flags.start_year,
         "--count" => &mut flags.count,
         "--planet" => &mut flags.planet,
+        "--source" => &mut flags.source,
+        "--target" => &mut flags.target,
+        "--end-longitude" => &mut flags.end_longitude,
+        "--angle" => &mut flags.angle,
+        "--orb" => &mut flags.orb,
         "-f" | "--format" => &mut flags.format,
         "-o" | "--output" => &mut flags.output,
         "-h" | "--help" => {
@@ -580,7 +585,10 @@ pub(crate) fn run_sky_with_warning_output(
     store_override: Option<&Path>,
     warning_output: Option<&dyn crate::warning_output::WarningOutput>,
 ) -> Outcome {
-    const SUBS: [&str; 10] = [
+    const SUBS: [&str; 13] = [
+        "crossings",
+        "longitude-windows",
+        "aspect-windows",
         "sun-times",
         "hours",
         "voc",
@@ -672,6 +680,10 @@ pub(crate) fn run_sky_with_warning_output(
         "ingresses" => run_sky_ingresses(rest, stdout_is_tty, env_format, globals),
         "stations" => run_sky_stations(rest, stdout_is_tty, env_format, globals),
         "mundane" => run_sky_mundane(rest, stdout_is_tty, env_format, globals),
+        "crossings" | "longitude-windows" | "aspect-windows" => {
+            crate::cmd_sky::longitude::run(leaf, rest, stdout_is_tty, env_format, globals)
+                .unwrap_or_else(|outcome| outcome)
+        }
         "phenomena" => match warning_output {
             Some(output) => crate::cmd_sky::run_sky_phenomena_with_warning_output(
                 rest,

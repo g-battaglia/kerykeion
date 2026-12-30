@@ -395,7 +395,48 @@ fn mundane_from_iso_range<'py>(
     )
 }
 
+/// Share the existing geocentric provider, including callback and session handling.
+/// Both date interfaces select the same core condition and result model.
+#[pyfunction]
+#[pyo3(signature = (source, condition, bounds, zodiac, mode=None))]
+fn longitude_events(
+    py: Python<'_>,
+    source: &str,
+    condition: &str,
+    bounds: &Bound<'_, PyAny>,
+    zodiac: &str,
+    mode: Option<&str>,
+) -> PyResult<String> {
+    use kerykeion_core::sky::longitude_events::Condition;
+    use pyo3::exceptions::PyValueError;
+    let query: Condition =
+        serde_json::from_str(condition).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let (start, end) = if let Ok((a, b)) = bounds.extract::<(String, String)>() {
+        MundaneAspectFactory::iso_range_bounds(&a, &b).map_err(|e| core_error(py, e))?
+    } else {
+        bounds.extract::<(f64, f64)>()?
+    };
+    let (zodiac, sidereal) =
+        parse_search_zodiac(zodiac, mode).map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let config = kerykeion_core::sky::mundane_aspects::validate_zodiac(zodiac, sidereal)
+        .map_err(|e| core_error(py, e))?;
+    let captured = CapturedEphe::capture(py)?;
+    let provider = Provider {
+        captured: &captured,
+        positions: RefCell::new(None),
+        flags: Cell::new(0),
+    };
+    provider
+        .configure(config.zodiac, config.sidereal.map(SiderealMode::as_str))
+        .map_err(|e| core_error(py, e))?;
+    let result = query.from_julian_day(&provider, source, start, end);
+    provider.finish()?;
+    let events = result.map_err(|e| core_error(py, e))?;
+    serde_json::to_string(&events).map_err(|e| PyValueError::new_err(e.to_string()))
+}
+
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(longitude_events, module)?)?;
     module.add_function(wrap_pyfunction!(mundane_scan, module)?)?;
     module.add_function(wrap_pyfunction!(mundane_from_julian_day, module)?)?;
     module.add_function(wrap_pyfunction!(mundane_from_iso_range, module)?)?;

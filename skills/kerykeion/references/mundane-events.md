@@ -20,6 +20,7 @@ Source of each factory: `kerykeion/<subpackage>/factory.py` — subpackages
 - [LunationFinderFactory](#lunationfinderfactory)
 - [RetrogradeStationFactory](#retrogradestationfactory) (+ retrograde periods)
 - [SignIngressFactory](#signingressfactory) (+ sign periods)
+- [LongitudeEventsFactory](#longitudeeventsfactory)
 - [MundaneAspectFactory](#mundaneaspectfactory)
 - [PlanetaryPhenomenaFactory](#planetaryphenomenafactory)
 - [PlanetaryNodesFactory](#planetarynodesfactory)
@@ -214,6 +215,17 @@ spans = RetrogradeStationFactory.retrograde_periods_from_iso_range(
     "2025-03-01", "2025-03-31", planets=["Mercury"])
 print([(s.planet, s.start[:16], s.end[:16], s.end_clipped) for s in spans.periods])
 ```
+
+## LongitudeEventsFactory
+
+Use `LongitudeEventsFactory.from_iso_range(start_date, end_date, source, condition)`
+or `from_julian_day(start_jd, end_jd, source, condition)` for a geocentric search.
+Choose `LongitudeCrossing(longitude=20)` for all visits, `LongitudeArc(start=358, end=2)`
+for stays across zero, or `LongitudeAspect(target="Saturn", angle=90, orb=2)` for a
+moving target. A numeric target is a fixed longitude in the selected zodiac.
+The returned `LongitudeEventsModel` separates exact `contacts` from `windows`:
+a closest approach inside the orb need not be an exact hit. Compare UT Julian days,
+not rounded UTC labels. End times are exclusive; a date-only end includes that day.
 
 ## MundaneAspectFactory
 

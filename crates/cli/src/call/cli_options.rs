@@ -211,6 +211,16 @@ pub enum CliOption {
     SiderealSkyOpt,
     /// `--planet` (Sky; `str`).
     PlanetIdOpt,
+    /// Named moving source.
+    SourceBody,
+    /// Fixed degree or moving aspect target.
+    LongitudeTarget,
+    /// Far boundary of a directed arc.
+    EndLongitude,
+    /// Unsigned aspect angle.
+    AspectAngle,
+    /// Tolerance either side of the central angle.
+    LongitudeOrb,
     /// `--step-type` (Series; `str`).
     StepTypeOpt,
     /// `--step` (Series; `int`).
@@ -359,6 +369,11 @@ impl CliOption {
             CliOption::ZodiacSkyOpt => "ZodiacSkyOpt",
             CliOption::SiderealSkyOpt => "SiderealSkyOpt",
             CliOption::PlanetIdOpt => "PlanetIdOpt",
+            CliOption::SourceBody => "SourceBody",
+            CliOption::LongitudeTarget => "LongitudeTarget",
+            CliOption::EndLongitude => "EndLongitude",
+            CliOption::AspectAngle => "AspectAngle",
+            CliOption::LongitudeOrb => "LongitudeOrb",
             CliOption::StepTypeOpt => "StepTypeOpt",
             CliOption::SeriesStepOpt => "SeriesStepOpt",
             CliOption::NoLimitFlag => "NoLimitFlag",
@@ -484,6 +499,11 @@ impl CliOption {
             CliOption::ZodiacSkyOpt => &["--zodiac"],
             CliOption::SiderealSkyOpt => &["--sidereal-mode"],
             CliOption::PlanetIdOpt => &["--planet"],
+            CliOption::SourceBody => &["--source"],
+            CliOption::LongitudeTarget => &["--target"],
+            CliOption::EndLongitude => &["--end-longitude"],
+            CliOption::AspectAngle => &["--angle"],
+            CliOption::LongitudeOrb => &["--orb"],
             CliOption::StepTypeOpt => &["--step-type"],
             CliOption::SeriesStepOpt => &["--step"],
             CliOption::NoLimitFlag => &["--no-limit"],
@@ -676,6 +696,13 @@ impl CliOption {
             }
             CliOption::ZodiacSkyOpt => "Tropical | Sidereal (sky searches).",
             CliOption::SiderealSkyOpt => "Ayanamsa for sidereal sky searches.",
+            CliOption::SourceBody => "Moving planet name, e.g. Mars.",
+            CliOption::LongitudeTarget => {
+                "Longitude in degrees (arc start), or a body name for aspects."
+            }
+            CliOption::EndLongitude => "Arc end in degrees, increasing through zero if needed.",
+            CliOption::AspectAngle => "Aspect angle in degrees (0 to 180).",
+            CliOption::LongitudeOrb => "Tolerance in degrees (default 0, contacts only).",
             CliOption::PlanetIdOpt => {
                 "The body occulted by the Moon, by name or Swiss Ephemeris id (required; calculated points cannot be occulted)."
             }
@@ -838,7 +865,12 @@ impl CliOption {
             CliOption::PeriodsFlag => Some("Sky"),
             CliOption::ZodiacSkyOpt => Some("Sky"),
             CliOption::SiderealSkyOpt => Some("Sky"),
-            CliOption::PlanetIdOpt => Some("Sky"),
+            CliOption::SourceBody
+            | CliOption::LongitudeTarget
+            | CliOption::EndLongitude
+            | CliOption::AspectAngle
+            | CliOption::LongitudeOrb
+            | CliOption::PlanetIdOpt => Some("Sky"),
             CliOption::StepTypeOpt => Some("Series"),
             CliOption::SeriesStepOpt => Some("Series"),
             CliOption::NoLimitFlag => Some("Series"),
@@ -960,7 +992,12 @@ impl CliOption {
             CliOption::PeriodsFlag => CliOptionKind::Boolean,
             CliOption::ZodiacSkyOpt => CliOptionKind::String,
             CliOption::SiderealSkyOpt => CliOptionKind::String,
-            CliOption::PlanetIdOpt => CliOptionKind::String,
+            CliOption::SourceBody | CliOption::LongitudeTarget | CliOption::PlanetIdOpt => {
+                CliOptionKind::String
+            }
+            CliOption::EndLongitude | CliOption::AspectAngle | CliOption::LongitudeOrb => {
+                CliOptionKind::Float
+            }
             CliOption::StepTypeOpt => CliOptionKind::String,
             CliOption::SeriesStepOpt => CliOptionKind::Integer,
             CliOption::NoLimitFlag => CliOptionKind::Boolean,
@@ -1085,7 +1122,12 @@ impl CliOption {
             CliOption::PeriodsFlag => false,
             CliOption::ZodiacSkyOpt => false,
             CliOption::SiderealSkyOpt => false,
-            CliOption::PlanetIdOpt => false,
+            CliOption::SourceBody
+            | CliOption::LongitudeTarget
+            | CliOption::EndLongitude
+            | CliOption::AspectAngle
+            | CliOption::LongitudeOrb
+            | CliOption::PlanetIdOpt => false,
             CliOption::StepTypeOpt => false,
             CliOption::SeriesStepOpt => false,
             CliOption::NoLimitFlag => false,
@@ -1157,7 +1199,7 @@ impl CliOption {
     }
 
     /// The 108 legacy shared options plus explicit relationship score version.
-    pub const ALL: [CliOption; 110] = [
+    pub const ALL: [CliOption; 115] = [
         CliOption::SubjectProfile,
         CliOption::SubjectName,
         CliOption::SubjectDate,
@@ -1237,6 +1279,11 @@ impl CliOption {
         CliOption::ZodiacSkyOpt,
         CliOption::SiderealSkyOpt,
         CliOption::PlanetIdOpt,
+        CliOption::SourceBody,
+        CliOption::LongitudeTarget,
+        CliOption::EndLongitude,
+        CliOption::AspectAngle,
+        CliOption::LongitudeOrb,
         CliOption::StepTypeOpt,
         CliOption::SeriesStepOpt,
         CliOption::NoLimitFlag,

@@ -5,6 +5,7 @@ pub mod eclipses;
 pub mod fixed_stars;
 pub mod heliacal;
 pub mod ingresses;
+pub mod longitude_events;
 pub mod lunations;
 pub mod moon_phase;
 pub mod mundane_aspects;

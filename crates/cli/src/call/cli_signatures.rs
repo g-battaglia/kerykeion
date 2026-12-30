@@ -139,7 +139,7 @@ pub struct CommandSignature {
     /// Whether `@with_render_flags` adds the [`RENDER_FLAGS`] expansion.
     pub takes_render_flags: bool,
     /// Whether the parser adds `--envelope` (exactly the `fmt` commands:
-    /// 47 of the 49 leaves; only `subject save` and `subject path` take no `fmt`).
+    /// 50 of the 52 leaves; only `subject save` and `subject path` take no `fmt`).
     pub takes_envelope: bool,
 }
 
@@ -255,7 +255,61 @@ pub const RENDER_FLAGS: [RenderFlag; 20] = [
 /// on the parser without touching the function signature).
 #[must_use]
 pub const fn command_signature(command: CliCommand) -> CommandSignature {
+    /// A named argument whose requiredness is checked by the sky handler.
+    const fn sky(dest: &'static str, option: CliOption) -> SignatureParam {
+        SignatureParam {
+            dest,
+            option,
+            default: CliParamDefault::None,
+        }
+    }
+    const FROM: SignatureParam = sky("from_", CliOption::FromOpt);
+    const TO: SignatureParam = sky("to", CliOption::ToOpt);
+    const SOURCE: SignatureParam = sky("source", CliOption::SourceBody);
+    const TARGET: SignatureParam = sky("target", CliOption::LongitudeTarget);
+    const ZODIAC: SignatureParam = sky("zodiac", CliOption::ZodiacSkyOpt);
+    const MODE: SignatureParam = sky("sidereal_mode", CliOption::SiderealSkyOpt);
+    const FMT: SignatureParam = sky("fmt", CliOption::FormatOpt);
+    const OUTPUT: SignatureParam = sky("output", CliOption::OutputOpt);
+    const CROSSINGS: &[SignatureParam] = &[FROM, TO, SOURCE, TARGET, ZODIAC, MODE, FMT, OUTPUT];
+    const ARCS: &[SignatureParam] = &[
+        FROM,
+        TO,
+        SOURCE,
+        TARGET,
+        sky("end_longitude", CliOption::EndLongitude),
+        ZODIAC,
+        MODE,
+        FMT,
+        OUTPUT,
+    ];
+    const ASPECTS: &[SignatureParam] = &[
+        FROM,
+        TO,
+        SOURCE,
+        TARGET,
+        sky("angle", CliOption::AspectAngle),
+        sky("orb", CliOption::LongitudeOrb),
+        ZODIAC,
+        MODE,
+        FMT,
+        OUTPUT,
+    ];
     match command {
+        CliCommand::Crossings | CliCommand::LongitudeWindows | CliCommand::AspectWindows => {
+            CommandSignature {
+                command,
+                params: match command {
+                    CliCommand::Crossings => CROSSINGS,
+                    CliCommand::LongitudeWindows => ARCS,
+                    _ => ASPECTS,
+                },
+                positionals: &[],
+                local_flags: &[],
+                takes_render_flags: false,
+                takes_envelope: true,
+            }
+        }
         CliCommand::Natal => CommandSignature {
             command: CliCommand::Natal,
             params: &[

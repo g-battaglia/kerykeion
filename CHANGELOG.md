@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Find longitude crossings, directed arcs and fixed or moving aspect windows in Rust, Python and the native CLI. See [longitude events](docs/longitude-events.md).
+
 ## 7.0.0b2 — Beta
 
 - Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged, except for the SPK files described next. A replaced `ephe` function, output model or custom backend keeps its complete call sequence.
