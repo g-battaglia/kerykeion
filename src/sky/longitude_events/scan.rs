@@ -8,8 +8,8 @@ use super::{
 
 /// Maximum residual of a refined longitude root in degrees.
 const EPS: f64 = 1e-7;
-/// Numerical identity of adjacent cuts (under 0.1 ms in the modern era).
-const SAME_DAY: f64 = 1e-9;
+/// Angular roundoff at a stationary touch, not the root refinement tolerance.
+const ROUND_OFF: f64 = 1e-12;
 
 /// A real read of both operands, never an interpolation at an output time.
 #[derive(Copy, Clone)]
@@ -24,6 +24,8 @@ struct Sample {
     position: f64,
     /// Rate of change of the difference, not just of the source.
     rate: f64,
+    /// A root of the central level, not just an orb edge or a search limit.
+    contact: bool,
 }
 
 /// Signed shortest difference in degrees.
@@ -81,6 +83,16 @@ impl Condition {
         }
     }
 
+    /// Only central levels can generate contacts. Orb edges and folds can
+    /// be closer than the refinement tolerance to an unrelated central level.
+    fn central_level(&self, level: f64) -> bool {
+        match *self {
+            Self::Crossing { .. } => true,
+            Self::Arc { .. } => false,
+            Self::Aspect { angle, .. } => level == angle || level == 360.0 - angle,
+        }
+    }
+
     /// Absolute distance from the central contact, if one is defined.
     fn distance(&self, sample: Sample) -> Option<f64> {
         let separation = delta(sample.position, 0.0).abs();
@@ -123,23 +135,25 @@ fn segment(
     read: &impl Fn(f64) -> Result<Sample>,
     a: Sample,
     b: Sample,
-    levels: &[f64],
+    levels: &[(f64, bool)],
     cuts: &mut Vec<Sample>,
 ) -> Result<()> {
     let span = delta(b.position, a.position);
-    for &level in levels {
+    for &(level, contact) in levels {
         let offset = delta(level, a.position);
-        if offset == 0.0 {
-            cuts.push(a);
+        let root = if offset == 0.0 {
+            a
         } else if offset == span {
-            cuts.push(b);
+            b
         } else if offset > span.min(0.0) && offset < span.max(0.0) {
-            let root = refine(read, a, b, |s| delta(s.position, level))?;
-            if delta(root.position, level).abs() > EPS {
-                return Err(invalid("Longitude root did not converge"));
-            }
-            cuts.push(root);
+            refine(read, a, b, |s| delta(s.position, level))?
+        } else {
+            continue;
+        };
+        if delta(root.position, level).abs() > EPS {
+            return Err(invalid("Longitude root did not converge"));
         }
+        cuts.push(Sample { contact, ..root });
     }
     Ok(())
 }
@@ -222,9 +236,14 @@ pub(super) fn search(
             speed,
             position,
             rate,
+            contact: false,
         })
     };
-    let levels = condition.levels();
+    let levels: Vec<_> = condition
+        .levels()
+        .into_iter()
+        .map(|level| (level, condition.central_level(level)))
+        .collect();
     // A skip needs a native continuity proof for *both* operands. The speed
     // margins cover solar bending (up to 0.05 degrees/day per body). Keep
     // the full scan for callbacks, unsupported bodies and unmeasured epochs.
@@ -250,7 +269,7 @@ pub(super) fn search(
         if let Some(speed) = limit.filter(|_| !condition.active(left)) {
             let gap = levels
                 .iter()
-                .map(|&level| delta(left.position, level).abs())
+                .map(|&(level, _)| delta(left.position, level).abs())
                 .fold(180.0, f64::min);
             // Stop before any reachable boundary, on the original grid. No
             // station outside the condition can affect the returned phases.
@@ -275,8 +294,10 @@ pub(super) fn search(
         left = right;
     }
     cuts.push(left);
-    cuts.sort_by(|a, b| a.jd.total_cmp(&b.jd));
-    cuts.dedup_by(|a, b| (a.jd - b.jd).abs() <= SAME_DAY);
+    // Prefer a verified contact when multiple cuts coincide. Two distinct
+    // representable dates can be the two limits of a valid half-open range.
+    cuts.sort_by(|a, b| a.jd.total_cmp(&b.jd).then(b.contact.cmp(&a.contact)));
+    cuts.dedup_by(|a, b| a.jd == b.jd);
     let mut output = LongitudeEvents {
         start_jd: start,
         end_jd: end,
@@ -285,7 +306,12 @@ pub(super) fn search(
     };
     for pair in cuts.windows(2) {
         let (a, b) = (pair[0], pair[1]);
-        if let Some(residual) = condition.distance(a).filter(|v| *v <= EPS) {
+        // A stationary touch need not bracket a crossing. Allow only angular
+        // roundoff there; never infer a contact from proximity alone.
+        if let Some(residual) = condition
+            .distance(a)
+            .filter(|&v| a.contact || (a.rate.abs() <= EPS && v <= ROUND_OFF))
+        {
             output.contacts.push(Contact {
                 at: Instant::new(a.jd)?,
                 longitude: a.longitude,

@@ -206,6 +206,11 @@ impl Condition {
         if end <= start || end - start > 36_525.0 {
             return Err(invalid("Longitude search requires 0 < days <= 36525"));
         }
+        // At extreme finite magnitudes a quarter-day step can round back
+        // to the same date, preventing the grid scan from advancing.
+        if start.abs().max(end.abs()) >= 2.0_f64.powi(51) {
+            return Err(invalid("Julian days too large for a six-hour search grid"));
+        }
         let source = body(source)?;
         let (target, fixed) = self.operands(source)?;
         scan::search(sky, source, target, fixed, self, start, end)

@@ -348,8 +348,6 @@ Sunrise and `subject.is_diurnal` intentionally answer different questions. Sunri
 
 ## Core workflows
 
-[Longitude events](docs/longitude-events.md) — find degree crossings, stays inside a zodiacal arc and aspect windows against moving or fixed targets with the Rust, Python and CLI interfaces.
-
 The examples in this section build on each other. Run them in order to reuse `john`, `paul`, and `natal_data`.
 
 ### Build and inspect a subject

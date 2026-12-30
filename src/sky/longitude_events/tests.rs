@@ -83,10 +83,44 @@ fn tangency_and_near_miss() -> Result<()> {
     Ok(())
 }
 
+/// A narrow orb and the nearby search limit are not additional exact hits.
+#[test]
+fn narrow_orb_has_only_one_contact() -> Result<()> {
+    let sky = Sky(|t| (90.0 + t, 1.0));
+    let query = Condition::Aspect {
+        target: Target::Fixed(0.0),
+        angle: 90.0,
+        orb: 5e-8,
+    };
+    let result = query.from_julian_day(&sky, "Mars", T - 8e-8, T + 1.0)?;
+    assert_eq!(result.windows.len(), 1);
+    assert_eq!(result.contacts.len(), 1);
+    assert_eq!(result.contacts[0].at.jd, T);
+    assert_eq!(result.windows[0].phases.len(), 2);
+    Ok(())
+}
+
+/// Even the shortest representable half-open interval includes its lower bound.
+#[test]
+fn adjacent_days_preserve_the_inclusive_contact() -> Result<()> {
+    let sky = Sky(|t| (t, 1.0));
+    let query = Condition::Crossing { longitude: 0.0 };
+    let result = query.from_julian_day(&sky, "Mars", T, T.next_up())?;
+    assert_eq!(result.contacts.len(), 1);
+    assert_eq!(result.contacts[0].at.jd, T);
+    Ok(())
+}
+
 /// Reject ambiguous geometry before reading any samples.
 #[test]
 fn bad_operands() {
     let sky = Sky(|_| unreachable!());
+    let huge = 1e16_f64;
+    assert!(
+        Condition::Crossing { longitude: 0.0 }
+            .from_julian_day(&sky, "Mars", huge, huge.next_up())
+            .is_err()
+    );
     for q in [
         Condition::Arc {
             start: 0.0,

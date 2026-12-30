@@ -970,6 +970,7 @@ coordinates and an IANA timezone for offline examples.
 | Relocated Chart  | `RelocatedChartFactory`        | Subject + coords |
 | Star Discovery   | `FixedStarDiscoveryFactory`    | Subject + orb    |
 | ACG Lines        | `AstroCartographyFactory`      | Subject          |
+| Longitude events | `LongitudeEventsFactory`       | UTC or UT JD range, source, `LongitudeCrossing`, `LongitudeArc` or `LongitudeAspect`; `LongitudeEventsModel` separates contacts and windows |
 | Mundane Aspects  | `MundaneAspectFactory`         | UTC date range   |
 | Sign ingresses   | `SignIngressFactory`           | UTC date range   |
 | Sign periods     | `SignIngressFactory.sign_periods_from_iso_range` | UTC date range |

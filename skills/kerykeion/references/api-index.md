@@ -191,6 +191,11 @@ answer "where is X documented?"; the domain file is always the richer source.
 | `moon_phase_overview_to_context` | subpackage import — `kerykeion.context` | `references/reports-and-ai-context.md` |
 | `MoonPhaseDetailsFactory` | factory | `references/calendars-hours-moon.md` |
 | `MoonPhaseOverviewModel` | model | `references/calendars-hours-moon.md` |
+| `LongitudeArc` | condition | `references/mundane-events.md` |
+| `LongitudeAspect` | condition | `references/mundane-events.md` |
+| `LongitudeCrossing` | condition | `references/mundane-events.md` |
+| `LongitudeEventsFactory` | factory | `references/mundane-events.md` |
+| `LongitudeEventsModel` | model | `references/mundane-events.md` |
 | `MORNING_LAST` | subpackage import — `kerykeion.heliacal` | `references/mundane-events.md` |
 | `MotionState` | literal — `kerykeion.schemas` | `references/subjects.md` |
 | `MundaneAspectFactory` | factory | `references/mundane-events.md` |
