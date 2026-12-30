@@ -1,7 +1,6 @@
 //! Version identity and public package import diagnostics.
 use kerykeion_core::foundation::exports::{
-    CRATE_VERSION, removed_name_message, unknown_attribute_message,
-    unknown_module_attribute_message,
+    removed_name_message, unknown_attribute_message, unknown_module_attribute_message,
 };
 use pyo3::{
     exceptions::{PyAttributeError, PyImportError},
@@ -62,8 +61,9 @@ fn relationship_exports(mut names: Vec<String>, v2_only: bool) -> Vec<String> {
 
 /// Register public package boundary helpers and the production version identity.
 pub(crate) fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
-    // Python exposes the same beta identifier as its installed PEP 440 metadata.
-    module.add("KERYKEION_VERSION", CRATE_VERSION.replace("-beta.", "b"))?;
+    // Python follows the binding crate's release, not Core's independent SemVer.
+    let version = env!("CARGO_PKG_VERSION").replace("-beta.", "b");
+    module.add("KERYKEION_VERSION", version)?;
     module.add_function(wrap_pyfunction!(relationship_factory_export, module)?)?;
     module.add_function(wrap_pyfunction!(relationship_exports, module)?)?;
     module.add_function(wrap_pyfunction!(package_export_getattr, module)?)

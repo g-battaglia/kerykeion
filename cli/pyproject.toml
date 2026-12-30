@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "kerykeion-cli"
-version = "7.0.0b2"
+version = "7.0.0"
 description = "Astrology CLI for natal charts, synastry and planetary transits with SVG, JSON and text output"
 # Keep the CLI long description distinct from Cargo's workspace README.
 readme = "CLI-README.md"

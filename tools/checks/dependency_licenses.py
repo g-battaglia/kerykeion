@@ -25,7 +25,7 @@ DIRECT_DEPS: list[tuple[str, str, str, str, str, str]] = [
      "MIT OR Apache-2.0", "IANA civil-time database (core)"),
     ("Cargo.toml", "log", 'log = "0.4.34"', "0.4.34",
      "MIT OR Apache-2.0", "diagnostic logging facade (core)"),
-    ("Cargo.toml", "serde", 'serde = { version = "1.0.229"', "1.0.229",
+    ("Cargo.toml", "serde", 'serde = { version = "1.0.230"', "1.0.230",
      "MIT OR Apache-2.0", "model (de)serialization (core)"),
     ("Cargo.toml", "serde_json", 'serde_json = { version = "1.0.151"', "1.0.151",
      "MIT OR Apache-2.0", "JSON parsing/emission (core)"),
@@ -38,7 +38,7 @@ DIRECT_DEPS: list[tuple[str, str, str, str, str, str]] = [
     ("crates/cli/Cargo.toml", "chrono",
      'chrono = { version = "0.4", default-features = false, features = ["std", "now"] }',
      "0.4.42", "MIT OR Apache-2.0", "UTC clock + civil fields (CLI)"),
-    ("crates/cli/Cargo.toml", "serde", 'serde = { version = "1.0.229"', "1.0.229",
+    ("crates/cli/Cargo.toml", "serde", 'serde = { version = "1.0.230"', "1.0.230",
      "MIT OR Apache-2.0", "model documents (CLI)"),
     ("crates/cli/Cargo.toml", "serde_json", 'serde_json = "1.0.151"', "1.0.151",
      "MIT OR Apache-2.0", "JSON parsing/emission (CLI)"),
@@ -61,7 +61,7 @@ from dependency_policy import (
 # crates.io; adapters and frontend Rust composition crates remain private.
 PACKAGE_META: list[tuple[str, str, str]] = [
     ("Cargo.toml", 'name = "kerykeion-core"', "root crate name"),
-    ("Cargo.toml", 'version = "7.0.0-beta.2"', "root crate version"),
+    ("Cargo.toml", 'version = "1.0.0"', "root crate version"),
     ("Cargo.toml", 'license = "AGPL-3.0-only"', "root crate license"),
     ("Cargo.toml", 'publish = ["crates-io"]', "root crate registry restriction"),
     ("Cargo.toml", 'repository = "https://github.com/g-battaglia/kerykeion"',

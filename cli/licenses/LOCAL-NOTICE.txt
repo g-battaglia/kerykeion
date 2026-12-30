@@ -1,4 +1,4 @@
-Kerykeion 7.0.0-beta.2 native distribution
+Kerykeion 7.0.0 native distribution (Kerykeion Core 1.0.0)
 
 The adjacent original NOTICE and docs/upstream-NOTICE.txt retain attribution
 from the pinned Python source. Their historical backend/dependency descriptions

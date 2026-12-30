@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
@@ -37,7 +37,7 @@ wheels = [
 
 [[package]]
 name = "kerykeion"
-version = "7.0.0b2"
+version = "7.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },
@@ -75,7 +75,7 @@ dev = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "7.0.0b2"
+version = "7.0.0"
 source = { editable = "cli" }
 
 [[package]]

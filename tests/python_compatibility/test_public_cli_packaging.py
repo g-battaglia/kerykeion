@@ -80,10 +80,10 @@ class NativeCliPackaging(unittest.TestCase):
                 path = root / name
                 path.parent.mkdir()
                 path.touch()
-            rows = release_artifacts(root, "7.0.0-beta.2")
+            rows = release_artifacts(root, "7.0.0-beta.2", "7.0.0-beta.2")
             self.assertEqual({row["path"] for row in rows}, expected)
             with self.assertRaisesRegex(ValueError, "release filenames in cargo"):
-                release_artifacts(root, "7.0.0b2")
+                release_artifacts(root, "7.0.0b2", "7.0.0-beta.2")
 
     def test_release_artifact_set_rejects_additional_wheels(self):
         from tools.release.prepare import release_artifacts
@@ -93,34 +93,37 @@ class NativeCliPackaging(unittest.TestCase):
             python = "kerykeion-7.0.0-cp312-abi3-macosx_11_0_arm64.whl"
             cli = "kerykeion_cli-7.0.0-py3-none-macosx_11_0_arm64.whl"
             standard = {"python-default/" + python, "cli-default/" + cli,
-                        "cargo/kerykeion-core-7.0.0.crate",
+                        "cargo/kerykeion-core-1.0.0.crate",
                         "python-sdist/kerykeion-7.0.0.tar.gz", "cli-sdist/kerykeion_cli-7.0.0.tar.gz"}
             for name in standard:
                 path = root / name
                 path.parent.mkdir(exist_ok=True)
                 path.write_text(name)
-            rows = release_artifacts(root, "7.0.0")
+            def artifacts():
+                return release_artifacts(root, "1.0.0", "7.0.0")
+
+            rows = artifacts()
             self.assertEqual({row["path"] for row in rows if row["upload_selected"]}, standard)
             self.assertEqual(len(rows), len(standard))
-            core = root / "cargo/kerykeion-core-7.0.0.crate"
+            core = root / "cargo/kerykeion-core-1.0.0.crate"
             with core.open("r+b") as stream:
                 stream.truncate(10 * 2**20)
-            sizes = {row["path"]: row["bytes"] for row in release_artifacts(root, "7.0.0")}
-            self.assertEqual(sizes["cargo/kerykeion-core-7.0.0.crate"], 10 * 2**20)
+            sizes = {row["path"]: row["bytes"] for row in artifacts()}
+            self.assertEqual(sizes["cargo/kerykeion-core-1.0.0.crate"], 10 * 2**20)
             with core.open("r+b") as stream:
                 stream.truncate(10 * 2**20 + 1)
-            with self.assertRaisesRegex(ValueError, r"kerykeion-core-7\.0\.0\.crate.*crates\.io limit"):
-                release_artifacts(root, "7.0.0")
+            with self.assertRaisesRegex(ValueError, r"kerykeion-core-1\.0\.0\.crate.*crates\.io limit"):
+                artifacts()
             core.write_text(core.name)
             (root / "cargo/extra.crate").write_text("unexpected")
             with self.assertRaisesRegex(ValueError, "release filenames in cargo"):
-                release_artifacts(root, "7.0.0")
+                artifacts()
             (root / "cargo/extra.crate").unlink()
             old = root / "python-native-swiss" / python
             old.parent.mkdir()
             old.write_text("unexpected")
             with self.assertRaisesRegex(ValueError, "unexpected wheel composition"):
-                release_artifacts(root, "7.0.0")
+                artifacts()
 
     def test_python_shell_has_no_cli_dependency_or_registration(self):
         crate = tomllib.loads((ROOT / "crates/python/Cargo.toml").read_text())
