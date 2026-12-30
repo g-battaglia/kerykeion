@@ -9,6 +9,19 @@ The public application reference is Kerykeion 6.1.1 at the immutable pin in
 sides; synthetic application tests retain identical providers. The
 [release guide](release-7.0.0.md) records the qualification scope.
 
+## Changes since the first v7 beta
+
+- The Python package no longer requires NumPy. Declare it in your application
+  if you import it directly. The standalone CLI still needs no Python runtime.
+- `auto` no longer discovers SPK files from the current directory. Configure
+  a local SPK explicitly if a previous calculation relied on that behavior.
+- On Unix, eligible external LEB files selected explicitly now use block reads.
+  Keep each open file and its timestamps unchanged. If your application rewrites
+  the data in place, select `LIBEPHEMERIS_LEB_READER=owned` before startup.
+  See [reader selection](backend-contract.md#reader-selection-and-windows-timezone-lookup).
+- A Rust logger can reenter the same backend while handling an optional LEB
+  warning. This does not change the Python session nesting rules.
+
 ## Changes from 6.x
 
 - Version 7 targets compatibility for ordinary application workflows, not

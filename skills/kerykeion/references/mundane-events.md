@@ -85,7 +85,7 @@ Traps: solar `magnitude`/`obscuration` are observer-dependent — `None` in
 global searches, populated in local ones; lunar magnitudes are populated in
 both. `gamma`/`duration_minutes` (totality/annularity minutes at greatest
 eclipse, `None` for partials) come only from `search_global` on libephemeris.
-`saros` is libephemeris-only (`None` on swisseph); `inex` is currently ALWAYS
+`saros` is supplied by LibEphemeris when available; `inex` is currently ALWAYS
 `None`. Eclipse times are pure shadow geometry — zodiac choice shifts only the
 reported sign/degree.
 
@@ -389,14 +389,10 @@ for occ in events:
 `active_points` within `orb` degrees, sorted brightest first. Each point
 carries discovery extras: `near_point` (the natal point matched), `orb` (actual
 separation), `aspect="conjunction"`, `house`, `magnitude`, `declination`, plus
-provenance `source`/`precision_class` (libephemeris only). Star longitudes use
-the subject's zodiac frame; composite subjects raise `KerykeionException`. On
-the swisseph backend an empty result usually means the locally-managed
-`sefstars.txt` is missing (a warning is logged).
-
-The catalog holds ~1447 stars sourced from **libephemeris**
-(`list_fixed_stars()`) — Swiss `sefstars.txt` is NOT used, for licensing
-reasons.
+provenance `source`/`precision_class` when available. Star longitudes use
+the subject's zodiac frame; composite subjects raise `KerykeionException`.
+The native LibEphemeris catalog is included. Do not install a separate
+`sefstars.txt` file.
 
 **Subpackage import:** `from kerykeion.fixed_stars import FixedStarCatalog`
 (not exported top-level; `FixedStarDiscoveryFactory` and

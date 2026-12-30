@@ -42,6 +42,7 @@ ChartDataFactory.create_chart_data(
     *, axis_orb_limit=None, point_orb_adjustments=None,
     point_orb_adjustment_strategy="max_explicit",
     distribution_method="weighted", custom_distribution_weights=None,
+    score_version="v2",
 ) -> ChartDataModel
 ```
 
@@ -64,7 +65,8 @@ Shared kwargs (identical names on every method; keyword-only after `*`):
 | `active_points` | `None` | `None` → subject's own `active_points`. An explicit list is INTERSECTED with the subject's (and, dual charts, the second subject's). An explicit `[]` is a real empty filter, not "everything". |
 | `active_aspects` | `None` | `None` → per-chart-type default: `DEFAULT_ACTIVE_ASPECTS` for Natal/Synastry/Composite, `PREDICTIVE_ACTIVE_ASPECTS` (flat 3°) for every other type. |
 | `include_house_comparison` | `True` | Dual charts only (absent from single-wheel wrappers). |
-| `include_relationship_score` | `False` on `create_chart_data`; **`True` on `create_synastry_chart_data`** | Synastry only. Skipped with a warning if a partner has no Sun (non-geocentric perspective). |
+| `include_relationship_score` | `False` on `create_chart_data`; **`True` on `create_synastry_chart_data`** | Synastry only. Disable it if you do not need a score. |
+| `score_version` | `"v2"` | On `create_chart_data` and `create_synastry_chart_data`, use `"v1"` to reproduce a v6 score. See `references/analysis.md` for required points. |
 | `axis_orb_limit` | `None` | When set, aspects involving Ascendant/Medium_Coeli/Descendant/Imum_Coeli are kept only below this orb. |
 | `point_orb_adjustments` | `None` | `None` → `DEFAULT_NATAL_POINT_ORB_ADJUSTMENTS` (`{"Sun": 1.5, "Moon": 1.5}`) for Natal/Synastry/Composite, `NO_POINT_ORB_ADJUSTMENTS` (`{}`) for the rest. Pass `{}` to disable explicitly. See `references/aspects-and-orbs.md`. |
 | `point_orb_adjustment_strategy` | `"max_explicit"` | `OrbAdjustmentStrategy`. |
@@ -277,4 +279,4 @@ Customization shapes (what `ChartDrawer` expects in its `*_settings` kwargs):
 - `celestial_points_settings` — sequence of dicts with required keys `id: int`, `name: str`, `color: str`, `element_points: int`, `label: str`; optional `is_active: bool`, `glyph_id: str` (fallback SVG symbol reference for dynamic points).
 - `aspects_settings` — sequence of dicts with required keys `degree: int`, `name: str`, `is_major: bool`, `color: str`; optional `orb: float`. An aspect name absent from this sequence cannot be computed or drawn (unknown `active_aspects` names are warned about and ignored).
 
-`load_settings_mapping` is importable from `kerykeion.settings.loader` but deprecated (removal in 7.0.0) and deliberately excluded from `__all__` — see `references/migration-and-deprecations.md`.
+`load_settings_mapping` is importable from `kerykeion.settings.loader` but deprecated in the v7 beta and deliberately excluded from `__all__` — see `references/migration-and-deprecations.md`.

@@ -89,13 +89,23 @@ result = DominantsFactory.from_subject(subject, strategy=MySchool())
 Package: `kerykeion/relationship_score/`. Ciro Discepolo's method: weighted synastry
 aspects between two natal charts.
 
-Constructor: `RelationshipScoreFactory(first_subject, second_subject, use_only_major_aspects=True, *, axis_orb_limit=None)`.
+**v7 default: V2.** `RelationshipScoreFactory(a, b).get_relationship_score()`
+returns a `RelationshipScoreV2Model`. Both subjects need active Sun, Moon,
+Ascendant, Venus and Mars. The factory snapshots its inputs. Read `contacts`,
+`positions`, `metadata` and `score_breakdown` on the returned result. The V2
+scoring rule does not round the physical positions. Use `RelationshipScoreFactoryV2`
+for the explicit V2 entry point.
+
+**Legacy V1 only:** for v6 scores use `RelationshipScoreFactory(a, b, score_version="v1")`
+or `RelationshipScoreFactoryV1(a, b)`. Only V1 accepts `use_only_major_aspects`
+(default `True`) and `axis_orb_limit` (default `None`). V2 rejects both overrides.
+Choose the same score version for any embedded score in synastry chart data.
 The two subjects MUST share the same reference frame (zodiac type, sidereal mode,
 perspective) — mixed frames raise `KerykeionException` at construction. Aspects are computed
 with Discepolo's own fixed orb set (not the UI defaults). `axis_orb_limit` optionally
 discards axis aspects at/above the threshold.
 
-**`get_relationship_score()`** → `RelationshipScoreModel`: `score_value` (int),
+**V1 `get_relationship_score()`** → `RelationshipScoreModel`: `score_value` (int),
 `score_description` (`RelationshipScoreDescription`), `is_destiny_sign` (both Suns in the
 same quality/mode group), `aspects` (list of `RelationshipScoreAspectModel`: `p1_name`,
 `p2_name`, `aspect`, `orbit`), `score_breakdown` (list of `ScoreBreakdownItemModel`: `rule`,
@@ -125,7 +135,9 @@ b = AstrologicalSubjectFactory.from_birth_data(
     lng=12.4964, lat=41.9028, tz_str="Europe/Rome", city="Rome", nation="IT", online=False)
 score = RelationshipScoreFactory(a, b).get_relationship_score()
 print(score.score_value, score.score_description, score.is_destiny_sign)
-print(len(score.aspects), len(score.score_breakdown))
+print(len(score.contacts), len(score.score_breakdown))
+legacy = RelationshipScoreFactory(a, b, score_version="v1").get_relationship_score()
+print(legacy.score_value, len(legacy.aspects))
 ```
 
 ## HouseComparisonFactory — bidirectional house overlays

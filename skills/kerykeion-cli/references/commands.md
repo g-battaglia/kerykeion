@@ -46,7 +46,8 @@ kerykeion aspects -s ada -S bob -f json | jq '.aspects | length'
 kerykeion aspects -s ada --declinations --orb 1.0 -f json | jq 'length'
 kerykeion dominants -s ada --method almuten_figuris -f json | jq 'keys | length'
 kerykeion moon -s ada -f json | jq -r '.moon.phase_name'
-kerykeion relationship-score -s ada -S bob -f json | jq -r '.score_description'
+kerykeion relationship-score -s ada -S bob -f json | jq -r '.score_description'  # V2
+kerykeion relationship-score -s ada -S bob --score-version v1 -f json  # v6 rules
 ```
 
 `--aspects` takes names or `name:orb` pairs (`--aspects trine:6,square`).
