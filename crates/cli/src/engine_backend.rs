@@ -247,8 +247,21 @@ impl CliBackend {
                     .map(PathBuf::from)
                     .unwrap_or_else(|_| PathBuf::from(".")),
             ),
-            leb_reader: crate::invocation_services::var("LIBEPHEMERIS_LEB_READER").ok(),
         })
+    }
+
+    /// Bind the captured setup, with the reader that the invocation selects.
+    pub(crate) fn discover(
+        options: LebDiscoveryOptions,
+        env: &LebDiscoveryEnv,
+    ) -> Result<LibEphemerisBackend> {
+        let reader = crate::invocation_services::var("LIBEPHEMERIS_LEB_READER").ok();
+        LibEphemerisBackend::with_discovered_cumulative_setup_in_with_reader(
+            options,
+            env,
+            Default::default(),
+            reader.as_deref(),
+        )
     }
 
     /// Select from the invocation provider without entering adapter host discovery.
@@ -291,12 +304,10 @@ impl CliBackend {
             }
         };
         if let Some(env) = Self::setup_without_leb_file(mode.clone()) {
-            return Ok(Self::LibEphemeris(
-                LibEphemerisBackend::with_discovered_cumulative_setup_in(
-                    Self::discovery_options(&env)?,
-                    &env,
-                )?,
-            ));
+            return Ok(Self::LibEphemeris(Self::discover(
+                Self::discovery_options(&env)?,
+                &env,
+            )?));
         }
         let file = crate::invocation_services::var(LEB_PATH_ENV).ok();
         Ok(Self::LibEphemeris(

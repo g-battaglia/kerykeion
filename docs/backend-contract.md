@@ -213,10 +213,12 @@ case is checked again on each opened file, so a replacement may be read by block
 where its predecessor was copied, or the opposite. A file read by blocks must not be rewritten in
 place; replace it with a new file, or select `owned`. Its size and modification
 time are part of the check: after a `touch`, or a copy tool that resets the time of
-the same file, the next block read fails with `immutable file changed`. Call
-`reopen`, or select `owned`, for files whose metadata change.
-Discovery with an injected `LebDiscoveryEnv` takes the reader from its `leb_reader`
-field, not from the process environment. The separately opt-in immutable mapping API delegates to
+the same file, the next block read fails with `immutable file changed`. To read the
+file again, call `close()` and then `reopen()`: `reopen` alone does nothing while the
+backend is open. Select `owned` for files whose metadata change.
+Discovery with an injected `LebDiscoveryEnv` does not read this variable from the
+process: pass its value to `with_discovered_setup_in_with_reader` or
+`with_discovered_cumulative_setup_in_with_reader`. The separately opt-in immutable mapping API delegates to
 the SDK and does not fall back to owned storage after a mapping failure.
 Neither storage choice changes the selected engine or the available coverage.
 

@@ -281,12 +281,13 @@ impl SeriesSettings {
 ///
 /// All dates are resolved before the first calculation. With the unchanged
 /// native service and installed models, each sample is projected before the
-/// next one and only one native subject is alive at a time. A replaced provider or
-/// model, and a site where each sample may log a house fallback, keep every
-/// calculation before the first projection: Python code could observe the order.
-/// Elsewhere only the handler of an occasional diagnostic runs between samples. A
-/// model that it replaces applies from the sample being calculated.
-/// Calculation errors precede projection errors in both.
+/// next one and only one native subject is alive at a time. Otherwise every
+/// calculation precedes the first projection, because Python code could observe
+/// the order: a replaced provider or model, or a logging handler that receives a
+/// message for each sample. The debug trace, a polar site and a first sample with
+/// a diagnostic announce such messages. A message that only a later sample logs
+/// runs between two projections: a model replaced by its handler applies from
+/// that sample. Calculation errors precede projection errors in both.
 fn project_samples<'py>(
     factory: &Bound<'py, PyAny>,
     uses_installed_models: impl FnOnce() -> PyResult<bool>,
@@ -331,8 +332,11 @@ fn project_samples<'py>(
         .lat
         .is_some_and(|latitude| latitude.abs() < TEMPERATE_LATITUDE_DEG);
     // A model that cannot even be looked up reports it when it is used.
-    let one_at_a_time =
-        is_temperate && captured.is_original() && uses_installed_models().unwrap_or(false);
+    let mut one_at_a_time = is_temperate
+        && captured.is_original()
+        && uses_installed_models().unwrap_or(false)
+        && !logs_debug_traces(py);
+    let requested_stars = options.active_fixed_stars.as_ref().map_or(0, Vec::len);
     let mut waiting = Vec::new();
     let mut samples = Vec::with_capacity(dates.len());
     let mut projection_error = None;
@@ -344,6 +348,10 @@ fn project_samples<'py>(
                     .map_err(callback_error)
             })
             .map_err(|error| core_error(py, error))?;
+        let is_first = samples.is_empty() && projection_error.is_none();
+        if is_first && has_diagnostic(&subject, requested_stars) {
+            one_at_a_time = false;
+        }
         if !one_at_a_time {
             waiting.push((instant, subject));
         } else if projection_error.is_none() {
@@ -360,6 +368,22 @@ fn project_samples<'py>(
         samples.push(project(instant, &subject, include_stars)?);
     }
     PyList::new(py, samples)
+}
+
+/// Whether each calculation logs the source of its points.
+fn logs_debug_traces(py: Python<'_>) -> bool {
+    const DEBUG: i32 = 10;
+    crate::diagnostics::python_logger(py, "kerykeion.astrological_subject.factory")
+        .and_then(|logger| logger.call_method1("isEnabledFor", (DEBUG,))?.is_truthy())
+        .unwrap_or(true)
+}
+
+/// Whether the calculation of `subject` logged an omission or a fallback, which
+/// the following samples then usually log too.
+fn has_diagnostic(subject: &Subject, requested_stars: usize) -> bool {
+    !subject.ephemeris_warnings.is_empty()
+        || !subject.polar_house_fallbacks.is_empty()
+        || subject.fixed_stars.len() < requested_stars
 }
 
 fn points<'py, 'point>(

@@ -203,7 +203,7 @@ fn apply_path_with_owner(
             )
         {
             *owner = Some(
-                kerykeion_core::backend::libephemeris::LibEphemerisBackend::with_discovered_cumulative_setup_in(
+                crate::engine_backend::CliBackend::discover(
                     crate::engine_backend::CliBackend::discovery_options(&env)
                         .map_err(ConfigurationError::Input)?,
                     &env,
@@ -420,9 +420,9 @@ impl BackendOptions {
             // Retain it through that handler without replacing a failed setup.
             let mut owner = if let Some(env) = native_setup {
                 Some(
-                    kerykeion_core::backend::libephemeris::LibEphemerisBackend::with_discovered_cumulative_setup_in(
+                    crate::engine_backend::CliBackend::discover(
                         crate::engine_backend::CliBackend::discovery_options(&env)
-                        .map_err(ConfigurationError::Input)?,
+                            .map_err(ConfigurationError::Input)?,
                         &env,
                     )
                     .map_err(ConfigurationError::Native)?,

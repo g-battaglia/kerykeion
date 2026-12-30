@@ -1114,12 +1114,14 @@ impl LebSession {
                 options
             }
         };
-        let mut backend = if cumulative {
-            LibEphemerisBackend::with_discovered_cumulative_setup_in(options, &env)
+        let discover = if cumulative {
+            LibEphemerisBackend::with_discovered_cumulative_setup_in_with_reader
         } else {
-            LibEphemerisBackend::with_discovered_setup_in(options, &env)
-        }
-        .map_err(|error| native_error(error, &[]))?;
+            LibEphemerisBackend::with_discovered_setup_in_with_reader
+        };
+        let reader = std::env::var("LIBEPHEMERIS_LEB_READER").ok();
+        let mut backend = discover(options, &env, Default::default(), reader.as_deref())
+            .map_err(|error| native_error(error, &[]))?;
         if let Some(bytes) = cache_bytes {
             backend
                 .set_decoded_cache_budget(bytes)

@@ -405,6 +405,9 @@ mod tests {
                 .unwrap();
             backend.release_data_cache();
             assert_eq!(read(&backend), matches!(storage, StorageMode::Owned));
+            // An open backend is not opened again.
+            backend.reopen().unwrap();
+            assert_eq!(read(&backend), matches!(storage, StorageMode::Owned));
             backend.close();
             backend.reopen().unwrap();
             assert!(read(&backend));
@@ -434,19 +437,27 @@ mod tests {
             let file = directory.join(format!("leb/base_{group}.leb2"));
             std::fs::write(file, zero_image(8, &[])).unwrap();
         }
-        for (reader, copies) in [("indexed", !cfg!(unix)), ("owned", true)] {
+        for (reader, copies) in [
+            (None, !cfg!(unix)),
+            (Some("indexed"), !cfg!(unix)),
+            (Some("owned"), true),
+        ] {
             let env = crate::backend::libephemeris::LebDiscoveryEnv {
                 data_dir: Some(directory.to_string_lossy().into_owned()),
                 precision: Some("base".into()),
-                leb_reader: Some(reader.into()),
-                ..Default::default()
+                // Every field is named, as in callers that would not compile
+                // with a new one.
+                config_file: None,
+                mode: None,
+                home: None,
             };
             for discover in [
-                LibEphemerisBackend::with_discovered_setup_in,
-                LibEphemerisBackend::with_discovered_cumulative_setup_in,
+                LibEphemerisBackend::with_discovered_setup_in_with_reader,
+                LibEphemerisBackend::with_discovered_cumulative_setup_in_with_reader,
             ] {
-                let backend = discover(Default::default(), &env).unwrap();
-                assert_eq!(backend.memory_usage().0 > 0, copies, "{reader}");
+                let validation = LebValidationPolicy::default();
+                let backend = discover(Default::default(), &env, validation, reader).unwrap();
+                assert_eq!(backend.memory_usage().0 > 0, copies, "{reader:?}");
             }
         }
         std::fs::remove_dir_all(directory).unwrap();

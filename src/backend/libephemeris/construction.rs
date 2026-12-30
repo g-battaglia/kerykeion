@@ -38,7 +38,8 @@ impl LibEphemerisBackend {
     /// An owner of the file with [`LebValidationPolicy::Compatible`] admission.
     /// On Unix the file is read by blocks and must not be rewritten in place,
     /// nor have its modification time changed: a later read then fails with
-    /// "immutable file changed". Reopen the backend, or select the `owned` reader.
+    /// "immutable file changed". Call [`Self::close`] and then [`Self::reopen`],
+    /// which alone does nothing on an open backend, or select the `owned` reader.
     /// It is copied whole to memory instead on Windows, when
     /// `LIBEPHEMERIS_LEB_READER=owned`, when it cannot be opened by blocks and
     /// when its frames exceed the reader's limits. Reopening keeps the selection

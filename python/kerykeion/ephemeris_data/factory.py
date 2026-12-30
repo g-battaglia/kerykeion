@@ -297,6 +297,12 @@ class EphemerisDataFactory:
             >>> print(f"Number of planets: {len(first_point.planets)}")
 
         Note:
+            - To save memory, a sample may be converted to its models before the next
+              one is calculated. All samples are calculated first when a kerykeion
+              service or model is replaced, when DEBUG logging is enabled, from 60
+              degrees of latitude, and when the first sample logs a warning. In any
+              other case, a model replaced by a logging handler during the series
+              applies from the sample that logged the message.
             - The calculation time is proportional to the number of data points
             - For large datasets (>1000 points), consider using the method in batches
             - Planet order and availability depend on the configured perspective type
