@@ -4,7 +4,7 @@ use super::LibEphemerisBackend;
 use crate::backend::ContinuousMotion;
 use crate::backend::diagnostics::LebCalculationMode;
 use libephemeris_core::constants::{EARTH, PLUTO, SUN};
-use libephemeris_core::leb::LebFile;
+use libephemeris_core::leb::{LebFile, SECTION_NUTATION};
 
 /// More than the clocks, the light time and the sampling of rates move a read.
 const MARGIN_DAYS: f64 = 2.0;
@@ -50,7 +50,10 @@ fn serves_every_read(files: &[LebFile], range: [f64; 2], complete_reads: usize) 
             return false;
         };
         let mut bodies = (SUN..=PLUTO).chain([EARTH]);
-        if !bodies.clone().any(|body| index.has_body(body)) {
+        // The nutation may come from a file without any of these bodies.
+        if !bodies.clone().any(|body| index.has_body(body))
+            && index.section(SECTION_NUTATION).is_none()
+        {
             continue;
         }
         serving.push(file);
@@ -168,6 +171,17 @@ mod tests {
             assert_eq!(backend.continuous_motion(YEAR, 0).is_some(), published);
         }
         std::fs::remove_dir_all(directory).unwrap();
+    }
+
+    #[test]
+    fn a_file_with_only_nutation_must_be_published_too() {
+        let core = libephemeris_core::leb::bundled_base_core().unwrap();
+        let mut bytes = core.bytes().unwrap().to_vec();
+        // The number of bodies in the header.
+        bytes[12..16].copy_from_slice(&0_u32.to_le_bytes());
+        let nutation_only = LebFile::from_bytes("nutation".into(), bytes).unwrap();
+        assert!(serves_every_read(&[core.clone()], YEAR, usize::MAX));
+        assert!(!serves_every_read(&[nutation_only, core], YEAR, usize::MAX));
     }
 
     /// Jupiter and Saturn are never opposed here, and the last frame is just

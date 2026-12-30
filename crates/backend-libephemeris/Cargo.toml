@@ -24,7 +24,7 @@ path = "../../tools/rust_core/probes/aspect_geometry_lib.rs"
 serde_json = { version = "1.0.151", optional = true }
 kerykeion-core = { path = "../..", default-features = false, features = ["libephemeris"] }
 # Native sessions retain immutable images and configuration between calls.
-libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "8f6c07621a1ee56b6f5d6297cde39ce27ae96db2", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"] }
+libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "d503234a8182a938b3c0ed0ffc0b0111570d2cd4", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"] }
 
 sha2 = "0.11"
 
