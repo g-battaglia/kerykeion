@@ -68,11 +68,11 @@ class NativeCliPackaging(unittest.TestCase):
         from tools.release.prepare import release_artifacts
 
         expected = {
-            "cargo/kerykeion-core-7.0.0-beta.1.crate",
-            "python-default/kerykeion-7.0.0b1-cp312-abi3-macosx_11_0_arm64.whl",
-            "cli-default/kerykeion_cli-7.0.0b1-py3-none-macosx_11_0_arm64.whl",
-            "python-sdist/kerykeion-7.0.0b1.tar.gz",
-            "cli-sdist/kerykeion_cli-7.0.0b1.tar.gz",
+            "cargo/kerykeion-core-7.0.0-beta.2.crate",
+            "python-default/kerykeion-7.0.0b2-cp312-abi3-macosx_11_0_arm64.whl",
+            "cli-default/kerykeion_cli-7.0.0b2-py3-none-macosx_11_0_arm64.whl",
+            "python-sdist/kerykeion-7.0.0b2.tar.gz",
+            "cli-sdist/kerykeion_cli-7.0.0b2.tar.gz",
         }
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -80,10 +80,10 @@ class NativeCliPackaging(unittest.TestCase):
                 path = root / name
                 path.parent.mkdir()
                 path.touch()
-            rows = release_artifacts(root, "7.0.0-beta.1")
+            rows = release_artifacts(root, "7.0.0-beta.2")
             self.assertEqual({row["path"] for row in rows}, expected)
             with self.assertRaisesRegex(ValueError, "release filenames in cargo"):
-                release_artifacts(root, "7.0.0b1")
+                release_artifacts(root, "7.0.0b2")
 
     def test_release_artifact_set_rejects_additional_wheels(self):
         from tools.release.prepare import release_artifacts
@@ -157,11 +157,11 @@ class NativeCliPackaging(unittest.TestCase):
     def test_release_refuses_an_unreleased_git_dependency(self):
         from tools.release.prepare import require_published_dependencies
 
-        row = '[[package]]\nname = "engine"\nversion = "2.0.0"\nsource = "{}"\n'
+        row = '[[package]]\nname = "engine"\nversion = "2.1.0"\nsource = "{}"\n'
         workspace = '[[package]]\nname = "local"\nversion = "1.0.0"\n'
         registry = "registry+https://github.com/rust-lang/crates.io-index"
         require_published_dependencies((workspace + row.format(registry)).encode())
-        with self.assertRaisesRegex(ValueError, "engine 2.0.0"):
+        with self.assertRaisesRegex(ValueError, "engine 2.1.0"):
             require_published_dependencies(
                 (workspace + row.format("git+https://example.invalid/engine?rev=1#1")).encode())
 

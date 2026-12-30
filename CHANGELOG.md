@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 7.0.0b2 — Beta
 
 - Speed up charts, event searches, moon phases, planetary hours and progressions by removing repeated and discarded calculations here and in LibEphemeris. Results, errors and warnings are unchanged, except for the SPK files described next. A replaced `ephe` function, output model or custom backend keeps its complete call sequence.
 - **Behavior change:** `auto` mode no longer loads the SPK (`.bsp`) files of the current directory by itself. A result that depended on such a file can change: select the file explicitly.
@@ -10,7 +10,8 @@
 - Lower peak memory: installed LEB files keep at most 3 MiB of decoded coefficients per file, bundled data 512 KiB, and Python series hold one native sample at a time, except from 60 degrees of latitude, with DEBUG logging or when the first sample logs a warning.
 - Drop NumPy from the runtime dependencies.
 - On Unix, read explicitly selected LEB files by blocks instead of loading them whole, as automatic discovery already does. Files with frames above the indexed limits, or made of several zstd frames, are still read whole. Changing such a file in place, even only its modification time, makes later reads fail until `close()` followed by `reopen()`: set `LIBEPHEMERIS_LEB_READER=owned` for files that change. Discovery with an injected `LebDiscoveryEnv` ignores the process value: pass it to the new `with_discovered_setup_in_with_reader` constructors. That choice is made when a backend is created and kept by `reopen`, which checks the limits of the new file again.
-- Pin the unreleased LibEphemeris revision in both manifests, so path and Git consumers build the same engine. Release preparation refuses it until a published version replaces it.
+- Pin `libephemeris-core` 2.1.0 from crates.io. The Python and CLI packages use `kerykeion-core` 7.0.0-beta.2.
+- Fix a deadlock when a host logger calls the same Rust backend while reporting an unreadable optional LEB. The backend now delivers these warnings after releasing its session lock.
 
 ## 7.0.0b1 — Beta
 

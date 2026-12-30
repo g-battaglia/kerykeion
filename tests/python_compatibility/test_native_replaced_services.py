@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import logging
+import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -34,6 +36,24 @@ from kerykeion.schemas.models import AspectModel, KerykeionPointModel
 from kerykeion.void_of_course_moon.utils import compute_void_windows
 
 APPARENT_WITH_SPEED = 258
+
+
+def run_with_bundled_base(case):
+    """Run one coverage-sensitive assertion before any user configuration is loaded.
+
+    The native runtime captures its configuration on import. The default allows
+    analytical planetary fallback but keeps nonplanetary operations on Base LEB.
+    Neither a forced mode nor additional installed tiers exercise that contract.
+    """
+    env = {key: value for key, value in os.environ.items()
+           if not key.startswith(("KERYKEION_", "LIBEPHEMERIS_", "XDG_"))}
+    with tempfile.TemporaryDirectory() as home:
+        env.update(HOME=home, USERPROFILE=home, APPDATA=home, LOCALAPPDATA=home,
+                   LIBEPHEMERIS_DATA_DIR=home, LIBEPHEMERIS_NETWORK_POLICY="sealed")
+        # Invoke only the helper, not its parent test, to avoid recursive discovery.
+        subprocess.run([sys.executable, "-B", str(Path(__file__).resolve()),
+                        f"{type(case).__name__}.check_base_case"],
+                       cwd=home, env=env, check=True, timeout=60)
 
 
 def natal(**options):
@@ -308,11 +328,19 @@ except RuntimeError as error:
         for name, message, options in (
             (backend, "polar circle", {"lat": 78.2232}),
             (factory, "Ephemeris trace", {"level": logging.DEBUG}),
-            (factory, "sect classification", {"start": datetime(1500, 1, 1)}),
             (factory, "Unknown Star", {"active_fixed_stars": ["Unknown Star"]}),
         ):
             with self.subTest(message=message):
                 self.series_with_a_replacing_handler(name, message, **options)
+
+    def test_model_replacement_outside_base_coverage(self):
+        run_with_bundled_base(self)
+
+    def check_base_case(self):
+        """Only planetary positions fall back to the analytical model in 1500."""
+        self.series_with_a_replacing_handler(
+            "kerykeion.astrological_subject.factory", "sect classification",
+            start=datetime(1500, 1, 1))
 
     def test_a_replaced_validator_runs_after_every_calculation(self):
         provider = SeriesEphe()
@@ -358,9 +386,13 @@ class SearchLimitTests(unittest.TestCase):
                     self.assertEqual(found, outcome(flags))
 
     def test_planetary_hours_keep_the_error_of_the_coverage_end(self):
-        _, last, _ = coverage(0)
-        if last != 2506332.5:
-            self.skipTest("needs the Base coverage end")
+        run_with_bundled_base(self)
+
+    def check_base_case(self):
+        """No later tier can supply the next sunrise after the Base boundary."""
+        stored = ephe.get_body_coverage(0, 2451545.0)
+        self.assertIsNotNone(stored)
+        self.assertEqual(stored["jd_end"], 2506332.5)
         with self.assertRaisesRegex(KerykeionException, "returned no sunrise or sunset"):
             PlanetaryHoursFactory.from_datetime(
                 2149, 12, 31, 12, latitude=0.0, longitude=-150.0, tz_str="Etc/GMT+10")

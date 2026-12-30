@@ -60,7 +60,7 @@ def check_tree(root: Path = WORKSPACE) -> list[str]:
         errors.append("CLI must declare the kerykeion executable")
     for path, manifest in manifests.items():
         package = manifest["package"]
-        expected = "7.0.0-beta.1" if path in MANIFESTS[:3] else "0.1.0"
+        expected = "7.0.0-beta.2" if path in MANIFESTS[:3] else "0.1.0"
         publication = ["crates-io"] if path == "Cargo.toml" else False
         if (package["version"], package["license"], package.get("publish")) != (
             expected, "AGPL-3.0-only", publication
@@ -112,9 +112,9 @@ def check_tree(root: Path = WORKSPACE) -> list[str]:
     project = tomllib.loads((root / "cli/pyproject.toml").read_text(encoding="utf-8"))
     metadata, build = project["project"], project["tool"]["maturin"]
     if (metadata["name"], metadata["version"], metadata.get("dependencies", [])) != (
-        "kerykeion-cli", "7.0.0b1", []
+        "kerykeion-cli", "7.0.0b2", []
     ):
-        errors.append("CLI wheel metadata must be independent version 7.0.0b1")
+        errors.append("CLI wheel metadata must be independent version 7.0.0b2")
     if metadata.get("scripts") or build.get("bindings") != "bin":
         errors.append("CLI must ship binary bindings, not Python entry points")
     if (root / "cli" / build["manifest-path"]).resolve() != root / "crates/cli/Cargo.toml":

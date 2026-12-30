@@ -30,5 +30,5 @@ class PackageExports(unittest.TestCase):
                     self.assertIs(type(error), cls)
 
     def test_public_version_is_the_native_build_identity(self):
-        self.assertEqual(kerykeion.__version__, "7.0.0b1")
+        self.assertEqual(kerykeion.__version__, "7.0.0b2")
         self.assertEqual(kerykeion.__version__, _native.KERYKEION_VERSION)

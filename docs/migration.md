@@ -1,4 +1,4 @@
-# Migrating to Kerykeion 7 beta 1
+# Migrating to Kerykeion 7 beta 2
 
 Version 7 has three products: the standalone Rust `kerykeion-core` library,
 the Python `kerykeion` distribution, and the independent Rust `kerykeion`
@@ -54,7 +54,7 @@ signatures, models and documented callbacks. Check the following before upgradin
 These differences do not relax numerical checks. Compare equivalent score
 profiles with the same engine, data coverage, settings and inputs. For example,
 `ephe.__version__` on the native LibEphemeris backend identifies the Rust SDK
-(`2.0.0`), not the Python SDK (`4.1.0`) used by the 6.1.1 reference.
+(`2.1.0`), not the Python SDK (`4.1.0`) used by the 6.1.1 reference.
 
 Install the actual ABI3 wheel for Python 3.12 or later as described in
 [the installation guide](install.md). A successful import alone does not
@@ -108,13 +108,13 @@ typed models, builders and backend traits and depends on neither PyO3 nor
 Pydantic. Backend adapters own vendor flags and types. Use the
 workspace Rustdoc for constructors, units, validation, warnings and errors;
 Python signatures are preserved by the Python facade, not imposed on Rust
-builders. Pin `kerykeion-core = "=7.0.0-beta.1"` for this beta.
+builders. Pin `kerykeion-core = "=7.0.0-beta.2"` for this beta.
 
 Use `kerykeion_core::LibEphemerisBackend::with_default_leb_file()`
 for the default native discovery path. It captures SDK configuration without
 opening coefficient files; the operation needing data acquires a native Session.
 Explicit file/directory constructors retain their own admission contracts.
-The adapter pins `libephemeris-core` 2.0.0 at `d503234a`; its Rust crate name is
+The adapter pins `libephemeris-core` 2.1.0 at `ba774970`; its Rust crate name is
 `libephemeris_core`. Use native Runtime/Session interfaces, not retired replay
 or continuation protocols. Core remains independent of SDK/Python types.
 Paired coordinate reads use its call-scoped `prepare_positions_ut` handle while
@@ -359,7 +359,7 @@ produced by qualification.
 
 ## Real offline LibEphemeris library paths
 
-The default adapter uses `libephemeris-core` 2.0.0 with `bundled-data`
+The default adapter uses `libephemeris-core` 2.1.0 with `bundled-data`
 and `nbody` enabled. Bundled base data does not establish coverage for every
 date, body or operation. To select existing external cumulative groups, configure
 the SDK data root and tier before launching the command or importing Python:

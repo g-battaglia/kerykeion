@@ -116,7 +116,7 @@ Install the current stable release:
 pip install --upgrade "kerykeion"
 ```
 
-To try the **v7 beta**, install `python -m pip install "kerykeion==7.0.0b1"` instead. The Python API now runs on a Rust core. Prebuilt wheels include the engine and base data, so you don't need to install Rust or a separate ephemeris package. See the [v7 migration guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md) for changes including the new default relationship score (V2).
+To try the **v7 beta**, install `python -m pip install "kerykeion==7.0.0b2"` instead. The Python API now runs on a Rust core. Prebuilt wheels include the engine and base data, so you don't need to install Rust or a separate ephemeris package. See the [v7 migration guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md) for changes including the new default relationship score (V2).
 
 Before upgrading from v4 or v5, read the <a href="https://github.com/g-battaglia/kerykeion/blob/main/release_notes/v6.0.0.md" target="_blank" rel="noopener noreferrer">v6 release notes</a> and the <a href="https://www.kerykeion.net/python-library/docs/v6/migration" target="_blank" rel="noopener noreferrer">migration guide</a>.
 
@@ -124,7 +124,7 @@ Before upgrading from v4 or v5, read the <a href="https://github.com/g-battaglia
 
 Kerykeion includes LibEphemeris **Base LEB** data from JPL DE440s for **1850–2150**. Outside local coverage, the default `auto` mode tries a local JPL kernel, then LibEphemeris 5’s offline **DE441-H1** analytical model for supported planetary positions. Set `KERYKEION_LEB_MODE=leb` before import to disable this fallback.
 
-For higher-precision planetary positions over a wider date range, install the optional data download tool with `python -m pip install "libephemeris==5.0.0"` in your v7 environment:
+For higher-precision planetary positions over a wider date range, install the optional data download tool with `python -m pip install "libephemeris==5.1.0"` in your v7 environment:
 
 ```python
 # doc-snippet: no-run - downloads ephemeris kernels
@@ -712,10 +712,10 @@ The core Kerykeion package is a Python library and does not install a shell comm
 
 ```bash
 # Library and CLI in the current environment
-pip install "kerykeion[cli]==7.0.0b1"
+pip install "kerykeion[cli]==7.0.0b2"
 
 # Or install the CLI as an isolated tool
-uv tool install "kerykeion-cli==7.0.0b1"
+uv tool install "kerykeion-cli==7.0.0b2"
 ```
 
 ### CLI overview
@@ -758,7 +758,7 @@ Common first-run issues:
 
 ## Ephemeris backend
 
-Kerykeion 7 uses **LibEphemeris Core 2.0.0**, the Rust engine behind LibEphemeris 5. The optional Swiss Ephemeris backend from v6 is no longer included. Leave `KERYKEION_BACKEND` unset for the default offline `auto` mode.
+Kerykeion 7 uses **LibEphemeris Core 2.1.0**, the Rust engine behind LibEphemeris 5. The optional Swiss Ephemeris backend from v6 is no longer included. Leave `KERYKEION_BACKEND` unset for the default offline `auto` mode.
 
 To use a wider tier after downloading it, set `LIBEPHEMERIS_PRECISION=medium` or `extended` before importing Kerykeion. See [offline data and coverage](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md#real-offline-libephemeris-library-paths).
 

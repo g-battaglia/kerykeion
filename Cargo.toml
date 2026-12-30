@@ -7,14 +7,14 @@ resolver = "3"
 [package]
 autotests = false
 name = "kerykeion-core"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 edition = "2024"
 rust-version = "1.98.1"
 license = "AGPL-3.0-only"
 description = "Astrology library for Rust to calculate natal charts, synastry, planetary transits and aspects, with SVG rendering"
 repository = "https://github.com/g-battaglia/kerykeion"
 readme = "README.md"
-documentation = "https://docs.rs/kerykeion-core/7.0.0-beta.1/kerykeion_core/"
+documentation = "https://docs.rs/kerykeion-core/7.0.0-beta.2/kerykeion_core/"
 homepage = "https://www.kerykeion.net/"
 keywords = ["astrology", "astronomy", "ephemeris", "charts", "svg"]
 categories = ["science"]
@@ -55,10 +55,8 @@ percent-encoding = "2.3"
 # Upstream blocking HTTP client with rustls; no local HTTP engine fork.
 ureq = { version = "2.12", default-features = false, features = ["tls"] }
 libc = "0.2"
-# Unreleased engine revision, named here so path and Git consumers resolve it
-# too. Replace it with the published version before a release: the release
-# preparation refuses a Git source.
-libephemeris-core = { git = "https://github.com/g-battaglia/libephemeris", rev = "d503234a8182a938b3c0ed0ffc0b0111570d2cd4", version = "=2.0.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
+# Pin the engine that provides deferred warning delivery across adapter locks.
+libephemeris-core = { version = "=2.1.0", default-features = false, features = ["bundled-data", "nbody"], optional = true }
 sha2 = { version = "0.11", optional = true }
 tz-rs = "0.7"
 bigdecimal = "=0.4.11"
@@ -84,6 +82,11 @@ icu_properties = "=2.3.0"
 [target.'cfg(not(any(target_os = "macos", target_os = "linux")))'.dependencies]
 # Other targets retain the previously used Chrono system-local implementation.
 chrono = { version = "0.4" }
+
+[[test]]
+name = "reentrant_logger"
+path = "tests/api/reentrant_logger.rs"
+required-features = ["analytical"]
 
 [[test]]
 name = "rust_api"

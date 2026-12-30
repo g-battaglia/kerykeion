@@ -51,7 +51,7 @@ HELIACAL_FACTORY_BY_FACADE = {
         "63bff762c06a5039eaa6d7c4f42fac8f61a038b4415cf1034ab3dd6396d88f57",
 }
 # This is the native Rust package, not the Python oracle distribution.
-NATIVE_LIB_VERSION = "2.0.0"
+NATIVE_LIB_VERSION = "2.1.0"
 
 
 def sdk_backend_source_digest(source: str | Path) -> str:

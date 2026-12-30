@@ -37,7 +37,7 @@ wheels = [
 
 [[package]]
 name = "kerykeion"
-version = "7.0.0b1"
+version = "7.0.0b2"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },
@@ -75,7 +75,7 @@ dev = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "7.0.0b1"
+version = "7.0.0b2"
 source = { editable = "cli" }
 
 [[package]]

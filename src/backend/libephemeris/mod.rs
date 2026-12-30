@@ -225,7 +225,7 @@ impl LebPreparation {
 }
 
 /// Identifies the pinned dependency; this is not a numerical certification.
-pub const BACKEND_ID: &str = "libephemeris-core/2.0.0@d503234a8182a938b3c0ed0ffc0b0111570d2cd4";
+pub const BACKEND_ID: &str = "libephemeris-core/2.1.0@ba77497023a5aed7a7da2d84e1bb47c142df0de8";
 
 /// Live fixed-star catalog over the pinned engine table (no bound image needed).
 pub use catalog::{
@@ -1239,6 +1239,25 @@ impl LibEphemerisBackend {
     /// serializes shared path changes. The caller gets an owned value and runs
     /// the SDK calculation after releasing the lock.
     fn with_leb_preparation<T>(
+        &self,
+        project: impl FnOnce(&mut LebPreparation) -> std::result::Result<T, ContextAdmissionError>,
+    ) -> std::result::Result<T, ContextAdmissionError> {
+        // A runtime warning can synchronously reenter this backend through
+        // the host logger. Keep the queue alive until the adapter has also
+        // released its preparation lock, including on early error returns.
+        if self.runtime.is_some() {
+            return libephemeris_core::config::with_deferred_warnings(|| {
+                self.prepare_and_project(project)
+            });
+        }
+        self.prepare_and_project(project)
+    }
+
+    /// Serialize snapshot publication and projection with shared path edits.
+    ///
+    /// # Errors
+    /// Propagates admission and projection errors without retrying either step.
+    fn prepare_and_project<T>(
         &self,
         project: impl FnOnce(&mut LebPreparation) -> std::result::Result<T, ContextAdmissionError>,
     ) -> std::result::Result<T, ContextAdmissionError> {

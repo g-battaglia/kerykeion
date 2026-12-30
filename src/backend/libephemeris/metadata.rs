@@ -863,7 +863,7 @@ mod tests {
     #[test]
     fn compiled_library_version_is_available_without_open_data() {
         let version = LibEphemerisBackend::library_version().expect("SDK publishes its version");
-        assert_eq!(version, "2.0.0");
+        assert_eq!(version, "2.1.0");
         assert_eq!(
             crate::backend::libephemeris::BACKEND_ID
                 .split_once('@')

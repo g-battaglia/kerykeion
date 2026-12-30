@@ -545,7 +545,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "chrono",
  "kerykeion-cli-accelerate-loader",
@@ -565,7 +565,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-core"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "base64 0.22.1",
  "bigdecimal",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "kerykeion-python"
-version = "7.0.0-beta.1"
+version = "7.0.0-beta.2"
 dependencies = [
  "chrono",
  "kerykeion-core",
@@ -642,8 +642,9 @@ checksum = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
 
 [[package]]
 name = "libephemeris-core"
-version = "2.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=d503234a8182a938b3c0ed0ffc0b0111570d2cd4#d503234a8182a938b3c0ed0ffc0b0111570d2cd4"
+version = "2.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1c7275bcb8f8b5232cf4a850bbc5e6f855487ecff6abaa65b139227335c111ab"
 dependencies = [
  "chrono",
  "libephemeris-core-data",
@@ -664,12 +665,14 @@ dependencies = [
 [[package]]
 name = "libephemeris-core-data"
 version = "1.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=d503234a8182a938b3c0ed0ffc0b0111570d2cd4#d503234a8182a938b3c0ed0ffc0b0111570d2cd4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eeac871ccb6c7635c529207489cf238826c88ff66a2d4c585fbeb09535a5d059"
 
 [[package]]
 name = "libephemeris-harmonics"
 version = "1.0.0"
-source = "git+https://github.com/g-battaglia/libephemeris?rev=d503234a8182a938b3c0ed0ffc0b0111570d2cd4#d503234a8182a938b3c0ed0ffc0b0111570d2cd4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e207babaadcf38e08d7179c0ca2e31deba0cc37f77ef3686e664b635010e403c"
 
 [[package]]
 name = "libm"

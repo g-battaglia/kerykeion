@@ -1,4 +1,4 @@
-# Coordinated 7.0.0 beta 1 release preparation
+# Coordinated 7.0.0 beta 2 release preparation
 
 Core, Python and CLI are prepared together. Release 7.0.0 remains frozen.
 Retain artifact identities, results and original failures for each run.
@@ -9,9 +9,9 @@ for each supported platform.
 
 | Artifact | Destination | Required order |
 | --- | --- | --- |
-| `kerykeion-core` 7.0.0-beta.1 `.crate` | crates.io | After the frozen candidate passes the public-registry dry run and publication is authorized |
-| `kerykeion_cli` 7.0.0b1 wheel and source archive | PyPI | Before exposing the coordinated Python extra |
-| `kerykeion` 7.0.0b1 wheel and source archive | PyPI | After CLI 7.0.0b1 is available for `kerykeion[cli]` |
+| `kerykeion-core` 7.0.0-beta.2 `.crate` | crates.io | After the frozen candidate passes the public-registry dry run and publication is authorized |
+| `kerykeion_cli` 7.0.0b2 wheel and source archive | PyPI | Before exposing the coordinated Python extra |
+| `kerykeion` 7.0.0b2 wheel and source archive | PyPI | After CLI 7.0.0b2 is available for `kerykeion[cli]` |
 
 Core includes the LibEphemeris adapter, checked host
 primitives, rendering resources, licenses and tests. Build without default Cargo
@@ -31,7 +31,7 @@ before compiling and pass the archive paths to the same checker afterwards.
 It checks the locked graph with all features, wheel SBOMs and archive contents.
 Retain legal notices and verify the origin of bundled data separately.
 
-Cargo locks `libephemeris-core` 2.0.0 and `libephemeris-core-data` 1.0.0.
+Cargo locks `libephemeris-core` 2.1.0 and `libephemeris-core-data` 1.0.0.
 Use existing owner LEB resources in read-only mode and record their path,
 size and digest when repeating the census.
 

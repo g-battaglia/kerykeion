@@ -45,18 +45,15 @@ LIBEPHEMERIS4_RESTORED = frozenset({
     ("version_check", "0.9.5"),
 })
 REGISTRY_SOURCE = "registry+https://github.com/rust-lang/crates.io-index"
-# Reviewed engine revision that no registry release contains yet. Development
-# checks accept exactly this commit; release preparation refuses it. Restore
-# REGISTRY_SOURCE here together with the published version in both manifests.
-ENGINE_REVISION = "d503234a8182a938b3c0ed0ffc0b0111570d2cd4"
-ENGINE_SOURCE = (
-    f"git+https://github.com/g-battaglia/libephemeris?rev={ENGINE_REVISION}#{ENGINE_REVISION}")
+# Source commit recorded by the published core's .cargo_vcs_info.json.
+# Runtime diagnostics name that commit, while all three crates use the registry.
+ENGINE_REVISION = "ba77497023a5aed7a7da2d84e1bb47c142df0de8"
 LIBEPHEMERIS_PACKAGES = [
     {"name": "chrono", "version": "0.4.42", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
     {"name": "md-5", "version": "0.10.6", "license": "MIT OR Apache-2.0", "source": REGISTRY_SOURCE},
-    {"name": "libephemeris-core", "version": "2.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
-    {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
-    {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": ENGINE_SOURCE},
+    {"name": "libephemeris-core", "version": "2.1.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
+    {"name": "libephemeris-core-data", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
+    {"name": "libephemeris-harmonics", "version": "1.0.0", "license": "AGPL-3.0", "source": REGISTRY_SOURCE},
     {"name": "bytemuck", "version": "1.25.2", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "safe_arch", "version": "0.7.4", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
     {"name": "wide", "version": "0.7.33", "license": "Zlib OR Apache-2.0 OR MIT", "source": REGISTRY_SOURCE},
@@ -84,7 +81,7 @@ SOURCES = {(entry["name"], entry["version"]): entry["source"] for entry in PACKA
 SOURCES[("ureq", "2.12.1")] = "registry+https://github.com/rust-lang/crates.io-index"
 # The common API transition replaces the retired binding and comparison crate.
 APPROVED_COPYLEFT = {
-    ("libephemeris-core", "2.0.0"): "AGPL-3.0",
+    ("libephemeris-core", "2.1.0"): "AGPL-3.0",
     ("libephemeris-core-data", "1.0.0"): "AGPL-3.0",
     ("libephemeris-harmonics", "1.0.0"): "AGPL-3.0",
 }
@@ -226,10 +223,7 @@ def primary_sdk_license_failures(root):
     for row in rows:
         key = row["name"], row["version"]
         approved = expected.get(key, {})
-        # Grants are copied from the published packages. The unreleased engine
-        # revision ships the same grant and the notices recorded for the core.
-        reviewed = REGISTRY_SOURCE if approved.get("source") == ENGINE_SOURCE else approved.get("source")
-        if (row["source"] != reviewed
+        if (row["source"] != approved.get("source")
                 or row["declared_license"] != approved.get("license")
                 or row["standalone_grant_present"] is not True or not row["files"]):
             failures.append(f"unreviewed primary SDK grant/source: {key}")

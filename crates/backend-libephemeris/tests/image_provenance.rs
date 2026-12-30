@@ -76,7 +76,7 @@ fn actual_instance_diagnostics_and_inventory_describe_bound_image() {
     let backend = backend();
     let diagnostics = backend.diagnostics();
     assert_eq!(diagnostics.identity, backend.data_identity());
-    assert_eq!(diagnostics.engine_version.as_deref(), Some("2.0.0"));
+    assert_eq!(diagnostics.engine_version.as_deref(), Some("2.1.0"));
     let CalculationModeStatus::LibEphemeris {
         mode,
         precision_tier,
