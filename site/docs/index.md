@@ -8,6 +8,12 @@ order: 1
 
 # Kerykeion Documentation
 
+> **Using the v7 beta?** This site documents stable v6. See the
+> [v7 installation guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/install.md)
+> and [migration guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md)
+> for the native Python wheel, standalone CLI, LibEphemeris-only engine and
+> default Discepolo V2 score. The v6 Swiss backend instructions do not apply to v7.
+
 **Kerykeion** is a Python library for computational astrology. This documentation
 targets **v6**, the stable major line. It provides planetary and
 house position calculations (via libephemeris, with optional Swiss Ephemeris

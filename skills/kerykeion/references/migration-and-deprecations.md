@@ -1,4 +1,22 @@
-# Migration and deprecations (v5 → v6)
+# Migration and deprecations
+
+## v6 → v7 beta 2
+
+- Use Python 3.12+ and `kerykeion==7.0.0b2`. The wheel includes a native
+  extension, Base data and LibEphemeris Core 2.1.0. The CLI is a separate
+  executable; install `kerykeion[cli]==7.0.0b2` for both products.
+- Remove Swiss backend selection. Unset `KERYKEION_LEB_MODE` for the default
+  offline planetary fallback, or select `leb` to require LEB for planets.
+  See `references/backends-and-provenance.md` for tier and file selection.
+- Discepolo V2 is the default. Choose `score_version="v1"` to reproduce v6
+  rules or supply V1-only options. Read fields on the returned model, not the
+  factory. See `references/analysis.md`.
+- NumPy is no longer a runtime dependency. If your application imports it,
+  declare it directly. Prefer public factory, schema and chart imports.
+
+[Full v7 migration guide](https://github.com/g-battaglia/kerykeion/blob/v7/docs/migration.md)
+
+## Historical migration: v5 → v6
 
 v6 removed the four v5 entry-point classes, renamed the schemas module, and — separately — changed calculation defaults so that even a correctly ported call produces different numbers. This file lists the removed names and their replacements, the result-level changes, the currently deprecated methods scheduled for removal in 7.0.0, and older v4 renames. Full guide: https://www.kerykeion.net/python-library/docs/v6/migration. All snippets here show old API on purpose and are not runnable.
 
@@ -70,9 +88,9 @@ from kerykeion.kr_types import KerykeionException, AstrologicalSubjectModel   # 
 from kerykeion.schemas import KerykeionException, AstrologicalSubjectModel    # v6
 ```
 
-## Deprecated now, removed in 7.0.0 (DeprecationWarning sites)
+## Deprecated aliases still present in the v7 beta
 
-Every current `DeprecationWarning` in the package, each a working alias that warns and delegates:
+Prefer the replacements below in new code:
 
 | Deprecated | Where | Use instead |
 |---|---|---|
@@ -116,7 +134,7 @@ South nodes are separate points (`Mean_South_Lunar_Node`, `True_South_Lunar_Node
 1. Replace the four removed classes per the table above (the `ImportError` message itself contains the replacement).
 2. Decide whether you need v5-identical RESULTS; if yes, pass `V5_DEFAULT_ACTIVE_POINTS`, the v5 aspect list from the guide, `point_orb_adjustments={}` (the v6 natal-family default otherwise widens Sun/Moon orbs by 1.5°), and `style="classic"` on `ChartDrawer` for the v5 wheel geometry.
 3. Point `kr_types` imports at `kerykeion.schemas`.
-4. Silence 7.0.0 removals by switching to the replacements in the DeprecationWarning table.
+4. Replace deprecated calls using the alias table above.
 5. Fixed stars moved out of `active_points` into `active_fixed_stars` — v5-style star names in `active_points` still work but are redirected with a warning; see `references/subjects.md`.
 
 Guide: https://www.kerykeion.net/python-library/docs/v6/migration

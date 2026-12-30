@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kerykeion v6 quickstart — a known-good, offline, end-to-end sanity check.
+Kerykeion v7 quickstart — a known-good, offline, end-to-end sanity check.
 
 Run it to confirm the install works and to see the whole
 subject -> chart data -> report -> LLM context flow on real output:
@@ -9,10 +9,9 @@ subject -> chart data -> report -> LLM context flow on real output:
     python quickstart.py --svg out_dir  # also write an SVG wheel to out_dir/
 
 Everything is offline (online=False with explicit coordinates): no network,
-no GeoNames account. To guarantee that, the script forces sealed `leb` mode
-before importing kerykeion — otherwise KERYKEION_LEB_MODE=horizons/skyfield
-could let the ephemeris backend query Horizons or download DE440 during
-subject construction, even with online=False (which only disables GeoNames).
+no GeoNames account. In addition to disabling location lookup, this example
+requires LEB and seals the SDK network policy before importing kerykeion.
+That is stricter than the default offline planetary fallback.
 Swap the birth data for your own; keep online=False and always provide
 lng/lat/tz_str (plus city/nation for correct display labels).
 """
@@ -28,6 +27,7 @@ from pathlib import Path
 # kerykeion` raises ValueError.
 _SAVED_LEB_MODE = os.environ.get("KERYKEION_LEB_MODE")
 os.environ["KERYKEION_LEB_MODE"] = "leb"
+os.environ["LIBEPHEMERIS_NETWORK_POLICY"] = "sealed"
 
 from kerykeion import (
     AstrologicalSubjectFactory,
@@ -38,14 +38,7 @@ from kerykeion import (
     to_context,
 )
 
-try:
-    # The backend owns the valid-mode list (single source of truth since
-    # a85). The literal is only a fallback for version-skewed installs —
-    # this skill newer than the installed package — and cannot drift, because
-    # every kerykeion that defines the constant imports it right here.
-    from kerykeion.ephemeris_backend.backend import VALID_LEB_MODES
-except ImportError:
-    VALID_LEB_MODES = ("leb", "auto", "skyfield", "horizons")
+from kerykeion.ephemeris_backend.backend import VALID_LEB_MODES
 
 
 def section(title: str) -> None:
@@ -59,7 +52,8 @@ def warn_if_leb_mode_overridden() -> None:
     print a clean bill of health for an environment where the user's own
     `import kerykeion` dies on an invalid KERYKEION_LEB_MODE.
     """
-    if _SAVED_LEB_MODE is None or BACKEND_NAME != "libephemeris":
+    if _SAVED_LEB_MODE is None:
+        print("Using strict LEB for this example instead of the default planetary fallback.")
         return
     mode = _SAVED_LEB_MODE.strip().lower()
     if mode == "leb":
@@ -89,7 +83,7 @@ def build_subject():
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Kerykeion v6 offline quickstart")
+    parser = argparse.ArgumentParser(description="Kerykeion v7 offline quickstart")
     parser.add_argument("--svg", metavar="DIR", help="also render the natal SVG into DIR/")
     args = parser.parse_args()
 
@@ -103,7 +97,7 @@ def main() -> None:
     print(f"Asc:  {subject.ascendant.sign} {subject.ascendant.position:.2f} deg")
     print(f"Lunar phase: {subject.lunar_phase.moon_phase_name} {subject.lunar_phase.moon_emoji}")
 
-    # 2) Backend and provenance (populated on libephemeris, None on swisseph)
+    # 2) Engine identity and the source of the individual position
     section("Backend & provenance")
     print(f"Backend: {BACKEND_NAME}")
     print(f"Sun source: {subject.sun.source}  precision_class: {subject.sun.precision_class}")

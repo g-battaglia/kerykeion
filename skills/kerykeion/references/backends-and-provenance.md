@@ -1,263 +1,121 @@
-# Ephemeris backends and provenance
+# Native ephemeris, coverage and provenance in v7
 
-Source of truth: the `kerykeion/ephemeris_backend/` package (`backend.py` behind
-the `kerykeion/ephemeris_backend/__init__.py` facade). Kerykeion never imports
-`swisseph`/`libephemeris` directly — every internal call goes through the single
-`ephe` object exposed there, so both backends present the same API. This file
-also owns the a75 provenance contract (`source`, `precision_class`, coverage
-window, `source_reviewed` on `KerykeionPointModel`) and the sealed-range rules
-that decide whether an out-of-range date raises or lands in
-`subject.ephemeris_warnings`.
+Kerykeion 7 beta 2 ships **LibEphemeris Core 2.1.0** in its Python extension
+and standalone CLI. `BACKEND_NAME` is `"libephemeris"`. The Python SDK is a
+separate product, not the calculation engine imported by the wheel. Do not
+install the old Swiss extra or configure `.se1` files. Compatibility flag names
+such as `FLG_SWIEPH` do not identify the provider that returned a position.
 
-## The two backends
+## Choose the calculation mode before import
 
-| | `libephemeris` (default) | `swisseph` (`pyswisseph`) |
-|---|---|---|
-| Install | bundled by `pip install kerykeion` | `pip install "kerykeion[swiss]"` |
-| Engine | NASA JPL DE440/DE441 via Skyfield + precomputed `.leb` binary files | Swiss Ephemeris C library |
-| Compiler | none (pure Python) | C bindings |
-| Data files | manages its own (`~/.libephemeris/leb/`) | needs `.se1`; else falls back to Moshier (lower precision) |
-| Provenance metadata on points | **populated** (`source`, `precision_class`, coverage, `source_reviewed`) | always `None` |
-| `ephemeris_warnings` | populated | only the backend-agnostic codes |
-| License | AGPL-3.0 (Kerykeion project) | AGPL-3.0 (Astrodienst AG), third-party |
+| `KERYKEION_LEB_MODE` | What it requests |
+|---|---|
+| Unset | Default offline route: supported planetary positions try LEB, local JPL and then DE441-H1. Other operations, including fixed-star and planetocentric positions, keep their LEB requirements. |
+| `leb` | Require LEB for planets too. Use this when an analytical fallback is not acceptable. |
+| `auto` explicitly | Full SDK Auto routing. This can require a local main SPK even within Base coverage. It is not equivalent to leaving the variable unset. |
+| `skyfield`, `horizons` | Explicit SDK provider modes with their own data and network requirements. The historical mode names do not install Python dependencies. |
 
-Auto-detection (when `KERYKEION_BACKEND` is unset) tries `libephemeris` first,
-then `swisseph`. A backend that is installed-but-broken is logged and skipped
-rather than silently swapped; if neither imports, `ImportError` with install
-lines.
+`online=False` (CLI `--offline`) controls **location lookup**. Supply coordinates
+and an IANA timezone. For a strict offline calculation, set
+`LIBEPHEMERIS_NETWORK_POLICY=sealed` and `KERYKEION_LEB_MODE=leb` before starting
+the process. Avoid changing these variables mid-session. An import or a successful
+Sun position does not check every resource needed by a search.
+
+## Select data, not a second engine
+
+- The wheel includes Base data. For wider coverage, select an installed tier
+  with `LIBEPHEMERIS_PRECISION=medium` or `extended`. `LIBEPHEMERIS_DATA_DIR`
+  names the parent of `leb/`, **not** the `leb/` directory. A tier name is not
+  a download request. If a download is requested, the separate `libephemeris`
+  Python SDK provides `download_leb_for_tier("medium")` and
+  `download_leb_for_tier("extended")`. Provision data before the offline run.
+- `LIBEPHEMERIS_LEB` uses SDK companion-group resolution. In contrast,
+  `KERYKEION_LEB_FILE`, `ephe.select_leb(path)` or CLI
+  `--backend libephemeris --leb-file PATH` select a **single image**. Do not
+  force a core-only file when the requested objects need other groups.
+- Do not depend on `.bsp` files in the working directory being discovered.
+  Select local resources explicitly. On Unix, eligible external LEB files use
+  indexed reads by default. Keep the selected file and its timestamps unchanged.
+  For mutable storage set `LIBEPHEMERIS_LEB_READER=owned` before startup.
+  Changing reader does not extend coverage or raise admission limits.
+
+## Inspect the actual result
 
 ```python
-from kerykeion import AstrologicalSubjectFactory
-from kerykeion import BACKEND_NAME    # top-level re-export: "libephemeris" | "swisseph"
+from kerykeion import AstrologicalSubjectFactory, BACKEND_NAME
+from kerykeion.ephemeris_backend import ephe
 
 subject = AstrologicalSubjectFactory.from_birth_data(
     name="Example Person", year=1990, month=7, day=15, hour=10, minute=30,
     lng=12.4964, lat=41.9028, tz_str="Europe/Rome", city="Rome", nation="IT",
-    online=False)
-print(BACKEND_NAME)
-# Provenance fields (libephemeris only; all None on swisseph):
-p = subject.sun
-print(p.source, p.precision_class, p.source_reviewed)          # e.g. LEB ephemeris True
-print(p.ephemeris_coverage_start_jd, p.ephemeris_coverage_end_jd)
-print(subject.ascendant.source)   # None — house-geometry points carry no provenance
+    online=False,
+)
+print(BACKEND_NAME, ephe.__version__)  # native SDK version, not Python package version
+print(ephe.get_body_coverage(ephe.SUN, 2451545.0))  # body and requested Julian day
+sun = subject.sun
+print(sun.source, sun.precision_class, sun.source_reviewed)
+print(sun.ephemeris_coverage_start_jd, sun.ephemeris_coverage_end_jd)
+for warning in subject.ephemeris_warnings:
+    print(warning.code, warning.point_name, warning.requested_jd, warning.message)
 ```
 
-## Environment variables
+Coverage is per body, operation and date. The Base solar image ends at JD
+2506332.5. A calculation near that boundary may require the following sunrise
+or another sample beyond it. Plan for the whole interval, not just its start.
+A missing required Sun or Moon can raise `KerykeionException`; an unavailable
+optional point can be omitted and recorded in `subject.ephemeris_warnings`.
+Do not treat every error as a coverage failure or retry a corrupt file with
+looser limits.
 
-- **`KERYKEION_BACKEND`** = `libephemeris` | `swisseph`. Forces the backend.
-  Invalid value → `ValueError` at import; forced-but-not-installed →
-  `ImportError` with the exact `pip install` line; installed-but-broken →
-  `ImportError` chaining the real cause.
-- **`KERYKEION_LEB_MODE`** (libephemeris only) = `leb` (default) | `auto` |
-  `skyfield` | `horizons`. Invalid value → `ValueError` at import.
-  - `leb` — require `.leb` files AND enforce the **sealed** network policy
-    (`set_network_policy("sealed")`): a clear failure beats a silent
-    download/degrade. This is the shipped default.
-  - `auto` — LEB if available, else Skyfield/DE440 (may download).
-  - `skyfield` — always Skyfield/DE440.
-  - `horizons` — query JPL Horizons. Like `auto`/`skyfield` it may reach the
-    network; only `leb` guarantees it will not.
-- **`KERYKEION_EPHE_PATH`** — ephemeris data directory. libephemeris: a no-op
-  (manages its own data). swisseph: point it at a directory of `.se1` files;
-  without it the default download dir of `python -m kerykeion.swisseph_setup`
-  (`DEFAULT_SWEPH_DOWNLOAD_DIR`, `~/.kerykeion/sweph`) is auto-detected, else
-  swisseph uses its internal Moshier ephemeris with a logged warning.
-- **`KERYKEION_GEONAMES_USERNAME`** — GeoNames username for `online=True`
-  lookups (see `references/subjects.md`); not an ephemeris variable.
-- **`LIBEPHEMERIS_PRECISION` is NOT a kerykeion variable.** Kerykeion never
-  reads it. It is libephemeris' own tier-selection knob (used e.g. when
-  regenerating golden baselines); do not document or set it expecting kerykeion
-  behavior to change.
+Each `EphemerisWarningModel` carries `code`, `point_name`, `body_id`,
+`requested_jd`, `message` and advisory `coverage_start_jd` / `coverage_end_jd`.
+Check for `date_outside_ephemeris_coverage`, `ephemeris_calculation_failed`
+and `unsupported_by_backend`. Use `ChartDrawer(chart_data, show_ephemeris_notes=True)`
+or `--show-ephemeris-notes` to display omissions and approximate positions.
+This changes the rendering, not the calculation or the CLI exit policy.
 
-## Sealed LEB mode — what calling code must handle
+## Provenance on `KerykeionPointModel`
 
-In the default `leb` mode the backend will not reach the network and will not
-silently substitute a lower-precision source. Consequences:
-
-1. **Out-of-range dates raise instead of degrading.** A fresh install ships
-   only **1849–2150** (JPL DE440s). The medium LEB core covers
-   `[1550-01-01, 2650-01-01)` = JD `[2287185.5, 2688952.5)` — upper bound
-   **exclusive**. Past the loaded coverage the backend raises the typed
-   `EphemerisRangeError` — a **libephemeris** exception, NOT re-exported by
-   kerykeion (`from libephemeris import EphemerisRangeError` if you must catch
-   it; kerykeion code usually catches broad backend errors via
-   `getattr(ephe, "EphemerisRangeError", None)`).
-2. **Luminaries vs optional bodies.** A failed Sun or Moon raises
-   `KerykeionException` (a chart without them is unusable). Any other body
-   (Chiron, asteroids, TNOs, White Moon, …) degrades gracefully: it is removed
-   from `active_points` and a structured record is appended to
-   `subject.ephemeris_warnings`.
-3. **Provenance is real, not decorative** — the source recorded on each point
-   is the one that actually produced the number (see below).
-
-Widen coverage before charting deep-past/future dates:
-
-```python
-# doc-snippet: no-run  (network download)
-import libephemeris
-libephemeris.download_leb_for_tier("medium")     # 1550–2650 (through 2649-12-31)
-libephemeris.download_leb_for_tier("extended")   # full range, incl. BCE
-```
-
-## `subject.ephemeris_warnings`
-
-A list of `EphemerisWarningModel` (deduplicated on code+point+body+JD). Fields:
-`code`, `point_name`, `body_id`, `requested_jd`, `message`,
-`coverage_start_jd` / `coverage_end_jd` (advisory, from the backend's
-date-aware `get_body_coverage(body_id, jd)` when available, else `None`).
-Codes: `date_outside_ephemeris_coverage`, `ephemeris_calculation_failed`,
-`unsupported_by_backend` (e.g. White Moon on swisseph, which has no body 56 —
-kerykeion refuses to fabricate it). Backend exception text stays in the log,
-never in the model.
-
-Within the sealed range nothing warns — the empty list is the normal case:
-
-```python
-from kerykeion import AstrologicalSubjectFactory
-s = AstrologicalSubjectFactory.from_birth_data(
-    name="Old Chart", year=1855, month=3, day=10, hour=6, minute=0,
-    lng=12.4964, lat=41.9028, tz_str="Europe/Rome", online=False,
-    active_points=["Sun", "Moon", "Chiron", "Sedna", "Ascendant"])
-for w in s.ephemeris_warnings:            # empty on a default install: 1855 is
-    print(w.code, w.point_name, w.message)  # inside the sealed 1849-2150 window
-print(len(s.ephemeris_warnings), s.chiron.source)   # 0 LEB
-```
-
-For a self-contained SVG, `ChartDrawer(chart_data, show_ephemeris_notes=True)`
-(or CLI `--show-ephemeris-notes`) displays omissions and explicitly approximate
-positions separately. It is off by default and does not modify these models or
-CLI warning exit codes. A successful Swiss Sun calculation, including Moshier,
-does not imply Chiron or other optional-body availability at the same date.
-
-## Provenance contract on `KerykeionPointModel` (a75, libephemeris only)
-
-| Field | Meaning |
-|---|---|
-| `source` | Source label actually used: `"LEB"`, `"SPK"`, `"Skyfield"`, `"Keplerian"`, `"ASSIST"`, `"Analytical"`, `"Derived"`, … **Open set — never match exhaustively** |
-| `precision_class` | `ephemeris`, `analytical`, `approximate`, `numerical-model`, `mixed`, `unverified-local` |
-| `ephemeris_coverage_start_jd` / `ephemeris_coverage_end_jd` | backend-reported coverage window (JD) for the selected source |
-| `source_reviewed` | whether the active source artifact passed the backend's pinned review gate |
-
-- `"Keplerian"` is **NORMAL** for default points: it is what any body returns
-  when it falls outside its LEB coverage (e.g. Chiron on a deep-past chart →
-  `source="Keplerian"`, `precision_class="approximate"`). Exhaustive matches
-  on `source` values will break.
-- Uranian/Hamburg bodies (Cupido…Poseidon) and White Moon are **invariantly**
-  `source="Analytical"` (runtime analytical model, never LEB); coverage and
-  `source_reviewed` stay `None` for them.
-
-`source` → `precision_class` coarse mapping (case-insensitive):
-
-| source label | precision_class |
-|---|---|
-| `Keplerian*` | `approximate` |
-| `Analytical*` | `analytical` |
-| `LEB`, `SPK`, `Skyfield` | `ephemeris` |
-| anything else (e.g. `ASSIST`, the live n-body fallback) | `numerical-model` |
-
-Unrecognized labels are never promoted to `ephemeris`. For `source == "LEB"`
-the backend's per-body coverage class then **overrides** the coarse value, and
-the coverage window + `source_reviewed` are filled from
-`get_body_coverage(body_id, jd)`.
-
-```python
-from kerykeion import AstrologicalSubjectFactory
-s = AstrologicalSubjectFactory.from_birth_data(
-    name="Classes", year=1990, month=7, day=15, hour=10, minute=30,
-    lng=12.4964, lat=41.9028, tz_str="Europe/Rome", online=False,
-    active_points=["Sun", "True_North_Lunar_Node", "Cupido", "Ascendant"])
-print(s.sun.precision_class)                    # ephemeris (LEB)
-print(s.true_north_lunar_node.precision_class)  # analytical (nodes: analytical model)
-print(s.cupido.source, s.cupido.precision_class)  # Analytical analytical
-```
-
-### Derived points and intentional gaps
-
-- **Antipodes** (Descendant, Imum Coeli, South Nodes, Priapus, Anti-Vertex):
-  `source="Derived"`, everything else inherited from the single primary.
-- **Arabic parts**: `source="Derived"`; `precision_class` collapses to
-  `"mixed"` when the formula primaries disagree; coverage window is the
-  **intersection** (max start, min end); `source_reviewed` is the AND of the
-  primaries' flags.
-- **Intentionally `None`** (no per-body coverage inventory): house-geometry
-  points — Ascendant, Medium Coeli, house cusps, Vertex (their honesty channel
-  is `polar_house_fallbacks`, see `references/zodiac-houses-perspectives.md`);
-  and **everything on the swisseph backend**. Fixed stars are the partial
-  case: `source`/`precision_class` are set when a single trace label answered
-  for the star, but coverage and `source_reviewed` always stay `None`.
-  There is no "every point has provenance" guarantee.
-
-## Swiss Ephemeris setup
-
-```bash
-# doc-snippet: no-run
-pip install "kerykeion[swiss]"
-python -m kerykeion.swisseph_setup          # downloads .se1 into ~/.kerykeion/sweph
-export KERYKEION_BACKEND=swisseph
-# optionally: export KERYKEION_EPHE_PATH=/path/to/se1files
-```
-
-`python -m kerykeion.swisseph_setup` still works post-refactor
-(`kerykeion/swisseph_setup/` is a package with a `__main__.py`). Without `.se1`
-files swisseph runs on the Moshier analytical ephemeris (warning logged,
-precision drops). Fixed stars on swisseph additionally need `sefstars.txt` in
-`KERYKEION_EPHE_PATH` (not bundled; a single actionable warning is logged when
-every requested star fails).
+- `source` describes the source actually used. It is an open set. Do not infer
+  `precision_class` from the backend name or assume every LEB entry is equally
+  precise. Read the fields together with `source_reviewed` and both coverage
+  bounds. A missing review flag is not an affirmative review.
+- Antipodes such as the Descendant inherit provenance from a primary and
+  report `source="Derived"`. Arabic parts combine their primaries; their class
+  can be `mixed`, and the common coverage is the intersection of input ranges.
+- House geometry can lack body provenance. Inspect `polar_house_fallbacks`
+  separately. Fixed stars may carry a source and precision class without
+  coverage bounds or a review flag. Never assume every field is populated.
 
 ## The ephemeris_backend package facade
 
-**Subpackage import:** `from kerykeion.ephemeris_backend import ephe, BACKEND_NAME, EPHE_DATA_PATH, EPHEMERIS_LOCK, ephemeris_session, reset_ephemeris_session, DEFAULT_SWEPH_DOWNLOAD_DIR, POLAR_HOUSES_ERROR_TYPES, houses_ex2_with_polar_fallback, houses_ex2_with_polar_fallback_ex, houses_ring_with_polar_fallback, HouseRing` (the package `__all__`, 12 names)
+**Subpackage import:** `from kerykeion.ephemeris_backend import ephe, BACKEND_NAME, EPHE_DATA_PATH, EPHEMERIS_LOCK, ephemeris_session, reset_ephemeris_session, DEFAULT_SWEPH_DOWNLOAD_DIR, POLAR_HOUSES_ERROR_TYPES, houses_ex2_with_polar_fallback, houses_ex2_with_polar_fallback_ex, houses_ring_with_polar_fallback, HouseRing`
 
-| Name | What it is |
-|---|---|
-| `ephe` | the backend module object itself; `ephe.calc_ut(jd, body, iflag)`, `ephe.houses_ex2(...)`, same API on both backends |
-| `BACKEND_NAME` | `"libephemeris"` or `"swisseph"` (also re-exported at top level) |
-| `EPHE_DATA_PATH` | resolved data path (`""` on libephemeris / when unset) |
-| `EPHEMERIS_LOCK` | `threading.RLock` guarding the backend's mutable global state |
-| `ephemeris_session(...)` | serialized, self-cleaning session context manager (below) |
-| `reset_ephemeris_session()` | reset per-calc state, re-pin the LEB calc mode; callers must hold `EPHEMERIS_LOCK`; never call `ephe.close()` directly |
-| `DEFAULT_SWEPH_DOWNLOAD_DIR` | target of `python -m kerykeion.swisseph_setup` |
-| `POLAR_HOUSES_ERROR_TYPES` | exception types meaning "house system undefined inside the polar circle" (libephemeris `PolarCircleError`; swisseph generic `Error`) |
-| `houses_ex2_with_polar_fallback(tjdut, lat, lon, hsys, flags, *, context="")` | cusps with polar substitution, returns 4-tuple `(cusps, ascmc, cusps_speed, ascmc_speed)` |
-| `houses_ex2_with_polar_fallback_ex(..., polar_strategy="substitute_system")` | same plus a 5th element: the `PolarHouseFallbackModel` record or `None` |
-| `houses_ring_with_polar_fallback(tjdut, lat, lon, hsys, flags, *, context="", polar_strategy="substitute_system")` | same computation, returned as a `HouseRing` — preferred over the two tuple-returning siblings |
-| `HouseRing` | dataclass: `cusps`, `ascmc`, `cusps_speed`, `ascmc_speed`, `polar_fallback`, `angle_houses`, `coincident_cusps` |
+`ephe` exposes the native compatibility API, including `calc_ut` and `houses_ex2`.
+`EPHE_DATA_PATH` and `DEFAULT_SWEPH_DOWNLOAD_DIR` are compatibility exports,
+not instructions to install a second engine. Use the data settings above.
 
-`HouseRing` carries the two facts that only the house call itself can know, and
-that twelve cusp longitudes cannot answer afterwards:
+`houses_ex2_with_polar_fallback` returns cusps, axes and their two speed arrays.
+The `_ex` variant adds the fallback record. `houses_ring_with_polar_fallback`
+returns a `HouseRing` with those fields plus `angle_houses` and
+`coincident_cusps`. Prefer it to recomputing house membership from longitudes:
+several cusps can coincide and the house calculation knows which angle opens
+which house. See `references/zodiac-houses-perspectives.md`.
 
-- `angle_houses` — which house each angle OPENS, keyed by model field name, for
-  the angles this chart puts on their own cusp (all four under quadrant systems,
-  Asc/Desc only under equal houses, MC/IC only under meridian houses, none under
-  whole sign / Vehlow / Morinus). Where several cusps land on ONE longitude the
-  shared reader answers with the lowest-numbered of them, so an Imum Coeli that
-  IS the fourth cusp would otherwise be filed in the second. The subject factory
-  and the relocated chart both record this at the ring, which is why
-  `subject.imum_coeli.house` is right where a bare cusp scan is not.
-- `coincident_cusps` — groups of house numbers standing on one longitude, which
-  is what `subject.coincident_house_cusps` holds. Empty for every ordinary chart.
+## Sessions (advanced)
 
-Nothing else changed with it: `get_planet_house` behaves exactly as before, and
-every other caller projects a point into a ring that is not its own, where no
-identity exists and none is claimed.
-
-### Sessions (advanced)
-
-`ephemeris_session(*, zodiac_type=None, sidereal_mode=None, custom_ayanamsa_t0=None, custom_ayanamsa_ayan_t0=None, perspective_type=None, topo=None, ephe_path=None)`
-is the only supported way to touch process-global ephemeris state (sidereal
-mode, topocentric coords). It acquires `EPHEMERIS_LOCK`, yields the base
-`iflag` (`FLG_SWIEPH | FLG_SPEED` plus perspective/sidereal flags), and resets
-on exit. **Same-thread nesting raises `RuntimeError`** before the inner call
-can corrupt the outer session's state — never build a subject or call another
-factory inside an open session. Unknown zodiac/perspective names raise
-`ValueError`. Planetocentric names are accepted but set no flag: fetch those
-positions via `ephe.calc_pctr` (TT Julian Day) as the factories do.
+Factories open their own sessions. For direct calls, `ephemeris_session`
+serializes state changes with `EPHEMERIS_LOCK`, yields calculation flags and
+resets the state at exit. Same-thread nesting raises `RuntimeError`: do not
+build another subject inside the context. Leave `reset_ephemeris_session` to
+the session manager. Planetocentric calls use `ephe.calc_pctr` and TT, not
+an extra flag on `calc_ut`.
 
 ```python
 from kerykeion.ephemeris_backend import ephe, ephemeris_session
-with ephemeris_session(zodiac_type="Sidereal", sidereal_mode="LAHIRI") as iflag:
-    lon = ephe.calc_ut(2448088.0, ephe.SUN, iflag)[0][0]   # sidereal longitude
-print(round(lon, 3))
+with ephemeris_session(zodiac_type="Sidereal", sidereal_mode="LAHIRI") as flags:
+    longitude = ephe.calc_ut(2448088.0, ephe.SUN, flags)[0][0]
+print(round(longitude, 3))
 ```
 
-Most code never needs sessions: the factories open their own.
+[Native backend contract](https://github.com/g-battaglia/kerykeion/blob/v7/docs/backend-contract.md)

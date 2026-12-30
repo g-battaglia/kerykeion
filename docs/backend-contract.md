@@ -27,9 +27,19 @@ Complete subject calculations issue their ecliptic and tropical-equatorial
 SPEED reads through the selected adapter. Reusable provider and file handles
 are scoped by configuration as described below.
 
+A host logger can call the same backend while handling an optional-file
+warning. During session acquisition the adapter uses
+`libephemeris_core::config::with_deferred_warnings` to delay delivery until
+its preparation lock has been released, including on an error path. This
+keeps session creation synchronized with path changes without invoking host
+code under that lock. A later independent request can still report the same
+warning. This Rust callback contract does not permit nesting Python
+`ephemeris_session` contexts.
+
 Actual returned sources, flags and consumed resources are separate from software
-identity. A version string alone does not prove numerical transport. For product requirements see
-[AGENTS.md](../AGENTS.md#product-contracts).
+identity. A version string alone does not prove numerical transport. See the
+[release guide](release-7.0.0.md#backend-compositions-and-numerical-preservation)
+for the product requirements.
 
 ## Implementing a backend adapter
 
@@ -197,14 +207,14 @@ example after a volume disconnect. There is no retry with another reader.
 Use the owned constructor for mutable or removable inputs that cannot meet
 this lifetime requirement.
 
-### Windows data and timezone lookup
+### Reader selection and Windows timezone lookup
 
 SDK discovery defaults to `indexed` on Unix and `owned` on Windows. Set
 `LIBEPHEMERIS_LEB_READER=owned` for mutable sources or `indexed` for positional
 reads of immutable files. Neither reader requires POSIX `mmap`. The bundled Base
 image uses static bytes. On Unix, files selected with `KERYKEION_LEB_FILE`, the CLI
-`--leb-file` option or an explicit directory are also read by blocks and never
-copied whole to memory. Four cases keep the whole-file copy: Windows,
+`--leb-file` option or an explicit directory normally use block reads too.
+For explicit selections, four cases keep the whole-file copy: Windows,
 `LIBEPHEMERIS_LEB_READER=owned`, a strict manifest, and a file that cannot be
 opened by blocks or whose rows, frames or directories exceed the reader's limits.
 The platform and the environment are consulted when the backend is created, and

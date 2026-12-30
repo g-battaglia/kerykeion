@@ -1,7 +1,7 @@
 ---
 name: kerykeion
 description: >-
-  Write correct Python against kerykeion v6, the astrology library. Use this
+  Write correct Python against kerykeion v7, the astrology library. Use this
   skill WHENEVER a task touches astrology or imports kerykeion: natal /
   synastry / transit / composite / return / progression / solar-arc charts
   and SVG wheels; aspects, orbs, declinations; dominants, relationship score,
@@ -13,28 +13,24 @@ description: >-
   sidereal / ayanamsa, house systems, fixed stars, Arabic parts; text reports
   and LLM context (to_context). Trigger even if the user only says "birth
   chart", "zodiac", "horoscope", or "ephemeris", or pastes code importing
-  kerykeion. Documents the real v6 API (factories in, models out), both
-  ephemeris backends, sealed ranges, provenance, and the traps that break
-  v5 code.
+  kerykeion. Covers the native LibEphemeris engine, offline data selection,
+  provenance, Discepolo V2 and migration from earlier Python releases.
 license: AGPL-3.0
 ---
 
-The current maintenance releases use default independent LibEphemeris with NASA-grade planetary and lunar data directly based on NASA/JPL DE440/DE441. Do not confuse compatibility IDs with Swiss Ephemeris runtime use. All hosted API versions v3, v4, v5, v6 and v6.1 use LibEphemeris without a separate Swiss Ephemeris license for hosted use. See https://kerykeion.net/astrologer-api/licensing. Self-hosted license terms and optional Swiss backend terms are separate.
-
-
 # Using Kerykeion
 
-Verified against **kerykeion v6**, Python 3.12+.
+Target: **kerykeion v7**, beta 2, Python 3.12+. Check `kerykeion.__version__`
+when working in an existing environment: an unpinned install may still be v6.
 
-Kerykeion is a Python astrology library. Everything goes through **factories**:
-you never construct models by hand. Factories return **Pydantic models** whose
+Calculations run in Rust. Use Python **factories** to get **Pydantic models** whose
 point fields are `KerykeionPointModel` instances.
 
 **Accuracy rule for you:** field names, point names, house codes, ayanamsa
 names, and env-var behavior in this skill are copied from the source. When you
 need a detail not covered here, read the source
-(`kerykeion/astrological_subject/factory.py`, `kerykeion/schemas/models.py`,
-`kerykeion/schemas/literals.py`, `kerykeion/ephemeris_backend/backend.py`)
+(under `python/kerykeion/`: `astrological_subject/factory.py`, `schemas/models.py`,
+`schemas/literals.py`, `ephemeris_backend/backend.py`)
 rather than guessing — the subject model has ~40 optional point fields: a
 real field that was not activated reads as a silent `None`, while a
 misspelled name raises `AttributeError`.
@@ -69,23 +65,24 @@ Two rules cover most charting tasks:
 ## Setup and environment
 
 ```bash
-pip3 install "kerykeion"          # includes the default libephemeris backend
-pip3 install "kerykeion[swiss]"  # optional Swiss Ephemeris C backend
+python -m pip install "kerykeion==7.0.0b2"
 ```
 
-Kerykeion reads exactly **five** environment variables:
+The wheel includes LibEphemeris Core 2.1.0, Base data and the DE441-H1
+planetary model. No separate Python ephemeris SDK, Swiss extra or NumPy is
+required. Set configuration **before importing** `kerykeion`.
 
-| Env var | Meaning |
+| Setting | Meaning |
 |---|---|
-| `KERYKEION_BACKEND` | `libephemeris` (default) or `swisseph` |
-| `KERYKEION_LEB_MODE` | libephemeris mode: `leb` (sealed, default), `auto`, `skyfield`, `horizons` |
-| `KERYKEION_EPHE_PATH` | directory of `.se1` files for swisseph |
-| `KERYKEION_GEONAMES_USERNAME` | default GeoNames username for `online=True` |
-| `KERYKEION_GEONAMES_CACHE_NAME` | overrides the GeoNames HTTP-cache DB path |
+| `KERYKEION_BACKEND` | Leave unset or select `libephemeris`, the only shipped engine. |
+| `KERYKEION_LEB_MODE` | Leave unset for offline planetary fallback. `leb` requires LEB; explicit `auto` enables wider SDK routing. `skyfield` and `horizons` have separate resource requirements. |
+| `LIBEPHEMERIS_DATA_DIR` / `LIBEPHEMERIS_PRECISION` | Root containing `leb/` and requested tier (`base`, `medium`, `extended`). Selecting a tier does not install it. |
+| `KERYKEION_LEB_FILE` | Select one image, not its companion groups. |
+| `KERYKEION_GEONAMES_USERNAME` / `KERYKEION_GEONAMES_CACHE_NAME` | GeoNames account and lookup cache, separate from astronomical data. |
 
-`LIBEPHEMERIS_PRECISION` is **not** a kerykeion variable (it belongs to the
-libephemeris tooling). Backend selection, sealed-mode semantics, and precision
-metadata: `references/backends-and-provenance.md`.
+See `references/backends-and-provenance.md` for offline operation, source
+labels and coverage. `online=False` disables location lookup, not a separately
+requested ephemeris provider.
 
 ## Licensing — AGPL-3.0 (surface this for commercial use)
 
@@ -144,7 +141,7 @@ print(to_context(subject)[:400])                # non-interpretive XML for promp
 
 (`AstrologicalSubjectFactory`, `ChartDataFactory`, `ChartDrawer`,
 `CompositeSubjectFactory`, `KerykeionSettingsModel` are the usual top-level
-imports; the package root exports 124 names. Some public APIs are deliberately
+imports; the package root exports 127 names. Some public APIs are deliberately
 subpackage-only — e.g. `kerykeion.utilities` helpers, `FixedStarCatalog`, the
 named context serializers — and the references mark each one as **Subpackage
 import** with its exact path.)
@@ -171,8 +168,8 @@ import** with its exact path.)
 | Fixed stars on a chart | `active_fixed_stars` + `find_fixed_star` | `references/subjects.md` |
 | Dignities, nakshatra, Gauquelin, nutation, local space | `calculate_*` flags | `references/subjects.md` |
 | Midpoint/Davison composite of two people | `CompositeSubjectFactory` | `references/subjects.md` |
-| Pick/force a backend; precision & provenance metadata | `BACKEND_NAME`, env vars | `references/backends-and-provenance.md` |
-| Dates outside 1849–2150; ephemeris warnings; tiers | `EphemerisWarningModel`, `EphemerisRangeError` | `references/backends-and-provenance.md` |
+| Inspect the engine, precision and provenance metadata | `BACKEND_NAME`, env vars | `references/backends-and-provenance.md` |
+| Dates outside Base coverage; warnings and data tiers | `EphemerisWarningModel`, `KerykeionException` | `references/backends-and-provenance.md` |
 | Sidereal zodiac / ayanamsa / custom ayanamsa | `zodiac_type`, `sidereal_mode` | `references/zodiac-houses-perspectives.md` |
 | House systems; polar-latitude behavior | `houses_system_identifier`, `PolarHouseFallbackModel` | `references/zodiac-houses-perspectives.md` |
 | Heliocentric / topocentric / planetocentric frames | `perspective_type`, `altitude` | `references/zodiac-houses-perspectives.md` |
@@ -228,11 +225,10 @@ from bare `kerykeion` — use the exact import path shown there.
    names raise too (typos fail loudly).
 5. **Optional points are `None` unless requested**; houses always exist;
    Sun/Moon failure raises; other omissions land in `ephemeris_warnings`.
-6. **Sealed ephemeris range.** A fresh install covers **1849–2150**; outside it
-   kerykeion **raises** (`EphemerisRangeError` / `KerykeionException`) instead
-   of silently degrading. Widen with `libephemeris.download_leb_for_tier(...)`.
-7. **Provenance populates on libephemeris only**, and `source="Keplerian"` is
-   normal for default points on old dates (e.g. Chiron). Never match
+6. **Coverage depends on the operation.** With no mode override, supported
+   planetary positions try LEB, local JPL and then DE441-H1. A successful Sun
+   position does not guarantee a sunrise, a fixed star or a complete search.
+7. **Read provenance on each point.** Never match
    exhaustively on `source` values; house-geometry points have provenance
    `None` by design, and fixed stars carry `source`/`precision_class` but keep
    their coverage and review fields `None`.
@@ -257,6 +253,9 @@ an empty list passed to `to_context` raises `TypeError`
 
 ## Defaults worth knowing
 
+- **Relationship score**: V2 is the default for scores and synastry. Use
+  `score_version="v1"` for legacy results or `use_only_major_aspects` and
+  `axis_orb_limit` overrides. See `references/analysis.md`.
 - **Zodiac** Tropical · **houses** Placidus `"P"` · **perspective** Apparent
   Geocentric · **chart style** `modern` · **chart theme** `classic`.
 - **Active points (14)**: Sun–Pluto, `True_North_Lunar_Node`, `Chiron`,
@@ -271,7 +270,7 @@ an empty list passed to `to_context` raises `TypeError`
 
 If the task is to run kerykeion from a **terminal** — a shell command, a
 pipeline, a Makefile, cron, CI — the library ships an optional CLI
-(`pip install "kerykeion[cli]"`) that covers the same surface without any
+(`python -m pip install "kerykeion[cli]==7.0.0b2"`) that covers the same surface without any
 Python, and the sibling **`kerykeion-cli`** skill documents it: the command
 tree, the exit-code contract, the profile store, and the `call` dispatcher.
 Reach for that one instead of generating a script to be run once.
@@ -294,7 +293,7 @@ Reach for that one instead of generating a script to be run once.
 | `references/locational.md` | relocation, astrocartography |
 | `references/reports-and-ai-context.md` | `ReportGenerator`, `to_context` |
 | `references/utilities.md` | JD/ISO/timezone/angle helpers |
-| `references/migration-and-deprecations.md` | v5→v6 migration, deprecations |
+| `references/migration-and-deprecations.md` | v6→v7 changes, older migrations and deprecations |
 
 Scripts (run them, don't just read them):
 

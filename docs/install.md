@@ -19,6 +19,23 @@ runtime is needed. The public library retains its original native linkage;
 see [native CLI resources](cli-native-resources.md) for acquisition failures,
 platform behavior and implicit host-local time.
 
+## Install the beta from PyPI
+
+Once the beta is published, choose one of the following. Unpinned installs
+can still select the stable 6.x release.
+
+```sh
+python -m pip install "kerykeion==7.0.0b2"       # library only
+python -m pip install "kerykeion[cli]==7.0.0b2"  # library and command
+uv tool install "kerykeion-cli==7.0.0b2"          # command only
+```
+
+The library wheel does not require NumPy or the separate Python LibEphemeris
+SDK. Check `python -c 'import kerykeion; print(kerykeion.__version__)'` for
+the library and `kerykeion --version` for the CLI. The latter prints the Rust
+version `7.0.0-beta.2`. For worked examples see the [Python skill](../skills/kerykeion/SKILL.md)
+and [CLI skill](../skills/kerykeion-cli/SKILL.md).
+
 ## Choose a starting point
 
 - Already have the wheels? [Install Python](#install-the-python-library) or
@@ -206,9 +223,12 @@ resolves configured local files/tier; use the same admitted data and configurati
 when comparing an installed artifact against its reference.
 
 For LibEphemeris, `LIBEPHEMERIS_DATA_DIR` is the root containing `leb/`.
-`LIBEPHEMERIS_PRECISION` selects its native tier. `KERYKEION_LEB_MODE` defaults
-to offline `auto` (LEB, local JPL, then DE441-H1 for supported positions).
-Set it to `leb` to require LEB for planets. Explicit `skyfield` and `horizons`
+`LIBEPHEMERIS_PRECISION` selects an installed tier; it does not download one.
+Leave `KERYKEION_LEB_MODE` **unset** for the default offline route: supported
+planetary positions try LEB, local JPL and then DE441-H1. Other calculations
+retain their LEB requirements. Explicit `auto` selects the SDK's full Auto
+routing and can require a local main SPK even within Base coverage. Set `leb`
+to require LEB for planets too. Explicit `skyfield` and `horizons`
 modes have separate native resource/network requirements. Native discovery
 captures configuration without opening coefficient files. The operation needing
 them obtains the actual SDK Session and reports missing resources then.
