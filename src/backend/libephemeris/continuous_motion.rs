@@ -180,7 +180,7 @@ mod tests {
         // The number of bodies in the header.
         bytes[12..16].copy_from_slice(&0_u32.to_le_bytes());
         let nutation_only = LebFile::from_bytes("nutation".into(), bytes).unwrap();
-        assert!(serves_every_read(&[core.clone()], YEAR, usize::MAX));
+        assert!(serves_every_read(std::slice::from_ref(&core), YEAR, usize::MAX));
         assert!(!serves_every_read(&[nutation_only, core], YEAR, usize::MAX));
     }
 
