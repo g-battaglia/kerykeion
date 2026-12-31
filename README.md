@@ -16,7 +16,7 @@
 
 Kerykeion is a Python library for astrology, supporting both Western (tropical) and sidereal systems. It computes planetary and house positions, detects aspects, and generates SVG charts—including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
 
-Kerykeion 4.27.0 uses LibEphemeris with NASA-grade data directly from NASA/JPL, without a Swiss Ephemeris dependency.
+Kerykeion 4.27.1 uses LibEphemeris 5.1.0 with NASA/JPL ephemeris data.
 
 The main goal of this project is to offer a clean, data-driven approach to astrology, making it accessible and programmable.
 
@@ -24,7 +24,7 @@ Kerykeion also integrates seamlessly with LLM and AI applications.
 
 Here is an example of a birthchart:
 
-![John Lenon Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
+![John Lenon Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Dark%20Theme%20-%20Natal%20Chart.svg)
 
 **Web API**
 ---
@@ -33,9 +33,9 @@ If you want to use Kerykeion in a web application, you can try the dedicated web
 
 **[AstrologerAPI](https://rapidapi.com/gbattaglia/api/astrologer/pricing)**
 
-It is [open source](https://github.com/g-battaglia/Astrologer-API) and directly supports this project.
+Call the hosted service over HTTP instead of installing Kerykeion and managing ephemeris data yourself. See the [API documentation](https://github.com/g-battaglia/Astrologer-API) for available operations.
 
-No Swiss Ephemeris license needed for hosted API use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+Subscriptions support this project. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 **Donate**
 --
@@ -81,10 +81,10 @@ Maintaining this project requires substantial time and effort. The Astrologer AP
 
 ## Installation
 
-Kerykeion 4.27 requires **Python 3.12** or higher because it uses LibEphemeris 4.1.0 instead of PySwissEph. The Kerykeion 4 Python API and chart templates are retained. Install this legacy series explicitly:
+Use **Python 3.12 or higher**. To keep the Kerykeion 4 Python API and chart templates, install this release explicitly:
 
 ```bash
-pip3 install 'kerykeion==4.27.0'
+pip3 install 'kerykeion==4.27.1'
 ```
 
 ### Ephemeris data
@@ -99,7 +99,7 @@ export LIBEPHEMERIS_MODE=leb
 export LIBEPHEMERIS_NETWORK_POLICY=sealed
 ```
 
-Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. Positions, station classifications and aspect thresholds can differ from Swiss Ephemeris; the Python interfaces are preserved, not bit-for-bit astronomical results.
+Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. If you are upgrading, check saved positions and results near station or aspect thresholds. The Python interface is unchanged, but numerical results can differ between releases.
 
 
 ## Basic Usage
@@ -161,7 +161,7 @@ birth_chart_svg.makeSVG()
 ```
 
 The SVG file will be saved in the home directory.
-![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Natal%20Chart.svg)
+![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Natal%20Chart.svg)
 
 ### External Birth Chart
 
@@ -171,7 +171,7 @@ birth_chart = AstrologicalSubject("John Lennon", 1940, 10, 9, 18, 30, "Liverpool
 birth_chart_svg = KerykeionChartSVG(birth_chart, chart_type="ExternalNatal")
 birth_chart_svg.makeSVG()
 ```
-![John Lennon External Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20ExternalNatal%20Chart.svg)
+![John Lennon External Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20ExternalNatal%20Chart.svg)
 
 ### Synastry Chart
 
@@ -200,7 +200,7 @@ transit_chart = KerykeionChartSVG(subject, "Transit", transit)
 transit_chart.makeSVG()
 ```
 
-![John Lennon Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Transit%20Chart.svg)
+![John Lennon Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Transit%20Chart.svg)
 
 ### Composite Chart
 
@@ -218,7 +218,7 @@ composite_chart = KerykeionChartSVG(composite_model, "Composite")
 composite_chart.makeSVG()
 ```
 
-![Angelina Jolie and Brad Pitt Composite Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/Angelina%20Jolie%20and%20Brad%20Pitt%20Composite%20Chart%20-%20Composite%20Chart.svg)
+![Angelina Jolie and Brad Pitt Composite Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/Angelina%20Jolie%20and%20Brad%20Pitt%20Composite%20Chart%20-%20Composite%20Chart.svg)
 
 ## Wheel Only Charts
 
@@ -232,7 +232,7 @@ birth_chart = AstrologicalSubject("John Lennon", 1940, 10, 9, 18, 30, "Liverpool
 birth_chart_svg = KerykeionChartSVG(birth_chart)
 birth_chart_svg.makeWheelOnlySVG()
 ```
-![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Wheel%20Only%20-%20Natal%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Wheel%20Only%20-%20Natal%20Chart%20-%20Wheel%20Only.svg)
 
 ### Wheel Only Birth Chart (External)
 
@@ -246,7 +246,7 @@ birth_chart_svg.makeWheelOnlySVG(
 )
 ```
 
-![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Wheel%20External%20Only%20-%20ExternalNatal%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Wheel%20External%20Only%20-%20ExternalNatal%20Chart%20-%20Wheel%20Only.svg)
 
 ### Synastry Chart
 ```python
@@ -259,7 +259,7 @@ synastry_chart = KerykeionChartSVG(
 synastry_chart.makeWheelOnlySVG()
 ```
 
-![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Wheel%20Synastry%20Only%20-%20Synastry%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Wheel%20Synastry%20Only%20-%20Synastry%20Chart%20-%20Wheel%20Only.svg)
 
 ### Change the Output Directory
 
@@ -344,7 +344,7 @@ birth_chart = AstrologicalSubject("John Lennon - Aspect Grid Dark Synastry", 197
 aspect_grid_dark_synastry_chart = KerykeionChartSVG(aspect_grid_dark_synastry_subject, "Synastry", second, theme="dark")
 aspect_grid_dark_synastry_chart.makeAspectGridOnlySVG()
 ```
-![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/refs/heads/master/tests/charts/svg/John%20Lennon%20-%20Aspect%20Grid%20Only%20-%20Natal%20Chart%20-%20Aspect%20Grid%20Only.svg)
+![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/2bf7748efdfe90973b590fbbd95834ab4da473b8/tests/charts/svg/John%20Lennon%20-%20Aspect%20Grid%20Only%20-%20Natal%20Chart%20-%20Aspect%20Grid%20Only.svg)
 
 ## Report
 
@@ -400,6 +400,7 @@ Returns:
 | Eleventh_House | Tau  | 9.39     |
 | Twelfth_House  | Gem  | 15.68    |
 +----------------+------+----------+
+```
 
 To export to a file:
 
@@ -455,7 +456,7 @@ More examples [here](https://www.kerykeion.net/docs//houses-systems/).
 
 Full list of supported house systems [here](https://www.kerykeion.net/pydocs/kerykeion/kr_types/kr_literals.html#HousesSystem).
 
-So far all the available houses system in the Swiss Ephemeris are supported but the Gauquelin Sectors.
+Gauquelin sectors are not available in this version.
 
 ## Perspective Type
 
@@ -588,11 +589,9 @@ If you would like to incorporate Kerykeion’s astrological features into your a
 
 ## License
 
-This project is covered under the AGPL-3.0 License. For detailed information, please see the [LICENSE](LICENSE) file. If you have questions, feel free to contact me at [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com?subject=Kerykeion).
+This project is covered under the AGPL-3.0 License. For detailed information, please see the [LICENSE](https://github.com/g-battaglia/kerykeion/blob/2bf7748efdfe90973b590fbbd95834ab4da473b8/LICENSE) file. If you have questions, feel free to contact me at [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com?subject=Kerykeion).
 
-As a rule of thumb, if you use this library in a project, you should open-source that project under a compatible license. Alternatively, if you wish to keep your source closed, consider using the [AstrologerAPI](https://rapidapi.com/gbattaglia/api/astrologer/), which is AGPL-3.0 compliant and also helps support the project.
-
-Since the AstrologerAPI is an external third-party service, using it does *not* require your code to be open-source.
+Review the AGPL requirements if you run or redistribute the library. For a hosted integration, consider the [Astrologer API](https://rapidapi.com/gbattaglia/api/astrologer/). Your application sends HTTP requests to the service rather than importing the library.
 
 ## Contributing
 
