@@ -291,7 +291,7 @@ wheels = [
 
 [[package]]
 name = "kerykeion"
-version = "6.1.2"
+version = "6.1.3"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },
@@ -345,7 +345,7 @@ requires-dist = [
     { name = "kerykeion", extras = ["cli"], marker = "extra == 'all'" },
     { name = "kerykeion", extras = ["swiss"], marker = "extra == 'all'" },
     { name = "kerykeion-cli", marker = "extra == 'cli'", editable = "cli" },
-    { name = "libephemeris", specifier = "==4.2.0" },
+    { name = "libephemeris", specifier = "==5.1.0" },
     { name = "pydantic", specifier = ">=2.5" },
     { name = "pyswisseph", marker = "extra == 'swiss'", specifier = ">=2.10.3.1" },
     { name = "requests", specifier = ">=2.33.0" },
@@ -381,7 +381,7 @@ dev = [
 
 [[package]]
 name = "kerykeion-cli"
-version = "6.1.2"
+version = "6.1.3"
 source = { editable = "cli" }
 dependencies = [
     { name = "kerykeion" },
@@ -392,16 +392,17 @@ requires-dist = [{ name = "kerykeion", editable = "." }]
 
 [[package]]
 name = "libephemeris"
-version = "4.2.0"
+version = "5.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
+sdist = { url = "https://files.pythonhosted.org/packages/2b/51/78449b54acefa76e711e5f2de13a45b931882dd7a38a106c70dfabce269f/libephemeris-5.1.0.tar.gz", hash = "sha256:374031700c3cb43b5b1a4ec4096dca427fb6e1bb4baa1ba7daefec0ccd635d62", size = 18526413, upload-time = "2026-12-30T14:06:06.02Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/34/cc4983d9ebe05ff6dc5185d259fc4711e1673bb98bdd88d97ad0f555953b/libephemeris-4.2.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:c7b702738e19cd202e13d18256c3d007eca0d774bd07ae8b28071b21a6f59cc1", size = 16911451, upload-time = "2026-12-15T09:26:09.944Z" },
-    { url = "https://files.pythonhosted.org/packages/82/0e/9d7bc36aad7fabadf08cc05122fb465b3a7c36dd40064ca0233bd169c101/libephemeris-4.2.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:b76435c512a6b9978448cfcb706cc4265fce7eb3ec46447a38bb3a2907a3dfc5", size = 17340813, upload-time = "2026-12-15T09:26:14.996Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/31/f6ef24c03aab6a328e521b5b53ade54a41f1d4ce1cdb251fa3de3ca3429c/libephemeris-4.2.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:0eff171521f9f2e427337a619dfd6a6e338547b95da8c5aa7b0b2459640111c1", size = 17548235, upload-time = "2026-12-15T09:26:20.725Z" },
-    { url = "https://files.pythonhosted.org/packages/60/ee/ed9e2787b14214daf98801f812c5805afba76d18c199dc0d580e1993092d/libephemeris-4.2.0-cp312-abi3-win_amd64.whl", hash = "sha256:40583ce8d1a00d749c8829681e553c010c9ad4ffd0c7fe7324e0ddb36ceb7870", size = 17074095, upload-time = "2026-12-15T09:26:26.174Z" },
+    { url = "https://files.pythonhosted.org/packages/07/e8/e92eb0f54c7d81c9e4f6aaca27d1a0ff441b61a0f7d9334bd8b3619e8e69/libephemeris-5.1.0-cp312-abi3-macosx_11_0_arm64.whl", hash = "sha256:3d5af0a1941f0e9e65e14188605bd2f318f79a9df684f8ce34c6ac98b8250663", size = 19890142, upload-time = "2026-12-30T14:05:16.332Z" },
+    { url = "https://files.pythonhosted.org/packages/c8/f5/d4630cc663627523c6705845a9393402f0428a042d4130ffb5248f590106/libephemeris-5.1.0-cp312-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:302db8b8e89da55cddb17883b337989b458953ddc643a4330399e87ed5898876", size = 20294925, upload-time = "2026-12-30T14:05:29.464Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/9d/ce744502a8f633f7b8010618803c58cfa47574824da9908878fd462897f6/libephemeris-5.1.0-cp312-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:7f3074dfe77ba5ec80c19f0d8cda818ee6ad546ee4dc17b54d71d17e35b23f44", size = 20494871, upload-time = "2026-12-30T14:05:40.69Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/5b/4c76cbd7a40b3a0c0d7d9cc5ddb7aa37cee405d55f323cf2bb00941c0dbb/libephemeris-5.1.0-cp312-abi3-win_amd64.whl", hash = "sha256:bc3c9517ec4cc29bc894ff424ffa6cca57030a72eb8ea6aba137e3d14b9531e2", size = 20014856, upload-time = "2026-12-30T14:05:52.842Z" },
 ]
 
 [[package]]

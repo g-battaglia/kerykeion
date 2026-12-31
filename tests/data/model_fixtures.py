@@ -40,7 +40,9 @@ def active_model(backend: str | None = None, version: str | None = None) -> str 
         return None
     if version == "4.0.0b1":
         return MODEL
-    if version == "4.2.0":
+    # Exact versions only. Both must reproduce the archived model via the
+    # check-only generator; the original producer and its digests stay frozen.
+    if version in {"4.2.0", "5.1.0"}:
         rotation_root()
         return ROTATION_MODEL
     if version in QUALIFIED_VERSIONS:

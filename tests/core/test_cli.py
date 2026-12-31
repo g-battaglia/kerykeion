@@ -1761,22 +1761,45 @@ class TestFourthReviewPass:
 
     @staticmethod
     def _run_cli(args: list[str], env_root) -> "subprocess.CompletedProcess[str]":
-        # {args!r} is a flat list literal, so `+` splices it after the prog name.
+        # A subprocess does not inherit pytest's monkeypatches. Stub only the
+        # external lookup, keeping the real CLI and location-selection logic.
         script = textwrap.dedent(f"""
             import sys
+            from unittest.mock import patch
+
+            def offline(event, args):
+                if event in ("socket.getaddrinfo", "socket.connect"):
+                    raise AssertionError("CLI regression tests must not use the network")
+
+            sys.addaudithook(offline)
+            from kerykeion.geonames.fetcher import FetchGeonames
             from kerykeion_cli import main
+
+            def lookup(location):
+                assert (location.city_name, location.country_code) == ("Paris", "FR")
+                return dict(countryCode="FR", lat="48.85341", lng="2.3488", timezonestr="Europe/Paris")
+
             sys.argv = ["kerykeion"] + {args!r}
-            sys.exit(main())
+            with patch.object(FetchGeonames, "get_serialized_data", autospec=True, side_effect=lookup) as geocode:
+                code = main()
+                if "--city" in sys.argv:
+                    geocode.assert_called()
+                else:
+                    geocode.assert_not_called()
+                sys.exit(code)
         """)
         env = {
             **os.environ, "XDG_CONFIG_HOME": str(env_root),
             "NO_COLOR": "1", "TERM": "dumb",
         }
-        # Force the offline default-geo fallback: a developer's GEONAMES
-        # username would turn this test into a network call.
+        # Removing the username alone selects the library default account;
+        # the stub above makes the test independent of accounts and cache hits.
+        from kerykeion.geonames.fetcher import GEONAMES_CACHE_ENV_VAR
+
         env.pop("KERYKEION_GEONAMES_USERNAME", None)
+        env[GEONAMES_CACHE_ENV_VAR] = str(env_root / "geonames")
         return subprocess.run(
-            [sys.executable, "-c", script], env=env, capture_output=True, text=True,
+            [sys.executable, "-c", script], env=env, capture_output=True, text=True, timeout=30,
         )
 
     # #1: `transit --city X --online` used to inherit the natal coordinates,
