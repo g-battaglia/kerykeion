@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add opt-in `layout="portrait"` to full-chart SVG generation/saving, using
+  native Python composition with centered tables, stacked comparison panels
+  and a separate aspect panel. Standard landscape output remains unchanged.
+
 ## 6.1.2
 
 - Pin LibEphemeris 4.2.0 and align the CLI with Kerykeion 6.1.2.
