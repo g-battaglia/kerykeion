@@ -28,9 +28,8 @@ Calculate planetary positions, houses and aspects, generate SVG birth, synastry,
 
 👉 **[Add astrology to your app in minutes with the Astrologer API.](https://www.kerykeion.net/astrologer-api/subscribe)**
 
-- No infrastructure to manage.
-- No AGPL obligations for your application through API use.
-- No Swiss Ephemeris license required.
+- Request calculations and SVG charts over HTTP.
+- No local Python installation or ephemeris data management required.
 
 Every subscription directly supports Kerykeion’s open-source development.
 Ideal for commercial and closed-source applications.
@@ -99,7 +98,7 @@ Choose a style with `style="modern"` or `style="classic"`, and a theme with `the
 - [Command-line interface](#command-line-interface)
 - [Documentation](#documentation)
   - [Troubleshooting](#troubleshooting)
-- [Swiss Ephemeris backend](#swiss-ephemeris-backend)
+- [Ephemeris backend](#ephemeris-backend)
 - [AI agent skill](#ai-agent-skill)
 - [Development](#development)
 - [License and commercial use](#license-and-commercial-use)
@@ -110,10 +109,10 @@ Choose a style with `style="modern"` or `style="classic"`, and a theme with `the
 
 Kerykeion requires **Python 3.12 or newer**.
 
-Install the current stable release:
+To use the Python API documented here, install this 6.x release explicitly:
 
 ```bash
-pip install --upgrade "kerykeion"
+pip install "kerykeion==6.1.3"
 ```
 
 Before upgrading from v4 or v5, read the <a href="https://github.com/g-battaglia/kerykeion/blob/main/release_notes/v6.0.0.md" target="_blank" rel="noopener noreferrer">v6 release notes</a> and the <a href="https://www.kerykeion.net/python-library/docs/v6/migration" target="_blank" rel="noopener noreferrer">migration guide</a>.
@@ -342,7 +341,7 @@ Sunrise and `subject.is_diurnal` intentionally answer different questions. Sunri
 | Text reports | `ReportGenerator` | Reports for subjects, chart data, Moon context, and traditional techniques | <a href="https://www.kerykeion.net/python-library/docs/v6/report" target="_blank" rel="noopener noreferrer">Reports</a> · <a href="https://www.kerykeion.net/content/examples/v6/report" target="_blank" rel="noopener noreferrer">Example</a> |
 | LLM context | `to_context` | Escaped, non-qualitative XML for prompts and agents | <a href="https://www.kerykeion.net/python-library/docs/v6/context_serializer" target="_blank" rel="noopener noreferrer">Context Serializer</a> |
 | AI Agent Skill | `skills/kerykeion`, `kerykeion/llms.txt` | API-grounded instructions for coding agents | [AI Agent Skill](#ai-agent-skill) |
-| Selectable backend | `BACKEND_NAME`, environment variables | Default libephemeris or optional Swiss Ephemeris | <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a> |
+| Selectable backend | `BACKEND_NAME`, environment variables | LibEphemeris by default; configure before import | <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a> |
 
 ## Core workflows
 
@@ -710,10 +709,10 @@ The core Kerykeion package is a Python library and does not install a shell comm
 
 ```bash
 # Library and CLI in the current environment
-pip install "kerykeion[cli]"
+pip install "kerykeion[cli]==6.1.3"
 
 # Or install the CLI as an isolated tool
-uv tool install "kerykeion-cli"
+uv tool install "kerykeion-cli==6.1.3"
 ```
 
 ### CLI overview
@@ -732,7 +731,7 @@ $ kerykeion status --check
 
 For installation details, command coverage, output behavior and examples, read the <a href="https://github.com/g-battaglia/kerykeion/blob/main/cli/README.md" target="_blank" rel="noopener noreferrer">kerykeion-cli README</a>. The <a href="https://www.kerykeion.net/python-library/docs/v6/cli" target="_blank" rel="noopener noreferrer">CLI documentation</a> provides the complete reference, while the <a href="https://github.com/g-battaglia/kerykeion/tree/main/skills/kerykeion-cli" target="_blank" rel="noopener noreferrer">CLI Agent Skill</a> contains tested instructions and recipes for coding agents.
 
-For every commercial CLI workflow, use the <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank" rel="noopener noreferrer">hosted Astrologer API</a>. CLI access through Astrologer API is planned.
+The CLI runs locally. For an HTTP integration, see the <a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank" rel="noopener noreferrer">hosted Astrologer API</a>.
 
 ## Documentation
 
@@ -752,20 +751,18 @@ Common first-run issues:
 
 - `KerykeionException` for dates outside the active kernel (default tier covers **1850–2150**, upper bound exclusive). Install a wider tier or narrow the range; see [Supported date ranges](#supported-date-ranges).
 - Ambiguous or nonexistent local times during timezone transitions need an explicit `is_dst` choice or a known UTC instant supplied through `from_iso_utc_time()`. The factory refuses to guess; see the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a> for offset-selection semantics.
-- `online=True` without a GeoNames username fails. Either stay offline with explicit `lng`/`lat`/`tz_str` and `online=False`, or configure `geonames_username` / `KERYKEION_GEONAMES_USERNAME`. See the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a>.
+- Removing your GeoNames username does not disable online lookups. Either stay offline with explicit `lng`/`lat`/`tz_str` and `online=False`, or configure `geonames_username` / `KERYKEION_GEONAMES_USERNAME`. See the <a href="https://www.kerykeion.net/python-library/docs/v6/faq" target="_blank" rel="noopener noreferrer">FAQ</a>.
 
-## Swiss Ephemeris backend
+## Ephemeris backend
 
-Kerykeion 6.1.2 uses **libephemeris 4.2.0** by default. To use the optional Swiss Ephemeris backend:
+Kerykeion 6.1.3 uses **LibEphemeris 5.1.0** by default. To select it explicitly and inspect the local data available for the base tier:
 
 ```bash
-pip install "kerykeion[swiss]"
-python -m kerykeion.swisseph_setup
-export KERYKEION_BACKEND=swisseph
-export KERYKEION_EPHE_PATH=~/.kerykeion/sweph
+export KERYKEION_BACKEND=libephemeris
+libephemeris status --tier base --json
 ```
 
-Swiss Ephemeris needs its `.se1` data files for full precision and `sefstars.txt` for fixed-star features. Without complete files, body and date availability can be narrower. See <a href="https://www.kerykeion.net/python-library/docs/v6/swisseph_configuration" target="_blank" rel="noopener noreferrer">Swiss Ephemeris Configuration</a>.
+For wider date ranges, see [Supported date ranges](#supported-date-ranges). Optional backends have separate installation, data and licensing requirements.
 
 Backend selection happens once at import. `KERYKEION_BACKEND` selects the engine, `KERYKEION_LEB_MODE` controls the libephemeris calculation mode, and `LIBEPHEMERIS_PRECISION` selects the active data tier. See <a href="https://www.kerykeion.net/python-library/docs/v6/ephemeris_backend" target="_blank" rel="noopener noreferrer">Ephemeris Backend</a>.
 
@@ -831,9 +828,7 @@ For a proprietary integration, you can obtain a separate <a href="https://github
 - **<a href="https://rapidapi.com/gbattaglia/api/astrologer/pricing" target="_blank" rel="noopener noreferrer">Subscribe on RapidAPI</a>**
 - **<a href="https://www.kerykeion.net/content/astrologer-api/" target="_blank" rel="noopener noreferrer">Read the Full API Documentation</a>**
 
-Your product calls an external service rather than importing Kerykeion directly. The hosted API uses `libephemeris`, so calling it does not require a Swiss Ephemeris license. Subscription revenue directly funds the maintenance and continued development of this repository.
-
-CLI access through Astrologer API is planned.
+Your product calls an external service rather than importing Kerykeion directly. The hosted service uses Kerykeion and LibEphemeris. Subscriptions fund the maintenance and continued development of this repository.
 
 This section is a practical project summary, not legal advice. Consult qualified counsel for your specific use case.
 

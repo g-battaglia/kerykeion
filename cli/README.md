@@ -1,6 +1,6 @@
 # kerykeion-cli
 
-The default backend is LibEphemeris, using NASA/JPL ephemerides. Optional Swiss backends have their own license terms.
+Kerykeion CLI 6.1.3 runs Kerykeion 6.1.3 locally. Its default backend is LibEphemeris 5.1.0, using NASA/JPL ephemerides. Optional backends have their own license terms.
 
 
 **Astrology command line for agents and humans.**
@@ -15,10 +15,10 @@ Requires **Python 3.12+**. Choose one installation method:
 
 ```bash
 # Isolated tool, available on PATH
-uv tool install "kerykeion-cli"
+uv tool install "kerykeion-cli==6.1.3"
 
 # Or install the library and CLI in your Python environment
-pip install "kerykeion[cli]"
+pip install "kerykeion[cli]==6.1.3"
 ```
 
 The CLI pins the matching `kerykeion` release exactly and adds no dependencies beyond the library itself. A plain `pip install kerykeion` installs no shell command. `python -m kerykeion_cli` is the alternative entry point when the package is installed in the active Python environment.
@@ -150,7 +150,7 @@ Calculations use local ephemeris data. The default libephemeris tier covers **18
 
 ## Commercial projects
 
-For commercial projects, use the hosted **[Astrologer API](https://www.kerykeion.net/content/astrologer-api/)**. CLI access through Astrologer API is coming soon. The package documented here is the local Kerykeion CLI, not a client for that hosted service.
+For a hosted HTTP integration, see the **[Astrologer API](https://www.kerykeion.net/astrologer-api)**. The package documented here is the local Kerykeion CLI, not a client for that hosted service.
 
 The local library and CLI are distributed under **AGPL-3.0**. The API recommendation does not change the rights and obligations of that license. See [licensing](https://github.com/g-battaglia/kerykeion/blob/main/LICENSING.md).
 

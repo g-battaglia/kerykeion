@@ -10,6 +10,8 @@ See: kerykeion/charts/draw_modern.py::_resolve_planet_collisions
 
 from __future__ import annotations
 
+import math
+
 import pytest
 
 from kerykeion.charts import draw_modern
@@ -80,6 +82,24 @@ _ISSUE_CLUSTER = [
 def _fixture(cluster: list[dict]) -> list[dict]:
     """Fresh list of dicts (function mutates in place)."""
     return [dict(p, color="#000000") for p in cluster]
+
+
+@pytest.mark.parametrize("position", [346.58934197617435, 346.5893419761744, 346.58934197617446])
+def test_ascendant_at_the_wheel_seam_starts_the_same_ring(position):
+    """One floating-point step must not reverse cusp labels or reorder the SVG."""
+    angle = draw_modern._zodiac_to_wheel_angle(position, 166.5893419761744)
+    assert angle == 0.0  # The cusp ring uses [0, 180) for the upper half.
+    points = [{"angle": angle, "point": "Ascendant"}, {"angle": 57.642, "point": "Chiron"}]
+    resolved = _resolve_planet_collisions(_fixture(points), min_separation=PLANET_MIN_SEPARATION)
+    assert [point["point"] for point in resolved] == ["Ascendant", "Chiron"]
+
+
+def test_wheel_seam_preserves_distinct_positions_and_invalid_angles():
+    """The cut is geometric, not a general rounding policy for zodiac positions."""
+    offset = 2 * math.ulp(360.0)
+    for position in (offset, 180.0 - offset, 180.0 + offset, 360.0 - offset):
+        assert draw_modern._zodiac_to_wheel_angle(position, 180.0) == position
+    assert math.isnan(draw_modern._zodiac_to_wheel_angle(math.nan, 180.0))
 
 
 def test_cluster_preserves_zodiacal_order():

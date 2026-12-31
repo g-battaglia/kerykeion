@@ -1001,7 +1001,15 @@ def _zodiac_to_wheel_angle(
     Returns:
         Rotation angle for SVG rotate() transform.
     """
-    return _normalize_angle(abs_pos - seventh_house_degree_ut + 180)
+    angle = _normalize_angle(abs_pos - seventh_house_degree_ut + 180)
+    # Opposite cusps can differ from 180° by one floating-point step. At
+    # the wheel seam that flips the cusp label and moves the Ascendant from
+    # first to last in the SVG. Canonicalize only the display coordinate,
+    # never the absolute longitude used for calculations and metadata.
+    step = math.ulp(360.0)
+    if angle <= step or angle >= 360.0 - step:
+        return 0.0
+    return angle
 
 
 # =============================================================================

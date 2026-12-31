@@ -21,7 +21,8 @@ def test_model_selection_is_explicit():
     assert fixtures.active_model("libephemeris", "4.0.0") == fixtures.MODEL
     assert fixtures.active_model("libephemeris", "4.1.0") == fixtures.MODEL
     assert fixtures.active_model("libephemeris", "4.2.0") == fixtures.ROTATION_MODEL
-    for version in ("4.2.0rc1", "4.2.1", "4.2.0.post1", "4.1.0rc1", "4.1.1", "4.0.0rc1", "4.0.0.post1", "4.0.0b5", "4.0.1", "5.0.0"):
+    assert fixtures.active_model("libephemeris", "5.1.0") == fixtures.ROTATION_MODEL
+    for version in ("5.1.0rc1", "5.1.1", "5.1.0.post1", "4.2.0rc1", "4.2.1", "4.2.0.post1", "4.1.0rc1", "4.1.1", "4.0.0rc1", "4.0.0.post1", "4.0.0b5", "4.0.1", "5.0.0"):
         with pytest.raises(AssertionError, match="No qualified model fixtures"):
             fixtures.active_model("libephemeris", version)
 

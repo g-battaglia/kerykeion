@@ -311,9 +311,10 @@ def main() -> None:
         raise SystemExit("Qualification requires Python assertions")
     destination = DESTINATION
     model = MODEL
-    if ephe.__version__ == "4.2.0":
+    if ephe.__version__ in {"4.2.0", "5.1.0"}:
+        # Compare the new engine against the frozen producer, never recapture it.
         if not args.check:
-            parser.error("4.2.0 has a separate immutable model. Use --check")
+            parser.error("The rotation model is immutable. Use --check")
         from tests.data.model_fixtures import ROTATION_MODEL, rotation_root
 
         model = ROTATION_MODEL

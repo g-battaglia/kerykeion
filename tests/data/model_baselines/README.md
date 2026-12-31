@@ -75,3 +75,13 @@ Run the same `--check` command above with `LIBEPHEMERIS_LEB_READER=indexed`
 and the complete 12-file inventory. It verifies the archive, regenerates
 every recipe in temporary storage and checks the reference bytes, geometry
 and input inventory.
+
+## LibEphemeris 5.1.0
+
+The 6.1.3 candidate uses 5.1.0 as its regression target. The check-only
+replay with all 12 coefficient files, the indexed reader and the independent
+3.2.2 geometry interpreter reproduced the 4.2.0 archive byte for byte.
+The generator ran 581 recipe tests and checked the scientific inputs and
+geometry budgets against the original manifest. The model reader accepts
+this exact version, not a 5.x range. No archived output or tolerance changed.
+This verifies those recipes, not general equivalence of the two engines.
