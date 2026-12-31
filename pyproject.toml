@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kerykeion"
-version = "3.5.0"
+version = "3.5.1"
 requires-python = ">=3.12"
 license = "AGPL-3.0-only"
 license-files = ["license"]
@@ -26,7 +26,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "libephemeris==4.1.0",
+    "libephemeris==5.1.0",
     "pytz>=2024.2",
     "jsonpickle>=4.1.4",
     "requests>=2.34.2,<3",

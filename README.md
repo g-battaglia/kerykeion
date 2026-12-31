@@ -28,14 +28,14 @@ also it can calculate the aspects of a single persone or between two, you can se
 need in the settings in the utility module.
 It also can generate an SVG of a birthchart, a composite chart or a transit chart.
 
-Kerykeion 3.5.0 uses LibEphemeris for NASA-grade calculations directly based on NASA/JPL data, without Swiss Ephemeris.
+Kerykeion 3.5.1 uses LibEphemeris 5.1.0 with NASA/JPL ephemeris data.
 
 ## Installation
 
-Kerykeion 3.5 requires **Python 3.12 or higher** because it uses LibEphemeris 4.1.0 instead of PySwissEph. The Kerykeion 3 Python API and chart templates are retained. Install this legacy series explicitly:
+Use **Python 3.12 or higher**. To keep the Kerykeion 3 Python API and chart templates, install this release explicitly:
 
 ```bash
-pip3 install 'kerykeion==3.5.0'
+pip3 install 'kerykeion==3.5.1'
 ```
 
 ### Ephemeris data
@@ -50,7 +50,7 @@ export LIBEPHEMERIS_MODE=leb
 export LIBEPHEMERIS_NETWORK_POLICY=sealed
 ```
 
-Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. Positions, station classifications and aspect thresholds can differ from Swiss Ephemeris; the Python interfaces are preserved, not bit-for-bit astronomical results.
+Configure LibEphemeris before creating subjects. Its [data documentation](https://github.com/g-battaglia/libephemeris/blob/main/docs/data.md) explains coverage and other routes. If you are upgrading, check saved positions and results near station or aspect thresholds. The Python interface is unchanged, but numerical results can differ between releases.
 
 
 ## Usage
@@ -253,7 +253,7 @@ Sooner or later I'll try to write an extensive documentation.
 
 ## Hosted API
 
-For a commercial or closed-source application, use the [Astrologer API](https://kerykeion.net/astrologer-api). No Swiss Ephemeris license needed for hosted use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+For a commercial or closed-source application, you can call the hosted [Astrologer API](https://kerykeion.net/astrologer-api) over HTTP instead of installing Kerykeion and managing ephemeris data yourself. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 ## Development
 
