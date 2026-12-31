@@ -1,6 +1,6 @@
 [project]
 name = "kerykeion"
-version = "5.13.0"
+version = "5.13.1"
 authors = [
     { name = "Giacomo Battaglia", email = "kerykeion.astrology@gmail.com" }
 ]
@@ -44,7 +44,7 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "libephemeris==4.1.0",
+    "libephemeris==5.1.0",
     "pydantic>=2.5",
     "scour>=0.38.2",
     "requests-cache>=1.2.1",

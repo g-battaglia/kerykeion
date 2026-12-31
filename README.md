@@ -16,12 +16,12 @@
 <p align="center">⭐ Like this project? Star it on GitHub and help it grow! ⭐</p>
 
 <p align="center">
-  <img src="docs/charts/classic_default_natal.svg" width="540" alt="John Lennon - Natal Chart">
+  <img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/classic_default_natal.svg" width="540" alt="John Lennon - Natal Chart">
 </p>
 
 Kerykeion is a Python library for astrology. It computes planetary and house positions, detects aspects, and generates SVG charts, including birth, synastry, transit, and composite charts. You can also customize which planets to include in your calculations.
 
-Kerykeion 5.13.0 uses LibEphemeris with NASA-grade data directly from NASA/JPL, without a Swiss Ephemeris dependency.
+Kerykeion 5.13.1 uses LibEphemeris 5.1.0 with NASA/JPL ephemeris data.
 
 The main goal of this project is to provide high-precision astrological calculations through a clean, data-driven approach, making them accessible and programmable.
 
@@ -31,9 +31,9 @@ Kerykeion also serves as the engine behind the hosted [Astrologer API](https://w
 
 If you are building a commercial application, a SaaS, or prefer to keep the codebase closed-source, consider the hosted **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)** on RapidAPI.
 
-Your app consumes Kerykeion as an external service rather than importing the AGPL library directly — no server setup, no copyleft concerns. Subscribing directly supports the ongoing development of this open-source project.
+Your app calls the service over HTTP. You do not need to install Kerykeion or manage ephemeris data on your servers.
 
-No Swiss Ephemeris license needed for hosted API use. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
+Subscriptions support the development of this open-source project. [Licensing details](https://kerykeion.net/astrologer-api/licensing).
 
 **[Full API Documentation](https://www.kerykeion.net/astrologer-api)**
 
@@ -94,10 +94,10 @@ No Swiss Ephemeris license needed for hosted API use. [Licensing details](https:
 
 ## Installation
 
-Kerykeion requires **Python 3.9** or higher.
+Use **Python 3.12 or higher**. To keep the Kerykeion 5 Python API, install this release explicitly:
 
 ```bash
-pip3 install kerykeion
+pip3 install 'kerykeion==5.13.1'
 ```
 
 For more installation options and environment setup, see the [Getting Started guide](https://www.kerykeion.net/content/docs/).
@@ -233,7 +233,7 @@ The SVG file is saved under `charts_output/john-lennon-natal.svg`.
 
 **📖 More birth chart examples: [Birth Chart Guide](https://www.kerykeion.net/content/examples/birth-chart)**
 
-![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Natal%20Chart.svg)
+![John Lennon Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Natal%20Chart.svg)
 
 ### External Birth Chart
 
@@ -265,7 +265,7 @@ output_dir.mkdir(exist_ok=True)
 birth_chart_svg.save_svg(output_path=output_dir, filename="john-lennon-natal-external")
 ```
 
-![John Lennon External Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20ExternalNatal%20-%20Natal%20Chart.svg)
+![John Lennon External Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20ExternalNatal%20-%20Natal%20Chart.svg)
 
 ### Synastry Chart
 
@@ -306,7 +306,7 @@ synastry_chart.save_svg(output_path=output_dir, filename="lennon-mccartney-synas
 
 **📖 Synastry chart guide: [Synastry Chart Examples](https://www.kerykeion.net/content/examples/synastry-chart)**
 
-![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Synastry%20Chart.svg)
+![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Synastry%20Chart.svg)
 
 ### Transit Chart
 
@@ -347,7 +347,7 @@ transit_chart.save_svg(output_path=output_dir, filename="john-lennon-transit")
 
 **📖 Transit chart guide: [Transit Chart Examples](https://www.kerykeion.net/content/examples/transit-chart)**
 
-![John Lennon Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Transit%20Chart.svg)
+![John Lennon Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Transit%20Chart.svg)
 
 ### Solar Return Chart (Dual Wheel)
 
@@ -392,7 +392,7 @@ solar_return_chart.save_svg(output_path=output_dir, filename="john-lennon-solar-
 
 **📖 Return chart guide: [Dual Return Chart Examples](https://www.kerykeion.net/content/examples/dual-return-chart)**
 
-![John Lennon Solar Return Chart (Dual Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20DualReturnChart%20Chart%20-%20Solar%20Return.svg)
+![John Lennon Solar Return Chart (Dual Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20DualReturnChart%20Chart%20-%20Solar%20Return.svg)
 
 ### Solar Return Chart (Single Wheel)
 
@@ -435,7 +435,7 @@ single_wheel_chart.save_svg(output_path=output_dir, filename="john-lennon-solar-
 
 **📖 Planetary return factory docs: [PlanetaryReturnFactory](https://www.kerykeion.net/content/docs/planetary_return_factory)**
 
-![John Lennon Solar Return Chart (Single Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20Solar%20Return%20-%20SingleReturnChart%20Chart.svg)
+![John Lennon Solar Return Chart (Single Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20Solar%20Return%20-%20SingleReturnChart%20Chart.svg)
 
 ### Lunar Return Chart
 
@@ -481,9 +481,9 @@ single_wheel_chart = ChartDrawer(chart_data=single_wheel_data)
 single_wheel_chart.save_svg(output_path=output_dir, filename="john-lennon-lunar-return-single")
 ```
 
-![John Lennon Lunar Return Chart (Dual Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20DualReturnChart%20Chart%20-%20Lunar%20Return.svg)
+![John Lennon Lunar Return Chart (Dual Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20DualReturnChart%20Chart%20-%20Lunar%20Return.svg)
 
-![John Lennon Lunar Return Chart (Single Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20Lunar%20Return%20-%20SingleReturnChart%20Chart.svg)
+![John Lennon Lunar Return Chart (Single Wheel)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20Lunar%20Return%20-%20SingleReturnChart%20Chart.svg)
 
 ### Composite Chart
 
@@ -529,7 +529,7 @@ composite_chart.save_svg(output_path=output_dir, filename="jolie-pitt-composite"
 
 **📖 Composite factory docs: [CompositeSubjectFactory](https://www.kerykeion.net/content/docs/composite_subject_factory)**
 
-![Angelina Jolie and Brad Pitt Composite Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/Angelina%20Jolie%20and%20Brad%20Pitt%20Composite%20Chart%20-%20Composite%20Chart.svg)
+![Angelina Jolie and Brad Pitt Composite Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/Angelina%20Jolie%20and%20Brad%20Pitt%20Composite%20Chart%20-%20Composite%20Chart.svg)
 
 ## Wheel Only Charts
 
@@ -565,7 +565,7 @@ output_dir.mkdir(exist_ok=True)
 birth_chart_svg.save_wheel_only_svg_file(output_path=output_dir, filename="john-lennon-natal-wheel")
 ```
 
-![John Lennon — Natal Chart (Wheel Only)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Wheel%20Only%20-%20Natal%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon — Natal Chart (Wheel Only)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Wheel%20Only%20-%20Natal%20Chart%20-%20Wheel%20Only.svg)
 
 ### Wheel Only Birth Chart (External)
 
@@ -595,7 +595,7 @@ output_dir.mkdir(exist_ok=True)
 birth_chart_svg.save_wheel_only_svg_file(output_path=output_dir, filename="john-lennon-natal-wheel-external")
 ```
 
-![John Lennon — Natal Chart (External Wheel Only)](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Wheel%20External%20Only%20-%20ExternalNatal%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon — Natal Chart (External Wheel Only)](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Wheel%20External%20Only%20-%20ExternalNatal%20Chart%20-%20Wheel%20Only.svg)
 
 ### Synastry Chart
 
@@ -632,7 +632,7 @@ output_dir.mkdir(exist_ok=True)
 synastry_chart.save_wheel_only_svg_file(output_path=output_dir, filename="lennon-mccartney-synastry-wheel")
 ```
 
-![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Wheel%20Synastry%20Only%20-%20Synastry%20Chart%20-%20Wheel%20Only.svg)
+![John Lennon and Paul McCartney Synastry](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Wheel%20Synastry%20Only%20-%20Synastry%20Chart%20-%20Wheel%20Only.svg)
 
 ### Change the Output Directory
 
@@ -864,7 +864,7 @@ output_dir.mkdir(exist_ok=True)
 aspect_grid_chart.save_aspect_grid_only_svg_file(output_path=output_dir, filename="lennon-mccartney-aspect-grid")
 ```
 
-![John Lennon — Aspect Grid](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Aspect%20Grid%20Only%20-%20Natal%20Chart%20-%20Aspect%20Grid%20Only.svg)
+![John Lennon — Aspect Grid](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Aspect%20Grid%20Only%20-%20Natal%20Chart%20-%20Aspect%20Grid%20Only.svg)
 
 ## Modern Chart Style
 
@@ -915,7 +915,7 @@ output_dir.mkdir(exist_ok=True)
 chart.save_svg(output_path=output_dir, filename="john-lennon-modern", style="modern")
 ```
 
-![John Lennon Modern Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg)
+![John Lennon Modern Birth Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern.svg)
 
 ### Modern Synastry Chart
 
@@ -948,7 +948,7 @@ output_dir.mkdir(exist_ok=True)
 chart.save_svg(output_path=output_dir, filename="lennon-ono-synastry-modern", style="modern")
 ```
 
-![John Lennon Modern Synastry Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Synastry%20Chart%20-%20Modern.svg)
+![John Lennon Modern Synastry Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Synastry%20Chart%20-%20Modern.svg)
 
 ### Modern Transit Chart
 
@@ -982,7 +982,7 @@ output_dir.mkdir(exist_ok=True)
 chart.save_svg(output_path=output_dir, filename="lennon-transit-modern", style="modern")
 ```
 
-![John Lennon Modern Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Transit%20Chart%20-%20Modern.svg)
+![John Lennon Modern Transit Chart](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Transit%20Chart%20-%20Modern.svg)
 
 ### Modern Wheel Only
 
@@ -1012,7 +1012,7 @@ chart.save_wheel_only_svg_file(
 )
 ```
 
-![John Lennon Modern Wheel Only](https://raw.githubusercontent.com/g-battaglia/kerykeion/main/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern%20Wheel%20Only.svg)
+![John Lennon Modern Wheel Only](https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/tests/data/svg/John%20Lennon%20-%20Natal%20Chart%20-%20Modern%20Wheel%20Only.svg)
 
 **📖 Modern chart examples: [Modern Charts Guide](https://www.kerykeion.net/content/examples/modern-charts)**
 
@@ -1335,7 +1335,7 @@ johnny = AstrologicalSubjectFactory.from_birth_data(
 
 **📖 Full list of supported house systems: [HouseSystemIdentifier Schema](https://www.kerykeion.net/content/docs/schemas#housesystemidentifier)**
 
-So far all the available houses system in the Swiss Ephemeris are supported but the Gauquelin Sectors.
+Gauquelin sectors are not available in this version.
 
 ## Perspective Type
 
@@ -1368,17 +1368,17 @@ johnny = AstrologicalSubjectFactory.from_birth_data(
   </tr>
   <tr>
     <td align="center"><strong>Classic Style</strong></td>
-    <td><img src="docs/charts/classic_default_natal.svg" width="220" alt="Classic Natal Chart"></td>
-    <td><img src="docs/charts/classic_dark_natal.svg" width="220" alt="Dark Natal Chart"></td>
-    <td><img src="docs/charts/classic_light_natal.svg" width="220" alt="Light Natal Chart"></td>
-    <td><img src="docs/charts/classic_black_and_white_natal.svg" width="220" alt="Black and White Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/classic_default_natal.svg" width="220" alt="Classic Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/classic_dark_natal.svg" width="220" alt="Dark Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/classic_light_natal.svg" width="220" alt="Light Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/classic_black_and_white_natal.svg" width="220" alt="Black and White Natal Chart"></td>
   </tr>
   <tr>
     <td align="center"><strong>Modern Style</strong></td>
-    <td><img src="docs/charts/modern_classic_natal.svg" width="220" alt="Modern Classic Natal Chart"></td>
-    <td><img src="docs/charts/modern_dark_natal.svg" width="220" alt="Modern Dark Natal Chart"></td>
-    <td><img src="docs/charts/modern_light_natal.svg" width="220" alt="Modern Light Natal Chart"></td>
-    <td><img src="docs/charts/modern_black_and_white_natal.svg" width="220" alt="Modern Black and White Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/modern_classic_natal.svg" width="220" alt="Modern Classic Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/modern_dark_natal.svg" width="220" alt="Modern Dark Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/modern_light_natal.svg" width="220" alt="Modern Light Natal Chart"></td>
+    <td><img src="https://raw.githubusercontent.com/g-battaglia/kerykeion/9e334f7ee66d07198e06352baeb139e329b0724d/docs/charts/modern_black_and_white_natal.svg" width="220" alt="Modern Black and White Natal Chart"></td>
   </tr>
 </table>
 
@@ -1694,15 +1694,15 @@ pip install -e ".[dev]"
 
 If you would like to incorporate Kerykeion's astrological features into your application, please reach out via [email](mailto:kerykeion.astrology@gmail.com?subject=Integration%20Request). Whether you need custom features, support, or specialized consulting, I am happy to discuss potential collaborations.
 
-For commercial or closed-source applications, consider using the paid [Astrologer API (RapidAPI plans & pricing)](https://www.kerykeion.net/astrologer-api/subscribe) which provides REST endpoints for all Kerykeion functionality.
+For commercial or closed-source applications, consider using the paid [Astrologer API (RapidAPI plans & pricing)](https://www.kerykeion.net/astrologer-api/subscribe) and review the [available endpoints](https://www.kerykeion.net/astrologer-api) for your use case.
 
 ## License
 
-This project is covered under the AGPL-3.0 License. For detailed information, please see the [LICENSE](LICENSE) file. If you have questions, feel free to contact me at [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com?subject=Kerykeion).
+This project is covered under the AGPL-3.0 License. For detailed information, please see the [LICENSE](https://github.com/g-battaglia/kerykeion/blob/9e334f7ee66d07198e06352baeb139e329b0724d/LICENSE) file. If you have questions, feel free to contact me at [kerykeion.astrology@gmail.com](mailto:kerykeion.astrology@gmail.com?subject=Kerykeion).
 
-As a rule of thumb, if you import this library directly into a project, that project should be open-sourced under a compatible license.
+Review the AGPL requirements if you run or redistribute the library.
 
-Alternatively, if the source code must remain private, consider the hosted **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)**. Since it functions as an external third-party service, consuming its REST endpoints does *not* require the calling application to be open-source.
+Alternatively, the hosted **[Astrologer API](https://www.kerykeion.net/astrologer-api/subscribe)** lets your application request calculations over HTTP without importing Kerykeion.
 
 ## Contributing
 
